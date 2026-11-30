@@ -335,6 +335,28 @@
   filter: drop-shadow(0 8px 10px rgba(39, 64, 101, .13));
 }
 
+.grade-tooltip {
+  position: absolute;
+  z-index: 4;
+  max-width: 190px;
+  padding: 8px 10px;
+  border: 1px solid rgba(0, 57, 125, .22);
+  border-radius: 5px;
+  background: rgba(23, 35, 55, .94);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.2;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity .15s ease, transform .15s ease;
+}
+
+.grade-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .chart-subtitle {
   position: absolute;
   left: 58px;
