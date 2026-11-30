@@ -1,0 +1,5 @@
+MATH-241_Unit1_Lapis_reveal.html
+dist/
+*.zip
+node_modules/
+.DS_Store

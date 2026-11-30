@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATH-241 Unit 1 — Slides 1–11</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layouts.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <!-- 1 -->
+      <section class="cover-space" data-transition="fade">
+        <canvas class="space-canvas" aria-hidden="true"></canvas>
+        <img class="cover-art" src="assets/cover-transparent.png" alt="MATH-241 Calculus I Lecture Notes">
+      </section>
+
+      <!-- 2 -->
+      <section class="standard-slide digital-one" data-transition="slide">
+        <div class="theme-header"><h2>Essential Digital Resources</h2></div>
+        <div class="theme-footer"><span>2</span></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1">Canvas (Digital Hub for Courses)
+              <ul class="nested">
+                <li>Find on ERNIE</li>
+                <li>MATH-241 Course
+                  <ul class="nested square">
+                    <li>Access <span class="bold">everything</span> from here</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="2">To access your textbook (it’s harder than it should be)
+              <ul class="nested"><li>MATH-241 Canvas Course -&gt; Access Pearson -&gt; Open MyLab and Mastering -&gt; eText Contents</li></ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="3">To access your online homework
+              <ul class="nested"><li>MATH-241 Canvas Course -&gt; Access Pearson -&gt; Open MyLab and Mastering -&gt; Assignments</li></ul>
+            </li>
+          </ul>
+        </div>
+        <img class="placed-image digital-assets fragment grow-in" style="--x:735px; --y:38px; --w:210px;" data-fragment-index="2" src="assets/digital-resources.png" alt="ERNIE, Canvas, MyLab Math, and calculus resource links">
+      </section>
+
+      <!-- 3 -->
+      <section class="standard-slide digital-two" data-transition="slide">
+        <div class="theme-header"><h2>Essential Digital Resources</h2></div>
+        <div class="theme-footer"><span>3</span></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1"><span class="bold">You have already purchased access to Pearson</span>
+              <ul class="nested">
+                <li>Search your email for a way to get your access code</li>
+                <li>With access code, go MATH-241 Canvas Course -&gt; Access Pearson</li>
+              </ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="2">To access these Lecture Slides: MATH-241 Canvas Course -&gt; Modules</li>
+            <li class="fragment fade-in" data-fragment-index="2">To access Practice Exams: MATH-241 Canvas Course -&gt; Home -&gt; Practice for Exams</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="standard-slide optional" data-transition="slide">
+        <div class="theme-header"><h2>Optional Digital Resources</h2></div>
+        <div class="theme-footer"><span>4</span></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1">ChatGPT for Students: Ernie -&gt; Tools -&gt; ChatGPT
+              <ul class="nested"><li>Use for explanations and practice, <span class="bold">never for submitted work</span></li></ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="2">Module 0: Canvas course to help you learn and practice prerequisite skills for the course</li>
+            <li class="fragment fade-in" data-fragment-index="3">Free (part of your tuition) Online Tutoring: MATH-241 Canvas Course -&gt; <span class="bold" style="color:#008da4">Tutor.com</span></li>
+            <li class="fragment fade-in" data-fragment-index="4">Youtube
+              <ul class="nested">
+                <li>Organic Chemistry Tutor (also does math)</li>
+                <li>Use when missing lecture is unavoidable</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="optional-logos" aria-hidden="true">
+          <img class="placed-image optional-logo chatgpt fragment grow-in" style="--w:94px; --h:74px;" data-fragment-index="1" src="assets/chatgpt.png" alt="">
+          <img class="placed-image optional-logo prep fragment grow-in" style="--w:220px; --h:48px;" data-fragment-index="2" src="assets/math-prep-center.png" alt="">
+          <img class="placed-image optional-logo tutor fragment grow-in" style="--w:150px; --h:51px;" data-fragment-index="3" src="assets/tutor-com.png" alt="">
+          <img class="placed-image optional-logo jg fragment grow-in" style="--w:68px; --h:68px;" data-fragment-index="4" src="assets/jg.png" alt="">
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="standard-slide in-person" data-transition="slide">
+        <div class="theme-header"><h2>In-Person Resources</h2></div>
+        <div class="theme-footer"><span>5</span></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1">Free (included with tuition) tutoring:
+              <ul class="nested">
+                <li>MAP Lab (COAS 301.28, a few short steps from my office)
+                  <ul class="nested">
+                    <li>Math department Grad Students on call to answer questions</li>
+                    <li>See attached schedule</li>
+                  </ul>
+                </li>
+                <li>A² (Res Hall 3 Room 112) tutoring:
+                  <ul class="nested">
+                    <li>Monday - Thursday, 9:00am - 9:00pm</li>
+                    <li>Friday 9:00am - 5:00pm</li>
+                    <li>Sundays 4:00pm - 8:00pm</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="2">My Drop-In Hours:
+              <ul class="nested">
+                <li>MoWeFr 9-10 AM</li>
+                <li>Mo 11 AM-12 PM</li>
+                <li>Th 9:30-11:15 AM, Th 12:30-2 PM</li>
+                <li>Location on the next slide!</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <img class="placed-image schedule schedule-trigger fragment grow-in" style="--right:27px; --bottom:43px; --w:372px;" data-fragment-index="1" src="assets/map-schedule.png" alt="Fall 2026 MAP Lab schedule. Click to enlarge." role="button" tabindex="0" aria-label="Open the MAP Lab schedule in a larger view">
+      </section>
+
+      <!-- 6 -->
+      <section class="header-only-slide" data-transition="fade">
+        <div class="theme-header"><h2>Office Location</h2></div>
+        <div class="office-copy fragment fade-in" data-fragment-index="1">My Office is in the <span class="bold">Math Department</span> on the <span class="bold">3rd</span> floor of COAS, <span class="bold">by the elevators</span></div>
+        <div class="office-copy-two fragment fade-in" data-fragment-index="2">You can borrow calculators from the front desk in case of emergency, or <span class="bold">keep going right</span> to my office</div>
+        <div class="office-number fragment fade-in" data-fragment-index="3">Office No. <span class="bold">301.31!</span></div>
+        <div class="office-gallery">
+          <img class="placed-image office-photo fragment grow-in" data-fragment-index="1" src="assets/office-third-floor.png" alt="Third floor Math Department entrance">
+          <img class="placed-image office-photo fragment grow-in" data-fragment-index="2" src="assets/office-lobby.png" alt="Lobby with directions to the office and calculators">
+          <img class="placed-image office-photo fragment grow-in" data-fragment-index="3" src="assets/office-hall.png" alt="Hallway leading to COAS 301.31">
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section class="standard-slide syllabus" data-transition="slide">
+        <div class="theme-header"><h2>Syllabus</h2></div>
+        <div class="theme-footer"><span>7</span></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1">The Syllabus (Latin for list) is the list of class specific rules that <span class="bold">both</span> students and instructors must hold to:
+              <ul class="nested">
+                <li>If it’s not in the syllabus or the school’s rules, there’s carte blanche for both students and instructors</li>
+                <li>To access: MATH-241 Canvas Course -&gt; Modules -&gt; General Information - Welcome! -&gt; Abbreviated Syllabus</li>
+                <li>Here is the abbreviation of the abbreviated syllabus…</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section class="standard-slide" data-transition="fade">
+        <div class="theme-header"><h2>Course Grade Weights</h2></div>
+        <div class="theme-footer"><span>8</span></div>
+        <div class="grade-chart">
+          <div class="chart-subtitle">Each slice shows the proportion of the final course grade.</div>
+          <svg id="grade-pie" viewBox="0 0 360 360" aria-label="Course grade weights pie chart"></svg>
+          <div class="chart-legend">
+            <div class="legend-row fragment fade-in" data-fragment-index="1"><span class="legend-swatch" style="background:#3c82ee"></span><span>MyLab Homework</span><span class="legend-value" style="color:#3c82ee">10%</span></div>
+            <div class="legend-row fragment fade-in" data-fragment-index="2"><span class="legend-swatch" style="background:#13b3a9"></span><span>Graded In-class Activities</span><span class="legend-value" style="color:#13b3a9">10%</span></div>
+            <div class="legend-row fragment fade-in" data-fragment-index="3"><span class="legend-swatch" style="background:#8654e9"></span><span>In-Class Quizzes (Proctored only)</span><span class="legend-value" style="color:#8654e9">10%</span></div>
+            <div class="legend-row fragment fade-in" data-fragment-index="4"><span class="legend-swatch" style="background:#f49b05"></span><span>Skill Check Quiz</span><span class="legend-value" style="color:#f49b05">3%</span></div>
+            <div class="legend-row fragment fade-in" data-fragment-index="5"><span class="legend-swatch" style="background:#e83c93"></span><span>4 Unit Exams</span><span class="legend-value" style="color:#e83c93">42%</span></div>
+            <div class="legend-row fragment fade-in" data-fragment-index="6"><span class="legend-swatch" style="background:#20bd59"></span><span>Final Exam</span><span class="legend-value" style="color:#20bd59">25%</span></div>
+          </div>
+          <div class="chart-rule"></div>
+          <div class="chart-total-label">Total course grade</div>
+          <div class="chart-total-value">100%</div>
+        </div>
+      </section>
+
+      <!-- 9 -->
+      <section class="standard-slide policies" data-transition="slide">
+        <div class="theme-header"><h2>Policies</h2></div>
+        <div class="theme-footer"><span>9</span></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1">Online Homework: Infinite number of chances per problem
+              <ul class="nested"><li>20% point penalty to problems completed after due date</li></ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="2">In-Class Assignments: No make-ups, ever
+              <ul class="nested"><li>Potentially each day of class</li></ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="3">In-Class Quizzes: Multiple choice quizzes
+              <ul class="nested">
+                <li>Designed to be a gut check on your preparedness</li>
+                <li>Two worst scores dropped</li>
+              </ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="4">Exams: Mostly free-response, with partial credit</li>
+            <li class="fragment fade-in" data-fragment-index="5">AI: Do use it for learning, <span class="bold">do not submit</span> anything that AI even gave a suggestion on
+              <ul class="nested"><li>You’re here to prove you can perform mathematics unassisted</li></ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="standard-slide skills" data-transition="slide">
+        <div class="theme-header"><h2>Skills Check Quiz</h2></div>
+        <div class="theme-footer"><span>10</span></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1">On the first day of class, we will have a multiple choice quiz worth 3% of your <span class="bold">course grade.</span></li>
+            <li class="fragment fade-in" data-fragment-index="2">The intention is:
+              <ul class="nested">
+                <li>If you do somewhat poorly, you can go to Module 0, practice up, and do better on the second and final attempt</li>
+                <li>If you do very poorly, you realize you will fail this course and should sign up for a prerequisite course</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section class="transition-slide" data-transition="fade">
+        <div class="transition-line fragment fade-in" data-fragment-index="1">And now we tell a tale of rates of change and accumulations of change:</div>
+        <div class="calculus-word fragment fade-in" data-fragment-index="2">Calculus</div>
+      </section>
+    </div>
+  </div>
+
+  <div id="schedule-modal" class="schedule-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" aria-hidden="true">
+    <div class="schedule-modal__panel">
+      <h2 id="schedule-modal-title" class="sr-only">Expanded MAP Lab schedule</h2>
+      <button class="schedule-modal__close" type="button" aria-label="Close enlarged schedule">×</button>
+      <img class="schedule-modal__image" src="assets/map-schedule.png" alt="Expanded Fall 2026 MAP Lab schedule">
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    (() => {
+      const slideWidth = 1000;
+      const slideHeight = 750;
+      const numStars = 800;
+      const speed = 15;
+
+      document.querySelectorAll('.space-canvas').forEach((canvas) => {
+        const ctx = canvas.getContext('2d');
+        const stars = [];
+        const cx = slideWidth / 2;
+        const cy = slideHeight / 2;
+
+        canvas.width = slideWidth;
+        canvas.height = slideHeight;
+
+        function resetStar(star, atBack = false) {
+          star.x = (Math.random() - 0.5) * slideWidth * 2;
+          star.y = (Math.random() - 0.5) * slideHeight * 2;
+          star.z = atBack ? slideWidth : Math.random() * slideWidth;
+          star.pz = star.z;
+        }
+
+        for (let i = 0; i < numStars; i += 1) {
+          const star = { x: 0, y: 0, z: 0, pz: 0 };
+          resetStar(star);
+          stars.push(star);
+        }
+
+        function animate() {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+          ctx.fillRect(0, 0, slideWidth, slideHeight);
+
+          stars.forEach((star, index) => {
+            star.z -= speed;
+
+            if (star.z <= 0) {
+              resetStar(star, true);
+            }
+
+            const sx = (star.x / star.z) * cx + cx;
+            const sy = (star.y / star.z) * cy + cy;
+            const px = (star.x / star.pz) * cx + cx;
+            const py = (star.y / star.pz) * cy + cy;
+            const depth = 1 - star.z / slideWidth;
+            const size = Math.max(0.5, depth * 3);
+            const brightness = Math.floor(90 + depth * 165);
+
+            star.pz = star.z;
+            ctx.lineWidth = size;
+            if (index % 37 === 0) {
+              ctx.strokeStyle = `rgba(252, 202, 34, ${0.25 + depth * 0.75})`;
+            } else if (index % 19 === 0) {
+              ctx.strokeStyle = `rgba(138, 185, 255, ${0.25 + depth * 0.75})`;
+            } else {
+              ctx.strokeStyle = `rgb(${brightness}, ${brightness}, ${brightness})`;
+            }
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(sx, sy);
+            ctx.stroke();
+          });
+
+          requestAnimationFrame(animate);
+        }
+
+        animate();
+      });
+    })();
+
+    (() => {
+      const svg = document.getElementById('grade-pie');
+      const NS = 'http://www.w3.org/2000/svg';
+      const cx = 180, cy = 180, r = 150;
+      const colors = ['#3c82ee', '#13b3a9', '#8654e9', '#f49b05', '#e83c93', '#20bd59'];
+      const values = [10, 10, 10, 3, 42, 25];
+      const labels = ['MyLab Homework', 'Graded In-class Activities', 'In-Class Quizzes', 'Skill Check Quiz', '4 Unit Exams', 'Final Exam'];
+      let angle = -Math.PI / 2;
+      values.forEach((value, index) => {
+        const start = angle;
+        const end = angle + value / 100 * Math.PI * 2;
+        const x1 = cx + r * Math.cos(start);
+        const y1 = cy + r * Math.sin(start);
+        const x2 = cx + r * Math.cos(end);
+        const y2 = cy + r * Math.sin(end);
+        const largeArc = end - start > Math.PI ? 1 : 0;
+        const path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`);
+        path.setAttribute('fill', colors[index]);
+        path.setAttribute('class', 'pie-segment fragment');
+        path.setAttribute('data-fragment-index', String(index + 1));
+        path.setAttribute('tabindex', '0');
+        path.setAttribute('role', 'img');
+        path.setAttribute('aria-label', `${labels[index]}: ${value}%`);
+        const highlight = () => {
+          svg.classList.add('is-hovering');
+          path.classList.add('is-hovered');
+        };
+        const unhighlight = () => {
+          path.classList.remove('is-hovered');
+          svg.classList.remove('is-hovering');
+        };
+        path.addEventListener('pointerenter', highlight);
+        path.addEventListener('pointerleave', unhighlight);
+        path.addEventListener('focus', highlight);
+        path.addEventListener('blur', unhighlight);
+        svg.appendChild(path);
+        angle = end;
+      });
+    })();
+
+    (() => {
+      const schedule = document.querySelector('.schedule-trigger');
+      const modal = document.getElementById('schedule-modal');
+      const closeButton = modal?.querySelector('.schedule-modal__close');
+      if (!schedule || !modal || !closeButton) return;
+
+      const openModal = () => {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('schedule-modal-open');
+        if (window.Reveal) Reveal.configure({ keyboard: false });
+        closeButton.focus();
+      };
+
+      const closeModal = () => {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('schedule-modal-open');
+        if (window.Reveal) Reveal.configure({ keyboard: true });
+        schedule.focus();
+      };
+
+      schedule.addEventListener('click', (event) => {
+        event.stopPropagation();
+        openModal();
+      });
+
+      schedule.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openModal();
+        }
+      });
+
+      closeButton.addEventListener('click', closeModal);
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+    })();
+
+    Reveal.initialize({
+      width: 1000,
+      height: 750,
+      margin: 0,
+      minScale: .2,
+      maxScale: 2,
+      controls: true,
+      progress: true,
+      slideNumber: false,
+      hash: true,
+      center: false,
+      transition: 'slide',
+      backgroundTransition: 'fade'
+    });
+  </script>
+</body>
+</html>
