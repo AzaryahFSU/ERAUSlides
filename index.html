@@ -168,12 +168,12 @@
           <div class="chart-subtitle">Each slice shows the proportion of the final course grade.</div>
           <svg id="grade-pie" viewBox="0 0 360 360" aria-label="Course grade weights pie chart"></svg>
           <div class="chart-legend">
-            <div class="legend-row fragment fade-in" data-fragment-index="1"><span class="legend-swatch" style="background:#3c82ee"></span><span>MyLab Homework</span><span class="legend-value" style="color:#3c82ee">10%</span></div>
-            <div class="legend-row fragment fade-in" data-fragment-index="2"><span class="legend-swatch" style="background:#13b3a9"></span><span>Graded In-class Activities</span><span class="legend-value" style="color:#13b3a9">10%</span></div>
-            <div class="legend-row fragment fade-in" data-fragment-index="3"><span class="legend-swatch" style="background:#8654e9"></span><span>In-Class Quizzes (Proctored only)</span><span class="legend-value" style="color:#8654e9">10%</span></div>
-            <div class="legend-row fragment fade-in" data-fragment-index="4"><span class="legend-swatch" style="background:#f49b05"></span><span>Skill Check Quiz</span><span class="legend-value" style="color:#f49b05">3%</span></div>
-            <div class="legend-row fragment fade-in" data-fragment-index="5"><span class="legend-swatch" style="background:#e83c93"></span><span>4 Unit Exams</span><span class="legend-value" style="color:#e83c93">42%</span></div>
-            <div class="legend-row fragment fade-in" data-fragment-index="6"><span class="legend-swatch" style="background:#20bd59"></span><span>Final Exam</span><span class="legend-value" style="color:#20bd59">25%</span></div>
+            <div class="legend-row"><span class="legend-swatch" style="background:#3c82ee"></span><span>MyLab Homework</span><span class="legend-value" style="color:#3c82ee">10%</span></div>
+            <div class="legend-row"><span class="legend-swatch" style="background:#13b3a9"></span><span>Graded In-class Activities</span><span class="legend-value" style="color:#13b3a9">10%</span></div>
+            <div class="legend-row"><span class="legend-swatch" style="background:#8654e9"></span><span>In-Class Quizzes (Proctored only)</span><span class="legend-value" style="color:#8654e9">10%</span></div>
+            <div class="legend-row"><span class="legend-swatch" style="background:#f49b05"></span><span>Skill Check Quiz</span><span class="legend-value" style="color:#f49b05">3%</span></div>
+            <div class="legend-row"><span class="legend-swatch" style="background:#e83c93"></span><span>4 Unit Exams</span><span class="legend-value" style="color:#e83c93">42%</span></div>
+            <div class="legend-row"><span class="legend-swatch" style="background:#20bd59"></span><span>Final Exam</span><span class="legend-value" style="color:#20bd59">25%</span></div>
           </div>
           <div class="chart-rule"></div>
           <div class="chart-total-label">Total course grade</div>
@@ -313,42 +313,178 @@
 
     (() => {
       const svg = document.getElementById('grade-pie');
+      if (!svg) return;
+
       const NS = 'http://www.w3.org/2000/svg';
-      const cx = 180, cy = 180, r = 150;
-      const colors = ['#3c82ee', '#13b3a9', '#8654e9', '#f49b05', '#e83c93', '#20bd59'];
-      const values = [10, 10, 10, 3, 42, 25];
-      const labels = ['MyLab Homework', 'Graded In-class Activities', 'In-Class Quizzes', 'Skill Check Quiz', '4 Unit Exams', 'Final Exam'];
-      let angle = -Math.PI / 2;
-      values.forEach((value, index) => {
-        const start = angle;
-        const end = angle + value / 100 * Math.PI * 2;
-        const x1 = cx + r * Math.cos(start);
-        const y1 = cy + r * Math.sin(start);
-        const x2 = cx + r * Math.cos(end);
-        const y2 = cy + r * Math.sin(end);
+      const slide = svg.closest('section');
+      const legendRows = [...slide.querySelectorAll('.legend-row')];
+      const cx = 180;
+      const cy = 180;
+      const radius = 150;
+      const startAngle = -Math.PI / 2;
+      const animationDuration = 5000;
+      const data = [
+        { name: 'MyLab Homework', value: 10, color: '#3c82ee' },
+        { name: 'Graded In-class Activities', value: 10, color: '#13b3a9' },
+        { name: 'In-Class Quizzes (Proctored only)', value: 10, color: '#8654e9' },
+        { name: 'Skill Check Quiz', value: 3, color: '#f49b05' },
+        { name: '4 Unit Exams', value: 42, color: '#e83c93' },
+        { name: 'Final Exam', value: 25, color: '#20bd59' }
+      ];
+      const totalValue = data.reduce((total, item) => total + item.value, 0);
+      const slices = [];
+      let angle = startAngle;
+      let runToken = 0;
+      let animationComplete = false;
+
+      function pointAt(angleRadians) {
+        return {
+          x: cx + radius * Math.cos(angleRadians),
+          y: cy + radius * Math.sin(angleRadians)
+        };
+      }
+
+      function wedgePath(start, end) {
+        const startPoint = pointAt(start);
+        const endPoint = pointAt(end);
         const largeArc = end - start > Math.PI ? 1 : 0;
-        const path = document.createElementNS(NS, 'path');
-        path.setAttribute('d', `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`);
-        path.setAttribute('fill', colors[index]);
-        path.setAttribute('class', 'pie-segment fragment');
-        path.setAttribute('data-fragment-index', String(index + 1));
-        path.setAttribute('tabindex', '0');
-        path.setAttribute('role', 'img');
-        path.setAttribute('aria-label', `${labels[index]}: ${value}%`);
-        const highlight = () => {
-          svg.classList.add('is-hovering');
-          path.classList.add('is-hovered');
-        };
-        const unhighlight = () => {
-          path.classList.remove('is-hovered');
-          svg.classList.remove('is-hovering');
-        };
-        path.addEventListener('pointerenter', highlight);
-        path.addEventListener('pointerleave', unhighlight);
-        path.addEventListener('focus', highlight);
-        path.addEventListener('blur', unhighlight);
-        svg.appendChild(path);
-        angle = end;
+        return [
+          `M ${cx} ${cy}`,
+          `L ${startPoint.x} ${startPoint.y}`,
+          `A ${radius} ${radius} 0 ${largeArc} 1 ${endPoint.x} ${endPoint.y}`,
+          'Z'
+        ].join(' ');
+      }
+
+      function setActive(index) {
+        if (!animationComplete) return;
+        svg.classList.add('is-hovering');
+        slices.forEach(({ element }, sliceIndex) => {
+          element.classList.toggle('is-hovered', sliceIndex === index);
+        });
+        legendRows.forEach((row, rowIndex) => {
+          row.classList.toggle('is-hovered', rowIndex === index);
+        });
+      }
+
+      function clearActive() {
+        svg.classList.remove('is-hovering');
+        slices.forEach(({ element }) => element.classList.remove('is-hovered'));
+        legendRows.forEach(row => row.classList.remove('is-hovered'));
+      }
+
+      function buildChart() {
+        data.forEach((item, index) => {
+          const start = angle;
+          const end = start + item.value / totalValue * Math.PI * 2;
+          const path = document.createElementNS(NS, 'path');
+          path.setAttribute('d', wedgePath(start, start));
+          path.setAttribute('fill', item.color);
+          path.setAttribute('class', 'pie-segment');
+          path.setAttribute('tabindex', '0');
+          path.setAttribute('role', 'img');
+          path.setAttribute('aria-label', `${item.name}: ${item.value}%`);
+          path.addEventListener('pointerenter', () => setActive(index));
+          path.addEventListener('pointerleave', clearActive);
+          path.addEventListener('focus', () => setActive(index));
+          path.addEventListener('blur', clearActive);
+          svg.appendChild(path);
+          slices.push({ element: path, start, end });
+          angle = end;
+        });
+
+        const hole = document.createElementNS(NS, 'circle');
+        hole.classList.add('pie-hole');
+        hole.setAttribute('cx', String(cx));
+        hole.setAttribute('cy', String(cy));
+        hole.setAttribute('r', '60');
+        svg.appendChild(hole);
+
+        const centerLabel = document.createElementNS(NS, 'text');
+        centerLabel.classList.add('pie-center-label');
+        centerLabel.setAttribute('x', String(cx));
+        centerLabel.setAttribute('y', String(cy + 7));
+        centerLabel.textContent = '100%';
+        svg.appendChild(centerLabel);
+        return { hole, centerLabel };
+      }
+
+      const chartCenter = buildChart();
+
+      function resetChart() {
+        runToken += 1;
+        animationComplete = false;
+        clearActive();
+        svg.classList.remove('is-ready');
+        chartCenter.hole.classList.remove('visible');
+        chartCenter.centerLabel.classList.remove('visible');
+        slices.forEach(({ element, start }) => {
+          element.classList.remove('visible', 'is-hovered');
+          element.style.pointerEvents = 'none';
+          element.setAttribute('d', wedgePath(start, start));
+        });
+        legendRows.forEach(row => row.classList.remove('is-revealed'));
+      }
+
+      function finishChart(token) {
+        if (token !== runToken) return;
+        animationComplete = true;
+        slices.forEach(({ element }) => {
+          element.style.pointerEvents = 'visiblePainted';
+        });
+        svg.classList.add('is-ready');
+        chartCenter.hole.classList.add('visible');
+        chartCenter.centerLabel.classList.add('visible');
+      }
+
+      function animateSlice(index, token) {
+        if (token !== runToken) return;
+        if (index >= slices.length) {
+          finishChart(token);
+          return;
+        }
+
+        const slice = slices[index];
+        const row = legendRows[index];
+        const duration = animationDuration * (data[index].value / totalValue);
+        const startedAt = performance.now();
+        slice.element.classList.add('visible');
+        row.classList.add('is-revealed');
+
+        function frame(now) {
+          if (token !== runToken) return;
+          const progress = Math.min(1, (now - startedAt) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const currentEnd = slice.start + (slice.end - slice.start) * eased;
+          slice.element.setAttribute('d', wedgePath(slice.start, currentEnd));
+          if (progress < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            slice.element.setAttribute('d', wedgePath(slice.start, slice.end));
+            animateSlice(index + 1, token);
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      function play() {
+        resetChart();
+        const token = runToken;
+        requestAnimationFrame(() => animateSlice(0, token));
+      }
+
+      Reveal.on('ready', event => {
+        if (event.currentSlide === slide) play();
+      });
+
+      Reveal.on('slidechanged', event => {
+        if (event.currentSlide === slide) {
+          play();
+        } else if (event.previousSlide === slide) {
+          runToken += 1;
+          animationComplete = false;
+        }
       });
     })();
 
