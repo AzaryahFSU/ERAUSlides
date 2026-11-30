@@ -12,10 +12,18 @@ for (const stylesheet of ['css/theme.css', 'css/layouts.css']) {
   );
 }
 
+const mimeTypes = {
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+};
+
 for (const asset of fs.readdirSync(path.join(root, 'assets'))) {
+  const mimeType = mimeTypes[path.extname(asset).toLowerCase()];
+  if (!mimeType) continue;
+
   const file = path.join(root, 'assets', asset);
   const data = fs.readFileSync(file).toString('base64');
-  html = html.split(`src="assets/${asset}"`).join(`src="data:image/png;base64,${data}"`);
+  html = html.split(`src="assets/${asset}"`).join(`src="data:${mimeType};base64,${data}"`);
 }
 
 fs.writeFileSync(path.join(root, 'MATH-241_Unit1_Lapis_reveal.html'), html);

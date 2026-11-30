@@ -13,6 +13,7 @@ This reveal.js deck recreates the first 11 slides from the uploaded PowerPoint u
 - Logical bullet groups use one parent fragment; nested bullets appear with that parent.
 - The slide 5 schedule opens in a centered, dismissible enlarged view.
 - The slide 8 pie chart fills one slice at a time and highlights the hovered slice.
+- Opaque raster assets use WebP at display-appropriate dimensions; artwork that needs transparency remains PNG.
 
 Open `index.html` for the editable source version, or run `npm run build` after editing it to generate the single-file version.
 
