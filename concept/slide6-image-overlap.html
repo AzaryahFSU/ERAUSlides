@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide 6 Concept — Image Overlap</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <style>
+    :root {
+      --navy: #12304f;
+      --ink: #1f2933;
+      --paper: #f7f4ec;
+      --gold: #fcca22;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #0d2035;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .reveal {
+      font-size: 20px;
+    }
+
+    .reveal .slides section.concept-slide {
+      position: relative;
+      width: 1000px;
+      height: 750px;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .concept-header {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 84px;
+      padding: 17px 42px;
+      background: var(--navy);
+      border-bottom: 5px solid var(--gold);
+      color: #fff;
+      z-index: 20;
+    }
+
+    .concept-header h2 {
+      margin: 0;
+      font-size: 31px;
+      line-height: 1.1;
+    }
+
+    .concept-header p {
+      margin: 5px 0 0;
+      color: #d9e7f5;
+      font-size: 14px;
+    }
+
+    .concept-stage {
+      position: absolute;
+      top: 112px;
+      right: 36px;
+      bottom: 26px;
+      left: 36px;
+      overflow: visible;
+    }
+
+    .concept-card {
+      position: absolute;
+      top: 18px;
+      width: 364px;
+      height: 490px;
+      display: grid;
+      grid-template-columns: 220px 132px;
+      gap: 12px;
+      align-items: start;
+      opacity: 0;
+      transform: translateY(22px) scale(.96);
+      transition: opacity .5s ease, transform .55s ease, filter .5s ease;
+      z-index: 1;
+    }
+
+    .concept-card[data-slot="1"] { left: 0; }
+    .concept-card[data-slot="2"] { left: 282px; }
+    .concept-card[data-slot="3"] { left: 564px; }
+
+    .concept-card.fragment.visible {
+      opacity: .5;
+      transform: translateY(0) scale(1);
+      filter: saturate(.65);
+      z-index: 2;
+    }
+
+    .concept-card.fragment.visible.current-fragment {
+      opacity: 1;
+      filter: none;
+      z-index: 10;
+    }
+
+    .placeholder-image {
+      width: 220px;
+      height: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border: 4px solid #5c6470;
+      border-radius: 3px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.22) 25%, transparent 25%) 0 0 / 28px 28px,
+        linear-gradient(315deg, rgba(255,255,255,.16) 25%, transparent 25%) 0 0 / 28px 28px,
+        linear-gradient(180deg, #527da1, #203d5c);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .2);
+      color: #fff;
+      text-align: center;
+    }
+
+    .concept-card[data-slot="2"] .placeholder-image {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.22) 25%, transparent 25%) 0 0 / 28px 28px,
+        linear-gradient(315deg, rgba(255,255,255,.16) 25%, transparent 25%) 0 0 / 28px 28px,
+        linear-gradient(180deg, #6c8f83, #29483f);
+    }
+
+    .concept-card[data-slot="3"] .placeholder-image {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.22) 25%, transparent 25%) 0 0 / 28px 28px,
+        linear-gradient(315deg, rgba(255,255,255,.16) 25%, transparent 25%) 0 0 / 28px 28px,
+        linear-gradient(180deg, #b27658, #633d32);
+    }
+
+    .placeholder-image strong {
+      font-size: 25px;
+      letter-spacing: .08em;
+    }
+
+    .placeholder-image span {
+      margin-top: 9px;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .concept-caption {
+      align-self: center;
+      margin: 0;
+      padding: 13px 11px;
+      border-left: 4px solid var(--gold);
+      background: rgba(255, 255, 255, .92);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+    }
+
+    .concept-footer {
+      position: absolute;
+      right: 42px;
+      bottom: 10px;
+      color: #536170;
+      font-size: 13px;
+      z-index: 20;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .concept-card { transition-duration: .01ms; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section class="concept-slide" data-transition="fade">
+        <div class="concept-header">
+          <h2>Office Location — Concept</h2>
+          <p>Placeholder layout: each new image overlaps the previous image and dims it to 50%.</p>
+        </div>
+
+        <div class="concept-stage" aria-label="Animated placeholder concept">
+          <article class="concept-card fragment" data-fragment-index="1" data-slot="1">
+            <div class="placeholder-image" role="img" aria-label="Placeholder for third-floor entrance photo">
+              <strong>PHOTO 1</strong>
+              <span>Third-floor entrance</span>
+            </div>
+            <p class="concept-caption">My Office is in the <strong>Math Department</strong> on the <strong>3rd</strong> floor of COAS, <strong>by the elevators</strong>.</p>
+          </article>
+
+          <article class="concept-card fragment" data-fragment-index="2" data-slot="2">
+            <div class="placeholder-image" role="img" aria-label="Placeholder for lobby photo">
+              <strong>PHOTO 2</strong>
+              <span>Lobby and calculators</span>
+            </div>
+            <p class="concept-caption">You can borrow calculators from the front desk, or <strong>keep going right</strong> to my office.</p>
+          </article>
+
+          <article class="concept-card fragment" data-fragment-index="3" data-slot="3">
+            <div class="placeholder-image" role="img" aria-label="Placeholder for hallway photo">
+              <strong>PHOTO 3</strong>
+              <span>Hallway to COAS 301.31</span>
+            </div>
+            <p class="concept-caption">Office No. <strong>301.31!</strong></p>
+          </article>
+        </div>
+
+        <div class="concept-footer">Advance fragments to preview the sequence</div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1000,
+      height: 750,
+      margin: 0,
+      minScale: .2,
+      maxScale: 2,
+      controls: true,
+      progress: false,
+      slideNumber: false,
+      center: false,
+      transition: 'fade',
+      backgroundTransition: 'fade'
+    });
+  </script>
+</body>
+</html>
