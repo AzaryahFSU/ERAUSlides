@@ -167,6 +167,7 @@
         <div class="grade-chart">
           <div class="chart-subtitle">Each slice shows the proportion of the final course grade.</div>
           <svg id="grade-pie" viewBox="0 0 360 360" aria-label="Course grade weights pie chart"></svg>
+          <div class="grade-tooltip" id="grade-pie-tooltip" role="status" aria-live="polite"></div>
           <div class="chart-legend">
             <div class="legend-row"><span class="legend-swatch" style="background:#3c82ee"></span><span>MyLab Homework</span><span class="legend-value" style="color:#3c82ee">10%</span></div>
             <div class="legend-row"><span class="legend-swatch" style="background:#13b3a9"></span><span>Graded In-class Activities</span><span class="legend-value" style="color:#13b3a9">10%</span></div>
@@ -317,6 +318,8 @@
 
       const NS = 'http://www.w3.org/2000/svg';
       const slide = svg.closest('section');
+      const chart = slide.querySelector('.grade-chart');
+      const tooltip = slide.querySelector('#grade-pie-tooltip');
       const legendRows = [...slide.querySelectorAll('.legend-row')];
       const cx = 180;
       const cy = 180;
@@ -356,7 +359,19 @@
         ].join(' ');
       }
 
-      function setActive(index) {
+      function setTooltip(index, event) {
+        if (!animationComplete || !tooltip) return;
+        const item = data[index];
+        const chartRect = chart.getBoundingClientRect();
+        const x = event ? event.clientX - chartRect.left + 12 : 320;
+        const y = event ? event.clientY - chartRect.top - 12 : 260;
+        tooltip.textContent = `${item.name}: ${item.value}%`;
+        tooltip.style.left = `${Math.max(6, Math.min(chartRect.width - 196, x))}px`;
+        tooltip.style.top = `${Math.max(6, y)}px`;
+        tooltip.classList.add('visible');
+      }
+
+      function setActive(index, event) {
         if (!animationComplete) return;
         svg.classList.add('is-hovering');
         slices.forEach(({ element }, sliceIndex) => {
@@ -365,12 +380,14 @@
         legendRows.forEach((row, rowIndex) => {
           row.classList.toggle('is-hovered', rowIndex === index);
         });
+        setTooltip(index, event);
       }
 
       function clearActive() {
         svg.classList.remove('is-hovering');
         slices.forEach(({ element }) => element.classList.remove('is-hovered'));
         legendRows.forEach(row => row.classList.remove('is-hovered'));
+        tooltip?.classList.remove('visible');
       }
 
       function buildChart() {
@@ -384,12 +401,19 @@
           path.setAttribute('tabindex', '0');
           path.setAttribute('role', 'img');
           path.setAttribute('aria-label', `${item.name}: ${item.value}%`);
-          path.addEventListener('pointerenter', () => setActive(index));
+          path.addEventListener('pointerenter', event => setActive(index, event));
+          path.addEventListener('pointermove', event => setTooltip(index, event));
           path.addEventListener('pointerleave', clearActive);
           path.addEventListener('focus', () => setActive(index));
           path.addEventListener('blur', clearActive);
           svg.appendChild(path);
           slices.push({ element: path, start, end });
+
+          const row = legendRows[index];
+          row.addEventListener('pointerenter', event => setActive(index, event));
+          row.addEventListener('pointerleave', clearActive);
+          row.addEventListener('focus', () => setActive(index));
+          row.addEventListener('blur', clearActive);
           angle = end;
         });
 
@@ -418,6 +442,7 @@
         svg.classList.remove('is-ready');
         chartCenter.hole.classList.remove('visible');
         chartCenter.centerLabel.classList.remove('visible');
+        tooltip?.classList.remove('visible');
         slices.forEach(({ element, start }) => {
           element.classList.remove('visible', 'is-hovered');
           element.style.pointerEvents = 'none';
