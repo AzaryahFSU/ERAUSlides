@@ -361,6 +361,17 @@
   white-space: nowrap;
 }
 
+.chart-legend .legend-row {
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity .28s ease, transform .28s ease, background .18s ease, filter .18s ease;
+}
+
+.chart-legend .legend-row.is-revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
 .legend-swatch { width: 13px; height: 13px; border-radius: 4px; }
 .legend-value { text-align: right; }
 
@@ -392,19 +403,50 @@
 
 #grade-pie .pie-segment {
   stroke: #fff;
-  stroke-width: 0;
+  stroke-width: 2;
   opacity: 0;
-  transform: scale(.02);
   transform-box: view-box;
   transform-origin: 50% 50%;
-  transition: opacity .65s ease, transform .75s cubic-bezier(.22, .8, .26, 1), filter .2s ease;
-  pointer-events: visiblePainted;
+  transition: opacity .18s ease, transform .2s ease, filter .2s ease;
+  pointer-events: none;
 }
 
 #grade-pie .pie-segment.visible {
   opacity: 1;
+}
+
+#grade-pie.is-ready .pie-segment {
+  pointer-events: visiblePainted;
+}
+
+#grade-pie .pie-hole {
+  fill: var(--paper);
+  stroke: #fff;
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transform: scale(0);
+  transition: opacity .45s ease, transform .55s cubic-bezier(.22, .8, .26, 1);
+  pointer-events: none;
+}
+
+#grade-pie .pie-hole.visible {
+  opacity: 1;
   transform: scale(1);
 }
+
+#grade-pie .pie-center-label {
+  fill: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  text-anchor: middle;
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+
+#grade-pie .pie-center-label.visible { opacity: 1; }
 
 #grade-pie.is-hovering .pie-segment:not(.is-hovered) {
   opacity: .18;
