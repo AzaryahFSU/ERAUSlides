@@ -279,6 +279,19 @@
   transform: translateX(-50%) scale(.96);
 }
 
+.reveal .office-card.office-card--initial:not(.visible) {
+  left: 50%;
+  top: 28px;
+  width: 545px;
+  height: 405px;
+  z-index: 3;
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(1);
+  filter: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .18);
+}
+
 .office-photo {
   display: block;
   width: 100%;
@@ -313,6 +326,13 @@
   overflow: hidden;
   opacity: 0;
   transform: none;
+}
+
+.reveal .office-card.office-card--initial:not(.visible) .office-caption {
+  max-height: 130px;
+  margin-top: 14px;
+  overflow: visible;
+  opacity: 1;
 }
 
 .office-card[data-reference-order="0"] { --reference-order: 0; }
