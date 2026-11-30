@@ -126,15 +126,15 @@
       </section>
 
       <!-- 6 -->
-      <section class="header-only-slide" data-transition="fade">
+      <section class="header-only-slide office-location" data-transition="fade">
         <div class="theme-header"><h2>Office Location</h2></div>
         <div class="office-copy fragment fade-in" data-fragment-index="1">My Office is in the <span class="bold">Math Department</span> on the <span class="bold">3rd</span> floor of COAS, <span class="bold">by the elevators</span></div>
         <div class="office-copy-two fragment fade-in" data-fragment-index="2">You can borrow calculators from the front desk in case of emergency, or <span class="bold">keep going right</span> to my office</div>
         <div class="office-number fragment fade-in" data-fragment-index="3">Office No. <span class="bold">301.31!</span></div>
-        <div class="office-gallery">
-          <img class="placed-image office-photo fragment grow-in" data-fragment-index="1" src="assets/office-third-floor.webp" alt="Third floor Math Department entrance">
-          <img class="placed-image office-photo fragment grow-in" data-fragment-index="2" src="assets/office-lobby.webp" alt="Lobby with directions to the office and calculators">
-          <img class="placed-image office-photo fragment grow-in" data-fragment-index="3" src="assets/office-hall.webp" alt="Hallway leading to COAS 301.31">
+        <div class="office-stage" aria-label="Office location photos">
+          <img class="office-photo" data-office-step="1" data-reference-order="0" src="assets/office-third-floor.webp" alt="Third floor Math Department entrance">
+          <img class="office-photo" data-office-step="2" data-reference-order="1" src="assets/office-lobby.webp" alt="Lobby with directions to the office and calculators">
+          <img class="office-photo" data-office-step="3" data-reference-order="2" src="assets/office-hall.webp" alt="Hallway leading to COAS 301.31">
         </div>
       </section>
 
@@ -388,6 +388,56 @@
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
       });
+    })();
+
+    (() => {
+      const officeSlide = document.querySelector('.office-location');
+      const officePhotos = officeSlide
+        ? [...officeSlide.querySelectorAll('[data-office-step]')]
+        : [];
+
+      if (!officeSlide || officePhotos.length === 0) return;
+
+      const getStep = () => {
+        const visibleSteps = [...officeSlide.querySelectorAll('.fragment.visible')]
+          .map((fragment) => Number(fragment.dataset.fragmentIndex) || 0);
+        return Math.max(0, ...visibleSteps);
+      };
+
+      const renderStep = (step) => {
+        officePhotos.forEach((photo) => {
+          const photoStep = Number(photo.dataset.officeStep);
+          const isCurrent = photoStep === step;
+          const isReference = step > photoStep;
+
+          photo.classList.toggle('is-current', isCurrent);
+          photo.classList.toggle('is-reference', isReference);
+          photo.classList.toggle('is-hidden', !isCurrent && !isReference);
+          photo.setAttribute('aria-hidden', isCurrent ? 'false' : 'true');
+        });
+      };
+
+      Reveal.on('fragmentshown', ({ fragment }) => {
+        if (officeSlide.contains(fragment)) {
+          renderStep(Number(fragment.dataset.fragmentIndex) || 0);
+        }
+      });
+
+      Reveal.on('fragmenthidden', ({ fragment }) => {
+        if (officeSlide.contains(fragment)) {
+          renderStep(Math.max(0, (Number(fragment.dataset.fragmentIndex) || 0) - 1));
+        }
+      });
+
+      Reveal.on('slidechanged', ({ currentSlide, previousSlide }) => {
+        if (currentSlide === officeSlide) {
+          renderStep(getStep());
+        } else if (previousSlide === officeSlide) {
+          renderStep(0);
+        }
+      });
+
+      renderStep(0);
     })();
 
     Reveal.initialize({

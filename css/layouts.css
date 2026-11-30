@@ -228,32 +228,82 @@
   font-size: 24px;
 }
 
-.office-photo {
-  object-fit: cover;
-  border: 4px solid #5c6470;
-  box-sizing: border-box;
-}
-
-.office-gallery {
+.office-stage {
   position: absolute;
   top: 101px;
   right: 13px;
   bottom: 15px;
   width: 575px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  overflow: visible;
 }
 
-.office-gallery .placed-image {
-  position: relative;
-  left: auto;
-  top: auto;
-  right: auto;
-  bottom: auto;
-  width: 100%;
-  height: 185px;
-  flex: 0 0 185px;
+.office-photo {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  width: 545px;
+  height: 260px;
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center;
+  background: var(--paper);
+  border: 4px solid #5c6470;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .18);
+  opacity: 0;
+  transform: translateX(-50%) scale(.96);
+  transition:
+    left .65s cubic-bezier(.2, .75, .25, 1),
+    top .65s cubic-bezier(.2, .75, .25, 1),
+    width .65s cubic-bezier(.2, .75, .25, 1),
+    height .65s cubic-bezier(.2, .75, .25, 1),
+    transform .65s cubic-bezier(.2, .75, .25, 1),
+    opacity .35s ease,
+    filter .35s ease,
+    box-shadow .35s ease;
+  pointer-events: none;
+}
+
+.office-photo.is-current {
+  left: 50%;
+  top: 28px;
+  width: 545px;
+  height: 260px;
+  z-index: 3;
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  filter: none;
+}
+
+.office-photo.is-reference {
+  left: calc(14px + (var(--reference-order) * 188px));
+  top: 520px;
+  width: 170px;
+  height: 90px;
+  z-index: 2;
+  opacity: .62;
+  transform: none;
+  filter: saturate(.65);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .14);
+}
+
+.office-photo[data-reference-order="0"] { --reference-order: 0; }
+.office-photo[data-reference-order="1"] { --reference-order: 1; }
+.office-photo[data-reference-order="2"] { --reference-order: 2; }
+
+.office-photo.is-hidden {
+  left: 50%;
+  top: 28px;
+  width: 545px;
+  height: 260px;
+  z-index: 1;
+  opacity: 0;
+  transform: translateX(-50%) scale(.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .office-photo {
+    transition-duration: .01ms;
+  }
 }
 
 /* Slide 7 */

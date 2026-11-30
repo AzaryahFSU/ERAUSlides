@@ -9,7 +9,7 @@ This reveal.js deck recreates the first 11 slides from the uploaded PowerPoint u
 - `css/theme.css` contains shared theme, typography, fragment, and bullet styles.
 - `css/layouts.css` contains slide layouts and the shared `.placed-image` positioning system.
 - Image coordinates use CSS variables such as `--x`, `--y`, `--w`, and `--h` beside each image in `index.html`.
-- Slides 4 and 6 use body-only vertical image galleries below the header.
+- Slide 4 uses a body-only vertical image gallery below the header; slide 6 uses a body-only spotlight sequence that keeps each office photo fully visible.
 - Logical bullet groups use one parent fragment; nested bullets appear with that parent.
 - The slide 5 schedule opens in a centered, dismissible enlarged view.
 - The slide 8 pie chart fills one slice at a time and highlights the hovered slice.
