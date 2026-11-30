@@ -208,37 +208,103 @@
   right: 42px;
   bottom: 28px;
   left: 42px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  align-items: start;
+  overflow: visible;
 }
 
-.office-card {
-  min-width: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
+.office-image-stack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 582px;
 }
 
-.office-photo {
+.office-image {
+  position: absolute;
+  left: 0;
+  width: 582px;
+  height: auto;
+  max-height: 290px;
   display: block;
-  width: 100%;
-  height: 145px;
-  flex: 0 0 145px;
   box-sizing: border-box;
   object-fit: contain;
   object-position: center;
   background: var(--paper);
   border: 4px solid #5c6470;
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity .45s ease, transform .45s ease, filter .45s ease;
+  z-index: 1;
+}
+
+.office-image[data-slot="1"] { top: 0; }
+.office-image[data-slot="2"] { top: 160px; }
+.office-image[data-slot="3"] { top: 320px; }
+
+.office-image.fragment.visible {
+  opacity: .5;
+  transform: translateX(0);
+  filter: saturate(.7);
+  visibility: visible;
+  z-index: 2;
+}
+
+.office-image.fragment.visible.current-fragment {
+  opacity: 1;
+  filter: none;
+  z-index: 10;
+}
+
+.office-gallery:has(.office-image[data-slot="3"].current-fragment) .office-image[data-slot="1"] {
+  opacity: .25;
+}
+
+.office-caption-stack {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 310px;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 0;
 }
 
 .office-caption {
-  margin: 14px 0 0;
+  align-self: center;
+  width: 100%;
+  margin: 0;
+  padding: 20px 22px;
+  border-left: 6px solid var(--gold);
+  background: rgba(255, 255, 255, .92);
   color: var(--ink);
-  font-size: 18px;
+  font-size: 24px;
   line-height: 1.2;
   text-align: left;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity .45s ease, transform .45s ease, filter .45s ease;
+  z-index: 1;
+}
+
+.office-caption.fragment.visible {
+  opacity: .5;
+  transform: translateX(0);
+  filter: saturate(.7);
+  visibility: visible;
+  z-index: 2;
+}
+
+.office-caption.fragment.visible.current-fragment {
+  opacity: 1;
+  filter: none;
+  z-index: 10;
+}
+
+.office-gallery:has(.office-caption[data-slot="3"].current-fragment) .office-caption[data-slot="1"] {
+  opacity: .25;
 }
 
 /* Slide 7 */
