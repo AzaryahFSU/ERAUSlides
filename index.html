@@ -331,8 +331,14 @@
         <div class="theme-footer"><span>17</span></div>
         <div class="content examples-with-rule">
           <div class="example-pair compact-pair">
-            <div class="example-panel"><div class="display-equation">\(x^2-16=0\)</div></div>
-            <div class="example-panel"><div class="display-equation">\(t^4+4=0\)</div></div>
+            <div class="example-panel">
+              <div class="example-tag">Example 1</div>
+              <div class="display-equation">\(x^2-16=0\)</div>
+            </div>
+            <div class="example-panel">
+              <div class="example-tag">Example 2</div>
+              <div class="display-equation">\(t^4+4=0\)</div>
+            </div>
           </div>
           <div class="rule-banner">Rule of thumb: with squares, there are either 2 or 0 solutions.</div>
         </div>
@@ -718,6 +724,31 @@
 
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
   <script>
+    // Keep bullet sequencing consistent: top-level bullets/lesson points are
+    // fragments, while their nested content stays attached to the parent.
+    (() => {
+      document.querySelectorAll('.slides > section').forEach(section => {
+        const bulletList = section.querySelector('.content > .bullet-list');
+        const lessonPoints = [...section.querySelectorAll('.content > .lesson-point')];
+        const sequence = bulletList
+          ? [...bulletList.children].filter(item => item.tagName === 'LI')
+          : lessonPoints;
+
+        if (!sequence.length) return;
+
+        section.setAttribute('data-auto-animate', '');
+        section.setAttribute('data-auto-animate-unmatched', 'fade');
+        section.setAttribute('data-auto-animate-duration', '0.45');
+
+        sequence.forEach((item, index) => {
+          item.classList.add('fragment', 'fade-in');
+          if (!item.hasAttribute('data-fragment-index')) {
+            item.setAttribute('data-fragment-index', String(index + 1));
+          }
+        });
+      });
+    })();
+
     (() => {
       const slideWidth = 1000;
       const slideHeight = 750;
@@ -1135,6 +1166,9 @@
       slideNumber: false,
       hash: true,
       center: false,
+      autoAnimate: true,
+      autoAnimateEasing: 'ease-out',
+      autoAnimateDuration: 0.45,
       transition: 'slide',
       backgroundTransition: 'fade'
     });

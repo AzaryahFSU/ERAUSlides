@@ -10,7 +10,7 @@ This reveal.js deck recreates slides 1–37 from the uploaded PowerPoint using t
 - `css/layouts.css` contains slide layouts and the shared `.placed-image` positioning system.
 - Image coordinates use CSS variables such as `--x`, `--y`, `--w`, and `--h` beside each image in `index.html`.
 - Slide 4 uses a simple body-only image gallery below the header; slide 6 reveals each full office photo in sequence, with captions in three independent vertical zones.
-- Logical bullet groups use one parent fragment; nested bullets appear with that parent.
+- Top-level bullet groups and lesson points fade in one at a time; nested bullets and attached formulae remain grouped with their parent, with reveal.js auto-animation enabled for compatible transitions.
 - The slide 5 schedule opens in a centered, dismissible enlarged view.
 - The slide 8 pie chart fills one slice at a time and highlights the hovered slice.
 - Slides 23, 25, 28, 31, 32, and 36 use keyboard-accessible hover/focus tiles that reveal answers.
