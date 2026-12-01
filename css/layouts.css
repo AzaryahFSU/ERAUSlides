@@ -625,7 +625,7 @@
 
 .display-equation {
   color: #555d69;
-  font-size: 30px;
+  font-size: 42px;
   line-height: 1.15;
   text-align: center;
 }
@@ -650,56 +650,72 @@
 .subpoint { color: var(--muted); font-size: 18px; }
 
 .examples-with-rule {
-  padding-top: 120px !important;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 18px;
+  align-content: stretch;
+  padding: 100px 84px 34px !important;
+}
+
+.examples-with-rule .compact-pair {
+  width: 100%;
+  align-self: center;
+  gap: 24px;
+  padding: 0;
 }
 
 .compact-pair .example-panel {
-  min-height: 190px;
+  min-height: 140px;
+  padding: 18px;
 }
 
 .compact-pair .display-equation {
-  font-size: 40px;
+  font-size: 34px;
 }
 
 .rule-banner {
-  margin: 32px 0 0;
+  margin: 0;
   color: #555d69;
-  font-size: 25px;
+  font-size: 21px;
   text-align: center;
 }
 
 .quadratic-content {
-  padding: 37px 58px 25px;
-  font-size: 20px;
+  padding: 32px 54px 24px;
+  font-size: 18px;
 }
 
 .quadratic-content > .lead {
-  margin: 0 0 4px;
-  font-size: 24px;
+  margin: 0;
+  font-size: 21px;
 }
 
-.quadratic-content > .equation-block {
-  margin: 2px 0 5px;
+.quadratic-content > .quadratic-formula {
+  margin: 4px 0 26px;
+  font-size: 34px;
 }
 
 .method-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 8px;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  gap: 18px;
+  margin-top: 0;
 }
 
 .method-card {
-  min-height: 250px;
-  padding: 16px 20px;
+  min-height: 280px;
+  padding: 14px 18px;
   border-top: 5px solid var(--gold);
   background: var(--soft);
   color: #565d67;
 }
 
 .method-card p {
-  margin: 9px 0 10px;
+  margin: 8px 0 11px;
 }
+
+.method-card .equation-block { font-size: 28px; }
+.method-card .equation-block.small { font-size: 18px; line-height: 1.25; }
 
 .method-title {
   color: var(--navy);
@@ -721,16 +737,28 @@
 
 .story-copy p { margin: 0 0 10px; }
 .struck { text-decoration: line-through; }
-.story-copy .equation-block { margin-top: 22px; text-align: left; }
+.story-copy .equation-block { margin-top: 22px; text-align: center; }
 
 .story-image {
   position: absolute;
-  left: 54px;
-  bottom: 38px;
-  width: 360px;
-  height: 238px;
+  left: 42px;
+  bottom: 28px;
+  width: 410px;
+  height: 270px;
   object-fit: contain;
 }
+
+.quadratic-examples-slide .content.example-pair {
+  gap: 24px;
+  padding: 112px 88px 42px;
+}
+
+.quadratic-examples-slide .example-panel {
+  min-height: 150px;
+  padding: 18px;
+}
+
+.quadratic-examples-slide .display-equation { font-size: 34px; }
 
 .story-question {
   position: absolute;
@@ -828,25 +856,59 @@
 
 .astc-grid {
   position: absolute;
-  left: 122px;
-  right: 72px;
-  bottom: 44px;
+  left: 140px;
+  right: 70px;
+  bottom: 34px;
+  height: 252px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px 22px;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.astc-grid::before,
+.astc-grid::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  background: #aebdce;
+  pointer-events: none;
+}
+
+.astc-grid::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+}
+
+.astc-grid::after {
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 2px;
 }
 
 .astc-grid > div {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 54px 1fr;
   gap: 8px;
   align-items: center;
-  padding: 11px 14px;
-  border-left: 5px solid var(--gold);
+  padding: 12px 14px;
+  border: 2px solid #c5d0df;
+  border-top: 5px solid var(--gold);
+  border-radius: 10px;
   background: var(--soft);
   color: #565d67;
   font-size: 18px;
 }
+
+.astc-grid > div:nth-child(1) { grid-row: 1; grid-column: 2; }
+.astc-grid > div:nth-child(2) { grid-row: 1; grid-column: 1; }
+.astc-grid > div:nth-child(3) { grid-row: 2; grid-column: 1; }
+.astc-grid > div:nth-child(4) { grid-row: 2; grid-column: 2; }
 
 .astc-grid strong { color: var(--navy); }
 
@@ -1023,7 +1085,7 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* Combined slides 34 and 35 */
+/* Slide 34 */
 .gallery-intro {
   position: absolute;
   left: 55px;
@@ -1094,6 +1156,19 @@
   outline-offset: 3px;
 }
 
+.gallery-control.is-end {
+  border-color: #aeb7c3;
+  color: #9aa4b1;
+  opacity: .55;
+}
+
+.gallery-control.is-end:hover,
+.gallery-control.is-end:focus-visible {
+  background: var(--paper);
+  color: #9aa4b1;
+  transform: none;
+}
+
 .group-work-slide .theme-header h2 { font-size: 31px; }
 
 .group-work-directions {
@@ -1105,6 +1180,19 @@
   font-size: 15px;
   line-height: 1.15;
   text-align: center;
+}
+
+.task-directions {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.collaboration-note {
+  margin-top: 4px;
+  font-size: 13px;
 }
 
 .group-work-grid {

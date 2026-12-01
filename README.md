@@ -14,7 +14,7 @@ This reveal.js deck recreates slides 1–37 from the uploaded PowerPoint using t
 - The slide 5 schedule opens in a centered, dismissible enlarged view.
 - The slide 8 pie chart fills one slice at a time and highlights the hovered slice.
 - Slides 23, 25, 28, 31, 32, and 36 use keyboard-accessible hover/focus tiles that reveal answers.
-- Pearson-preview images from slides 34–35 appear one at a time in a centered gallery.
+- Pearson-preview images from slide 34 appear one at a time in a centered gallery.
 - Opaque raster assets use AVIF at display-appropriate dimensions; artwork that needs transparency remains PNG.
 - `inline_assets.mjs` recursively inlines AVIF, WebP, and PNG assets into the standalone build, including gallery images.
 
