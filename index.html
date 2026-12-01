@@ -23,15 +23,34 @@
   <div class="reveal">
     <div class="slides">
       <!-- 1 -->
-      <section class="cover-space" data-transition="fade">
-        <canvas class="space-canvas" aria-hidden="true"></canvas>
-        <img class="cover-art" src="assets/cover-transparent.png" alt="MATH-241 Calculus I Lecture Notes">
+      <section>
+        <section id="cover" class="cover-space" data-transition="fade">
+          <canvas class="space-canvas" aria-hidden="true"></canvas>
+          <img class="cover-art" src="assets/cover-transparent.png" alt="MATH-241 Calculus I Lecture Notes">
+        </section>
+        <section id="contents" class="standard-slide toc-slide" data-transition="slide">
+          <div class="theme-header"><h2>Table of Contents</h2></div>
+          <div class="theme-footer"></div>
+          <div class="content toc-content">
+            <p class="toc-intro">Choose a starting point:</p>
+            <nav class="toc-links" aria-label="Presentation sections">
+              <a href="#/introduction">
+                <span>Introduction</span>
+                <small>Course resources, policies, and expectations</small>
+              </a>
+              <a href="#/review-skills">
+                <span>Section 1: Review Skills</span>
+                <small>Precalculus review begins here</small>
+              </a>
+            </nav>
+          </div>
+        </section>
       </section>
 
       <!-- 2 -->
-      <section class="standard-slide digital-one" data-transition="slide">
+      <section id="introduction" class="standard-slide digital-one" data-transition="slide">
         <div class="theme-header"><h2>Essential Digital Resources</h2></div>
-        <div class="theme-footer"><span>2</span></div>
+        <div class="theme-footer"></div>
         <div class="content">
           <ul class="bullet-list">
             <li class="fragment fade-in" data-fragment-index="1">Canvas (Digital Hub for Courses)
@@ -58,7 +77,7 @@
       <!-- 3 -->
       <section class="standard-slide digital-two" data-transition="slide">
         <div class="theme-header"><h2>Essential Digital Resources</h2></div>
-        <div class="theme-footer"><span>3</span></div>
+        <div class="theme-footer"></div>
         <div class="content">
           <ul class="bullet-list">
             <li class="fragment fade-in" data-fragment-index="1"><span class="bold">You have already purchased access to Pearson</span>
@@ -76,7 +95,7 @@
       <!-- 4 -->
       <section class="standard-slide optional" data-transition="slide">
         <div class="theme-header"><h2>Optional Digital Resources</h2></div>
-        <div class="theme-footer"><span>4</span></div>
+        <div class="theme-footer"></div>
         <div class="content">
           <ul class="bullet-list">
             <li class="fragment fade-in" data-fragment-index="1">ChatGPT for Students: Ernie -&gt; Tools -&gt; ChatGPT
@@ -103,7 +122,7 @@
       <!-- 5 -->
       <section class="standard-slide in-person" data-transition="slide">
         <div class="theme-header"><h2>In-Person Resources</h2></div>
-        <div class="theme-footer"><span>5</span></div>
+        <div class="theme-footer"></div>
         <div class="content">
           <ul class="bullet-list">
             <li class="fragment fade-in" data-fragment-index="1">Free (included with tuition) tutoring:
@@ -157,7 +176,7 @@
       <!-- 7 -->
       <section class="standard-slide syllabus" data-transition="slide">
         <div class="theme-header"><h2>Syllabus</h2></div>
-        <div class="theme-footer"><span>7</span></div>
+        <div class="theme-footer"></div>
         <div class="content">
           <ul class="bullet-list">
             <li class="fragment fade-in" data-fragment-index="1">The Syllabus (Latin for list) is the list of class specific rules that <span class="bold">both</span> students and instructors must hold to:
@@ -174,7 +193,7 @@
       <!-- 8 -->
       <section class="standard-slide" data-transition="fade">
         <div class="theme-header"><h2>Course Grade Weights</h2></div>
-        <div class="theme-footer"><span>8</span></div>
+        <div class="theme-footer"></div>
         <div class="grade-chart">
           <div class="chart-subtitle">Each slice shows the proportion of the final course grade.</div>
           <svg id="grade-pie" viewBox="0 0 360 360" aria-label="Course grade weights pie chart"></svg>
@@ -196,7 +215,7 @@
       <!-- 9 -->
       <section class="standard-slide policies" data-transition="slide">
         <div class="theme-header"><h2>Policies</h2></div>
-        <div class="theme-footer"><span>9</span></div>
+        <div class="theme-footer"></div>
         <div class="content">
           <ul class="bullet-list">
             <li class="fragment fade-in" data-fragment-index="1">Online Homework: Infinite number of chances per problem
@@ -222,7 +241,7 @@
       <!-- 10 -->
       <section class="standard-slide skills" data-transition="slide">
         <div class="theme-header"><h2>Skills Check Quiz</h2></div>
-        <div class="theme-footer"><span>10</span></div>
+        <div class="theme-footer"></div>
         <div class="content">
           <ul class="bullet-list">
             <li class="fragment fade-in" data-fragment-index="1">On the first day of class, we will have a multiple choice quiz worth 3% of your <span class="bold">course grade.</span></li>
@@ -243,7 +262,7 @@
       </section>
 
       <!-- 12 -->
-      <section class="section-slide" data-transition="fade">
+      <section id="review-skills" class="section-slide" data-transition="fade">
         <div class="section-accent"></div>
         <h1>Review Skills</h1>
       </section>
@@ -251,7 +270,7 @@
       <!-- 13 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>Why begin with Review?</h2></div>
-        <div class="theme-footer"><span>13</span></div>
+        <div class="theme-footer"></div>
         <div class="content review-purpose">
           <ul class="bullet-list">
             <li class="fragment fade-in" data-fragment-index="1">We begin with precalculus review for a few reasons:
@@ -274,7 +293,7 @@
       <!-- 14 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>Factoring</h2></div>
-        <div class="theme-footer"><span>14</span></div>
+        <div class="theme-footer"></div>
         <div class="content factoring-content">
           <ul class="bullet-list">
             <li class="fragment fade-in" data-fragment-index="1">Factoring is useful for solving equations designed by teachers to be solved by factoring.</li>
@@ -290,7 +309,7 @@
       <!-- 15 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>GCF Examples</h2></div>
-        <div class="theme-footer"><span>15</span></div>
+        <div class="theme-footer"></div>
         <div class="content example-pair">
           <div class="example-panel">
             <div class="example-tag">Example 1</div>
@@ -306,7 +325,7 @@
       <!-- 16 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>Difference and Sum of Squares</h2></div>
-        <div class="theme-footer"><span>16</span></div>
+        <div class="theme-footer"></div>
         <div class="content squares-content">
           <div class="lesson-point">
             <span class="point-mark">●</span>
@@ -328,7 +347,7 @@
       <!-- 17 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>D/S of Square Examples</h2></div>
-        <div class="theme-footer"><span>17</span></div>
+        <div class="theme-footer"></div>
         <div class="content examples-with-rule">
           <div class="example-pair compact-pair">
             <div class="example-panel">
@@ -347,7 +366,7 @@
       <!-- 18 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>Factoring Quadratics</h2></div>
-        <div class="theme-footer"><span>18</span></div>
+        <div class="theme-footer"></div>
         <div class="content quadratic-content">
           <p class="lead">A quadratic is a polynomial whose highest power is \(2\).</p>
           <div class="equation-block quadratic-formula">\(ax^2+bx+c\)</div>
@@ -369,7 +388,7 @@
       <!-- 19 -->
       <section class="standard-slide quadratic-examples-slide" data-transition="slide">
         <div class="theme-header"><h2>Quadratic Examples</h2></div>
-        <div class="theme-footer"><span>19</span></div>
+        <div class="theme-footer"></div>
         <div class="content example-pair">
           <div class="example-panel">
             <div class="example-tag">Example 1</div>
@@ -385,7 +404,7 @@
       <!-- 20 -->
       <section class="standard-slide story-slide" data-transition="fade">
         <div class="theme-header"><h2>Factoring in Context</h2></div>
-        <div class="theme-footer"><span>20</span></div>
+        <div class="theme-footer"></div>
         <div class="story-copy">
           <p>Aliph goes to the ROTC building and <span class="struck">steals</span> borrows an RPG-7.</p>
           <p>She fires it from an elevated position, and the missile’s height \(h\) in meters is determined by time \(t\):</p>
@@ -398,7 +417,7 @@
       <!-- 21 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>Factor and Reduce</h2></div>
-        <div class="theme-footer"><span>21</span></div>
+        <div class="theme-footer"></div>
         <div class="content example-pair">
           <div class="example-panel">
             <div class="example-tag">Example 1</div>
@@ -414,7 +433,7 @@
       <!-- 22 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>Trigonometry</h2></div>
-        <div class="theme-footer"><span>22</span></div>
+        <div class="theme-footer"></div>
         <div class="content trig-intro">
           <ul class="bullet-list">
             <li>“The measures of triangles”</li>
@@ -428,7 +447,7 @@
       <!-- 23 -->
       <section class="standard-slide tile-slide" data-transition="slide">
         <div class="theme-header"><h2>Examples</h2></div>
-        <div class="theme-footer"><span>23</span></div>
+        <div class="theme-footer"></div>
         <div class="tile-instruction">Hover over an example to reveal its answer.</div>
         <div class="problem-grid problem-grid--6">
           <article class="answer-tile" tabindex="0" aria-label="Sine of zero">
@@ -455,7 +474,7 @@
       <!-- 24 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>Extensions</h2></div>
-        <div class="theme-footer"><span>24</span></div>
+        <div class="theme-footer"></div>
         <div class="content extensions-content">
           <div class="lesson-point">
             <span class="point-mark">●</span>
@@ -478,7 +497,7 @@
       <!-- 25 -->
       <section class="standard-slide tile-slide" data-transition="slide">
         <div class="theme-header"><h2>Examples</h2></div>
-        <div class="theme-footer"><span>25</span></div>
+        <div class="theme-footer"></div>
         <div class="tile-instruction">Hover over an example to reveal its answer.</div>
         <div class="problem-grid problem-grid--6">
           <article class="answer-tile" tabindex="0" aria-label="Secant of pi over four">
@@ -505,7 +524,7 @@
       <!-- 26 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>Reference Angles</h2></div>
-        <div class="theme-footer"><span>26</span></div>
+        <div class="theme-footer"></div>
         <div class="content reference-angle-content">
           <p class="lead">Every angle, no matter what quadrant, has a <span class="bold">reference angle</span>: the smallest possible rotation to reach the x-axis.</p>
           <p class="subpoint">Always smaller than \(\frac{\pi}{2}\) or \(90^\circ\).</p>
@@ -524,7 +543,7 @@
       <!-- 27 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>Reference Angles and Signs</h2></div>
-        <div class="theme-footer"><span>27</span></div>
+        <div class="theme-footer"></div>
         <div class="content reference-content">
           <ul class="bullet-list">
             <li>A trig function evaluated at any angle will be the same as its reference angle, up to the sign.
@@ -537,7 +556,7 @@
               </ul>
             </li>
           </ul>
-          <div class="astc-grid">
+          <div class="astc-grid fragment fade-in" data-fragment-index="2">
             <div><strong>Q1</strong><span>All positive</span></div>
             <div><strong>Q2</strong><span>Only Sine and Cosecant positive</span></div>
             <div><strong>Q3</strong><span>Only Tangent and Cotangent positive</span></div>
@@ -549,7 +568,7 @@
       <!-- 28 -->
       <section class="standard-slide tile-slide" data-transition="slide">
         <div class="theme-header"><h2>Examples</h2></div>
-        <div class="theme-footer"><span>28</span></div>
+        <div class="theme-footer"></div>
         <div class="tile-instruction">Hover over an example to reveal its answer.</div>
         <div class="problem-grid problem-grid--3">
           <article class="answer-tile" tabindex="0" aria-label="Sine of seven pi over six">
@@ -567,7 +586,7 @@
       <!-- 29 -->
       <section class="standard-slide" data-transition="fade">
         <div class="theme-header"><h2>Pythagorean Identities</h2></div>
-        <div class="theme-footer"><span>29</span></div>
+        <div class="theme-footer"></div>
         <div class="content pythagorean-content">
           <div class="pythagorean-copy">
             <p>The Pythagorean identity appears a few times in Calculus I, and then many times in Calculus II.</p>
@@ -582,7 +601,7 @@
       <!-- 30 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>Extra Homework</h2></div>
-        <div class="theme-footer"><span>30</span></div>
+        <div class="theme-footer"></div>
         <div class="content extra-homework">
           <ul class="bullet-list">
             <li>For some sections, like this one, extra written homework will be <span class="bold">optional</span>.</li>
@@ -594,7 +613,7 @@
       <!-- 31 -->
       <section class="standard-slide tile-slide" data-transition="slide">
         <div class="theme-header"><h2>Algebra and Trig Review Practice Problems</h2></div>
-        <div class="theme-footer"><span>31</span></div>
+        <div class="theme-footer"></div>
         <div class="tile-instruction">Factor or solve. Hover over a problem to reveal the answer.</div>
         <div class="problem-grid problem-grid--6 algebra-review-grid">
           <article class="answer-tile" tabindex="0" aria-label="Problem 1">
@@ -621,7 +640,7 @@
       <!-- 32 -->
       <section class="standard-slide tile-slide" data-transition="slide">
         <div class="theme-header"><h2>Exact-Value Trigonometry Problems</h2></div>
-        <div class="theme-footer"><span>32</span></div>
+        <div class="theme-footer"></div>
         <div class="tile-instruction">Evaluate without a calculator. Hover over a problem to reveal the answer.</div>
         <div class="problem-grid problem-grid--8 trig-review-grid">
           <article class="answer-tile" tabindex="0" aria-label="Problem 7">
@@ -654,7 +673,7 @@
       <!-- 34 -->
       <section class="standard-slide gallery-slide" data-transition="fade">
         <div class="theme-header"><h2>Pearson Preview</h2></div>
-        <div class="theme-footer"><span>34</span></div>
+        <div class="theme-footer"></div>
         <div class="gallery-intro">Finally, a preview of the Pearson homework questions. Use the arrows or your keyboard to move through the examples.</div>
         <div class="pearson-gallery" aria-label="Pearson homework preview gallery">
           <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous Pearson preview image">‹</button>
@@ -669,7 +688,7 @@
       <!-- 36 -->
       <section class="standard-slide tile-slide group-work-slide" data-transition="slide">
         <div class="theme-header"><h2>Group Work</h2></div>
-        <div class="theme-footer"><span>36</span></div>
+        <div class="theme-footer"></div>
         <div class="group-work-directions">
           <div class="task-directions"><span><strong>1.</strong> Factor or simplify</span><span><strong>2.</strong> Solve</span><span><strong>3.</strong> Evaluate exactly</span></div>
           <div class="collaboration-note">Work together in groups of 3–4; notes may be used, but no AI tools are permitted.</div>
@@ -696,7 +715,7 @@
       <!-- 37 -->
       <section class="standard-slide" data-transition="slide">
         <div class="theme-header"><h2>The Routine</h2></div>
-        <div class="theme-footer"><span>37</span></div>
+        <div class="theme-footer"></div>
         <div class="content routine-content">
           <ul class="bullet-list">
             <li>And thus ends our first section.</li>
@@ -1163,7 +1182,7 @@
       maxScale: 2,
       controls: true,
       progress: true,
-      slideNumber: false,
+      slideNumber: 'c/t',
       hash: true,
       center: false,
       autoAnimate: true,

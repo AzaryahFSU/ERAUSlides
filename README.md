@@ -4,6 +4,8 @@ This reveal.js deck recreates slides 1–37 from the uploaded PowerPoint using t
 
 - The cover centers `assets/cover-transparent.png` over an animated warp-speed starfield canvas.
 - Slides with enough room use a navy/gold header and a thin gold footer.
+- Reveal.js supplies the slide numbers in c/t format; footer numbers are not hard-coded.
+- The cover has a vertical table-of-contents slide linking to the introduction and the beginning of Review Skills.
 - The office-location slide uses a header only; the grade-weight slide uses the standard header and footer.
 - The title and calculus transition slides omit both bars because they have no conventional slide heading.
 - `css/theme.css` contains shared theme, typography, fragment, and bullet styles.

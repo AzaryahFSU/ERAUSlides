@@ -36,6 +36,66 @@
   z-index: 2;
 }
 
+/* Cover table of contents */
+.toc-slide { position: relative; }
+
+.toc-content {
+  padding: 118px 140px 48px;
+}
+
+.toc-intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 23px;
+  text-align: center;
+}
+
+.toc-links {
+  display: grid;
+  gap: 18px;
+  max-width: 720px;
+  margin: 34px auto 0;
+}
+
+.toc-links a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 20px 24px;
+  border-left: 7px solid var(--gold);
+  background: var(--soft);
+  color: var(--navy);
+  text-decoration: none;
+  box-shadow: 0 7px 16px rgba(17, 44, 78, .09);
+  transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.toc-links a span {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.toc-links a small {
+  max-width: 235px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.toc-links a:hover,
+.toc-links a:focus-visible {
+  background: #eaf1fa;
+  box-shadow: 0 10px 22px rgba(17, 44, 78, .14);
+  transform: translateX(5px);
+}
+
+.toc-links a:focus-visible {
+  outline: 4px solid var(--gold);
+  outline-offset: 3px;
+}
+
 /* Shared image placement. Coordinates use the 1000 × 750 slide canvas. */
 .placed-image {
   position: absolute;

@@ -61,12 +61,16 @@ html, body { background: #111827; }
   z-index: 5;
 }
 
-.theme-footer span {
-  position: absolute;
+.reveal .slide-number {
   right: 28px;
   bottom: 4px;
+  z-index: 10;
+  padding: 0;
   color: var(--muted);
+  background: transparent;
   font-size: 12px;
+  line-height: 1;
+  pointer-events: none;
 }
 
 .content {
