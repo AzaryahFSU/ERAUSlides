@@ -771,17 +771,24 @@
     (() => {
       const slideWidth = 1000;
       const slideHeight = 750;
-      const numStars = 800;
-      const speed = 15;
+      const isMobile = window.matchMedia?.('(max-width: 700px)').matches
+        || window.matchMedia?.('(pointer: coarse)').matches;
+      const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const numStars = prefersReducedMotion ? 0 : (isMobile ? 320 : 800);
+      const speed = isMobile ? 12 : 15;
 
       document.querySelectorAll('.space-canvas').forEach((canvas) => {
         const ctx = canvas.getContext('2d');
         const stars = [];
         const cx = slideWidth / 2;
         const cy = slideHeight / 2;
+        const cover = canvas.closest('.cover-space');
+        let animationFrame = null;
 
         canvas.width = slideWidth;
         canvas.height = slideHeight;
+
+        if (prefersReducedMotion) return;
 
         function resetStar(star, atBack = false) {
           star.x = (Math.random() - 0.5) * slideWidth * 2;
@@ -797,6 +804,11 @@
         }
 
         function animate() {
+          if (!cover.classList.contains('present')) {
+            animationFrame = null;
+            return;
+          }
+
           ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
           ctx.fillRect(0, 0, slideWidth, slideHeight);
 
@@ -830,10 +842,31 @@
             ctx.stroke();
           });
 
-          requestAnimationFrame(animate);
+          animationFrame = requestAnimationFrame(animate);
         }
 
-        animate();
+        function startAnimation() {
+          if (animationFrame === null) animate();
+        }
+
+        function stopAnimation() {
+          if (animationFrame !== null) {
+            cancelAnimationFrame(animationFrame);
+            animationFrame = null;
+          }
+        }
+
+        Reveal.on('ready', event => {
+          if (event.currentSlide === cover) startAnimation();
+        });
+
+        Reveal.on('slidechanged', event => {
+          if (event.currentSlide === cover) {
+            startAnimation();
+          } else if (event.previousSlide === cover) {
+            stopAnimation();
+          }
+        });
       });
     })();
 
