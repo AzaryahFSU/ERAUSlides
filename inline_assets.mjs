@@ -13,17 +13,34 @@ for (const stylesheet of ['css/theme.css', 'css/layouts.css']) {
 }
 
 const mimeTypes = {
+  '.avif': 'image/avif',
   '.png': 'image/png',
   '.webp': 'image/webp',
 };
 
-for (const asset of fs.readdirSync(path.join(root, 'assets'))) {
-  const mimeType = mimeTypes[path.extname(asset).toLowerCase()];
+function collectAssets(directory) {
+  const files = [];
+
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...collectAssets(file));
+    } else {
+      files.push(file);
+    }
+  }
+
+  return files;
+}
+
+for (const file of collectAssets(path.join(root, 'assets'))) {
+  const extension = path.extname(file).toLowerCase();
+  const mimeType = mimeTypes[extension];
   if (!mimeType) continue;
 
-  const file = path.join(root, 'assets', asset);
+  const relativeAsset = path.relative(root, file).split(path.sep).join('/');
   const data = fs.readFileSync(file).toString('base64');
-  html = html.split(`src="assets/${asset}"`).join(`src="data:${mimeType};base64,${data}"`);
+  html = html.split(relativeAsset).join(`data:${mimeType};base64,${data}`);
 }
 
 fs.writeFileSync(path.join(root, 'MATH-241_Unit1_Lapis_reveal.html'), html);

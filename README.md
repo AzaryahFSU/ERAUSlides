@@ -1,6 +1,6 @@
-# MATH-241 Unit 1 — Slides 1–11
+# MATH-241 Unit 1 — Slides 1–37
 
-This reveal.js deck recreates the first 11 slides from the uploaded PowerPoint using the Lapis/Paper theme.
+This reveal.js deck recreates slides 1–37 from the uploaded PowerPoint using the Lapis/Paper theme. PowerPoint slides 34 and 35 become one centered Pearson-preview gallery slide.
 
 - The cover centers `assets/cover-transparent.png` over an animated warp-speed starfield canvas.
 - Slides with enough room use a navy/gold header and a thin gold footer.
@@ -13,7 +13,10 @@ This reveal.js deck recreates the first 11 slides from the uploaded PowerPoint u
 - Logical bullet groups use one parent fragment; nested bullets appear with that parent.
 - The slide 5 schedule opens in a centered, dismissible enlarged view.
 - The slide 8 pie chart fills one slice at a time and highlights the hovered slice.
-- Opaque raster assets use WebP at display-appropriate dimensions; artwork that needs transparency remains PNG.
+- Slides 23, 25, 28, 31, 32, and 36 use keyboard-accessible hover/focus tiles that reveal answers.
+- Pearson-preview images from slides 34–35 appear one at a time in a centered gallery.
+- Opaque raster assets use AVIF at display-appropriate dimensions; artwork that needs transparency remains PNG.
+- `inline_assets.mjs` recursively inlines AVIF, WebP, and PNG assets into the standalone build, including gallery images.
 
 Open `index.html` for the editable source version, or run `npm run build` after editing it to generate the single-file version.
 
