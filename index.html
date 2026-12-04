@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MATH-241 Unit 1 — Slides 1–61</title>
+  <title>MATH-241 Unit 1 — Slides 1–73</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/layouts.css">
@@ -45,6 +45,9 @@
               <a href="#/limits-section">
                 <span>Section 2.2: Limits</span>
                 <small>Limit notation, laws, graphs, and practice</small>
+              </a>
+              <a href="#/one-sided-limits">
+                <span>2.4: One Sided Limits</span>
               </a>
             </nav>
           </div>
@@ -1252,6 +1255,283 @@
           </div>
         </div>
       </section>
+
+      <!-- 62 -->
+      <section id="one-sided-limits" class="section-slide" data-transition="fade">
+        <div class="section-accent"></div>
+        <h1>2.4: One Sided Limits</h1>
+      </section>
+
+      <!-- 63 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Existence of Limits</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation">
+          <ul class="bullet-list">
+            <li>To mathematically determine if a limit exists, we define one-sided limits</li>
+            <li>We define the <strong>limit from the right as x approaches c</strong> as the limiting y-value of the function f(x) as you would trace from the right to x=c
+              <div class="equation-block">\(\displaystyle\lim_{x\to c^+}f(x)\)</div>
+              <ul class="nested"><li>x approaches c plus a little</li></ul>
+            </li>
+            <li>We define the <strong>limit from the left as x approaches c</strong> as the limiting y-value of the function f(x) as you would trace from the left to x=c. It is denoted
+              <div class="equation-block">\(\displaystyle\lim_{x\to c^-}f(x)\)</div>
+              <ul class="nested"><li>x approaches c minus a little</li></ul>
+            </li>
+            <li>A limit exists at c if the one-sided limits agree on a finite value. Otherwise the limit does not exist.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 64 -->
+      <section class="standard-slide graph-example-slide" data-transition="slide">
+        <div class="theme-header"><h2>Heaviside</h2></div>
+        <div class="theme-footer"></div>
+        <div class="graph-example-copy">
+          <ul class="bullet-list">
+            <li>Returning to the Heaviside function</li>
+            <li>Examples</li>
+          </ul>
+          <img class="graph-example-image" src="assets/one-sided-limits/heaviside.webp" alt="Heaviside step function with an open point at (0,0) and a closed point at (0,1)">
+        </div>
+        <div class="example-gallery example-gallery--display graph-question-gallery" aria-label="Heaviside one-sided and two-sided limit examples">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous example">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item"><div class="example-tag">Example 1</div><div class="display-equation">\(\displaystyle\lim_{x\to0^-}H(x)\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Example 2</div><div class="display-equation">\(\displaystyle\lim_{x\to0^+}H(x)\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Example 3</div><div class="display-equation">\(\displaystyle\lim_{x\to0}H(x)\)</div></article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next example">›</button>
+        </div>
+      </section>
+
+      <!-- 65 -->
+      <section class="standard-slide finger-limit-slide" data-transition="slide">
+        <div class="theme-header"><h2>One-Sided Limits</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content finger-limit-content">
+          <ul class="bullet-list">
+            <li>One-sided limits can also be used at the edge of a function’s domain
+              <ul class="nested"><li>It does not make sense to ask about a general limit</li></ul>
+            </li>
+            <li>What one sided limits exist at the edge of this function’s domain?</li>
+          </ul>
+          <figure class="limit-figure">
+            <img src="assets/one-sided-limits/domain-endpoints.webp" alt="Upper semicircle with endpoints at x = −2 and x = 2">
+          </figure>
+        </div>
+      </section>
+
+      <!-- 66 -->
+      <section class="standard-slide graph-example-slide graph-example-slide--piecewise" data-transition="slide">
+        <div class="theme-header"><h2>Example</h2></div>
+        <div class="theme-footer"></div>
+        <div class="graph-example-copy">
+          <ul class="bullet-list">
+            <li>Use the graph to answer the following:
+              <p class="one-sided-graph-prompt"><strong>Example 2:</strong> For the function \(g(x)\) graphed, find the one-sided and two-sided limits.</p>
+            </li>
+          </ul>
+          <img class="graph-example-image" src="assets/one-sided-limits/piecewise-example.webp" alt="Piecewise graph of y = g(x) with marked points at x = 1, 2, and 3">
+        </div>
+        <div class="example-gallery example-gallery--display graph-question-gallery" aria-label="One-sided and two-sided limits from the graph of g">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous graph question">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item"><div class="example-tag">Question 1</div><div class="display-equation">a) \(\displaystyle\lim_{x\to0^-}g(x)=\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Question 2</div><div class="display-equation">b) \(\displaystyle\lim_{x\to0^+}g(x)=\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Question 3</div><div class="display-equation">c) \(\displaystyle\lim_{x\to0}g(x)=\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Question 4</div><div class="display-equation">d) \(\displaystyle\lim_{x\to1^+}g(x)=\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Question 5</div><div class="display-equation">e) \(\displaystyle\lim_{x\to1^-}g(x)=\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Question 6</div><div class="display-equation">f) \(\displaystyle\lim_{x\to1}g(x)=\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Question 7</div><div class="display-equation">g) \(\displaystyle\lim_{x\to2^-}g(x)=\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Question 8</div><div class="display-equation">h) \(\displaystyle\lim_{x\to2^+}g(x)=\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Question 9</div><div class="display-equation">i) \(\displaystyle\lim_{x\to2}g(x)=\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Question 10</div><div class="display-equation">j) \(\displaystyle\lim_{x\to3^-}g(x)=\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Question 11</div><div class="display-equation">k) \(\displaystyle\lim_{x\to3^+}g(x)=\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Question 12</div><div class="display-equation">l) \(\displaystyle\lim_{x\to3}g(x)=\)</div></article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next graph question">›</button>
+        </div>
+      </section>
+
+      <!-- 67 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>A Special Limit</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation one-sided-animation-content">
+          <ul class="bullet-list">
+            <li>Consider
+              <div class="equation-block">\(\displaystyle\lim_{\theta\to0}\frac{\sin(\theta)}{\theta}\)</div>
+            </li>
+            <li>To determine it, it can be shown this is true:
+              <div class="equation-block">\(\displaystyle\cos(\theta)&lt;\frac{\sin(\theta)}{\theta}&lt;1\)</div>
+              <ul class="nested"><li><a href="https://youtu.be/0flNdU7Mrws?si=tylX96A-VjuXhGPZ" target="_blank" rel="noopener noreferrer">Here’s a sub 2-minute explanation</a></li></ul>
+            </li>
+            <li>Now, apply the Squeeze Theorem!</li>
+          </ul>
+          <div class="squeeze-image-placeholder fragment fade-in" data-fragment-index="4"><span>Animation Placeholder</span></div>
+        </div>
+      </section>
+
+      <!-- 68 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>A Special Limit</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation one-sided-identities">
+          <ul class="bullet-list">
+            <li>Basic:
+              <div class="equation-block">\(\displaystyle\lim_{\theta\to0}\frac{\sin(\theta)}{\theta}=1\)</div>
+            </li>
+            <li>Extension: If θ is any expression heading to 0, the above holds
+              <div class="equation-block">\(\displaystyle\lim_{x\to1/2}\frac{\sin(2x-1)}{2x-1}=1\)</div>
+            </li>
+            <li>Extension: If the original expression holds, the reciprocal holds:
+              <div class="equation-block">\(\displaystyle\lim_{\theta\to0}\frac{\theta}{\sin(\theta)}=\frac{1}{1}=1\)</div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 69 -->
+      <section class="standard-slide example-explainer-slide one-sided-special-problem" data-transition="slide">
+        <div class="theme-header"><h2>The Special Problem</h2></div>
+        <div class="theme-footer"></div>
+        <div class="example-explainer-copy">
+          <ul class="bullet-list">
+            <li>There are shortcuts to problems involving this limit
+              <ul class="nested"><li>L’Hopital’s Rule will be the ultimate shortcut in Unit 3</li></ul>
+            </li>
+            <li>On the exam, you will <strong>not be allowed to use any shortcuts for this problem</strong></li>
+            <li>All algebra steps must be shown, and only the original statement and the two extensions may be used</li>
+            <li><strong>No points for the correct answer</strong></li>
+            <li>Examples:</li>
+          </ul>
+        </div>
+        <div class="example-gallery example-gallery--display example-gallery--embedded" aria-label="Special limit problems">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous example">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item"><div class="example-tag">Example 1</div><div class="display-equation">\(\displaystyle\lim_{x\to0}\frac{\sin(2x)}{5x}\)</div></article>
+            <article class="example-gallery-item"><div class="example-tag">Example 2</div><div class="display-equation">\(\displaystyle\lim_{t\to0}\frac{\tan(t)\sec(2t)}{3t}\)</div></article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next example">›</button>
+        </div>
+      </section>
+
+      <!-- 70 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Optional Homework</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content">
+          <h3>Section 2.4 Practice Problems:</h3>
+          <p>1. For the function shown in the graph, determine the following limits.</p>
+          <div class="one-sided-graph-exercises">
+            <figure class="limit-figure"><img src="assets/one-sided-limits/practice-graph.webp" alt="Graph of f for Section 2.4 practice problem 1"></figure>
+            <div class="one-sided-tile-grid one-sided-tile-grid--three" aria-label="Practice problem 1">
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1a"><div class="tile-number">a)</div><div class="tile-problem">\(\displaystyle\lim_{x\to1^+}f(x)=\)</div><div class="tile-answer">\(3\)</div></article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1b"><div class="tile-number">b)</div><div class="tile-problem">\(\displaystyle\lim_{x\to1^-}f(x)=\)</div><div class="tile-answer">\(3\)</div></article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1c"><div class="tile-number">c)</div><div class="tile-problem">\(\displaystyle\lim_{x\to1}f(x)=\)</div><div class="tile-answer">\(3\)</div></article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1d"><div class="tile-number">d)</div><div class="tile-problem">\(f(1)=\)</div><div class="tile-answer">\(4\)</div></article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1e"><div class="tile-number">e)</div><div class="tile-problem">\(\displaystyle\lim_{x\to-2^+}f(x)=\)</div><div class="tile-answer">\(-1\)</div></article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1f"><div class="tile-number">f)</div><div class="tile-problem">\(\displaystyle\lim_{x\to-2^-}f(x)=\)</div><div class="tile-answer">DNE</div></article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1g"><div class="tile-number">g)</div><div class="tile-problem">\(\displaystyle\lim_{x\to-2}f(x)=\)</div><div class="tile-answer">DNE</div></article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1h"><div class="tile-number">h)</div><div class="tile-problem">\(f(-2)=\)</div><div class="tile-answer">\(-1\)</div></article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1i"><div class="tile-number">i)</div><div class="tile-problem">\(\displaystyle\lim_{x\to3^+}f(x)=\)</div><div class="tile-answer">\(-3\)</div></article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1j"><div class="tile-number">j)</div><div class="tile-problem">\(\displaystyle\lim_{x\to3^-}f(x)=\)</div><div class="tile-answer">\(1\)</div></article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1k"><div class="tile-number">k)</div><div class="tile-problem">\(\displaystyle\lim_{x\to3}f(x)=\)</div><div class="tile-answer">DNE</div></article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1l"><div class="tile-number">l)</div><div class="tile-problem">\(f(3)=\)</div><div class="tile-answer">\(-2\)</div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 71 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Section 2.4 Practice Problems</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content one-sided-written-practice">
+          <p>2.</p>
+          <div class="one-sided-tile-grid one-sided-tile-grid--three" aria-label="Practice problem 2">
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2a">
+              <div class="tile-number">a)</div>
+              <div class="tile-problem">Sketch the graph of \(\displaystyle f(x)=\begin{cases}1-x^2,&amp;x\ne1\\2,&amp;x=1\end{cases}\)</div>
+              <div class="tile-answer"><div>Downward opening parabola \(y=1-x^2\) with an open circle at \((1,0)\) and a filled point at \((1,2)\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2b">
+              <div class="tile-number">b)</div>
+              <div class="tile-problem">Find \(\displaystyle\lim_{x\to1^+}f(x)\) and \(\displaystyle\lim_{x\to1^-}f(x)\).</div>
+              <div class="tile-answer"><div>\(\displaystyle\lim_{x\to1^+}f(x)=0\);<br>\(\displaystyle\lim_{x\to1^-}f(x)=0\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2c">
+              <div class="tile-number">c)</div>
+              <div class="tile-problem">Does \(\displaystyle\lim_{x\to1}f(x)\) exist? If so, what is it? If not, why not?</div>
+              <div class="tile-answer"><div>Yes, the limit exists and \(\displaystyle\lim_{x\to1}f(x)=0\) since \(\displaystyle\lim_{x\to1^+}f(x)=\lim_{x\to1^-}f(x)=0\)</div></div>
+            </article>
+          </div>
+          <p>3. Find the following limits</p>
+          <div class="one-sided-tile-grid one-sided-tile-grid--four" aria-label="Practice problem 3">
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3a"><div class="tile-number">a)</div><div class="tile-problem">\(\displaystyle\lim_{x\to0}\frac{\sin(7x)}{2x}\)</div><div class="tile-answer">\(\frac72\)</div></article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3b"><div class="tile-number">b)</div><div class="tile-problem">\(\displaystyle\lim_{\theta\to0}\frac{\sin(2\theta)}{\sin(16\theta)}\)</div><div class="tile-answer">\(\frac18\)</div></article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3c"><div class="tile-number">c)</div><div class="tile-problem">\(\displaystyle\lim_{y\to0}\frac{2\sin^2 y}{y^2}\)</div><div class="tile-answer">\(2\)</div></article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3d"><div class="tile-number">d)</div><div class="tile-problem">\(\displaystyle\lim_{\theta\to0}\frac{5t\sec(3t)}{\tan(2t)}\)</div><div class="tile-answer">\(\frac52\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 72 -->
+      <section class="standard-slide gallery-slide" data-transition="fade">
+        <div class="theme-header"><h2>Pearson Preview</h2></div>
+        <div class="theme-footer"></div>
+        <div class="pearson-gallery one-sided-pearson-gallery" aria-label="Section 2.4 Pearson preview gallery" data-sources="
+          assets/one-sided-limits/pearson-01.webp
+          assets/one-sided-limits/pearson-02.webp
+          assets/one-sided-limits/pearson-03.webp
+          assets/one-sided-limits/pearson-04.webp
+          assets/one-sided-limits/pearson-05.webp
+        ">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous Pearson preview image">‹</button>
+          <figure class="gallery-frame">
+            <img class="gallery-image" src="assets/one-sided-limits/pearson-01.webp" alt="Section 2.4 Pearson preview 1 of 5">
+            <figcaption>1 / 5</figcaption>
+          </figure>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next Pearson preview image">›</button>
+        </div>
+      </section>
+
+      <!-- 73 -->
+      <section class="standard-slide tile-slide group-work-slide" data-transition="slide">
+        <div class="theme-header"><h2>Group Work</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content one-sided-group-work">
+          <div class="one-sided-group-directions">
+            <strong>Directions:</strong>
+            <p>Work together in a group of 3–4 and give it your best attempt! Talk through each problem and make sure everyone understands what’s happening. It’s okay to struggle—that’s part of learning. Notes may be used, but no AI tools are permitted. Ask your instructor for help if needed.</p>
+          </div>
+          <p>1) Use the graph to evaluate the following limits.</p>
+          <div class="one-sided-graph-exercises">
+            <figure class="limit-figure"><img src="assets/one-sided-limits/group-work-graph.webp" alt="Graph of f for Group Work problem 1"></figure>
+            <div class="one-sided-tile-grid one-sided-tile-grid--four" aria-label="Group Work problem 1">
+              <article class="one-sided-question"><div class="tile-number">a)</div><div class="tile-problem">\(\displaystyle\lim_{x\to-3^-}f(x)=\)</div></article>
+              <article class="one-sided-question"><div class="tile-number">b)</div><div class="tile-problem">\(\displaystyle\lim_{x\to-3^+}f(x)=\)</div></article>
+              <article class="one-sided-question"><div class="tile-number">c)</div><div class="tile-problem">\(\displaystyle\lim_{x\to-3}f(x)=\)</div></article>
+              <article class="one-sided-question"><div class="tile-number">d)</div><div class="tile-problem">\(\displaystyle\lim_{x\to0^-}f(x)=\)</div></article>
+              <article class="one-sided-question"><div class="tile-number">e)</div><div class="tile-problem">\(\displaystyle\lim_{x\to0^+}f(x)=\)</div></article>
+              <article class="one-sided-question"><div class="tile-number">f)</div><div class="tile-problem">\(\displaystyle\lim_{x\to0}f(x)=\)</div></article>
+              <article class="one-sided-question"><div class="tile-number">g)</div><div class="tile-problem">\(\displaystyle\lim_{x\to1^-}f(x)=\)</div></article>
+              <article class="one-sided-question"><div class="tile-number">h)</div><div class="tile-problem">\(\displaystyle\lim_{x\to1^+}f(x)=\)</div></article>
+              <article class="one-sided-question"><div class="tile-number">i)</div><div class="tile-problem">\(\displaystyle\lim_{x\to1}f(x)=\)</div></article>
+              <article class="one-sided-question"><div class="tile-number">j)</div><div class="tile-problem">\(\displaystyle\lim_{x\to3^+}f(x)=\)</div></article>
+              <article class="one-sided-question"><div class="tile-number">k)</div><div class="tile-problem">\(\displaystyle\lim_{x\to3^-}f(x)=\)</div></article>
+              <article class="one-sided-question"><div class="tile-number">l)</div><div class="tile-problem">\(\displaystyle\lim_{x\to3}f(x)=\)</div></article>
+            </div>
+          </div>
+          <p>2) Find the following limits</p>
+          <div class="one-sided-tile-grid one-sided-tile-grid--four" aria-label="Group Work problem 2">
+            <article class="one-sided-question"><div class="tile-number">a)</div><div class="tile-problem">\(\displaystyle\lim_{x\to0}\frac{\sin(3x)}{5x}\)</div></article>
+            <article class="one-sided-question"><div class="tile-number">b)</div><div class="tile-problem">\(\displaystyle\lim_{\theta\to0}\frac{\sin(7\theta)}{\sin(9\theta)}\)</div></article>
+            <article class="one-sided-question"><div class="tile-number">c)</div><div class="tile-problem">\(\displaystyle\lim_{\theta\to0}\frac{5\theta^2}{\sin^2\theta}\)</div></article>
+            <article class="one-sided-question"><div class="tile-number">d)</div><div class="tile-problem">\(\displaystyle\lim_{x\to0}\frac{\tan(2x)}{6x}\)</div></article>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -1865,6 +2145,31 @@
       }
 
       bindGalleryNavigation(gallery, previous, next, sources.length, render);
+    })();
+
+    (() => {
+      document.querySelectorAll('.pearson-gallery[data-sources]').forEach(gallery => {
+        const image = gallery.querySelector('.gallery-image');
+        const caption = gallery.querySelector('figcaption');
+        const previous = gallery.querySelector('.gallery-control--previous');
+        const next = gallery.querySelector('.gallery-control--next');
+        const sources = gallery.dataset.sources.trim().split(/\s+/).filter(Boolean);
+        if (!image || !caption || !previous || !next || !sources.length) return;
+
+        const label = gallery.getAttribute('aria-label').replace(/ gallery$/, '');
+
+        function render(current) {
+          image.src = sources[current];
+          image.alt = label + ' ' + (current + 1) + ' of ' + sources.length;
+          caption.textContent = (current + 1) + ' / ' + sources.length;
+          const atEnd = current === sources.length - 1;
+          next.classList.toggle('is-end', atEnd);
+          next.setAttribute('aria-disabled', String(atEnd));
+          next.title = atEnd ? 'Continue to the next slide' : 'Next Pearson preview image';
+        }
+
+        bindGalleryNavigation(gallery, previous, next, sources.length, render);
+      });
     })();
 
     (() => {

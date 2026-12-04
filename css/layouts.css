@@ -1841,3 +1841,101 @@
   .practice-graph-slide .practice-graph { right: 22px; width: 38%; }
   .practice-graph-slide .practice-givens { right: 20px; width: 38%; font-size: 13px; }
 }
+
+/* Section 2.4: One Sided Limits */
+.one-sided-notation {
+  padding: 36px 58px 25px;
+  color: #565d67;
+  font-size: 22px;
+}
+
+.one-sided-notation .bullet-list > li { margin-bottom: 24px; }
+.one-sided-notation .equation-block { margin: 12px 0 4px; font-size: 33px; }
+.one-sided-identities .bullet-list > li { margin-bottom: 34px; }
+.one-sided-graph-prompt { margin: 12px 0 0; }
+
+.one-sided-animation-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.one-sided-animation-content .squeeze-image-placeholder { height: 285px; }
+.one-sided-animation-content a { color: var(--navy); text-decoration: underline; }
+
+.one-sided-special-problem .example-explainer-copy { height: 255px; }
+.one-sided-special-problem > .example-gallery { inset: 366px 38px 38px; }
+.one-sided-special-problem > .example-gallery .example-gallery-stage { height: 300px; }
+.one-sided-special-problem > .example-gallery .example-gallery-item { height: 255px; }
+
+.one-sided-exercise-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px 45px 24px;
+  color: #565d67;
+  font-size: 19px;
+}
+
+.one-sided-exercise-content h3,
+.one-sided-exercise-content p { margin: 0; }
+.one-sided-exercise-content h3 { color: var(--navy); font-size: 24px; }
+
+.one-sided-graph-exercises {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+  gap: 22px;
+  min-height: 0;
+}
+
+.one-sided-graph-exercises .limit-figure {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.one-sided-graph-exercises .limit-figure img { max-height: 100%; }
+
+.one-sided-tile-grid { display: grid; gap: 10px; min-width: 0; }
+.one-sided-tile-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.one-sided-tile-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.one-sided-tile-grid .answer-tile { padding: 24px 8px 10px; }
+.one-sided-tile-grid .tile-problem { font-size: 23px; }
+
+.one-sided-written-practice { gap: 17px; }
+.one-sided-written-practice .one-sided-tile-grid--three { flex: 1.1; }
+.one-sided-written-practice .one-sided-tile-grid--four { flex: .9; }
+.one-sided-written-practice .one-sided-tile-grid--three .tile-problem,
+.one-sided-written-practice .one-sided-tile-grid--three .tile-answer { font-size: 20px; line-height: 1.25; }
+
+.one-sided-pearson-gallery { inset-block-start: 102px; }
+.one-sided-pearson-gallery .gallery-frame { height: 584px; }
+.one-sided-pearson-gallery .gallery-image { max-height: 550px; }
+
+.one-sided-group-work {
+  padding-block: 25px 20px;
+  gap: 11px;
+  font-size: 18px;
+}
+
+.one-sided-group-directions p { margin-top: 4px; }
+.one-sided-group-work .one-sided-graph-exercises {
+  grid-template-columns: minmax(0, .67fr) minmax(0, 1.33fr);
+}
+
+.one-sided-group-work > .one-sided-tile-grid { min-height: 100px; }
+
+.one-sided-question {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 20px 6px 6px;
+  border: 2px solid #b9c8da;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.one-sided-question .tile-problem { font-size: 20px; }
