@@ -1,6 +1,6 @@
-# MATH-241 Unit 1 — Slides 1–66
+# MATH-241 Unit 1 — Slides 1–61
 
-This reveal.js deck recreates slides 1–66 from the uploaded PowerPoint using the Lapis/Paper theme. PowerPoint slides 34 and 35 become one centered Pearson-preview gallery slide.
+This reveal.js deck recreates the current 61-slide deck from the uploaded PowerPoint using the Lapis/Paper theme. PowerPoint slides 34 and 35 become one centered Pearson-preview gallery slide.
 
 - The cover centers `assets/cover-transparent.png` over an animated warp-speed starfield canvas.
 - Slides with enough room use a navy/gold header and a thin gold footer.
@@ -16,12 +16,12 @@ This reveal.js deck recreates slides 1–66 from the uploaded PowerPoint using t
 - The slide 5 schedule opens in a centered, dismissible enlarged view.
 - The slide 8 pie chart fills one slice at a time and highlights the hovered slice.
 - Slides 15, 17, 19, and 21 use reusable centered example galleries; slides 23, 25, and 28 use the same gallery with hover, focus, and click/tap answer reveals.
-- Slides 44, 49, 50, 55, and 59 use the reusable explanation-above/gallery-below template; the gallery becomes available after the explanatory bullets, and its in-card label supplies the only example counter.
-- Slides 31, 32, and 36 remain keyboard-accessible practice tiles that reveal answers.
-- Slides 61–63 use hover, keyboard focus, and click/tap answer tiles. The separate source answer-key slide is omitted.
-- Pearson-preview images from slide 34 appear one at a time in a centered gallery.
+- Slides 41, 46, 47, 52, and 55 use the reusable explanation-above/gallery-below template; the gallery becomes available after the explanatory bullets, and its in-card label supplies the only example counter.
+- Slides 32, 33, and 35 remain keyboard-accessible practice tiles that reveal answers.
+- Slides 57–59 use hover, keyboard focus, and click/tap answer tiles. The separate source answer-key slide is omitted.
+- Pearson-preview images from slides 34 and 60 appear one at a time in a centered gallery.
 - Opaque raster assets use AVIF where the encoder is available and WebP for the new graph/preview assets; artwork that needs transparency remains PNG.
-- `inline_assets.mjs` recursively inlines AVIF, WebP, and PNG assets into the standalone build, including gallery images.
+- `inline_assets.mjs` recursively inlines AVIF, WebP, and PNG assets into the standalone build, including gallery images and videos.
 
 Open `index.html` for the editable source version, or run `npm run build` after editing it to generate the single-file version.
 

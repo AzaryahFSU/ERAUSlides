@@ -1401,7 +1401,15 @@
   background: #fff;
 }
 
-.sushi-limit-content { padding-top: 55px; }
+.sushi-limit-content {
+  padding-top: 55px;
+  padding-right: 500px;
+}
+.sushi-limit-image {
+  border: 2px solid var(--line);
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(19, 45, 82, .14);
+}
 .sushi-callout {
   margin: 30px 0 0 31px;
   padding: 17px 22px;
@@ -1556,10 +1564,54 @@
   text-align: center;
 }
 
-.squeeze-intro-content { padding: 37px 58px 28px; font-size: 20px; }
+.squeeze-intro-content {
+  padding: 32px 58px 270px;
+  font-size: 19px;
+}
+
 .squeeze-intro-content .bullet-list > li { margin-bottom: 12px; }
 .squeeze-intro-content .nested > li { margin: 4px 0; }
 .squeeze-intro-content .equation-block { margin: 6px 0; }
+
+.squeeze-media-row {
+  position: absolute;
+  left: 58px;
+  right: 58px;
+  bottom: 40px;
+  height: 230px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.squeeze-image-placeholder,
+.squeeze-video-frame {
+  min-width: 0;
+  height: 230px;
+  margin: 0;
+  border: 2px solid #c5d0df;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(19, 45, 82, .14);
+  overflow: hidden;
+}
+
+.squeeze-image-placeholder {
+  display: grid;
+  place-items: center;
+  border-style: dashed;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 22px;
+}
+
+.squeeze-video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
 .squeeze-theorem-content {
   padding: 35px 50px 25px;
   color: #565d67;
