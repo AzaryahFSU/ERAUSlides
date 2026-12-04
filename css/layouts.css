@@ -1576,6 +1576,12 @@
 .practice-problem-grid--five { left: 48px; right: 48px; top: 145px; bottom: 42px; }
 .practice-problem-grid--five .tile-problem { font-size: 28px; }
 .practice-problem-grid--five .tile-answer { font-size: 29px; }
+.practice-problem-grid--15 .answer-tile:nth-child(5) { grid-column: span 2; }
+
+.practice-graph-slide .tile-instruction {
+  left: 30px;
+  right: 485px;
+}
 
 .practice-graph-slide .practice-graph {
   position: absolute;
@@ -1586,6 +1592,17 @@
   object-fit: contain;
   border: 2px solid #c5d0df;
   background: #fff;
+}
+
+.practice-graph-slide .practice-graph-label {
+  position: absolute;
+  right: 42px;
+  top: 99px;
+  width: 404px;
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
 }
 
 .practice-graph-slide .practice-givens {
@@ -1599,6 +1616,14 @@
   text-align: center;
 }
 
+.practice-graph-slide .practice-givens-note {
+  display: block;
+  margin-top: 8px;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+}
+
 .practice-graph-slide .practice-problem-grid {
   left: 30px;
   right: 485px;
@@ -1608,7 +1633,7 @@
 
 .practice-graph-slide .practice-problem-grid .tile-problem { font-size: 21px; }
 .practice-graph-slide .practice-problem-grid .tile-answer { font-size: 23px; }
-.practice-graph-slide .practice-problem-grid .answer-tile:nth-child(9) .tile-problem { font-size: 17px; }
+.practice-graph-slide .practice-problem-grid .answer-tile:nth-child(9) .tile-problem { font-size: 15px; }
 
 .practice-problem-grid--five .answer-tile:nth-child(1) .tile-problem { font-size: 22px; }
 .practice-problem-grid--five .answer-tile:nth-child(5) .tile-problem { font-size: 18px; }
@@ -1716,6 +1741,7 @@
 .group-limit-tile-grid .tile-problem { font-size: 17px; }
 .group-limit-tile-grid .tile-answer { padding: 20px 8px 6px; font-size: 16px; }
 .group-limit-tile-grid .tile-number { left: 8px; top: 4px; font-size: 11px; }
+.group-limit-tile-grid .answer-tile:nth-child(8) { grid-column: span 2; }
 
 /* Touch-friendly answer toggles also retain the hover behavior on desktop. */
 .answer-tile.is-answer-visible .tile-answer {
@@ -1731,6 +1757,8 @@
 @media (max-width: 700px), (pointer: coarse) {
   .example-explainer-slide .example-explainer-copy { font-size: 18px; }
   .example-explainer-slide > .example-gallery { left: 20px; right: 20px; }
+  .practice-graph-slide .tile-instruction { left: 20px; right: 42%; font-size: 12px; }
+  .practice-graph-slide .practice-graph-label { right: 20px; width: 38%; font-size: 12px; }
   .practice-graph-slide .practice-graph { right: 22px; width: 38%; }
   .practice-graph-slide .practice-givens { right: 20px; width: 38%; font-size: 13px; }
 }

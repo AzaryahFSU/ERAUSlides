@@ -1175,8 +1175,9 @@
         <div class="theme-header"><h2>Section 2.2 Practice Problems</h2></div>
         <div class="theme-footer"></div>
         <div class="tile-instruction">Hover or tap a problem to reveal the answer.</div>
+        <div class="practice-graph-label">Use to answer problems 1–6</div>
         <img class="practice-graph" src="assets/limit-practice-graph.webp" alt="Graph used for practice problems 1 through 6">
-        <div class="practice-givens">\(\displaystyle\lim_{x\to2}f(x)=-3,\quad\lim_{x\to2}g(x)=1,\quad\lim_{x\to2}h(x)=5\)</div>
+        <div class="practice-givens">\(\displaystyle\lim_{x\to2}f(x)=-3,\quad\lim_{x\to2}g(x)=1,\quad\lim_{x\to2}h(x)=5\)<span class="practice-givens-note">Use to answer 7–10</span></div>
         <div class="problem-grid problem-grid--10 practice-problem-grid">
           <article class="answer-tile" tabindex="0" aria-label="Problem 1"><div class="tile-number">1</div><div class="tile-problem">\(\displaystyle\lim_{x\to-8}f(x)\)</div><div class="tile-answer">\(-6\)</div></article>
           <article class="answer-tile" tabindex="0" aria-label="Problem 2"><div class="tile-number">2</div><div class="tile-problem">\(\displaystyle\lim_{x\to10}f(x)\)</div><div class="tile-answer">\(0\)</div></article>
@@ -1196,7 +1197,7 @@
         <div class="theme-header"><h2>Section 2.2 Practice Problems</h2></div>
         <div class="theme-footer"></div>
         <div class="tile-instruction">Hover or tap a problem to reveal the answer.</div>
-        <div class="problem-grid problem-grid--5 practice-problem-grid practice-problem-grid--five">
+        <div class="problem-grid problem-grid--5 practice-problem-grid practice-problem-grid--five practice-problem-grid--15">
           <article class="answer-tile" tabindex="0" aria-label="Problem 11"><div class="tile-number">11</div><div class="tile-problem">\(\displaystyle\lim_{x\to3}-2\)</div><div class="tile-answer">\(-2\)</div></article>
           <article class="answer-tile" tabindex="0" aria-label="Problem 12"><div class="tile-number">12</div><div class="tile-problem">\(\displaystyle\lim_{x\to-5}x\)</div><div class="tile-answer">\(-5\)</div></article>
           <article class="answer-tile" tabindex="0" aria-label="Problem 13"><div class="tile-number">13</div><div class="tile-problem">\(\displaystyle\lim_{x\to2}(x^4-3x^2+1)\)</div><div class="tile-answer">\(5\)</div></article>
@@ -1223,12 +1224,12 @@
       <section class="standard-slide gallery-slide" data-transition="fade">
         <div class="theme-header"><h2>Pearson Preview</h2></div>
         <div class="theme-footer"></div>
-        <div class="gallery-intro">A Pearson preview for Section 2.2. Use the image as a visual reference while working through the examples.</div>
+        <div class="gallery-intro">A Pearson preview for Section 2.2. Use the arrows or your keyboard to move through the examples.</div>
         <div class="pearson-gallery section22-pearson-gallery" aria-label="Section 2.2 Pearson preview gallery">
           <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous Pearson preview image">‹</button>
           <figure class="gallery-frame">
-            <img id="section22-pearson-gallery-image" class="gallery-image" src="assets/pearson-section22-preview.webp" alt="Pearson preview page for Section 2.2 limit problems">
-            <figcaption id="section22-pearson-gallery-caption">1 / 1</figcaption>
+            <img id="section22-pearson-gallery-image" class="gallery-image" src="assets/pearson-section22/pearson-01.webp" alt="Section 2.2 Pearson preview 1 of 13">
+            <figcaption id="section22-pearson-gallery-caption">1 / 13</figcaption>
           </figure>
           <button class="gallery-control gallery-control--next" type="button" aria-label="Continue to the next slide">›</button>
         </div>
@@ -1872,7 +1873,21 @@
       const next = gallery?.querySelector('.gallery-control--next');
       if (!image || !caption || !gallery || !previous || !next) return;
 
-      const sources = ['assets/pearson-section22-preview.webp'];
+      const sources = [
+        'assets/pearson-section22/pearson-01.webp',
+        'assets/pearson-section22/pearson-02.webp',
+        'assets/pearson-section22/pearson-03.webp',
+        'assets/pearson-section22/pearson-04.webp',
+        'assets/pearson-section22/pearson-05.webp',
+        'assets/pearson-section22/pearson-06.webp',
+        'assets/pearson-section22/pearson-07.webp',
+        'assets/pearson-section22/pearson-08.webp',
+        'assets/pearson-section22/pearson-09.webp',
+        'assets/pearson-section22/pearson-10.webp',
+        'assets/pearson-section22/pearson-11.webp',
+        'assets/pearson-section22/pearson-12.webp',
+        'assets/pearson-section22/pearson-13.webp'
+      ];
       let current = 0;
 
       function render() {
