@@ -1373,7 +1373,34 @@
 .limits-content .subline,
 .notation-reading { display: block; color: var(--muted); font-size: 19px; }
 
-.limits-intro-content { padding-top: 49px; }
+.limits-intro-content {
+  padding-top: 49px;
+  padding-right: 490px;
+}
+
+.limits-intro-animation {
+  position: absolute;
+  top: 143px;
+  right: 38px;
+  width: 430px;
+  height: 323px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line);
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(19, 45, 82, .14);
+  overflow: hidden;
+}
+
+.limits-intro-animation video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
 .sushi-limit-content { padding-top: 55px; }
 .sushi-callout {
   margin: 30px 0 0 31px;

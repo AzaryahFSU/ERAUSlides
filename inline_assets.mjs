@@ -14,6 +14,7 @@ for (const stylesheet of ['css/theme.css', 'css/layouts.css']) {
 
 const mimeTypes = {
   '.avif': 'image/avif',
+  '.mp4': 'video/mp4',
   '.png': 'image/png',
   '.webp': 'image/webp',
 };

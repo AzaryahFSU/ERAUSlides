@@ -789,13 +789,12 @@
             <li>Let's examine the graph near to \(t=0\) on the following slide...</li>
           </ul>
         </div>
-      </section>
-
-      <!-- 40 -->
-      <section class="standard-slide blank-placeholder-slide" data-transition="fade">
-        <div class="theme-header"><h2>Animation Placeholder</h2></div>
-        <div class="theme-footer"></div>
-        <div class="content blank-placeholder-content"></div>
+        <figure class="limits-intro-animation fragment fade-in" data-fragment-index="5">
+          <video id="right-hand-limit-animation" controls muted playsinline preload="metadata" aria-label="Animation of the graph of f of t as t approaches zero">
+            <source src="assets/right-hand-limit.mp4" type="video/mp4">
+            Your browser does not support the embedded animation.
+          </video>
+        </figure>
       </section>
 
       <!-- 41 -->
@@ -1934,6 +1933,48 @@
       });
 
       render();
+    })();
+
+    (() => {
+      const video = document.getElementById('right-hand-limit-animation');
+      const frame = video?.closest('.limits-intro-animation');
+      const slide = frame?.closest('section');
+      if (!video || !frame || !slide) return;
+
+      function isVisible() {
+        return !frame.classList.contains('fragment') || frame.classList.contains('visible');
+      }
+
+      function stopAnimation() {
+        video.pause();
+        video.currentTime = 0;
+      }
+
+      function startAnimation() {
+        if (!isVisible()) return;
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }
+
+      Reveal.on('ready', event => {
+        if (event.currentSlide === slide) startAnimation();
+      });
+
+      Reveal.on('slidechanged', event => {
+        if (event.currentSlide === slide) {
+          startAnimation();
+        } else if (event.previousSlide === slide) {
+          stopAnimation();
+        }
+      });
+
+      Reveal.on('fragmentshown', event => {
+        if (event.fragment === frame) startAnimation();
+      });
+
+      Reveal.on('fragmenthidden', event => {
+        if (event.fragment === frame) stopAnimation();
+      });
     })();
 
     window.addEventListener('load', () => {
