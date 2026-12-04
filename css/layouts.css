@@ -674,7 +674,7 @@
 
 .example-gallery-stage {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) 24px;
+  grid-template-rows: minmax(0, 1fr) 0;
   justify-items: center;
   align-items: center;
   width: 100%;
@@ -726,6 +726,9 @@
   font-size: 15px;
   text-align: center;
 }
+
+.example-gallery--display .example-gallery-caption { display: none; }
+.example-gallery--answers .example-gallery-stage { grid-template-rows: minmax(0, 1fr) 24px; }
 
 .example-gallery-note {
   position: absolute;
@@ -1605,6 +1608,10 @@
 
 .practice-graph-slide .practice-problem-grid .tile-problem { font-size: 21px; }
 .practice-graph-slide .practice-problem-grid .tile-answer { font-size: 23px; }
+.practice-graph-slide .practice-problem-grid .answer-tile:nth-child(9) .tile-problem { font-size: 17px; }
+
+.practice-problem-grid--five .answer-tile:nth-child(1) .tile-problem { font-size: 22px; }
+.practice-problem-grid--five .answer-tile:nth-child(5) .tile-problem { font-size: 18px; }
 
 .answer-key--section22 { padding: 35px 65px 24px; }
 .answer-key--section22 .answer-key-subtitle { margin-bottom: 11px; font-size: 18px; }
@@ -1677,6 +1684,38 @@
 }
 
 .group-limit-graph img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* The later group-work slide reuses the earlier tile-based group-work layout. */
+.group-limit-practice-layout {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 151px;
+  bottom: 38px;
+}
+
+.group-limit-practice-layout .group-limit-graph {
+  left: 0;
+  right: auto;
+  top: 0;
+  width: 305px;
+  height: 100%;
+}
+
+.group-limit-tile-grid {
+  left: 320px;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.group-limit-tile-grid .answer-tile { padding: 15px 8px 8px; }
+.group-limit-tile-grid .tile-problem { font-size: 17px; }
+.group-limit-tile-grid .tile-answer { padding: 20px 8px 6px; font-size: 16px; }
+.group-limit-tile-grid .tile-number { left: 8px; top: 4px; font-size: 11px; }
 
 /* Touch-friendly answer toggles also retain the hover behavior on desktop. */
 .answer-tile.is-answer-visible .tile-answer {

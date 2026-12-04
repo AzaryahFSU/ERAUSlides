@@ -1220,64 +1220,42 @@
       </section>
 
       <!-- 64 -->
-      <section class="standard-slide" data-transition="slide">
-        <div class="theme-header"><h2>Section 2.2 Practice Problems: Answer Key</h2></div>
-        <div class="theme-footer"></div>
-        <div class="content answer-key answer-key--section22">
-          <p class="answer-key-subtitle">Use these answers to check your work after solving.</p>
-          <div class="answer-key-grid">
-            <div><strong>1.</strong> \(-6\)</div><div><strong>11.</strong> \(-2\)</div>
-            <div><strong>2.</strong> \(0\)</div><div><strong>12.</strong> \(-5\)</div>
-            <div><strong>3.</strong> \(0\)</div><div><strong>13.</strong> \(5\)</div>
-            <div><strong>4.</strong> \(3\)</div><div><strong>14.</strong> \(-\frac17\)</div>
-            <div><strong>5.</strong> DNE</div><div><strong>15.</strong> \(4\)</div>
-            <div><strong>6.</strong> DNE</div><div><strong>16.</strong> \(\frac13\)</div>
-            <div><strong>7.</strong> \(-15\)</div><div><strong>17.</strong> \(4\)</div>
-            <div><strong>8.</strong> \(11\)</div><div><strong>18.</strong> \(\sqrt{11}\)</div>
-            <div><strong>9.</strong> \(4\)</div><div><strong>19.</strong> \(\frac45\)</div>
-            <div><strong>10.</strong> \(-\frac13\)</div><div><strong>20.</strong> \(2\)</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 65 -->
       <section class="standard-slide gallery-slide" data-transition="fade">
         <div class="theme-header"><h2>Pearson Preview</h2></div>
         <div class="theme-footer"></div>
         <div class="gallery-intro">A Pearson preview for Section 2.2. Use the image as a visual reference while working through the examples.</div>
-        <div class="section22-preview-frame">
-          <img src="assets/pearson-section22-preview.webp" alt="Pearson preview page for Section 2.2 limit problems">
+        <div class="pearson-gallery section22-pearson-gallery" aria-label="Section 2.2 Pearson preview gallery">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous Pearson preview image">‹</button>
+          <figure class="gallery-frame">
+            <img id="section22-pearson-gallery-image" class="gallery-image" src="assets/pearson-section22-preview.webp" alt="Pearson preview page for Section 2.2 limit problems">
+            <figcaption id="section22-pearson-gallery-caption">1 / 1</figcaption>
+          </figure>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Continue to the next slide">›</button>
         </div>
       </section>
 
-      <!-- 66 -->
-      <section class="standard-slide group-work-limits-slide" data-transition="slide">
+      <!-- 65 -->
+      <section class="standard-slide tile-slide group-work-slide group-work-limits-slide" data-transition="slide">
         <div class="theme-header"><h2>Group Work</h2></div>
         <div class="theme-footer"></div>
-        <div class="group-work-limits-directions">Work together in groups of 3–4. Use the graph and limit laws; write DNE when a limit does not exist.</div>
-        <div class="group-limit-task group-limit-task--graph">
-          <div class="group-limit-task-title">1. Use the graph to evaluate.</div>
-          <div class="group-limit-equations">
-            <div>a) \(\displaystyle\lim_{x\to-4}f(x)\)</div>
-            <div>b) \(\displaystyle\lim_{x\to-1}f(x)\)</div>
-            <div>c) \(\displaystyle\lim_{x\to0}f(x)\)</div>
-            <div>d) \(\displaystyle\lim_{x\to3.5}f(x)\)</div>
-          </div>
+        <div class="group-work-directions group-work-limits-directions">
+          <div class="task-directions"><span><strong>1.</strong> Read from the graph</span><span><strong>2.</strong> Evaluate algebraically</span><span><strong>3.</strong> Use the Squeeze Theorem</span></div>
+          <div class="collaboration-note">Work together in groups of 3–4; write DNE when a limit does not exist.</div>
         </div>
-        <figure class="group-limit-graph">
-          <img src="assets/group-limit-graph.webp" alt="Graph for the group-work limit questions">
-        </figure>
-        <div class="group-limit-task group-limit-task--algebra">
-          <div class="group-limit-task-title">2. Evaluate the following limits.</div>
-          <div class="group-limit-equations">
-            <div>a) \(\displaystyle\lim_{x\to-5}\frac{5x+x^2}{5+x}\)</div>
-            <div>b) \(\displaystyle\lim_{\theta\to0}\frac{2+5\theta-\sin\theta}{4\cos\theta}\)</div>
-            <div>c) \(\displaystyle\lim_{x\to1}\frac{\sqrt{x+3}-2}{x-1}\)</div>
+        <div class="group-limit-practice-layout">
+          <figure class="group-limit-graph">
+            <img src="assets/group-limit-graph.webp" alt="Graph for the group-work limit questions">
+          </figure>
+          <div class="problem-grid problem-grid--8 group-work-grid group-limit-tile-grid">
+            <article class="answer-tile" tabindex="0" aria-label="Graph limit problem 1"><div class="tile-number">1a</div><div class="tile-problem">\(\displaystyle\lim_{x\to-4}f(x)\)</div><div class="tile-answer">\(3\)</div></article>
+            <article class="answer-tile" tabindex="0" aria-label="Graph limit problem 2"><div class="tile-number">1b</div><div class="tile-problem">\(\displaystyle\lim_{x\to-1}f(x)\)</div><div class="tile-answer">\(2\)</div></article>
+            <article class="answer-tile" tabindex="0" aria-label="Graph limit problem 3"><div class="tile-number">1c</div><div class="tile-problem">\(\displaystyle\lim_{x\to0}f(x)\)</div><div class="tile-answer">\(\frac34\)</div></article>
+            <article class="answer-tile" tabindex="0" aria-label="Graph limit problem 4"><div class="tile-number">1d</div><div class="tile-problem">\(\displaystyle\lim_{x\to3.5}f(x)\)</div><div class="tile-answer">Read from graph</div></article>
+            <article class="answer-tile" tabindex="0" aria-label="Algebra limit problem 1"><div class="tile-number">2a</div><div class="tile-problem">\(\displaystyle\lim_{x\to-5}\frac{5x+x^2}{5+x}\)</div><div class="tile-answer">\(-5\)</div></article>
+            <article class="answer-tile" tabindex="0" aria-label="Algebra limit problem 2"><div class="tile-number">2b</div><div class="tile-problem">\(\displaystyle\lim_{\theta\to0}\frac{2+5\theta-\sin\theta}{4\cos\theta}\)</div><div class="tile-answer">\(\frac12\)</div></article>
+            <article class="answer-tile" tabindex="0" aria-label="Algebra limit problem 3"><div class="tile-number">2c</div><div class="tile-problem">\(\displaystyle\lim_{x\to1}\frac{\sqrt{x+3}-2}{x-1}\)</div><div class="tile-answer">\(\frac14\)</div></article>
+            <article class="answer-tile" tabindex="0" aria-label="Squeeze theorem problem"><div class="tile-number">3</div><div class="tile-problem">\(\displaystyle x^3-6x^2+12x-3\le f(x)\le x^2-4x+9\)</div><div class="tile-answer">\(\lim_{x\to2}f(x)=5\)</div></article>
           </div>
-        </div>
-        <div class="group-limit-task group-limit-task--squeeze">
-          <div class="group-limit-task-title">3. Use the Squeeze Theorem:</div>
-          <div>Given \(x^3-6x^2+12x-3\le f(x)\le x^2-4x+9\) for \(x\ge3\), determine \(\displaystyle\lim_{x\to2}f(x)\).</div>
         </div>
       </section>
     </div>
@@ -1315,6 +1293,22 @@
             item.setAttribute('data-fragment-index', String(index + 1));
           }
         });
+
+        // Keep an explanation/gallery slide in teaching order: the gallery
+        // becomes available only after the last explanatory bullet.
+        const explainerGallery = section.querySelector('.example-explainer-slide > .example-gallery, .graph-example-slide > .example-gallery');
+        if (explainerGallery) {
+          explainerGallery.classList.add('fragment', 'fade-in');
+          explainerGallery.setAttribute('data-fragment-index', String(sequence.length + 1));
+        }
+
+        // Formula panels on law/explanation slides are the worked material
+        // that follows the bullets, rather than an earlier competing reveal.
+        const afterBulletPanel = section.querySelector('.law-grid, .division-comparison');
+        if (afterBulletPanel) {
+          afterBulletPanel.classList.add('fragment', 'fade-in');
+          afterBulletPanel.setAttribute('data-fragment-index', String(sequence.length + 1));
+        }
       });
     })();
 
@@ -1673,7 +1667,7 @@
         const next = gallery.querySelector('.gallery-control--next');
         const isAnswerGallery = gallery.classList.contains('example-gallery--answers');
 
-        if (!slide || !items.length || !caption || !previous || !next) return;
+        if (!slide || !items.length || !previous || !next) return;
 
         let current = 0;
 
@@ -1688,10 +1682,15 @@
             const visible = index === current;
             item.hidden = !visible;
             item.setAttribute('aria-hidden', String(!visible));
+            const tag = item.querySelector('.example-tag');
+            if (tag) {
+              const isQuestion = /^question\b/i.test(tag.textContent.trim());
+              tag.textContent = `${isQuestion ? 'Question' : 'Example'} ${index + 1} of ${items.length}`;
+            }
             if (!visible) setAnswerVisible(item, false);
           });
 
-          caption.textContent = 'Example ' + (current + 1) + ' of ' + items.length;
+          if (caption) caption.textContent = 'Example ' + (current + 1) + ' of ' + items.length;
           const atEnd = current === items.length - 1;
           next.classList.toggle('is-end', atEnd);
           next.setAttribute('aria-disabled', String(atEnd));
@@ -1858,6 +1857,63 @@
             Reveal.next();
           } else {
             move(1);
+          }
+        }
+      });
+
+      render();
+    })();
+
+    (() => {
+      const image = document.getElementById('section22-pearson-gallery-image');
+      const caption = document.getElementById('section22-pearson-gallery-caption');
+      const gallery = image?.closest('.section22-pearson-gallery');
+      const previous = gallery?.querySelector('.gallery-control--previous');
+      const next = gallery?.querySelector('.gallery-control--next');
+      if (!image || !caption || !gallery || !previous || !next) return;
+
+      const sources = ['assets/pearson-section22-preview.webp'];
+      let current = 0;
+
+      function render() {
+        image.src = sources[current];
+        image.alt = 'Section 2.2 Pearson preview ' + (current + 1) + ' of ' + sources.length;
+        caption.textContent = (current + 1) + ' / ' + sources.length;
+        const atEnd = current === sources.length - 1;
+        next.classList.toggle('is-end', atEnd);
+        next.setAttribute('aria-disabled', String(atEnd));
+        next.title = atEnd ? 'Continue to the next slide' : 'Next Pearson preview image';
+      }
+
+      previous.addEventListener('click', () => {
+        current = (current - 1 + sources.length) % sources.length;
+        render();
+      });
+
+      next.addEventListener('click', () => {
+        if (current === sources.length - 1) {
+          Reveal.next();
+        } else {
+          current += 1;
+          render();
+        }
+      });
+
+      document.addEventListener('keydown', event => {
+        if (!gallery.classList.contains('present')) return;
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          current = (current - 1 + sources.length) % sources.length;
+          render();
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          if (current === sources.length - 1) {
+            Reveal.next();
+          } else {
+            current += 1;
+            render();
           }
         }
       });

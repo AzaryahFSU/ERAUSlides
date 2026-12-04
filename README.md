@@ -16,9 +16,9 @@ This reveal.js deck recreates slides 1–66 from the uploaded PowerPoint using t
 - The slide 5 schedule opens in a centered, dismissible enlarged view.
 - The slide 8 pie chart fills one slice at a time and highlights the hovered slice.
 - Slides 15, 17, 19, and 21 use reusable centered example galleries; slides 23, 25, and 28 use the same gallery with hover, focus, and click/tap answer reveals.
-- Slides 44, 49, 50, 55, and 59 use the reusable explanation-above/gallery-below template so explanatory material stays visible while examples cycle one at a time.
+- Slides 44, 49, 50, 55, and 59 use the reusable explanation-above/gallery-below template; the gallery becomes available after the explanatory bullets, and its in-card label supplies the only example counter.
 - Slides 31, 32, and 36 remain keyboard-accessible practice tiles that reveal answers.
-- Slides 61–63 use hover, keyboard focus, and click/tap answer tiles; slide 64 preserves the source answer key as a separate check-your-work slide.
+- Slides 61–63 use hover, keyboard focus, and click/tap answer tiles. The separate source answer-key slide is omitted.
 - Pearson-preview images from slide 34 appear one at a time in a centered gallery.
 - Opaque raster assets use AVIF where the encoder is available and WebP for the new graph/preview assets; artwork that needs transparency remains PNG.
 - `inline_assets.mjs` recursively inlines AVIF, WebP, and PNG assets into the standalone build, including gallery images.
