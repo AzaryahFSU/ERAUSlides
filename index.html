@@ -1097,9 +1097,9 @@
             <li>Use the animation below to determine its limit as \(x\to0\).</li>
           </ul>
         </div>
-        <div class="squeeze-media-row video-fragment fragment fade-in" data-fragment-index="5" aria-label="Squeeze Theorem visual aids">
-          <img class="squeeze-story-image" src="assets/group_walk.webp" width="2048" height="1630" alt="Fie walking between Aliph and Kai">
-          <figure class="squeeze-video-frame">
+        <div class="squeeze-media-row" aria-label="Squeeze Theorem visual aids">
+          <img class="squeeze-story-image fragment fade-in" data-fragment-index="1" src="assets/group_walk.webp" width="2048" height="1630" alt="Fie walking between Aliph and Kai">
+          <figure class="squeeze-video-frame video-fragment fragment fade-in" data-with-last-bullet>
             <video id="squeeze-theorem-animation" controls muted playsinline loop preload="metadata" aria-label="Animation illustrating the Squeeze Theorem">
               <source src="assets/squeeze-theorem.mp4" type="video/mp4">
               Your browser does not support the embedded animation.
@@ -1569,7 +1569,10 @@
         const videoFragments = section.querySelectorAll('.video-fragment');
         videoFragments.forEach(videoFragment => {
           videoFragment.classList.add('fragment', 'fade-in');
-          videoFragment.setAttribute('data-fragment-index', String(sequence.length + 1));
+          const index = videoFragment.hasAttribute('data-with-last-bullet')
+            ? sequence.at(-1).getAttribute('data-fragment-index')
+            : String(sequence.length + 1);
+          videoFragment.setAttribute('data-fragment-index', index);
         });
 
         // Keep an explanation/gallery slide in teaching order: the gallery
@@ -2204,11 +2207,11 @@
         });
 
         Reveal.on('fragmentshown', event => {
-          if (event.fragment === frame) startAnimation();
+          if (event.fragment === frame || event.fragments?.includes(frame)) startAnimation();
         });
 
         Reveal.on('fragmenthidden', event => {
-          if (event.fragment === frame) stopAnimation();
+          if (event.fragment === frame || event.fragments?.includes(frame)) stopAnimation();
         });
       });
     })();
