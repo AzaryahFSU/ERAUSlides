@@ -1584,6 +1584,13 @@
   gap: 22px;
 }
 
+.squeeze-story-image {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+}
+
 .squeeze-image-placeholder,
 .squeeze-video-frame {
   min-width: 0;
