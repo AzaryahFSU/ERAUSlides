@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MATH-241 Unit 1 — Slides 1–73</title>
+  <title>MATH-241 Unit 1 — Slides 1–91</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/layouts.css">
@@ -48,6 +48,9 @@
               </a>
               <a href="#/one-sided-limits">
                 <span>2.4: One Sided Limits</span>
+              </a>
+              <a href="#/limits-involving-infinity">
+                <span>2.6: Limits Involving Infinity; Asymptotes</span>
               </a>
             </nav>
           </div>
@@ -1535,6 +1538,576 @@
           </div>
         </div>
       </section>
+
+      <!-- 74 -->
+      <section id="limits-involving-infinity" class="section-slide infinity-divider" data-transition="fade">
+        <div class="section-accent"></div>
+        <h1>2.6: Limits Involving Infinity; Asymptotes</h1>
+      </section>
+
+      <!-- 75 -->
+      <section class="standard-slide graph-example-slide infinity-graph-example" data-transition="slide">
+        <div class="theme-header"><h2>Infinity</h2></div>
+        <div class="theme-footer"></div>
+        <div class="graph-example-copy">
+          <ul class="bullet-list">
+            <li>In Calculus, <strong>infinity</strong> describes a value that grows without bound, rather than settling on a finite value</li>
+            <li>Example: Use the attached image to find these limits.
+          <p class="one-sided-graph-prompt"><strong>Example:</strong> Use the graph to evaluate the limits below:</p></li>
+          </ul>
+          <img class="graph-example-image" src="assets/limits-involving-infinity/limits-graph.webp" alt="Graph of f with vertical asymptotes at x = −2 and x = 1 and a horizontal asymptote at y = −2">
+        </div>
+        <div class="example-gallery example-gallery--display graph-question-gallery" aria-label="Limits from the asymptote graph">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous question">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item">
+              <div class="example-tag">Question 1</div>
+              <div class="display-equation">a) \(\displaystyle \lim_{x\to-2}f(x)\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Question 2</div>
+              <div class="display-equation">b) \(\displaystyle \lim_{x\to1^-}f(x)\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Question 3</div>
+              <div class="display-equation">c) \(\displaystyle \lim_{x\to1^+}f(x)\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Question 4</div>
+              <div class="display-equation">d) \(\displaystyle \lim_{x\to1}f(x)\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Question 5</div>
+              <div class="display-equation">e) \(\displaystyle \lim_{x\to-\infty}f(x)\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Question 6</div>
+              <div class="display-equation">f) \(\displaystyle \lim_{x\to\infty}f(x)\)</div>
+            </article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next question">›</button>
+        </div>
+      </section>
+
+      <!-- 76 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Asymptotes</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation infinity-split infinity-asymptotes">
+          <ul class="bullet-list">
+            <li><strong>Asymptote</strong><ul class="nested"><li>Greek for a curve that “is not falling together” with a line</li><li>The curve will get very close but never fall together with the line</li></ul></li>
+            <li>Vertical Asymptote:<ul class="nested"><li>Division by 0</li><li>Can never be crossed by a function</li><li>\(y\to\pm\infty\)</li><li>Where are the VA’s on the graph?</li></ul></li>
+            <li>Horizontal Asymptote:<ul class="nested"><li>Can be crossed by a function</li><li>\(x\to\pm\infty\)</li><li>Where are the HA’s on the graph?</li></ul></li>
+          </ul>
+          <figure class="limit-figure"><img src="assets/limits-involving-infinity/limits-graph.webp" alt="Graph of f with vertical asymptotes at x = −2 and x = 1 and a horizontal asymptote at y = −2"></figure>
+        </div>
+      </section>
+
+      <!-- 77 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Asymptotes of the Reciprocal Function</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation infinity-split infinity-reciprocal">
+          <ul class="bullet-list">
+            <li>Use the graph to find the following limits<ul class="nested"><li>They are vital limits that must be memorized</li><li>You can also find them using your calculator</li></ul><div class="infinity-reciprocal-limits">
+            <div class="equation-block">\(\displaystyle \lim_{x\to0^+}\frac{1}{x}\)</div>
+            <div class="equation-block">\(\displaystyle \lim_{x\to0^-}\frac{1}{x}\)</div>
+            <div class="equation-block">\(\displaystyle \lim_{x\to-\infty}\frac{1}{x}\)</div>
+            <div class="equation-block">\(\displaystyle \lim_{x\to\infty}\frac{1}{x}\)</div>
+          </div></li>
+            <li>A vital, if incorrect statement:<ul class="nested"><li>\(1/0=\infty,\ 1/\infty=0\)</li><li>Only holds in a limit sense</li></ul></li>
+            <li>Extensions:<div class="equation-block">\(\displaystyle\lim_{x\to\pm\infty}\frac{1}{x^n}=0,\ \text{if }n>0\)</div></li>
+          </ul>
+          <figure class="limit-figure"><img src="assets/limits-involving-infinity/reciprocal-graph.webp" alt="Graph of y = 1/x"></figure>
+        </div>
+      </section>
+
+      <!-- 78 -->
+      <section class="standard-slide example-explainer-slide infinity-explanation" data-transition="slide">
+        <div class="theme-header"><h2>Horizontal Asymptotes</h2></div>
+        <div class="theme-footer"></div>
+        <div class="example-explainer-copy">
+          <ul class="bullet-list">
+            <li>You may already know shortcuts<ul class="nested"><li>They are worth <strong>0 points!</strong></li><li>You must use the prior limit to determine the result</li></ul></li>
+            <li>The result \(\infty/\infty\) is called <strong>indeterminate</strong><ul class="nested"><li>“If your result is indeterminate, you must determine it”</li></ul></li>
+            <li>Follow the steps in the gallery below:</li>
+          </ul>
+        </div>
+        <div class="example-gallery example-gallery--display example-gallery--embedded infinity-worked-gallery" aria-label="Worked horizontal asymptote calculation">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous step">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item">
+              <div class="example-tag" data-label="Step">Step 1</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to\infty}\frac{2x^2+3}{4x^3-2x^2}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag" data-label="Step">Step 2</div>
+              <p class="infinity-step-caption">Factor out the largest power of x in the top/bot from the top/bot</p>
+              <div class="display-equation">\(\displaystyle \lim_{x\to\infty}\frac{x^2(2+3/x^2)}{x^3(4-2/x)}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag" data-label="Step">Step 3</div>
+              <p class="infinity-step-caption">Use the limit extension from the prior slide</p>
+              <div class="display-equation">\(\displaystyle \lim_{x\to\infty}\frac{x^2(2+0)}{x^3(4-0)}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag" data-label="Step">Step 4</div>
+              <p class="infinity-step-caption">Simplify and conclude</p>
+              <div class="display-equation">\(\displaystyle \lim_{x\to\infty}\frac{2x^2}{4x^3}=\lim_{x\to\infty}\frac{2}{x}=0\)</div>
+            </article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next step">›</button>
+        </div>
+      </section>
+
+      <!-- 79 -->
+      <section class="standard-slide example-explainer-slide infinity-short-explanation" data-transition="slide">
+        <div class="theme-header"><h2>Horizontal Asymptotes</h2></div>
+        <div class="theme-footer"></div>
+        <div class="example-explainer-copy">
+          <ul class="bullet-list">
+            <li>The following all ask about Horizontal Asymptotes, because \(x\to\pm\infty\)</li>
+          </ul>
+        </div>
+        <div class="example-gallery example-gallery--display example-gallery--embedded" aria-label="Horizontal asymptote examples">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous example">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 1</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to\infty}4+\frac5x\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 2</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to-\infty}\frac{11x^2+7}{3x^5-6}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 3</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to\infty}\frac{x^4+2x^2-7}{3x^2+x-5}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 4</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to-\infty}\frac{3x^2+x+5}{6x^2+2x-1}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 5</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to\infty}\sqrt[3]{\frac{8x^4-5}{3x^4+3}}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 6</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to\infty}\frac{x-6}{\sqrt{7x^2-2}}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 7</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to-\infty}\frac{x-6}{\sqrt{7x^2-2}}\)</div>
+            </article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next example">›</button>
+        </div>
+      </section>
+
+      <!-- 80 -->
+      <section class="standard-slide example-explainer-slide infinity-explanation" data-transition="slide">
+        <div class="theme-header"><h2>Exponentials</h2></div>
+        <div class="theme-footer"></div>
+        <div class="example-explainer-copy">
+          <ul class="bullet-list">
+            <li>Recall Euler’s Constant \(e\approx 2.71\)</li>
+            <li>\(f(x)=e^x\) is called an <strong>exponential function</strong></li>
+            <li>Like prior functions, it is continuous, so we can ‘plug in’ the limit</li>
+            <li>To evaluate limits involving \(e\), apply algebra rules of exponents<ul class="nested"><li>\(a^{-n}=\frac{1}{a^n}\)</li><li>\(\frac{1}{a^{-n}}=a^n\)</li></ul></li>
+            <li>Example:</li>
+          </ul>
+        </div>
+        <div class="example-gallery example-gallery--display example-gallery--embedded" aria-label="Exponential limit examples">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous example">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 1</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to-\infty}e^x+\frac3{x^2}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 2</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to-\infty}\frac{1}{e^{-x}}\)</div>
+            </article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next example">›</button>
+        </div>
+      </section>
+
+      <!-- 81 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Vertical Asymptotes</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation infinity-lesson-content">
+          <ul class="bullet-list">
+            <li>Completely different approach from Horizontal!</li>
+            <li>Often one-sided limits are necessary</li>
+            <li>Use the informal idea: \(\lim_{x\to c^+}\) means \(x\) plus a little<ul class="nested"><li>Take c and add a little bit in your calculator</li><li>Evaluate the expression in your calculator<ul class="nested square"><li>Wrap expressions in parentheses!</li></ul></li><li>See what the result approaches</li></ul></li>
+            <li>Example:<div class="equation-block">\(\displaystyle\lim_{x\to3^+}\frac{2-x}{x-3}\)</div><ul class="nested"><li>\(3^+\approx3+0.001=3.001\)</li><li>\(\frac{2-3.001}{3.001-3}=\frac{-1.001}{0.001}=-1001\)</li><li>Since there is a large negative number, in the limit the true result is \(-\infty\)</li></ul></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 82 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Examples</h2></div>
+        <div class="theme-footer"></div>
+        <div class="example-gallery example-gallery--display" aria-label="Vertical asymptote examples">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous example">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 1</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to1^-}\frac{1}{x-1}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 2</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to1^+}\frac{1}{x-1}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 3</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to3}\frac{(x-3)^2}{(x-3)(x+3)}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 4</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to3}\frac{(x-3)}{(x-3)(x+3)}\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 5</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to3^+}\frac{(x-2)}{(x-3)(x+3)}\)</div>
+            </article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next example">›</button>
+        </div>
+      </section>
+
+      <!-- 83 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Logarithmic Limits</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation infinity-lesson-content">
+          <ul class="bullet-list">
+            <li>To evaluate limits involving the natural logarithm, use the fact that logarithms are exponentials in reverse:<ul class="nested"><li>\(\ln(x)\) is the reverse of \(e^x\)</li></ul></li>
+            <li>For example, since \(e^0=1\), we have \(\ln(1)=0\)</li>
+            <li>\(\lim_{x\to\infty}e^x=\infty\)<div class="equation-block">\(\displaystyle\lim_{x\to\infty}\ln(x)=\infty\)</div></li>
+            <li>\(\lim_{x\to\infty}e^{-x}=0\)<div class="equation-block">\(\displaystyle\lim_{x\to0^+}\ln(x)=-\infty\)</div><ul class="nested"><li>Must be one sided, as \(x=0\) is the left side of the domain of \(\ln x\)</li></ul></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 84 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Examples</h2></div>
+        <div class="theme-footer"></div>
+        <div class="example-gallery example-gallery--display" aria-label="Logarithmic limit examples">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous example">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 1</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to\infty}e^{-x}+\ln(1/x)\)</div>
+            </article>
+            <article class="example-gallery-item">
+              <div class="example-tag">Example 2</div>
+              <div class="display-equation">\(\displaystyle \lim_{x\to0^+}e^x+\ln(x)\)</div>
+            </article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next example">›</button>
+        </div>
+      </section>
+
+      <!-- 85 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Mandatory Homework</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content">
+          <p>You must do your work on paper and show me in my office!</p>
+          <h3>Section 2.6 Practice Problems:</h3>
+          <p>1. Use the graph to evaluate the limits below.</p>
+          <div class="one-sided-graph-exercises">
+            <figure class="limit-figure"><img src="assets/limits-involving-infinity/practice-graph.webp" alt="Graph for Section 2.6 practice problem 1"></figure>
+            <div class="one-sided-tile-grid one-sided-tile-grid--four infinity-practice-tiles">
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1 a">
+                <div class="tile-number">a)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to-2^-}f(x)=\)</div>
+                <div class="tile-answer"><div>\(\infty\)</div></div>
+              </article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1 b">
+                <div class="tile-number">b)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to-2^+}f(x)=\)</div>
+                <div class="tile-answer"><div>\(-\infty\)</div></div>
+              </article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1 c">
+                <div class="tile-number">c)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to-2}f(x)=\)</div>
+                <div class="tile-answer"><div>DNE</div></div>
+              </article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1 d">
+                <div class="tile-number">d)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to-\infty}f(x)=\)</div>
+                <div class="tile-answer"><div>\(0\)</div></div>
+              </article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1 e">
+                <div class="tile-number">e)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to5^+}f(x)=\)</div>
+                <div class="tile-answer"><div>\(\infty\)</div></div>
+              </article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1 f">
+                <div class="tile-number">f)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to5^-}f(x)=\)</div>
+                <div class="tile-answer"><div>\(-\infty\)</div></div>
+              </article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1 g">
+                <div class="tile-number">g)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to5}f(x)=\)</div>
+                <div class="tile-answer"><div>DNE</div></div>
+              </article>
+              <article class="answer-tile" tabindex="0" aria-label="Practice problem 1 h">
+                <div class="tile-number">h)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to\infty}f(x)=\)</div>
+                <div class="tile-answer"><div>\(0\)</div></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 86 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Section 2.6 Practice Problems</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content infinity-practice-content">
+          <p>2. Determine the limits for the following. If you are examining an asymptote, what type is it?</p>
+          <div class="one-sided-tile-grid one-sided-tile-grid--three infinity-practice-tiles">
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2 a">
+              <div class="tile-number">a)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to-\infty}\frac{22}{x^3}\)</div>
+              <div class="tile-answer"><div>\(0\); horizontal asymptote \(y=0\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2 b">
+              <div class="tile-number">b)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to\infty}\frac{4+\frac3{x^2}}{1-\frac7{x^5}}\)</div>
+              <div class="tile-answer"><div>\(4\); horizontal asymptote \(y=4\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2 c">
+              <div class="tile-number">c)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to\infty}\frac{3x^2+2x+5}{5x^2-3}\)</div>
+              <div class="tile-answer"><div>\(\frac35\); horizontal asymptote \(y=\frac35\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2 d">
+              <div class="tile-number">d)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to\infty}\left(\frac{-x^5}{x^2+2x}\right)^5\)</div>
+              <div class="tile-answer"><div>\(-\infty\); no asymptote</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2 e">
+              <div class="tile-number">e)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to-\infty}\left(\frac{-x^5}{x^2+2x}\right)^4\)</div>
+              <div class="tile-answer"><div>\(\infty\); no asymptote</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2 f">
+              <div class="tile-number">f)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to-\infty}\left(\frac{-x^5}{x^2+2x}\right)^4\)</div>
+              <div class="tile-answer"><div>\(\infty\); no asymptote</div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 87 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Section 2.6 Practice Problems</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content infinity-practice-content">
+          <p>2. Determine the limits for the following. If you are examining an asymptote, what type is it?</p>
+          <div class="one-sided-tile-grid one-sided-tile-grid--three infinity-practice-tiles">
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2 g">
+              <div class="tile-number">g)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to-\infty}\left(\frac{-x^5}{x^2+2x}\right)^5\)</div>
+              <div class="tile-answer"><div>\(\infty\); no asymptote</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2 h">
+              <div class="tile-number">h)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to\infty}\sqrt[4]{\frac{8x^4+5}{3x^3+3}}\)</div>
+              <div class="tile-answer"><div>\(\infty\); no asymptote</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2 i">
+              <div class="tile-number">i)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to\infty}\sqrt{\frac{x^2+1}{4x^2+3}}\)</div>
+              <div class="tile-answer"><div>\(\frac12\); horizontal asymptote at \(y=\frac12\)</div></div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">j)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to\infty}\frac{x+3}{\sqrt{2x^2-5}}\)</div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2 k">
+              <div class="tile-number">k)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to4}\frac{x-4}{(x-4)(x+4)}\)</div>
+              <div class="tile-answer"><div>\(\frac18\); not looking for an asymptote</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2 l">
+              <div class="tile-number">l)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to4^-}\frac{x-2}{(x-4)(x+4)}\)</div>
+              <div class="tile-answer"><div>\(-\infty\); vertical asymptote \(x=4\)</div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 88 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Section 2.6 Practice Problems</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content infinity-practice-content">
+          <p>2. Determine the limits for the following. If you are examining an asymptote, what type is it?</p>
+          <div class="one-sided-tile-grid one-sided-tile-grid--three infinity-practice-tiles">
+            <article class="one-sided-question">
+              <div class="tile-number">m)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to\infty}e^x\)</div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">n)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to0^+}e^x\)</div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">o)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to1^+}\ln(x-1)\)</div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">p)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to1^-}\ln(x-1)\)</div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">q)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to1}\ln(x-1)\)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 89 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Section 2.6 Practice Problems</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content infinity-answer-key">
+          <div><h3>1.</h3>
+          <ol class="infinity-answer-list" type="a">
+            <li>\(\infty\)</li>
+            <li>\(-\infty\)</li>
+            <li>DNE</li>
+            <li>\(0\)</li>
+            <li>\(\infty\)</li>
+            <li>\(-\infty\)</li>
+            <li>DNE</li>
+            <li>\(0\)</li>
+          </ol></div>
+          <div><h3>2.</h3>
+          <ol class="infinity-answer-list" type="a">
+            <li>\(0\); horizontal asymptote \(y=0\)</li>
+            <li>\(4\); horizontal asymptote \(y=4\)</li>
+            <li>\(\frac35\); horizontal asymptote \(y=\frac35\)</li>
+            <li>\(-\infty\); no asymptote</li>
+            <li>\(\infty\); no asymptote</li>
+            <li>\(\infty\); no asymptote</li>
+            <li>\(\infty\); no asymptote</li>
+            <li>\(\infty\); no asymptote</li>
+            <li>\(\frac12\); horizontal asymptote at \(y=\frac12\)</li>
+            <li>\(-\frac{1}{\sqrt2}\); horizontal asymptote at \(y=\frac{1}{\sqrt2}\)</li>
+            <li>\(\frac18\); not looking for an asymptote</li>
+            <li>\(-\infty\); vertical asymptote \(x=4\)</li>
+            <li>\(-\infty\); vertical asymptote \(x=1\)</li>
+            <li>DNE; \(\ln(x-1)\) does not exist if \(x\le1\)</li>
+            <li>\(-\infty\); \(\ln(x-1)\) does not exist if \(x\le1\)</li>
+          </ol></div>
+        </div>
+      </section>
+
+      <!-- 90 -->
+      <section class="standard-slide gallery-slide" data-transition="fade">
+        <div class="theme-header"><h2>Pearson Preview</h2></div>
+        <div class="theme-footer"></div>
+        <div class="pearson-gallery one-sided-pearson-gallery" aria-label="Section 2.6 Pearson preview gallery" data-sources="
+          assets/limits-involving-infinity/pearson-01.webp
+          assets/limits-involving-infinity/pearson-02.webp
+          assets/limits-involving-infinity/pearson-03.webp
+          assets/limits-involving-infinity/pearson-04.webp
+          assets/limits-involving-infinity/pearson-05.webp
+          assets/limits-involving-infinity/pearson-06.webp
+          assets/limits-involving-infinity/pearson-07.webp
+          assets/limits-involving-infinity/pearson-08.webp
+          assets/limits-involving-infinity/pearson-09.webp
+          assets/limits-involving-infinity/pearson-10.webp
+        ">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous Pearson preview image">‹</button>
+          <figure class="gallery-frame">
+            <img class="gallery-image" src="assets/limits-involving-infinity/pearson-01.webp" alt="Section 2.6 Pearson preview 1 of 10">
+            <figcaption>1 / 10</figcaption>
+          </figure>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next Pearson preview image">›</button>
+        </div>
+      </section>
+
+      <!-- 91 -->
+      <section class="standard-slide tile-slide group-work-slide" data-transition="slide">
+        <div class="theme-header"><h2>Group Work</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content one-sided-group-work infinity-group-work">
+          <p>1) Use the graph determine the limits.</p>
+          <div class="one-sided-graph-exercises">
+            <figure class="limit-figure"><img src="assets/limits-involving-infinity/group-work-graph.webp" alt="Graph for Group Work problem 1"></figure>
+            <div class="one-sided-tile-grid one-sided-tile-grid--four">
+              <article class="one-sided-question">
+                <div class="tile-number">a)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to4^-}f(x)=\)</div>
+              </article>
+              <article class="one-sided-question">
+                <div class="tile-number">b)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to4^+}f(x)=\)</div>
+              </article>
+              <article class="one-sided-question">
+                <div class="tile-number">c)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to4}f(x)=\)</div>
+              </article>
+              <article class="one-sided-question">
+                <div class="tile-number">d)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to-3^-}f(x)=\)</div>
+              </article>
+              <article class="one-sided-question">
+                <div class="tile-number">e)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to-3^+}f(x)=\)</div>
+              </article>
+              <article class="one-sided-question">
+                <div class="tile-number">f)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to-3}f(x)=\)</div>
+              </article>
+              <article class="one-sided-question">
+                <div class="tile-number">g)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to\infty}f(x)=\)</div>
+              </article>
+              <article class="one-sided-question">
+                <div class="tile-number">h)</div>
+                <div class="tile-problem">\(\displaystyle \lim_{x\to-\infty}f(x)=\)</div>
+              </article>
+            </div>
+          </div>
+          <p>2) Evaluate the following limits and indicate whether it can be used to identify a horizontal asymptote, vertical asymptote, or neither.</p>
+          <div class="one-sided-tile-grid one-sided-tile-grid--four">
+            <article class="one-sided-question">
+              <div class="tile-number">a)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to\infty}\frac{5x^2+10x-3}{6x^3-5x+2}=\)<span class="infinity-asymptote-prompt">Asymptote?</span></div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">b)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to-\infty}\sqrt{\frac{16x^2+2x+1}{4x^2+3x+5}}=\)<span class="infinity-asymptote-prompt">Asymptote?</span></div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">c)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{t\to3^-}\frac{t^2-4}{t^2-5t+6}=\)<span class="infinity-asymptote-prompt">Asymptote?</span></div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">d)</div>
+              <div class="tile-problem">\(\displaystyle \lim_{x\to-5^-}\frac{x+3}{5+x}=\)<span class="infinity-asymptote-prompt">Asymptote?</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -2002,7 +2575,8 @@
             const tag = item.querySelector('.example-tag');
             if (tag) {
               const isQuestion = /^question\b/i.test(tag.textContent.trim());
-              tag.textContent = `${isQuestion ? 'Question' : 'Example'} ${index + 1} of ${items.length}`;
+              const label = tag.dataset.label || (isQuestion ? 'Question' : 'Example');
+              tag.textContent = `${label} ${index + 1} of ${items.length}`;
             }
             if (!visible) setAnswerVisible(item, false);
           });

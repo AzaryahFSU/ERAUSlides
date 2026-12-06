@@ -1946,3 +1946,75 @@
 }
 
 .one-sided-question .tile-problem { font-size: 20px; }
+
+/* Section 2.6: Limits Involving Infinity; Asymptotes */
+.infinity-divider h1 { right: 80px; }
+
+.infinity-graph-example .graph-example-copy .bullet-list { width: 49%; }
+.infinity-graph-example .graph-example-image { width: 390px; }
+
+.infinity-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 34px;
+  align-items: center;
+}
+
+.infinity-asymptotes { font-size: 21px; }
+.infinity-reciprocal { font-size: 20px; }
+
+.infinity-reciprocal-limits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 15px;
+  margin: 9px 0 0;
+}
+
+.infinity-reciprocal-limits .equation-block { margin: 0; }
+.infinity-lesson-content .bullet-list > li { margin-bottom: 19px; }
+.infinity-lesson-content .equation-block { margin-block: 9px; }
+
+.infinity-explanation .example-explainer-copy { height: 245px; }
+.infinity-explanation > .example-gallery { inset-block-start: 359px; }
+.infinity-explanation > .example-gallery .example-gallery-stage { height: 310px; }
+.infinity-explanation > .example-gallery .example-gallery-item { height: 270px; }
+.infinity-short-explanation > .example-gallery { inset-block-start: 190px; }
+
+.infinity-worked-gallery .example-gallery-item {
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-top: 48px;
+}
+
+.infinity-step-caption {
+  margin: 0;
+  font-size: 21px;
+  text-align: center;
+}
+
+.infinity-worked-gallery .display-equation { grid-row: 2; }
+
+.infinity-practice-content .infinity-practice-tiles {
+  flex: 1;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.infinity-practice-tiles .tile-answer { font-size: 20px; }
+.infinity-answer-key {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 40px;
+  padding: 35px 58px 24px;
+  color: #565d67;
+  font-size: 19px;
+}
+
+.infinity-answer-key h3 { margin: 0 0 10px; color: var(--navy); font-size: 22px; }
+.infinity-answer-list { margin: 0; padding-left: 30px; }
+.infinity-answer-list > li { line-height: 1.65; }
+
+.infinity-group-work .one-sided-graph-exercises {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+}
+
+.infinity-group-work > .one-sided-tile-grid { min-height: 128px; }
+.infinity-asymptote-prompt { display: block; margin-top: 8px; font-size: 16px; }
