@@ -1,15 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = path.dirname(new URL(import.meta.url).pathname);
+const repository = path.dirname(fileURLToPath(import.meta.url));
+const unitOne = path.join(repository, 'MATH_241', 'Unit_1');
+const root = path.resolve(repository, process.argv[2] ?? unitOne);
+const output = root === unitOne ? 'MATH-241_Unit1_Lapis_reveal.html' : 'standalone.html';
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 for (const stylesheet of ['css/theme.css', 'css/layouts.css']) {
+  const link = `<link rel="stylesheet" href="${stylesheet}">`;
+  if (!html.includes(link)) continue;
   const css = fs.readFileSync(path.join(root, stylesheet), 'utf8');
-  html = html.replace(
-    `<link rel="stylesheet" href="${stylesheet}">`,
-    `<style>\n${css}\n</style>`
-  );
+  html = html.replace(link, `<style>\n${css}\n</style>`);
 }
 
 const mimeTypes = {
@@ -34,7 +37,8 @@ function collectAssets(directory) {
   return files;
 }
 
-for (const file of collectAssets(path.join(root, 'assets'))) {
+const assets = path.join(root, 'assets');
+for (const file of fs.existsSync(assets) ? collectAssets(assets) : []) {
   const extension = path.extname(file).toLowerCase();
   const mimeType = mimeTypes[extension];
   const relativeAsset = path.relative(root, file).split(path.sep).join('/');
@@ -51,4 +55,4 @@ for (const file of collectAssets(path.join(root, 'assets'))) {
   html = html.split(relativeAsset).join(`data:${mimeType};base64,${data}`);
 }
 
-fs.writeFileSync(path.join(root, 'MATH-241_Unit1_Lapis_reveal.html'), html);
+fs.writeFileSync(path.join(root, output), html);

@@ -1,8 +1,8 @@
 {
-  "name": "erauslides-math-241-unit1",
+  "name": "erauslides",
   "private": true,
   "version": "1.0.0",
-  "description": "MATH-241 Unit 1 reveal.js slides",
+  "description": "ERAU reveal.js lecture decks",
   "scripts": {
     "build": "node inline_assets.mjs"
   }
