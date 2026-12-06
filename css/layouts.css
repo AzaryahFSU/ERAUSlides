@@ -2253,13 +2253,20 @@
 .secant-slide-content .equation-block { font-size: 24px; }
 
 .tangent-slide-content {
-  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  column-gap: 36px;
   font-size: 20px;
 }
 
-.tangent-slide-content .equation-block { font-size: 25px; }
+.tangent-slide-content .equation-block { font-size: 22px; }
+
+.tangent-slide-content .equation-block svg {
+  max-width: 100%;
+  height: auto;
+}
 
 .tangent-video-frame {
+  box-sizing: border-box;
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
