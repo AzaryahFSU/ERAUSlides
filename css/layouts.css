@@ -50,7 +50,7 @@
 .toc-slide { position: relative; }
 
 .toc-content {
-  padding: 70px 140px 44px;
+  padding: 48px 120px 40px;
 }
 
 .toc-intro {
@@ -63,8 +63,8 @@
 .toc-links {
   display: grid;
   gap: 12px;
-  max-width: 720px;
-  margin: 24px auto 0;
+  max-width: 760px;
+  margin: 20px auto 0;
 }
 
 .toc-links a {
@@ -72,7 +72,7 @@
   grid-template-columns: 1fr auto;
   gap: 24px;
   align-items: center;
-  padding: 16px 24px;
+  padding: 13px 24px;
   border-left: 7px solid var(--gold);
   background: var(--soft);
   color: var(--navy);
@@ -2156,3 +2156,98 @@
 .continuity-group-tiles .one-sided-question { min-height: 58px; }
 .continuity-group-tiles .one-sided-question:last-child { grid-column: span 2; }
 .continuity-group-work .equation-block { margin: 12px 0 0; font-size: 24px; }
+
+/* Section 2.1: Rates of Change and Tangent Lines to Curves */
+.rates-activity-media { display: grid; gap: 20px; }
+
+.velocity-activity-trigger {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 145px;
+  padding: 22px;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--navy);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.velocity-activity-trigger strong { font-size: 24px; }
+.velocity-activity-trigger > span { font-size: 17px; text-decoration: underline; }
+.velocity-activity-trigger:hover { background: #eaf1fa; }
+
+.velocity-activity-trigger:focus-visible,
+.velocity-activity-close:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.velocity-activity-dialog {
+  box-sizing: border-box;
+  width: min(96vw, 1100px);
+  height: min(92dvh, 780px);
+  max-width: 96vw;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  background: var(--paper);
+  font-family: Arial, sans-serif;
+}
+
+.velocity-activity-dialog::backdrop { background: rgba(10, 20, 35, .82); }
+
+.velocity-activity-dialog__panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.velocity-activity-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 14px 8px 18px;
+  border-bottom: 3px solid var(--gold);
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.velocity-activity-dialog h2 { margin: 0; font-size: 20px; }
+
+.velocity-activity-close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--navy);
+  font: 26px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.velocity-activity-dialog iframe { width: 100%; height: 100%; border: 0; }
+
+.rates-practice .tile-problem { font-size: 19px; line-height: 1.2; }
+.rates-practice .tile-answer { font-size: 20px; }
+.rates-practice > .answer-tile { min-height: 70px; }
+.rates-exercise-group { display: grid; gap: 8px; }
+.rates-tile-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rates-tile-pair .answer-tile { min-height: 100px; }
+.rates-practice-continued { inset-block: 0; padding-block: 44px 36px; }
+.rates-practice-continued .rates-tile-pair .answer-tile { min-height: 145px; }
+.rates-practice-continued .graph-zoom-trigger { width: 100%; }
+.rates-gas-tiles { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+
+.rates-group-problems { margin: 0; padding-left: 38px; }
+.rates-group-problems > li { padding: 14px 0; }
+.rates-group-problems ol { margin-top: 14px; padding-left: 30px; }
+.rates-group-problems ol li { margin: 13px 0; }

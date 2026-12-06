@@ -37,9 +37,16 @@ function collectAssets(directory) {
 for (const file of collectAssets(path.join(root, 'assets'))) {
   const extension = path.extname(file).toLowerCase();
   const mimeType = mimeTypes[extension];
+  const relativeAsset = path.relative(root, file).split(path.sep).join('/');
+  if (extension === '.html') {
+    const source = fs.readFileSync(file, 'utf8')
+      .replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+      .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    html = html.replaceAll(`data-src="${relativeAsset}"`, `srcdoc="${source}"`);
+    continue;
+  }
   if (!mimeType) continue;
 
-  const relativeAsset = path.relative(root, file).split(path.sep).join('/');
   const data = fs.readFileSync(file).toString('base64');
   html = html.split(relativeAsset).join(`data:${mimeType};base64,${data}`);
 }
