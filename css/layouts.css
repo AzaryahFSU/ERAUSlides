@@ -50,7 +50,7 @@
 .toc-slide { position: relative; }
 
 .toc-content {
-  padding: 118px 140px 48px;
+  padding: 70px 140px 44px;
 }
 
 .toc-intro {
@@ -62,9 +62,9 @@
 
 .toc-links {
   display: grid;
-  gap: 18px;
+  gap: 12px;
   max-width: 720px;
-  margin: 34px auto 0;
+  margin: 24px auto 0;
 }
 
 .toc-links a {
@@ -72,7 +72,7 @@
   grid-template-columns: 1fr auto;
   gap: 24px;
   align-items: center;
-  padding: 20px 24px;
+  padding: 16px 24px;
   border-left: 7px solid var(--gold);
   background: var(--soft);
   color: var(--navy);
@@ -2056,3 +2056,103 @@
 
 .infinity-group-work > .one-sided-tile-grid { min-height: 128px; }
 .infinity-group-work .infinity-group-limit--compact { font-size: 17px; }
+
+/* Section 2.5: Continuity and the Intermediate Value Theorem */
+.continuity-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding-inline: 48px;
+}
+
+.continuity-split .equation-block { font-size: 28px; }
+.continuity-definition .nested .equation-block { font-size: 25px; }
+.continuity-split .graph-zoom-trigger { width: 100%; }
+
+.continuity-video {
+  display: grid;
+  place-items: center;
+  padding: 22px 48px;
+}
+
+.continuity-video .squeeze-video-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.continuity-video video { background: #000; }
+
+.continuity-compositions .example-explainer-copy { height: 266px; }
+.continuity-compositions > .example-gallery { inset-block-start: 375px; }
+
+.continuity-ivt { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+.continuity-ivt a { color: var(--navy); text-decoration: underline; }
+
+.continuity-theorem {
+  margin-top: 10px;
+  padding: 12px 15px;
+  border-left: 4px solid var(--gold);
+  background: var(--soft);
+  font-size: 18px;
+}
+
+.continuity-theorem > strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+
+.continuity-theorem .equation-block { margin-bottom: 0; }
+
+.continuity-exercises {
+  flex: 1;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.continuity-exercises .tile-answer { font-size: 19px; }
+.continuity-graph-tiles { grid-template-columns: 1fr 1fr 1.4fr; }
+.continuity-graph-tiles .tile-problem { width: 100%; }
+.continuity-graph-tiles img { width: 100%; max-height: 290px; object-fit: contain; }
+.continuity-graph-tiles .tile-answer { font-size: 16px; }
+
+.continuity-dense-tiles .tile-problem { font-size: 20px; }
+.continuity-dense-tiles .tile-answer { font-size: 17px; padding-inline: 11px; }
+.continuity-dense-tiles .answer-tile:last-child { grid-column: span 2; }
+
+.continuity-written-tiles .tile-problem { max-width: 680px; }
+.continuity-written-tiles .equation-block { margin-block: 18px 0; font-size: 27px; }
+
+.continuity-group-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 24px;
+  padding-top: 26px;
+}
+
+.continuity-group-work .graph-zoom-trigger { width: 100%; height: 242px; margin: 12px 0; }
+
+.continuity-group-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  color: var(--navy);
+  font-size: 16px;
+  text-align: left;
+}
+
+.continuity-group-table :is(th, td) { border: 1px solid var(--line); padding: 6px 8px; }
+.continuity-group-table thead { background: var(--soft); }
+.continuity-group-table th:nth-child(2) { width: 37%; }
+
+.continuity-group-tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 14px 0 20px;
+}
+
+.continuity-group-tiles .one-sided-question { min-height: 58px; }
+.continuity-group-tiles .one-sided-question:last-child { grid-column: span 2; }
+.continuity-group-work .equation-block { margin: 12px 0 0; font-size: 24px; }

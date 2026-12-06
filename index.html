@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MATH-241 Unit 1 — Slides 1–90</title>
+  <title>MATH-241 Unit 1 — Slides 1–104</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/layouts.css">
@@ -51,6 +51,9 @@
               </a>
               <a href="#/limits-involving-infinity">
                 <span>2.6: Limits Involving Infinity; Asymptotes</span>
+              </a>
+              <a href="#/continuity-section">
+                <span>2.5: Continuity and the Intermediate Value Theorem</span>
               </a>
             </nav>
           </div>
@@ -2074,6 +2077,420 @@
               <div class="tile-number">d)</div>
               <div class="tile-problem">\(\displaystyle \lim_{x\to-5^-}\frac{x+3}{5+x}\)</div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 91 -->
+      <section id="continuity-section" class="section-slide infinity-divider" data-transition="fade">
+        <div class="section-accent"></div>
+        <h1>2.5: Continuity and the Intermediate Value Theorem</h1>
+      </section>
+
+      <!-- 92 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Continuity</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation continuity-split continuity-definition">
+          <ul class="bullet-list">
+            <li>A function is continuous at a point if the the limit of the function at that point is the value of the function:<div class="equation-block">\(\displaystyle \lim_{x\to c}f(x)=f(c)\)</div><ul class="nested">
+            <li>You can have one sided continuity as well, at the edge of a domain</li>
+          </ul></li>
+            <li>Recall the requirement for a limit to exist<ul class="nested">
+            <li>One-sided limits must agree</li>
+            <li>Result: general continuity requires the following<div class="equation-block">\(\displaystyle \lim_{x\to c^-} f(x)=\lim_{x\to c^+} f(x)=\lim_{x\to c} f(x)=f(c)\)</div></li>
+          </ul></li>
+            <li>Where is the attached graph discontinuous?</li>
+          </ul>
+          <figure class="limit-figure fragment fade-in" data-fragment-index="3"><button type="button" class="graph-zoom-trigger" aria-label="Enlarge graph" aria-haspopup="dialog" aria-controls="graph-dialog"><img src="assets/continuity/discontinuity-graph.webp" alt="Piecewise graph with open and closed points and a vertical asymptote"></button></figure>
+        </div>
+      </section>
+
+      <!-- 93 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Importance of Continuity</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation">
+          <ul class="bullet-list">
+            <li>If a function is continuous, we can plug in our limit values directly<div class="equation-block">\(\displaystyle \lim_{x\to c}f(x)=f(c)\)</div></li>
+            <li>Examples of functions continuous on their domains:<ul class="nested">
+            <li>Polynomials</li>
+            <li>Rationals</li>
+            <li>Roots</li>
+            <li>Trigonometric Functions</li>
+            <li>Exponential Functions</li>
+            <li>Logarithmic Functions</li>
+          </ul></li>
+            <li>Therefore we can plug directly in to these functions, if the value is in the domain</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 94 -->
+      <section id="types-of-discontinuities" class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Types of Discontinuities</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content continuity-video">
+          <figure class="squeeze-video-frame video-fragment fragment fade-in" data-fragment-index="1">
+            <video controls muted playsinline loop preload="metadata" aria-label="Animation of removable, jump, infinite, and oscillating discontinuities">
+              <source src="assets/continuity/four-discontinuities.mp4" type="video/mp4">
+              Your browser does not support the embedded animation.
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 95 -->
+      <section class="standard-slide example-explainer-slide" data-transition="slide">
+        <div class="theme-header"><h2>Continuity</h2></div>
+        <div class="theme-footer"></div>
+        <div class="example-explainer-copy ">
+          <ul class="bullet-list">
+            <li>To determine where a function is continuous, avoid breaking the laws of mathematics (determine the domain)</li>
+            <li>Ex:</li>
+          </ul>
+        </div>
+        <div class="example-gallery example-gallery--display example-gallery--embedded" aria-label="Continuity examples">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous example">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item" aria-label="Example 1">
+              <div class="example-tag">Example 1</div>
+              <div class="display-equation">\(\displaystyle f(x)=x^2-x+3\)</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 2">
+              <div class="example-tag">Example 2</div>
+              <div class="display-equation">\(\displaystyle f(\theta)=\sec(\theta)\)</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 3">
+              <div class="example-tag">Example 3</div>
+              <div class="display-equation">\(\displaystyle f(x)=\frac{1}{x}\)</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 4">
+              <div class="example-tag">Example 4</div>
+              <div class="display-equation">\(\displaystyle f(x)=\begin{cases}\frac{x^2-4}{x-2},&x\neq2\\4,&x=2\end{cases}\)</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 5">
+              <div class="example-tag">Example 5</div>
+              <div class="display-equation">\(\displaystyle f(x)=\frac{7}{x-7}-9x\)</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 6">
+              <div class="example-tag">Example 6</div>
+              <div class="display-equation">\(\displaystyle f(x)=\frac{x+4}{x^2+x-12}\)</div>
+            </article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next example">›</button>
+        </div>
+      </section>
+
+      <!-- 96 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Example</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation continuity-split">
+          <ul class="bullet-list">
+            <li>Kai is programming his drone to switch from an initial flight routine to a second routine at \(t = 2\) seconds. To prevent a damaging jolt, the drone’s velocity must be continuous at the switching time.</li>
+            <li>The drone’s routines are as such:<div class="equation-block">\(\displaystyle v(t)=\begin{cases}2t^2-3,&0\le t&lt;-2\\at+2,&v\ge2\end{cases}\)</div>where \(a\) is a constant to be determined.</li>
+            <li>What value of \(a\) will not lead to disaster?</li>
+          </ul>
+          <div id="continuity-drone-image" class="squeeze-image-placeholder fragment fade-in" data-fragment-index="1">Image placeholder</div>
+        </div>
+      </section>
+
+      <!-- 97 -->
+      <section class="standard-slide example-explainer-slide infinity-explanation continuity-compositions" data-transition="slide">
+        <div class="theme-header"><h2>Compositions and Continuity</h2></div>
+        <div class="theme-footer"></div>
+        <div class="example-explainer-copy ">
+          <ul class="bullet-list">
+            <li>When one function is inside another, they are composed</li>
+            <li>For example, if \(f(x) = \sin(x)\), and \(g(x) = x^2 + 1\), some compositions are<ul class="nested">
+            <li>\(f(g(x)) = \sin(x^2 + 1)\)</li>
+            <li>\(g(f(x))= \sin^2(x) + 1\)</li>
+          </ul></li>
+            <li>If the inner function is continuous at a point, and the outer can take the output of the inner, then the composition is continuous, and<div class="equation-block">\(\displaystyle \lim_{x\to c}f(g(x))=f\!\left(\lim_{x\to c}g(x)\right)\)</div></li>
+            <li>Example: where are these continuous?</li>
+          </ul>
+        </div>
+        <div class="example-gallery example-gallery--display example-gallery--embedded" aria-label="Compositions and continuity examples">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous example">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item" aria-label="Example 1">
+              <div class="example-tag">Example 1</div>
+              <div class="display-equation">\(\displaystyle e^{x^2-3}\)</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 2">
+              <div class="example-tag">Example 2</div>
+              <div class="display-equation">\(\displaystyle \sin(2x+4)\)</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 3">
+              <div class="example-tag">Example 3</div>
+              <div class="display-equation">\(\displaystyle \frac{\sin(x)}{3x}\)</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 4">
+              <div class="example-tag">Example 4</div>
+              <div class="display-equation">\(\displaystyle y=e^{5x-2}\)</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 5">
+              <div class="example-tag">Example 5</div>
+              <div class="display-equation">\(\displaystyle y=\ln(2x-7)\)</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 6">
+              <div class="example-tag">Example 6</div>
+              <div class="display-equation">\(\displaystyle y=\cos(5\pi x^2-1)\)</div>
+            </article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next example">›</button>
+        </div>
+      </section>
+
+      <!-- 98 -->
+      <section id="intermediate-value-theorem" class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Intermediate Value Theorem</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation continuity-split continuity-ivt">
+          <ul class="bullet-list">
+            <li><a href="https://youtube.com/shorts/wtDCK-InyH0?si=aTZLMi0Px8NuYDn7" target="_blank" rel="noopener noreferrer">View this Youtube Short to understand the idea</a></li>
+            <li>Mathematically:<div class="continuity-theorem">
+            <strong>THEOREM 11 — The Intermediate Value Theorem for Continuous Functions</strong>
+            <div>If \(f\) is a continuous function on a closed interval \([a,b]\), and if \(y_0\) is any value between \(f(a)\) and \(f(b)\), then <strong>there exists</strong> a value \(c\in [a,b]\) such that</div>
+            <div class="equation-block">\(\displaystyle f(c)=y_0\)</div>
+          </div></li>
+            <li>Application (Math): Show that there exists a solution to this equation: \(x = e^x\)</li>
+            <li>Application (World): If it is 100\(^{\circ}\)F in one place on the globe, and -100\(^{\circ}\)F in another part of the world, what is guaranteed by the IVT?</li>
+          </ul>
+          <figure class="limit-figure fragment fade-in" data-fragment-index="2"><button type="button" class="graph-zoom-trigger" aria-label="Enlarge graph" aria-haspopup="dialog" aria-controls="graph-dialog"><img src="assets/continuity/ivt-graph.webp" alt="Continuous curve reaching the intermediate value y₀ between f(a) and f(b)"></button></figure>
+        </div>
+      </section>
+
+      <!-- 99 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Optional Homework</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content continuity-homework">
+          <h3>Section 2.5 Practice Problems:</h3>
+          <p>1. Where are the graphed functions are continuous, right-continuous left-continuous, or discontinuous.</p>
+          <div class="one-sided-tile-grid continuity-graph-tiles continuity-exercises">
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 1 a">
+              <div class="tile-number">a)</div>
+              <div class="tile-problem"><img src="assets/continuity/practice-graph-a.webp" alt="Upper semicircle y equals the square root of 4 minus x squared"></div>
+              <div class="tile-answer"><div>Continuous on \([-2,2]\), Right-continuous on \([-2,2)\), Left-continuous on \((-2,2]\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 1 b">
+              <div class="tile-number">b)</div>
+              <div class="tile-problem"><img src="assets/continuity/practice-graph-b.webp" alt="Unit step function with a closed upper point at x equals zero"></div>
+              <div class="tile-answer"><div>Continuous on \((-\infty,0)\cup(0,\infty)\). Right-continuous at \(x=0\).</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 1 c">
+              <div class="tile-number">c)</div>
+              <div class="tile-problem"><img src="assets/continuity/practice-graph-c.webp" alt="Piecewise graph with breaks at x equals negative eight, negative two, and six"></div>
+              <div class="tile-answer"><div>Continuous on \((-\infty,-8)\cup(-8,-2)\cup(-2,6)\cup(6,\infty)\). Discontinuous at \(x=-8,-2,6\). Left-continuous at \(x=-2\) and right-continuous at \(x=6\).</div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 100 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Optional Homework</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content continuity-homework">
+          <p>2. At what points is each type of function continuous?</p>
+          <div class="one-sided-tile-grid one-sided-tile-grid--three continuity-exercises">
+            <article class="answer-tile" tabindex="0" aria-label="Polynomial">
+              <div class="tile-number">Polynomial</div>
+              <div class="tile-problem">\(\displaystyle f(x)=x^3+2x^2+x-5\)</div>
+              <div class="tile-answer"><div>all real numbers or \((-\infty,\infty)\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Rational">
+              <div class="tile-number">Rational</div>
+              <div class="tile-problem">\(\displaystyle f(x)=\frac{x+5}{x^2-1}\)</div>
+              <div class="tile-answer"><div>\(x\ne -1,1\) or \((-\infty,-1)\cup(-1,1)\cup(1,\infty)\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Even Root">
+              <div class="tile-number">Even Root</div>
+              <div class="tile-problem">\(\displaystyle g(x)=\sqrt{2x-6}\)</div>
+              <div class="tile-answer"><div>\(x\ge3\) or \([3,\infty)\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Odd Root">
+              <div class="tile-number">Odd Root</div>
+              <div class="tile-problem">\(\displaystyle h(x)=\sqrt[5]{3x-2}\)</div>
+              <div class="tile-answer"><div>all real numbers or \((-\infty,\infty)\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Natural Log">
+              <div class="tile-number">Natural Log</div>
+              <div class="tile-problem">\(\displaystyle g(x)=\ln(x+2)\)</div>
+              <div class="tile-answer"><div>\(x&gt;-2\) or \((-2,\infty)\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Natural Exponential">
+              <div class="tile-number">Natural Exponential</div>
+              <div class="tile-problem">\(\displaystyle f(x)=e^{5x}\)</div>
+              <div class="tile-answer"><div>all real numbers or \((-\infty,\infty)\)</div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 101 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Optional Homework</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content continuity-homework">
+          <p>3. Are the following functions continuous or discontinuous? Explain what type of discontinuity exists if there are any.</p>
+          <div class="one-sided-tile-grid one-sided-tile-grid--four continuity-dense-tiles continuity-exercises">
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3 a">
+              <div class="tile-number">a)</div>
+              <div class="tile-problem">\(\displaystyle f(x)=\frac{x^2-4}{x-2}\)</div>
+              <div class="tile-answer"><div>Discontinuous; removable discontinuity/hole at \(x=2\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3 b">
+              <div class="tile-number">b)</div>
+              <div class="tile-problem">\(\displaystyle f(x)=x^2-x+3\)</div>
+              <div class="tile-answer"><div>Continuous on \((-\infty,\infty)\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3 c">
+              <div class="tile-number">c)</div>
+              <div class="tile-problem">\(\displaystyle f(\theta)=\cos(\theta)\)</div>
+              <div class="tile-answer"><div>Continuous on \((-\infty,\infty)\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3 d">
+              <div class="tile-number">d)</div>
+              <div class="tile-problem">\(\displaystyle f(x)=\tan(x)\)</div>
+              <div class="tile-answer"><div>Discontinuous; vertical asymptotes at \(x=\pi/2+k\pi\) for any integer \(k\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3 e">
+              <div class="tile-number">e)</div>
+              <div class="tile-problem">\(\displaystyle g(x)=\ln(x^2-4)\)</div>
+              <div class="tile-answer"><div>Continuous on \(x&lt;-2\) and \(x&gt;2\) or continuous on \((-\infty,-2)\cup(2,\infty)\); undefined elsewhere</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3 f">
+              <div class="tile-number">f)</div>
+              <div class="tile-problem">\(\displaystyle h(x)=e^{2x+3}\)</div>
+              <div class="tile-answer"><div>Continuous on \((-\infty,\infty)\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3 g">
+              <div class="tile-number">g)</div>
+              <div class="tile-problem">\(\displaystyle f(x)=\frac{3x}{x^2-4}\)</div>
+              <div class="tile-answer"><div>Discontinuous; vertical asymptotes at \(x=-2\) and \(x=2\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3 h">
+              <div class="tile-number">h)</div>
+              <div class="tile-problem">\(\displaystyle f(x)=\begin{cases}x&\text{if }x&lt;0\\0&\text{if }x=0\\x^2+1&\text{if }x&gt;0\end{cases}\)</div>
+              <div class="tile-answer"><div>Jump discontinuity at \(x=0\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3 i">
+              <div class="tile-number">i)</div>
+              <div class="tile-problem">\(\displaystyle y=\cos(2\pi x^2+4)\)</div>
+              <div class="tile-answer"><div>Continuous on \((-\infty,\infty)\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3 j">
+              <div class="tile-number">j)</div>
+              <div class="tile-problem">\(\displaystyle y=\frac{\sin x}{3x}\)</div>
+              <div class="tile-answer"><div>Discontinuous at \(x=0\); removable discontinuity/hole</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3 k">
+              <div class="tile-number">k)</div>
+              <div class="tile-problem">\(\displaystyle f(x)=\begin{cases}\frac{x^2-16}{x-4}&x\ne 4\\8&x=4\end{cases}\)</div>
+              <div class="tile-answer"><div>Continuous on \((-\infty,\infty)\). The limit and value at \(x=4\) both equal \(8\).</div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 102 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Optional Homework</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content continuity-homework">
+          <div class="one-sided-tile-grid continuity-written-tiles continuity-exercises">
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 4">
+              <div class="tile-number">4.</div>
+              <div class="tile-problem">Use the Intermediate Value Theorem to determine if there is a solution to the equation \(x^3-x-1=0\) between 1 and 2.</div>
+              <div class="tile-answer"><div>Yes. \(f(1)=-1\) and \(f(2)=5\), so by IVT there is a root between 1 and 2.</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 5">
+              <div class="tile-number">5.</div>
+              <div class="tile-problem">For what value of \(a\) is the following function continuous at every \(x\)?<div class="equation-block">\(\displaystyle f(x)=\begin{cases}-3x^2+15&x&lt;-3\\ax+3&x\ge-3\end{cases}\)</div></div>
+              <div class="tile-answer"><div>\(a=5\)</div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 103 -->
+      <section class="standard-slide gallery-slide" data-transition="slide">
+        <div class="theme-header"><h2>Pearson Preview</h2></div>
+        <div class="theme-footer"></div>
+        <div class="pearson-gallery one-sided-pearson-gallery" aria-label="Section 2.5 Pearson preview gallery" data-sources="
+          assets/continuity/pearson-01.webp
+          assets/continuity/pearson-02.webp
+          assets/continuity/pearson-03.webp
+          assets/continuity/pearson-04.webp
+          assets/continuity/pearson-05.webp
+          assets/continuity/pearson-06.webp
+          assets/continuity/pearson-07.webp
+          assets/continuity/pearson-08.webp
+          assets/continuity/pearson-09.webp
+          assets/continuity/pearson-10.webp
+          assets/continuity/pearson-11.webp
+          assets/continuity/pearson-12.webp
+        ">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous Pearson preview image">‹</button>
+          <figure class="gallery-frame">
+            <img class="gallery-image" src="assets/continuity/pearson-01.webp" alt="Section 2.5 Pearson preview 1 of 12">
+            <figcaption>1 / 12</figcaption>
+          </figure>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next Pearson preview image">›</button>
+        </div>
+      </section>
+
+      <!-- 104 -->
+      <section class="standard-slide tile-slide group-work-slide" data-transition="slide">
+        <div class="theme-header"><h2>Group Work</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content one-sided-group-work continuity-group-work">
+          <div class="continuity-group-graph">
+            <p>1) Use the graph determine whether the function is continuous at the indicated \(x\)-values. Explain why or why not.</p>
+            <figure class="limit-figure"><button type="button" class="graph-zoom-trigger" aria-label="Enlarge graph" aria-haspopup="dialog" aria-controls="graph-dialog"><img src="assets/continuity/group-work-graph.webp" alt="Group work graph containing a vertical asymptote, an oscillation, and marked points"></button></figure>
+            <table class="continuity-group-table" aria-label="Continuity at the indicated x-values">
+              <thead>
+                <tr><th scope="col">\(x\)-value</th><th scope="col">Continuous or Discontinuous?</th><th scope="col">If discontinuous, why?</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">\(x=-6\)</th><td></td><td></td></tr>
+                <tr><th scope="row">\(x=-4\)</th><td></td><td></td></tr>
+                <tr><th scope="row">\(x=-1.5\)</th><td></td><td></td></tr>
+                <tr><th scope="row">\(x=0\)</th><td></td><td></td></tr>
+                <tr><th scope="row">\(x=4\)</th><td></td><td></td></tr>
+                <tr><th scope="row">\(x=6\)</th><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <p>2) Determine whether each function is <strong>continuous or discontinuous</strong>. If discontinuous, state the <strong>type of discontinuity</strong> (removable, jump, infinite, oscillating, etc.).</p>
+            <div class="one-sided-tile-grid continuity-group-tiles" aria-label="Group Work problem 2">
+              <article class="one-sided-question">
+                <div class="tile-number">a)</div>
+                <div class="tile-problem">\(\displaystyle f(x)=\frac{x^2-9}{x-3}\)</div>
+              </article>
+              <article class="one-sided-question">
+                <div class="tile-number">b)</div>
+                <div class="tile-problem">\(\displaystyle g(x)=2x^3-x+5\)</div>
+              </article>
+              <article class="one-sided-question">
+                <div class="tile-number">c)</div>
+                <div class="tile-problem">\(\displaystyle s(x)=\ln(x-4)\)</div>
+              </article>
+              <article class="one-sided-question">
+                <div class="tile-number">d)</div>
+                <div class="tile-problem">\(\displaystyle f(x)=\sqrt{8-x}\)</div>
+              </article>
+              <article class="one-sided-question">
+                <div class="tile-number">e)</div>
+                <div class="tile-problem">\(\displaystyle f(t)=\begin{cases}t^2+1&t&lt;1\\t=3&t=1\\t^2-1&t&gt;1\end{cases}\)</div>
+              </article>
+            </div>
+            <p>3) For what value of \(a\) is the following function continuous at every \(x\)?</p>
+            <div class="equation-block">\(\displaystyle f(x)=\begin{cases}x^2-2&x&lt;-1\\ax+5&x\ge-1\end{cases}\)</div>
           </div>
         </div>
       </section>

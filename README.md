@@ -1,6 +1,6 @@
-# MATH-241 Unit 1 — Slides 1–90
+# MATH-241 Unit 1 — Slides 1–104
 
-This reveal.js deck recreates the current 90-slide deck from the uploaded PowerPoint using the Lapis/Paper theme. PowerPoint slides 34 and 35 become one centered Pearson-preview gallery slide.
+This reveal.js deck recreates the current 104-slide deck from the uploaded PowerPoint using the Lapis/Paper theme. PowerPoint slides 34 and 35 become one centered Pearson-preview gallery slide.
 
 - The cover centers `assets/cover-transparent.png` over an animated warp-speed starfield canvas.
 - Slides with enough room use a navy/gold header and a thin gold footer.
@@ -22,6 +22,7 @@ This reveal.js deck recreates the current 90-slide deck from the uploaded PowerP
 - Pearson-preview images from slides 34, 60, and 72 appear one at a time in a centered gallery.
 - Section 2.4, One Sided Limits, occupies slides 62–73. Its supplied homework answer key is included in the answer tiles on slides 70–71.
 - Section 2.6, Limits Involving Infinity; Asymptotes, occupies slides 74–90. Practice answers are revealed in the problem tiles, and the Pearson preview is on slide 89.
+- Section 2.5, Continuity and the Intermediate Value Theorem, occupies slides 91–104. Slide 94 plays the discontinuities animation on advance, homework answers are in the tiles, and slide 103 is the Pearson preview gallery.
 - Opaque raster assets use AVIF where the encoder is available and WebP for the new graph/preview assets; artwork that needs transparency remains PNG.
 - `inline_assets.mjs` recursively inlines AVIF, WebP, and PNG assets into the standalone build, including gallery images and videos.
 
