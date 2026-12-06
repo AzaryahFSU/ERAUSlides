@@ -2247,7 +2247,23 @@
 .rates-practice-continued .graph-zoom-trigger { width: 100%; }
 .rates-gas-tiles { grid-template-rows: repeat(3, minmax(0, 1fr)); }
 
-.rates-group-problems { margin: 0; padding-left: 38px; }
-.rates-group-problems > li { padding: 14px 0; }
-.rates-group-problems ol { margin-top: 14px; padding-left: 30px; }
-.rates-group-problems ol li { margin: 13px 0; }
+.one-sided-notation .rates-velocity-equation { font-size: 27px; }
+
+.secant-slide-content .bullet-list > li { margin-bottom: 16px; }
+.secant-slide-content .equation-block { font-size: 24px; }
+
+.tangent-slide-content {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  font-size: 20px;
+}
+
+.tangent-slide-content .equation-block { font-size: 25px; }
+
+.tangent-video-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.rates-group-work > .one-sided-tile-grid { flex: 1; }
+.rates-group-work .tile-problem { line-height: 1.25; }
