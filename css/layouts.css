@@ -1999,22 +1999,60 @@
 }
 
 .infinity-practice-tiles .tile-answer { font-size: 20px; }
-.infinity-answer-key {
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  gap: 40px;
-  padding: 35px 58px 24px;
-  color: #565d67;
-  font-size: 19px;
+
+.infinity-graph-practice .one-sided-graph-exercises {
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
 }
 
-.infinity-answer-key h3 { margin: 0 0 10px; color: var(--navy); font-size: 22px; }
-.infinity-answer-list { margin: 0; padding-left: 30px; }
-.infinity-answer-list > li { line-height: 1.65; }
+.infinity-graph-practice-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+
+.graph-zoom-trigger {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.graph-zoom-trigger:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 4px;
+}
+
+.graph-zoom-trigger > img,
+.graph-dialog__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.infinity-graph-example .graph-zoom-trigger { height: 215px; }
+
+.infinity-graph-practice .graph-zoom-trigger {
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+}
+
+.graph-dialog {
+  box-sizing: border-box;
+  width: min(94vw, 1200px);
+  height: 90vh;
+  padding: 15px;
+  border: 3px solid var(--gold);
+  background: var(--paper);
+}
+
+.graph-dialog::backdrop { background: rgba(10, 20, 35, .82); }
+.graph-dialog .graph-dialog__close { top: 8px; right: 8px; }
 
 .infinity-group-work .one-sided-graph-exercises {
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
 }
 
 .infinity-group-work > .one-sided-tile-grid { min-height: 128px; }
-.infinity-asymptote-prompt { display: block; margin-top: 8px; font-size: 16px; }
+.infinity-group-work .infinity-group-limit--compact { font-size: 17px; }
