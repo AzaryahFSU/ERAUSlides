@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MATH-241 Unit 1 — Slides 1–115</title>
+  <title>MATH-241 Unit 1 — Slides 1–129</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/layouts.css">
@@ -57,6 +57,9 @@
               </a>
               <a href="#/rates-of-change">
                 <span>2.1: Rates of Change and Tangent Lines to Curves</span>
+              </a>
+              <a href="#/tangent-lines-and-derivative">
+                <span>Finale: 3.1+3.2: Tangent Lines and Derivative</span>
               </a>
             </nav>
           </div>
@@ -2766,6 +2769,368 @@
             <article class="one-sided-question">
               <div class="tile-number">c)</div>
               <div class="tile-problem">Are the average velocities calculated in a) and b) the same? Why or why not?</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 116 -->
+      <section id="tangent-lines-and-derivative" class="section-slide infinity-divider" data-transition="fade">
+        <div class="section-accent"></div>
+        <h1>Finale: 3.1+3.2: Tangent Lines and Derivative</h1>
+      </section>
+
+      <!-- 117 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>The Derivative</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation continuity-split derivative-definition">
+          <ul class="bullet-list">
+            <li>The following are equivalent:
+            <ul class="nested">
+              <li>The instantaneous rate of change at a point \(x_0\)</li>
+              <li>The slope of the curve at a point \(x_0\)</li>
+              <li>The slope of the tangent line at a point \(x_0\)</li>
+              <li>The derivative at a point \(x_0\)</li>
+              <li>The mathematical statement:<div class="equation-block">\(\displaystyle f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}\)</div>
+              <ul class="nested">
+                <li>Read “f prime”, or the derivative of f</li>
+              </ul>
+              </li>
+            </ul>
+            </li>
+            <li>The word derivative comes from Latin derivare, to divert water from a stream, then to English, to deduce or draw from another
+            <ul class="nested">
+              <li>The derivative is derived from applying Calculus to a function</li>
+            </ul>
+            </li>
+          </ul>
+          <figure class="limit-figure fragment fade-in " data-fragment-index="1">
+            <img src="assets/tangent-lines/tangent-line.webp" alt="Tangent line to f(x) = x² at the point (x₀, f(x₀))">
+          </figure>
+        </div>
+      </section>
+
+      <!-- 118 -->
+      <section class="standard-slide example-explainer-slide derivative-examples" data-transition="slide">
+        <div class="theme-header"><h2>The Derivative</h2></div>
+        <div class="theme-footer"></div>
+        <div class="example-explainer-copy">
+          <ul class="bullet-list">
+            <li>Finding the derivative at a point requires the limit solving skills we’ve built</li>
+          </ul>
+        </div>
+        <div class="example-gallery example-gallery--display example-gallery--embedded" aria-label="Derivative at a point example">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous example">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item" aria-label="Example 1">
+              <div class="example-tag">Example 1</div>
+              <div class="display-equation">Ex: Find the derivative of \(y = x^2\) at the point \((1,1)\), and use it to find the tangent line there</div>
+            </article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next example">›</button>
+        </div>
+      </section>
+
+      <!-- 119 -->
+      <section class="standard-slide example-explainer-slide derivative-examples" data-transition="slide">
+        <div class="theme-header"><h2>Derivative Function</h2></div>
+        <div class="theme-footer"></div>
+        <div class="example-explainer-copy">
+          <ul class="bullet-list">
+            <li>By leaving \(x\) as a variable, we are able to find all derivatives of a function using one limit</li>
+            <li>This function is called the Derivative Function, but it gets the nickname of Derivative:<div class="equation-block">\(\displaystyle f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\)</div>
+            <ul class="nested">
+              <li>Note the limit is \(h \to 0\), not \(x \to 0\)</li>
+            </ul>
+            </li>
+            <li>Ex:</li>
+          </ul>
+        </div>
+        <div class="example-gallery example-gallery--display example-gallery--embedded" aria-label="Derivative function examples">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous example">‹</button>
+          <div class="example-gallery-stage">
+            <article class="example-gallery-item" aria-label="Example 1">
+              <div class="example-tag">Example 1</div>
+              <div class="display-equation">Find the derivative of \(f(x)=x^2-6\), then the tangent line at \((2,-2)\).</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 2">
+              <div class="example-tag">Example 2</div>
+              <div class="display-equation">Differentiate \(f(x)=\frac{5}{3-x}\), then find the tangent line at \((-2,1)\).</div>
+            </article>
+            <article class="example-gallery-item" aria-label="Example 3">
+              <div class="example-tag">Example 3</div>
+              <div class="display-equation">Differentiate \(f(x)=\sqrt{x+7}\), then find the tangent line at \((2,3)\).</div>
+            </article>
+          </div>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next example">›</button>
+        </div>
+      </section>
+
+      <!-- 120 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Derivative Notation</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation">
+          <ul class="bullet-list">
+            <li>All of the following refer to a derivative:<div class="equation-block">\(\displaystyle f'(x)=y'=\frac{dy}{dx}=\frac{df}{dx}=\frac{d}{dx}f(x)=D_xf(x)\)</div></li>
+            <li>Either a prime or a d</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 121 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>History of Calculus</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation continuity-split derivative-history">
+          <ul class="bullet-list">
+            <li>Calculus was developed independently by two men, Newton and Leibniz, in the 1700’s.</li>
+            <li>Isaac Newton
+            <ul class="nested">
+              <li>Threatened to burn his mother to death</li>
+              <li>No one attended his lectures</li>
+              <li>Big into alchemy
+              <ul class="nested">
+                <li>Big into alchemy involving lots of mercury</li>
+              </ul>
+              </li>
+              <li>Once stared into the sun until he was mostly blind
+              <ul class="nested">
+                <li>He recovered</li>
+              </ul>
+              </li>
+              <li>“Likely died a virgin”</li>
+            </ul>
+            </li>
+            <li>Gottfried Wilhelm Leibniz
+            <ul class="nested">
+              <li>Refused a PhD at 20 because he was too young</li>
+              <li>Did work in the following fields:
+              <ul class="nested">
+                <li>philosophy, mathematics, theology, ethics, politics, law, history, philology, games, music, economics</li>
+              </ul>
+              </li>
+              <li>Invented binary</li>
+              <li>Bald</li>
+              <li>Newton had more aura, so the court of mathematicians ostracized him</li>
+            </ul>
+            </li>
+          </ul>
+          <figure class="limit-figure fragment fade-in " data-fragment-index="1">
+            <img src="assets/tangent-lines/newton-leibniz.webp" alt="Portraits of Isaac Newton and Gottfried Wilhelm Leibniz">
+          </figure>
+        </div>
+      </section>
+
+      <!-- 122 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Derivative Notation</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation">
+          <ul class="bullet-list">
+            <li>Leibniz introduced \(dy/dx\) to refer to the derivative of \(y\) with respect to \(x\)</li>
+            <li>Newton introduced \(\dot{y}\) for the derivative of \(y\) with respect to time
+            <ul class="nested">
+              <li>That’s all he cared about, being a Physicist</li>
+            </ul>
+            </li>
+            <li>Lagrange, who you may meet in Calculus III, introduced \(f'(x)\) notation</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 123 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Derivative as a Function</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation derivative-graph-content">
+          <ul class="bullet-list">
+            <li>Since the derivative is a function, it has a graph</li>
+            <li>The following are equivalent:
+            <ul class="nested">
+              <li>The derivative of function \(f\) at a point \(x=x_0\) is positive</li>
+              <li>The derivative function of \(f\) evaluated at a point, \(f'(x_0)\), is positive</li>
+              <li>The slope of the function \(f\) is upward at the point \(x=x_0\)</li>
+              <li>The function is increasing at the point \(x=x_0\)</li>
+            </ul>
+            </li>
+            <li>Examine the graph of \(f(x) = \sin(x)\) and its derivative, \(f'(x) = \cos(x)\)</li>
+            <li>How do particular values of the derivative correspond to behaviors of the original?</li>
+          </ul>
+          <figure class="limit-figure fragment fade-in " data-fragment-index="3">
+            <img src="assets/tangent-lines/sine-cosine.webp" alt="Graphs of sine and cosine showing the derivative of sine">
+          </figure>
+        </div>
+      </section>
+
+      <!-- 124 -->
+      <section id="differentiability" class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Differentiability</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation differentiability-content">
+          <ul class="bullet-list">
+            <li>The following are equivalent:
+            <ul class="nested">
+              <li>The derivative of a function has a discontinuity at \(x=x_0\)</li>
+              <li>The function is not differentiable at \(x=x_0\)</li>
+            </ul>
+            </li>
+            <li>Otherwise, the function is differentiable</li>
+            <li>Losing differentiability can occur due to cusps, corners, vertical tangents, or discontinuities</li>
+          </ul>
+          <figure class="squeeze-video-frame differentiability-video video-fragment fragment fade-in" data-with-last-bullet>
+            <video controls muted playsinline loop preload="metadata" aria-label="Animation of a vertical tangent, corner, cusp, and discontinuity">
+              <source src="assets/tangent-lines/four-failures-of-differentiability.mp4" type="video/mp4">
+              Your browser does not support the embedded animation.
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 125 -->
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Application</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-notation continuity-split">
+          <ul class="bullet-list">
+            <li>Fie throws a 16 lb bowling ball into the air. Its height in meters is given by<div class="equation-block">\(\displaystyle h(t)=-5t^2+20t+1\)</div>where \(t\) is in seconds.</li>
+            <li>Find the derivative function
+            <ul class="nested">
+              <li>What does it represent?</li>
+            </ul>
+            </li>
+            <li>How would we find what time the ball is highest?</li>
+            <li>How would we find what time the ball returns to earth?
+            <ul class="nested">
+              <li>How would we find how fast it’s going as it strikes earth?</li>
+            </ul>
+            </li>
+          </ul>
+          <div id="derivative-application-image" class="squeeze-image-placeholder fragment fade-in" data-fragment-index="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <!-- 126 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Mandatory Homework</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content derivative-practice">
+          <h3>Section 3.1/3.2 Practice Problems:</h3>
+          <div class="one-sided-tile-grid one-sided-tile-grid--three">
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 1">
+              <div class="tile-number">1.</div>
+              <div class="tile-problem">Differentiate \(f(x)=1-x^2\) using the definition of the derivative. Then, write the equation of the tangent line to the curve \(f(x)=1-x^2\) at \((-2,-3)\).</div>
+              <div class="tile-answer"><div><div class="equation-block">\(\displaystyle f'(x)=-2x\)</div>Tangent line has slope of \(m=f'(-2)=4\) at \((-2,-3)\): \(y=4x+5\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 2">
+              <div class="tile-number">2.</div>
+              <div class="tile-problem">Differentiate \(f(x)=\frac{2}{x-1}\) using the definition of the derivative. Then, write the equation of the tangent line to the curve \(f(x)=\frac{2}{x-1}\) at the point \((3,1)\).</div>
+              <div class="tile-answer"><div><div class="equation-block">\(\displaystyle f'(x)=-\frac{2}{(x-1)^2}\)</div>Tangent line has slope of \(m=f'(3)=-\frac12\) at \((3,1)\): \(y=-\frac12x+\frac52\)</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 3">
+              <div class="tile-number">3.</div>
+              <div class="tile-problem">Find the derivative of \(f(x)=\sqrt{x+1}\) using the definition of the derivative. Be sure to note if there any limitations on the domain. Then, write the equation for the tangent line to \(f(x)=\sqrt{x+1}\) at the point \(x=3\).</div>
+              <div class="tile-answer"><div><div class="equation-block">\(\displaystyle f'(x)=\frac{1}{2\sqrt{x+1}}\)</div>(Domain: \(x&gt;-1\))<br>Tangent line has slope of \(m=f'(3)=\frac14\) at \(x=3\): \(y=\frac14x+1\)</div></div>
+            </article>
+          </div>
+          <p class="derivative-practice-definition">4. For \(\displaystyle f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}\), \(f'(a)\) tells us:</p>
+          <div class="one-sided-tile-grid one-sided-tile-grid--four" aria-label="Practice problem 4">
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem a">
+              <div class="tile-number">a)</div>
+              <div class="tile-problem">The ________ <strong>of the graph</strong> of \(y=f(x)\) at \(x=a\).</div>
+              <div class="tile-answer"><div>slope</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem b">
+              <div class="tile-number">b)</div>
+              <div class="tile-problem">The <strong>slope of the</strong> __________ to the curve \(y=f(x)\) at \(x=a\).</div>
+              <div class="tile-answer"><div>tangent line</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem c">
+              <div class="tile-number">c)</div>
+              <div class="tile-problem">The __________ <strong>rate of change</strong> of \(f(x)\) with respect to \(x\) at \(x=a\).</div>
+              <div class="tile-answer"><div>instantaneous</div></div>
+            </article>
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem d">
+              <div class="tile-number">d)</div>
+              <div class="tile-problem">The __________ \(f'(a)\) at \(x=a\).</div>
+              <div class="tile-answer"><div>derivative</div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 127 -->
+      <section class="standard-slide tile-slide" data-transition="slide">
+        <div class="theme-header"><h2>Mandatory Homework</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content derivative-practice">
+          <div class="one-sided-tile-grid continuity-written-tiles">
+            <article class="answer-tile" tabindex="0" aria-label="Practice problem 5">
+              <div class="tile-number">5.</div>
+              <div class="tile-problem">A Learjet’s position in feet on a runway at takeoff can be modeled by the function \(s(t)=4t^2+15\) with \(t\) in seconds. Find the velocity at \(t=30\) seconds just before the jet takes flight.<div class="equation-block">\(\displaystyle f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}\)</div></div>
+              <div class="tile-answer"><div>240 ft/sec</div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 128 -->
+      <section class="standard-slide gallery-slide" data-transition="slide">
+        <div class="theme-header"><h2>Pearson Preview</h2></div>
+        <div class="theme-footer"></div>
+        <div class="pearson-gallery one-sided-pearson-gallery" aria-label="Section 3.1/3.2 Pearson preview gallery" data-sources="
+          assets/tangent-lines/pearson-01.webp
+          assets/tangent-lines/pearson-02.webp
+          assets/tangent-lines/pearson-03.webp
+          assets/tangent-lines/pearson-04.webp
+          assets/tangent-lines/pearson-05.webp
+          assets/tangent-lines/pearson-06.webp
+          assets/tangent-lines/pearson-07.webp
+          assets/tangent-lines/pearson-08.webp
+          assets/tangent-lines/pearson-09.webp
+        ">
+          <button class="gallery-control gallery-control--previous" type="button" aria-label="Previous Pearson preview image">‹</button>
+          <figure class="gallery-frame">
+            <img class="gallery-image" src="assets/tangent-lines/pearson-01.webp" alt="Section 3.1/3.2 Pearson preview 1 of 9">
+            <figcaption>1 / 9</figcaption>
+          </figure>
+          <button class="gallery-control gallery-control--next" type="button" aria-label="Next Pearson preview image">›</button>
+        </div>
+      </section>
+
+      <!-- 129 -->
+      <section class="standard-slide tile-slide group-work-slide" data-transition="slide">
+        <div class="theme-header"><h2>Group Work</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content one-sided-exercise-content one-sided-group-work rates-group-work">
+          <p class="derivative-practice-definition"><strong>Limit definition of the derivative:</strong> \(\displaystyle f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\)</p>
+          <div class="one-sided-tile-grid one-sided-tile-grid--three" aria-label="Group Work problem 1">
+            <article class="one-sided-question">
+              <div class="tile-number">1) a</div>
+              <div class="tile-problem">Use the limit definition of the derivative to find the general derivative of the function:<div class="equation-block">\(\displaystyle f(x)=5-2x^2\)</div></div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">b)</div>
+              <div class="tile-problem">Use the derivative, \(f'(x)\), found in part a) to find the slope of the tangent to \(f(x)=5-2x^2\) at \((-1,3)\).</div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">c)</div>
+              <div class="tile-problem">Use the slope of the tangent from part b) to find the equation of the tangent line to \(f(x)=5-2x^2\) at \((-1,3)\)</div>
+            </article>
+          </div>
+          <div class="one-sided-tile-grid one-sided-tile-grid--three" aria-label="Group Work problem 2">
+            <article class="one-sided-question">
+              <div class="tile-number">2) a</div>
+              <div class="tile-problem">Use the limit definition of the derivative to find the general derivative of the function:<div class="equation-block">\(\displaystyle f(x)=\sqrt{x-5}\)</div></div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">b)</div>
+              <div class="tile-problem">Use the derivative, \(f'(x)\), found in part a) to find the slope of the tangent to \(f(x)=\sqrt{x-5}\) at \((6,1)\).</div>
+            </article>
+            <article class="one-sided-question">
+              <div class="tile-number">c)</div>
+              <div class="tile-problem">Use the slope of the tangent from part b) to find the equation of the tangent line to \(f(x)=\sqrt{x-5}\) at \((6,1)\).</div>
             </article>
           </div>
         </div>
