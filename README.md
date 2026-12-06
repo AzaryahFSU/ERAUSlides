@@ -1,6 +1,6 @@
-# MATH-241 Unit 1 — Slides 1–129
+# MATH-241 Unit 1 — Slides 1–139
 
-This reveal.js deck recreates the current 129-slide deck from the uploaded PowerPoint using the Lapis/Paper theme. PowerPoint slides 34 and 35 become one centered Pearson-preview gallery slide.
+This 139-slide reveal.js deck adapts the course materials to the Lapis/Paper theme. PowerPoint slides 34 and 35 become one centered Pearson-preview gallery slide.
 
 - The cover centers `assets/cover-transparent.png` over an animated warp-speed starfield canvas.
 - Slides with enough room use a navy/gold header and a thin gold footer.
@@ -25,6 +25,7 @@ This reveal.js deck recreates the current 129-slide deck from the uploaded Power
 - Section 2.5, Continuity and the Intermediate Value Theorem, occupies slides 91–104. Slide 94 plays the discontinuities animation on advance, homework answers are in the tiles, and slide 103 is the Pearson preview gallery.
 - Section 2.1, Rates of Change and Tangent Lines to Curves, occupies slides 105–115. Slides 108 and 111 open the same velocity activity in a closeable dialog, and the Pearson preview is on slide 114.
 - Tangent Lines and Derivative occupies slides 116–129. Slide 124 plays the differentiability animation with the final bullet, and slide 128 contains the Pearson preview gallery.
+- The Practice Exam occupies slides 130–139 and includes 50 answer tiles for the 27 numbered questions from the Test 1 practice handout. The two graphs open at a larger size when clicked.
 - Opaque raster assets use AVIF where the encoder is available and WebP for the new graph/preview assets; artwork that needs transparency remains PNG.
 - `inline_assets.mjs` recursively inlines AVIF, WebP, and PNG assets into the standalone build, including gallery images and videos. The standalone build also embeds the velocity activity.
 

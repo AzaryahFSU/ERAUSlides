@@ -50,7 +50,7 @@
 .toc-slide { position: relative; }
 
 .toc-content {
-  padding: 48px 120px 40px;
+  padding: 34px 120px 30px;
 }
 
 .toc-intro {
@@ -62,9 +62,9 @@
 
 .toc-links {
   display: grid;
-  gap: 10px;
+  gap: 9px;
   max-width: 760px;
-  margin: 16px auto 0;
+  margin: 14px auto 0;
 }
 
 .toc-links a {
@@ -72,7 +72,7 @@
   grid-template-columns: 1fr auto;
   gap: 24px;
   align-items: center;
-  padding: 11px 24px;
+  padding: 9px 24px;
   border-left: 7px solid var(--gold);
   background: var(--soft);
   color: var(--navy);
@@ -82,7 +82,7 @@
 }
 
 .toc-links a span {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
 }
 
@@ -2320,3 +2320,36 @@
 .derivative-practice .tile-answer .equation-block { margin-bottom: 10px; color: inherit; font-size: 22px; }
 
 .derivative-practice-definition { line-height: 1.4; }
+
+/* Practice Exam */
+.practice-exam-content > .one-sided-tile-grid,
+.practice-exam-content > .answer-tile {
+  flex: 1;
+  min-height: 0;
+}
+
+.practice-exam-content .one-sided-tile-grid { grid-auto-rows: minmax(0, 1fr); }
+.practice-exam-content .tile-problem { font-size: 22px; line-height: 1.22; }
+.practice-exam-content .tile-answer { font-size: 22px; line-height: 1.2; }
+.practice-exam-content :is(.tile-problem, .tile-answer) svg { max-width: 100%; height: auto; }
+
+.practice-exam-content .answer-tile:is(:hover, :focus-within, .is-answer-visible) .tile-number {
+  color: #fff;
+}
+
+.practice-exam-dense .tile-problem,
+.practice-exam-dense .tile-answer,
+.practice-exam-interpretation .tile-problem,
+.practice-exam-interpretation .tile-answer { font-size: 19px; }
+
+.practice-exam-graph .graph-zoom-trigger { width: 100%; }
+.practice-exam-two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.practice-exam-graph-limits .tile-problem { font-size: 20px; }
+.practice-exam-interpretation .answer-tile:nth-child(-n+2) { grid-column: 1 / -1; }
+
+.practice-exam-domain { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.practice-exam-domain .answer-tile { grid-column: span 2; }
+.practice-exam-domain .answer-tile:nth-last-child(-n+2) { grid-column: span 3; }
+.practice-exam-equation { margin-top: 12px; }
+
+.practice-exam-written .tile-problem { max-width: 770px; }
