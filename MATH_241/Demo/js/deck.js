@@ -46,15 +46,13 @@
           items.forEach((item, index) => { item.hidden = index !== current; });
         }
 
-        counter.textContent = gallery.dataset.gallery + ' ' + (current + 1) + ' of ' + length;
-        setDirection(previous, current === 0, '‹', 'Previous item', 'Previous slide or bullet', 'Back');
-        setDirection(next, current === length - 1, '›', 'Next item', 'Next slide', 'Next');
-      }
-
-      function setDirection(button, boundary, arrow, itemLabel, boundaryLabel, boundaryText) {
-        button.classList.toggle('is-boundary', boundary);
-        button.textContent = boundary ? boundaryText : arrow;
-        button.setAttribute('aria-label', boundary ? boundaryLabel : itemLabel);
+        counter.textContent = picture
+          ? (current + 1) + ' / ' + length
+          : gallery.dataset.gallery + ' ' + (current + 1) + ' of ' + length;
+        const atEnd = current === length - 1;
+        previous.setAttribute('aria-label', current === 0 ? 'Previous slide or bullet' : 'Previous item');
+        next.classList.toggle('is-boundary', atEnd);
+        next.setAttribute('aria-label', atEnd ? 'Next slide' : 'Next item');
       }
 
       function move(step) {
