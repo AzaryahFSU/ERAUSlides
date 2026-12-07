@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Launch Lab | MATH 241</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <script>
+    window.MathJax = {tex: {inlineMath: [['\\(', '\\)']]}, svg: {fontCache: 'global'}};
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <section id="cover" class="cover-space" data-transition="fade">
+          <canvas width="1000" height="750" data-starfield aria-hidden="true"></canvas>
+          <div class="cover-copy">
+            <p class="cover-course">MATH 241</p>
+            <h1>Launch Lab</h1>
+            <p class="cover-subtitle">A calculus slide showcase</p>
+            <a href="#/contents">↓ Contents</a>
+          </div>
+        </section>
+        <section id="contents" class="standard-slide">
+          <header class="theme-header"><h2>Table of Contents</h2></header>
+          <div class="theme-footer"></div>
+          <div class="content ">
+            <nav class="contents-links" aria-label="Jump to a slide">
+              <a href="#/overview">Flight Model</a>
+              <a href="#/graph">Flight Profile</a>
+              <a href="#/chart">Lab Time</a>
+              <a href="#/examples">Example Gallery</a>
+              <a href="#/animation">Video Animation</a>
+              <a href="#/activity">Interactive Activity</a>
+              <a href="#/pearson-preview">Pearson Preview</a>
+              <a href="#/homework">Homework</a>
+              <a href="#/group-work">Group Work</a>
+            </nav>
+          </div>
+        </section>
+      </section>
+
+      <section class="divider-slide" data-transition="fade">
+        <div class="divider-content">
+          <h1>The flight</h1>
+          <p>Can one height function tell us when a projectile is rising, when it stops, and when it lands?</p>
+        </div>
+      </section>
+
+      <section id="overview" class="standard-slide">
+        <header class="theme-header"><h2>Flight Model</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Model the height of a launched probe.<div class="equation">\(\displaystyle h(t)=200t-5t^2\)</div></li>
+            <li>Read the variables.
+              <ul class="nested"><li>Time <em>t</em> is in seconds.</li><li>Height <em>h</em> is in meters.</li></ul></li>
+            <li>How can we tell when the probe starts to fall?</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="graph" class="standard-slide">
+        <header class="theme-header"><h2>Flight Profile</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Read the probe’s height as a function of time.</li>
+            <li>Find two times when the probe is at the same height.</li>
+            <li>Click the figure to enlarge it. Where does the slope change sign?</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1">
+            <button class="zoom-trigger" type="button" data-zoom-image="Flight profile" aria-label="Enlarge the flight profile" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <img src="assets/flight-profile.webp" alt="Parabolic height graph with ground points at 0 and 40 seconds and a maximum height of 2,000 meters at 20 seconds">
+            </button>
+            <figcaption>Height above ground during the flight</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="chart" class="standard-slide">
+        <header class="theme-header"><h2>Lab Time</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p>How we’ll spend the lab. Hover over a slice or select its label to highlight it.</p>
+          <div class="chart-layout" data-pie-chart>
+            <canvas width="420" height="420" aria-hidden="true"></canvas>
+            <ul class="chart-key" aria-label="Chart values">
+              <li><button type="button" data-value="30" style="--series-color:#00397d">Predict<strong data-percent></strong></button></li>
+              <li><button type="button" data-value="45" style="--series-color:#417cad">Test<strong data-percent></strong></button></li>
+              <li><button type="button" data-value="25" style="--series-color:#e6ab14">Discuss<strong data-percent></strong></button></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="examples" class="standard-slide">
+        <header class="theme-header"><h2>Worked Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Average velocity is the slope of a secant line.</li>
+            <li>Instantaneous velocity is the slope of a tangent line.</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="after">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item>
+                  <h3>Evaluate the model</h3>
+                  <p>What is the height at 10 seconds?</p>
+                  <div class="equation">\(\displaystyle h(10)=2{,}000-500=1{,}500\text{ m}\)</div>
+                </article>
+                <article data-gallery-item>
+                  <h3>Compute average velocity</h3>
+                  <p>How fast is the probe rising on average from 10 to 12 seconds?</p>
+                  <div class="equation">\(\displaystyle \frac{1{,}680-1{,}500}{12-10}=90\text{ m/s}\)</div>
+                </article>
+                <article data-gallery-item>
+                  <h3>Find instantaneous velocity</h3>
+                  <p>What does the derivative say about the flight at 20 seconds?</p>
+                  <div class="equation">\(\displaystyle h'(20)=200-10(20)=0\text{ m/s}\)</div>
+                </article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="animation" class="standard-slide" style="--media-width: 490px">
+        <header class="theme-header"><h2>From Secant to Tangent</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Start with two points on the same curve.</li>
+            <li>Watch the secant approach the tangent as the points come together.</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="last" data-reveal-video>
+            <video controls muted playsinline loop preload="none" aria-label="A secant line approaches the tangent line to a parabola">
+              <source src="assets/animations/secant-to-tangent.mp4" type="video/mp4">
+              Your browser does not support the embedded animation.
+            </video>
+            <figcaption>The left panel keeps the secant fixed while the right panel shows the limiting process.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="activity" class="standard-slide">
+        <header class="theme-header"><h2>Try the Velocity Calculator</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Set the initial time to 10 seconds.</li>
+            <li>Compute the average velocity for a 1-second time step.</li>
+            <li>Shrink the time step and predict the velocity the results approach.</li>
+          </ul>
+          <div class="activity-card" data-reveal-with="1">
+            <h3>Average velocity</h3>
+            <p>Adjust the sliders, compute a trial, and compare it with your previous results.</p>
+            <button class="action-button" type="button" data-open-activity aria-haspopup="dialog" aria-controls="deck-dialog">Open activity ↗</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p>Sample assignment questions in the Pearson preview layout.</p>
+          <div class="gallery" data-gallery="Preview" data-sources="assets/previews/preview-1.webp assets/previews/preview-2.webp assets/previews/preview-3.webp" data-image-alts="Sample assignment on average velocity|Sample assignment on instantaneous velocity|Sample assignment on time of landing">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview">
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+                <img data-gallery-image src="assets/previews/preview-1.webp" alt="Sample assignment on average velocity">
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="homework" class="standard-slide">
+        <header class="theme-header"><h2>Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p>Use \(h(t)=200t-5t^2\). Hover or activate a tile to check your answer.</p>
+          <div class="tile-grid">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-1">
+              <span class="tile-number">1</span>
+              <span class="tile-problem">Find \(h(10)\).</span>
+              <span class="tile-answer" id="answer-1" aria-hidden="true">\(1{,}500\text{ m}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-2">
+              <span class="tile-number">2</span>
+              <span class="tile-problem">Find the average velocity from 10 to 12 seconds.</span>
+              <span class="tile-answer" id="answer-2" aria-hidden="true">\(90\text{ m/s}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-3">
+              <span class="tile-number">3</span>
+              <span class="tile-problem">Find \(h'(t)\).</span>
+              <span class="tile-answer" id="answer-3" aria-hidden="true">\(h'(t)=200-10t\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-4">
+              <span class="tile-number">4</span>
+              <span class="tile-problem">Find \(h'(20)\).</span>
+              <span class="tile-answer" id="answer-4" aria-hidden="true">\(0\text{ m/s}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-5">
+              <span class="tile-number">5</span>
+              <span class="tile-problem">Evaluate \(\displaystyle\lim_{\Delta t\to 0}(100-5\Delta t)\).</span>
+              <span class="tile-answer" id="answer-5" aria-hidden="true">\(100\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-6">
+              <span class="tile-number">6</span>
+              <span class="tile-problem">When does the probe return to the ground?</span>
+              <span class="tile-answer" id="answer-6" aria-hidden="true">\(t=40\text{ s}\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p>Use \(h(t)=200t-5t^2\). Work in groups of 3–4 and be ready to share your reasoning.</p>
+          <div class="tile-grid">
+            <article class="group-card">
+              <h3>Compare</h3>
+              <p>At 10 and 30 seconds, the probe has the same height. Compare its velocities at those times.</p>
+            </article>
+            <article class="group-card">
+              <h3>Explain</h3>
+              <p>Find a nonzero time interval with an average velocity of zero. Use the graph to explain your choice.</p>
+            </article>
+            <article class="group-card">
+              <h3>Report</h3>
+              <p>Choose one result and show how it follows from the height model.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="deck-dialog" class="deck-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <header>
+        <h2 id="dialog-title">Expanded view</h2>
+        <button class="dialog-close" type="button" aria-label="Close expanded view" autofocus>×</button>
+      </header>
+      <img alt="" hidden>
+      <iframe title="Average velocity calculator" data-src="assets/velocity-activity.html" hidden></iframe>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>

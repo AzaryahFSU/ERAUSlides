@@ -15,6 +15,11 @@ for (const stylesheet of ['css/theme.css', 'css/layouts.css']) {
   html = html.replace(link, `<style>\n${css}\n</style>`);
 }
 
+html = html.replace(/<script src="(js\/[^"]+\.js)"><\/script>/g, (_, source) => {
+  const script = fs.readFileSync(path.join(root, source), 'utf8');
+  return '<script>\n' + script.replace(/<\/script/gi, '<\\/script') + '\n</script>';
+});
+
 const mimeTypes = {
   '.avif': 'image/avif',
   '.mp4': 'video/mp4',

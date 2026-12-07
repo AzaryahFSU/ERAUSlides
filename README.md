@@ -4,6 +4,8 @@ Reveal.js lecture decks organized by course and unit. The repository [home page]
 
 - [MATH 241, Unit 1](https://azaryahfsu.github.io/ERAUSlides/MATH_241/Unit_1/) · [Unit 1 source notes](MATH_241/Unit_1/README.md)
 
+- [MATH 241 Demo](https://azaryahfsu.github.io/ERAUSlides/MATH_241/Demo/) · [Starter template](MATH_241/Demo/README.md)
+
 ## Add a deck
 
 1. Create a directory named for the course and unit, such as `MATH_241/Unit_2/`.

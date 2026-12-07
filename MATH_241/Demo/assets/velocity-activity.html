@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Average Velocity</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f7f8fb;
+      color: #1c2535;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr);
+      align-items: start;
+      gap: 1rem;
+      width: min(64rem, calc(100% - 2rem));
+      margin: 2rem auto;
+    }
+    section, aside {
+      min-width: 0;
+      padding: 1.25rem;
+      background: white;
+      border: 1px solid #d6deeb;
+      border-radius: .65rem;
+    }
+    h1, h2 { margin: 0; font-size: 1.15rem; }
+    .function { margin: .5rem 0 1rem; font: 1.25rem Cambria, Georgia, serif; }
+    .control { margin: 1rem 0; }
+    .control-heading { display: flex; justify-content: space-between; gap: .6rem; }
+    output { font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; margin: .55rem 0 0; accent-color: #3940a8; }
+    button {
+      padding: .5rem 1rem;
+      border: 1px solid transparent;
+      border-radius: .4rem;
+      background: #3940a8;
+      color: white;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 3px solid #3940a8; outline-offset: 4px; }
+    #result { margin: .85rem 0 0; color: #303687; font-weight: 650; }
+    #result:empty { margin: 0; }
+    .note { margin: .6rem 0 0; color: #4c596d; }
+    .table-wrap { max-height: 23rem; margin-top: .65rem; overflow: auto; }
+    table { width: 100%; border-spacing: 0; text-align: right; font-variant-numeric: tabular-nums; }
+    th, td { padding: .45rem .35rem; border-bottom: 1px solid #e0e5ee; white-space: nowrap; }
+    th { position: sticky; top: 0; background: #f0f2fb; font-size: .875rem; }
+    @media (max-width: 48rem) {
+      main { grid-template-columns: minmax(0, 1fr); margin-block: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="calculator-title">
+      <h1 id="calculator-title">Average velocity</h1>
+      <p class="function"><i>h</i>(<i>t</i>) = 200<i>t</i> − 5<i>t</i><sup>2</sup></p>
+
+      <div class="control">
+        <div class="control-heading">
+          <label for="time">Initial time</label>
+          <output id="time-value" for="time" aria-live="off">10 s</output>
+        </div>
+        <input id="time" type="range" min="0" max="39" step="0.1" value="10">
+      </div>
+
+      <div class="control">
+        <div class="control-heading">
+          <label for="step">Time step, <i>h</i></label>
+          <output id="step-value" for="step" aria-live="off">1 s</output>
+        </div>
+        <input id="step" type="range" min="0.0001" max="1" step="0.0001" value="1"
+               title="Use the arrow keys to adjust by 0.0001 seconds">
+      </div>
+
+      <div class="control">
+        <div class="control-heading">
+          <label for="end-time">End time (initial time + <i>h</i>)</label>
+          <output id="end-time-value" for="time step end-time" aria-live="off">11 s</output>
+        </div>
+        <input id="end-time" type="range" min="10.0001" max="11" step="0.0001" value="11">
+      </div>
+
+      <button id="compute" type="button" disabled>Compute</button>
+      <p id="result" role="status"></p>
+      <p class="note" id="open-file">Enable JavaScript in your browser to use Compute.</p>
+    </section>
+
+    <aside aria-labelledby="history-title">
+      <h2 id="history-title">Trial history</h2>
+      <p class="note" id="empty-history">No trials yet.</p>
+      <div class="table-wrap" id="history-table" hidden>
+        <table aria-label="Trials, newest first">
+          <thead>
+            <tr>
+              <th scope="col">Initial time<br>(s)</th>
+              <th scope="col"><i>h</i><br>(s)</th>
+              <th scope="col">Initial height<br>(m)</th>
+              <th scope="col">End height<br>(m)</th>
+              <th scope="col">Velocity<br>(m/s)</th>
+            </tr>
+          </thead>
+          <tbody id="history-rows"></tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    "use strict";
+
+    const time = document.getElementById("time");
+    const step = document.getElementById("step");
+    const endTime = document.getElementById("end-time");
+    const timeValue = document.getElementById("time-value");
+    const stepValue = document.getElementById("step-value");
+    const endTimeValue = document.getElementById("end-time-value");
+    const compute = document.getElementById("compute");
+    const result = document.getElementById("result");
+    const emptyHistory = document.getElementById("empty-history");
+    const historyTable = document.getElementById("history-table");
+    const historyRows = document.getElementById("history-rows");
+    const storageKey = "demo-velocity-trials-v1";
+    const trialLimit = 6;
+    const tableNumbers = new Intl.NumberFormat("en-US", {
+      useGrouping: false,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+    const trials = loadTrials();
+
+    function loadTrials() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (Array.isArray(saved)) {
+          return saved.filter((trial) =>
+            trial && Number.isFinite(trial.time) && trial.time >= 0 && trial.time <= 39 &&
+            Number.isFinite(trial.step) && trial.step >= 0.0001 && trial.step <= 1
+          ).slice(0, trialLimit);
+        }
+      } catch {
+        // A browser may block storage for local files.
+      }
+      return [];
+    }
+
+    function showSliderValues() {
+      const initialSeconds = time.valueAsNumber;
+      endTime.min = (initialSeconds + Number(step.min)).toFixed(4);
+      endTime.max = (initialSeconds + Number(step.max)).toFixed(4);
+      const endSeconds = Number((initialSeconds + step.valueAsNumber).toFixed(4));
+      endTime.value = String(endSeconds);
+      timeValue.textContent = time.value + " s";
+      stepValue.textContent = step.value + " s";
+      endTimeValue.textContent = endSeconds + " s";
+      time.setAttribute("aria-valuetext", time.value + " seconds");
+      step.setAttribute("aria-valuetext", step.value + " seconds");
+      endTime.setAttribute("aria-valuetext", endSeconds + " seconds");
+    }
+
+    function velocityFor(trial) {
+      // Simplified difference quotient for h(t) = 200t - 5t².
+      const velocity = 200 - 10 * trial.time - 5 * trial.step;
+      return Number(velocity.toFixed(4));
+    }
+
+    function heightAt(seconds) {
+      return Number((200 * seconds - 5 * seconds ** 2).toFixed(8));
+    }
+
+    function historyRow(trial) {
+      const row = document.createElement("tr");
+      const velocity = tableNumbers.format(velocityFor(trial));
+      const values = [
+        tableNumbers.format(trial.time),
+        trial.step,
+        tableNumbers.format(heightAt(trial.time)),
+        tableNumbers.format(heightAt(trial.time + trial.step)),
+        velocity === "-0.00" ? "0.00" : velocity.replace("-", "−")
+      ];
+      for (const value of values) {
+        row.insertCell().textContent = value;
+      }
+      return row;
+    }
+
+    function showResult(trial) {
+      const velocity = String(velocityFor(trial)).replace("-", "−");
+      result.textContent = "Average velocity = " + velocity + " m/s";
+      emptyHistory.hidden = true;
+      historyTable.hidden = false;
+    }
+
+    for (const slider of [time, step, endTime]) {
+      slider.addEventListener("input", () => {
+        if (slider === endTime) {
+          step.value = (endTime.valueAsNumber - time.valueAsNumber).toFixed(4);
+        }
+        showSliderValues();
+        result.textContent = "";
+      });
+    }
+    compute.addEventListener("click", () => {
+      const trial = { time: time.valueAsNumber, step: step.valueAsNumber };
+      trials.unshift(trial);
+      historyRows.prepend(historyRow(trial));
+      if (trials.length > trialLimit) {
+        trials.pop();
+        historyRows.lastElementChild.remove();
+      }
+      historyTable.scrollTop = 0;
+      showResult(trial);
+
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(trials));
+      } catch {
+        // Computed trials remain in the sidebar when storage is blocked.
+      }
+    });
+
+    if (trials.length > 0) {
+      time.value = trials[0].time;
+      step.value = trials[0].step;
+      for (const trial of trials) {
+        historyRows.append(historyRow(trial));
+      }
+      showResult(trials[0]);
+    }
+
+    if (window.parent !== window) {
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        window.parent.postMessage("close-deck-activity", "*");
+      });
+    }
+
+    showSliderValues();
+    compute.disabled = false;
+    document.getElementById("open-file").hidden = true;
+  </script>
+</body>
+</html>

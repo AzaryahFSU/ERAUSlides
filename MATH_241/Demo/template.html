@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deck Title | MATH 241</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <script>
+    window.MathJax = {tex: {inlineMath: [['\\(', '\\)']]}, svg: {fontCache: 'global'}};
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <section id="cover" class="cover-space" data-transition="fade">
+          <canvas width="1000" height="750" data-starfield aria-hidden="true"></canvas>
+          <div class="cover-copy">
+            <p class="cover-course">Course and unit</p>
+            <h1>Deck Title</h1>
+            <p class="cover-subtitle">Presentation subtitle</p>
+            <a href="#/contents">↓ Contents</a>
+          </div>
+        </section>
+        <section id="contents" class="standard-slide">
+          <header class="theme-header"><h2>Table of Contents</h2></header>
+          <div class="theme-footer"></div>
+          <div class="content ">
+            <nav class="contents-links" aria-label="Jump to a slide">
+              <a href="#/overview">Lesson</a>
+              <a href="#/graph">Image and Graph</a>
+              <a href="#/chart">Animated Chart</a>
+              <a href="#/examples">Example Gallery</a>
+              <a href="#/animation">Video Animation</a>
+              <a href="#/activity">Interactive Activity</a>
+              <a href="#/pearson-preview">Pearson Preview</a>
+              <a href="#/homework">Homework</a>
+              <a href="#/group-work">Group Work</a>
+            </nav>
+          </div>
+        </section>
+      </section>
+
+      <section class="divider-slide" data-transition="fade">
+        <div class="divider-content">
+          <h1>Section Title</h1>
+          <p>Opening question or section objective.</p>
+        </div>
+      </section>
+
+      <section id="overview" class="standard-slide">
+        <header class="theme-header"><h2>Lesson</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Introduce the main idea or model.<div class="equation">\(\displaystyle f(x)=x^2\)</div></li>
+            <li>Explain the terms.
+              <ul class="nested"><li>Add details that should appear with this bullet.</li></ul></li>
+            <li>End with a question or transition.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="graph" class="standard-slide">
+        <header class="theme-header"><h2>Image and Graph</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Introduce the figure and what to look for.</li>
+            <li>Ask a question that requires reading the graph.</li>
+            <li>Click the figure to open it at a larger size.</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1">
+            <button class="zoom-trigger" type="button" data-zoom-image="Flight profile" aria-label="Enlarge the flight profile" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <img src="assets/flight-profile.webp" alt="Parabolic height graph with ground points at 0 and 40 seconds and a maximum height of 2,000 meters at 20 seconds">
+            </button>
+            <figcaption>Sample graph. Replace the image and caption.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="chart" class="standard-slide">
+        <header class="theme-header"><h2>Animated Chart</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p>Replace the labels and values to animate a chart of your own.</p>
+          <div class="chart-layout" data-pie-chart>
+            <canvas width="420" height="420" aria-hidden="true"></canvas>
+            <ul class="chart-key" aria-label="Chart values">
+              <li><button type="button" data-value="30" style="--series-color:#00397d">Part A<strong data-percent></strong></button></li>
+              <li><button type="button" data-value="45" style="--series-color:#417cad">Part B<strong data-percent></strong></button></li>
+              <li><button type="button" data-value="25" style="--series-color:#e6ab14">Part C<strong data-percent></strong></button></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="examples" class="standard-slide">
+        <header class="theme-header"><h2>Worked Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>State what the worked examples practice.</li>
+            <li>Add any givens before the gallery appears.</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="after">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item>
+                  <h3>Example prompt</h3>
+                  <p>Replace this with the first question.</p>
+                  <div class="equation">\(\displaystyle f(2)=4\)</div>
+                </article>
+                <article data-gallery-item>
+                  <h3>Second example</h3>
+                  <p>Add another item to extend the gallery.</p>
+                  <div class="equation">\(\displaystyle f(3)=9\)</div>
+                </article>
+                <article data-gallery-item>
+                  <h3>Third example</h3>
+                  <p>Use the next control to continue to the following slide.</p>
+                  <div class="equation">\(\displaystyle f(4)=16\)</div>
+                </article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="animation" class="standard-slide" style="--media-width: 490px">
+        <header class="theme-header"><h2>Video Animation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Set up what the animation shows.</li>
+            <li>Use the final bullet to introduce the video.</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="last" data-reveal-video>
+            <video controls muted playsinline loop preload="none" aria-label="A secant line approaches the tangent line to a parabola">
+              <source src="assets/animations/secant-to-tangent.mp4" type="video/mp4">
+              Your browser does not support the embedded animation.
+            </video>
+            <figcaption>Replace the video source and caption for your lesson.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="activity" class="standard-slide">
+        <header class="theme-header"><h2>Interactive HTML Activity</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Describe what students should explore.</li>
+            <li>Give students a starting input or a prediction to test.</li>
+            <li>Open the activity to try it in the expanded view.</li>
+          </ul>
+          <div class="activity-card" data-reveal-with="1">
+            <h3>Average velocity</h3>
+            <p>Sample activity embedded from a separate HTML file.</p>
+            <button class="action-button" type="button" data-open-activity aria-haspopup="dialog" aria-controls="deck-dialog">Open activity ↗</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p>Replace the sample images with your assignment screenshots.</p>
+          <div class="gallery" data-gallery="Preview" data-sources="assets/previews/preview-1.webp assets/previews/preview-2.webp assets/previews/preview-3.webp" data-image-alts="Sample assignment on average velocity|Sample assignment on instantaneous velocity|Sample assignment on time of landing">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview">
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+                <img data-gallery-image src="assets/previews/preview-1.webp" alt="Sample assignment on average velocity">
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="homework" class="standard-slide">
+        <header class="theme-header"><h2>Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p>Hover or activate a tile to reveal the answer.</p>
+          <div class="tile-grid">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-1">
+              <span class="tile-number">1</span>
+              <span class="tile-problem">Problem 1 prompt</span>
+              <span class="tile-answer" id="answer-1" aria-hidden="true">Answer 1</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-2">
+              <span class="tile-number">2</span>
+              <span class="tile-problem">Problem 2 prompt</span>
+              <span class="tile-answer" id="answer-2" aria-hidden="true">Answer 2</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-3">
+              <span class="tile-number">3</span>
+              <span class="tile-problem">Problem 3 prompt</span>
+              <span class="tile-answer" id="answer-3" aria-hidden="true">Answer 3</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-4">
+              <span class="tile-number">4</span>
+              <span class="tile-problem">Problem 4 prompt</span>
+              <span class="tile-answer" id="answer-4" aria-hidden="true">Answer 4</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-5">
+              <span class="tile-number">5</span>
+              <span class="tile-problem">Problem 5 prompt</span>
+              <span class="tile-answer" id="answer-5" aria-hidden="true">Answer 5</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-6">
+              <span class="tile-number">6</span>
+              <span class="tile-problem">Problem 6 prompt</span>
+              <span class="tile-answer" id="answer-6" aria-hidden="true">Answer 6</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p>Work in groups of 3–4. Be ready to share your reasoning.</p>
+          <div class="tile-grid">
+            <article class="group-card">
+              <h3>Task 1</h3>
+              <p>Insert the first group problem or discussion question.</p>
+            </article>
+            <article class="group-card">
+              <h3>Task 2</h3>
+              <p>Ask groups to justify or compare their reasoning.</p>
+            </article>
+            <article class="group-card">
+              <h3>Report back</h3>
+              <p>Specify what each group should be ready to share.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="deck-dialog" class="deck-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <header>
+        <h2 id="dialog-title">Expanded view</h2>
+        <button class="dialog-close" type="button" aria-label="Close expanded view" autofocus>×</button>
+      </header>
+      <img alt="" hidden>
+      <iframe title="Average velocity calculator" data-src="assets/velocity-activity.html" hidden></iframe>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>
