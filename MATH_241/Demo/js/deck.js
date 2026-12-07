@@ -317,6 +317,11 @@
     hash: true,
     center: false,
     slideNumber: 'c/t',
+    // Preserve native activation when a slide control has keyboard focus.
+    keyboardCondition: event => {
+      const activationKey = event.key === ' ' || event.key === 'Enter';
+      return !(activationKey && event.target?.closest?.('button, a[href]'));
+    },
     transition: reduceMotion ? 'none' : 'slide',
     backgroundTransition: reduceMotion ? 'none' : 'fade',
   });
