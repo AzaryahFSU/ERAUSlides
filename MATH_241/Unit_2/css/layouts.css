@@ -417,3 +417,142 @@ a:focus-visible, button:focus-visible {
 .rules-group-grid .group-card { grid-column: span 2; }
 .rules-group-grid .group-card:nth-last-child(-n+2) { grid-column: span 3; }
 .rules-group-grid .group-card .equation { margin: 8px 0; }
+
+/* Derivative as a Rate of Change */
+.rate-lesson { gap: 12px; }
+
+.rate-lesson .bullet-list > li {
+  margin-bottom: 12px;
+  font-size: 21px;
+}
+
+.rate-lesson .nested {
+  padding-top: 2px;
+  font-size: 18px;
+}
+
+.rate-lesson .nested > li { margin: 3px 0; }
+.rate-lesson .equation { margin: 6px 0; font-size: 1.16em; }
+.rate-lesson .gallery-copy { font-size: 23px; }
+.rate-lesson .gallery:not([data-sources]) .gallery-stage { padding: 36px 26px 12px; }
+
+.rate-graph { display: grid; flex: 1; min-height: 0; place-items: center; }
+.rate-graph img { max-height: 338px; height: auto; }
+
+.rate-activity-layout {
+  --media-width: 290px;
+  gap: 30px;
+}
+
+.rate-activity-layout .bullet-list > li { margin-bottom: 16px; }
+.rate-activity-layout .bullet-list > li:last-child { margin-bottom: 0; }
+.rate-activity-layout .equation { margin: 12px 0; }
+
+.rate-example-media {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+}
+
+.rate-image-placeholder {
+  display: grid;
+  min-height: 194px;
+  place-items: center;
+  border: 2px dashed #b9c8da;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.calculator-thumbnail {
+  display: grid;
+  align-self: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #b9c8da;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--navy);
+  font: 700 18px/1.2 Arial, sans-serif;
+  text-align: center;
+  cursor: zoom-in;
+}
+
+.calculator-thumbnail:hover { border-color: var(--navy); background: #eaf1fa; }
+
+.calculator-preview {
+  display: grid;
+  gap: 9px;
+  justify-items: start;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: #1c2535;
+  font: 15px/1.2 system-ui, sans-serif;
+  text-align: left;
+}
+
+.calculator-preview-equation { font: 18px Cambria, Georgia, serif; }
+
+.calculator-preview-coefficients {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.calculator-preview-coefficients > span > span {
+  display: block;
+  margin-top: 3px;
+  padding: 4px 6px;
+  border: 1px solid #9caac2;
+  border-radius: 4px;
+}
+
+.calculator-preview-solve {
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: #3940a8;
+  color: #fff;
+  font-weight: 650;
+}
+
+.rate-homework p { margin: 0; font-size: 20px; }
+.reveal .rate-homework { padding: 24px 36px; }
+
+.rate-homework-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 22px;
+}
+
+.rate-practice {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rate-practice .tile-grid { flex: 1; min-height: 0; }
+.rate-practice-basics { --columns: 1; }
+.rate-practice-parts { --columns: 2; }
+.rate-practice-parts .answer-tile:last-child { grid-column: span 2; }
+
+.rate-homework .tile-grid { gap: 8px; }
+.rate-homework .answer-tile { padding: 24px 10px 8px; font-size: 18px; }
+.rate-homework .tile-answer { font-size: 19px; }
+.rate-homework-split .answer-tile { font-size: 16px; }
+.rate-homework .tile-number { top: 6px; }
+
+.rate-group > p { margin: 0 0 14px; font-size: 22px; }
+
+.rate-group-grid {
+  --columns: 2;
+  grid-auto-rows: minmax(92px, auto);
+  gap: 10px;
+}
+
+.rate-group-grid .group-card { padding: 27px 14px 13px; font-size: 19px; }
+.rate-group-grid .group-card:last-child { grid-column: span 2; }

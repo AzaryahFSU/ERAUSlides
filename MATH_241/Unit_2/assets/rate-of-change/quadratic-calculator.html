@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quadratic Equation Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f7f8fb;
+      color: #1c2535;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main {
+      width: min(29rem, calc(100% - 2rem));
+      margin: 2rem auto;
+      padding: 1.25rem;
+      background: white;
+      border: 1px solid #d6deeb;
+      border-radius: .65rem;
+    }
+    h1 { margin: 0; font-size: 1.15rem; }
+    .equation { margin: .55rem 0 1.1rem; font: 1.35rem Cambria, Georgia, serif; }
+    .coefficients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+    label { display: block; }
+    input {
+      display: block;
+      width: 100%;
+      margin: .3rem 0 0;
+      padding: .45rem .55rem;
+      border: 1px solid #9caac2;
+      border-radius: .4rem;
+      color: inherit;
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+    button {
+      margin-top: 1rem;
+      padding: .5rem 1rem;
+      border: 1px solid transparent;
+      border-radius: .4rem;
+      background: #3940a8;
+      color: white;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 3px solid #3940a8; outline-offset: 3px; }
+    output {
+      display: block;
+      margin: .85rem 0 0;
+      color: #303687;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    output:empty { margin: 0; }
+    .note { margin: .65rem 0 0; color: #4c596d; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Quadratic equation calculator</h1>
+    <p class="equation"><i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i> = 0</p>
+    <form id="calculator">
+      <div class="coefficients">
+        <label for="a"><i>a</i>
+          <input id="a" name="a" type="number" step="any" value="1" required>
+        </label>
+        <label for="b"><i>b</i>
+          <input id="b" name="b" type="number" step="any" value="-3" required>
+        </label>
+        <label for="c"><i>c</i>
+          <input id="c" name="c" type="number" step="any" value="2" required>
+        </label>
+      </div>
+      <button id="solve" type="submit" disabled>Solve</button>
+      <output id="solutions" for="a b c" aria-atomic="true"></output>
+      <p class="note" id="open-file">Open the downloaded HTML file in a browser to use Solve.</p>
+    </form>
+  </main>
+
+  <script>
+    "use strict";
+
+    const form = document.getElementById("calculator");
+    const coefficients = ["a", "b", "c"].map((id) => document.getElementById(id));
+    const solutions = document.getElementById("solutions");
+    const rangeMessage = "The coefficients or solutions are outside the calculator’s numeric range.";
+
+    function rootNumber(value) {
+      return Number(value.toPrecision(12));
+    }
+
+    function numberText(value) {
+      return String(value).replace(/-/g, "−");
+    }
+
+    function realSolution(root) {
+      if (!Number.isFinite(root)) return rangeMessage;
+      const displayed = rootNumber(root);
+      return "x " + (root === displayed ? "= " : "≈ ") + numberText(displayed);
+    }
+
+    function complexSolutions(real, imaginary) {
+      if (!Number.isFinite(real) || !Number.isFinite(imaginary) || imaginary === 0) {
+        return rangeMessage;
+      }
+      const displayedReal = rootNumber(real);
+      const displayedImaginary = rootNumber(imaginary);
+      const relation = real === displayedReal && imaginary === displayedImaginary ? "= " : "≈ ";
+      const coefficient = displayedImaginary === 1 ? "" : numberText(displayedImaginary);
+      const imaginaryTerm = coefficient + "i";
+      if (displayedReal === 0) {
+        return "x " + relation + "±" + imaginaryTerm;
+      }
+      return "x " + relation + numberText(displayedReal) + " ± " + imaginaryTerm;
+    }
+
+    function solveEquation(a, b, c) {
+      if (a === 0) {
+        if (b === 0) return c === 0 ? "Every number is a solution." : "No solutions.";
+        const root = -c / b;
+        return root === 0 && c !== 0 ? rangeMessage : realSolution(root);
+      }
+      if (c === 0) {
+        if (b === 0) return "x = 0 (double root)";
+        const root = -b / a;
+        return root === 0 ? rangeMessage : realSolutions(0, root);
+      }
+
+      // Power-of-two scaling keeps the discriminant in range without rounding normal inputs.
+      const largest = Math.max(Math.abs(a), Math.abs(b), Math.abs(c));
+      const scale = 2 ** Math.min(1023, Math.floor(Math.log2(largest)));
+      const leading = a / scale;
+      const middle = b / scale;
+      const constant = c / scale;
+      if (leading === 0 || (b !== 0 && middle === 0) || constant === 0) return rangeMessage;
+
+      const square = middle ** 2;
+      const product = 4 * leading * constant;
+      const discriminant = square - product;
+      // Allow for round-off when decimal coefficients describe a repeated root.
+      if (Math.abs(discriminant) <= Number.EPSILON * Math.max(square, Math.abs(product))) {
+        const root = -middle / (2 * leading);
+        return Number.isFinite(root) ? realSolution(root) + " (double root)" : rangeMessage;
+      }
+      if (discriminant < 0) {
+        return complexSolutions(-middle / (2 * leading), Math.sqrt(-discriminant) / (2 * Math.abs(leading)));
+      }
+
+      // Compute the second root from the product of roots to avoid subtractive cancellation.
+      const sign = middle < 0 ? -1 : 1;
+      const q = -(middle + sign * Math.sqrt(discriminant)) / 2;
+      const first = q / leading;
+      const second = constant / q;
+      return first === 0 || second === 0 ? rangeMessage : realSolutions(first, second);
+    }
+
+    function realSolutions(first, second) {
+      if (!Number.isFinite(first) || !Number.isFinite(second)) return rangeMessage;
+      return realSolution(Math.min(first, second)) + "\n" + realSolution(Math.max(first, second));
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const values = coefficients.map((input) => input.valueAsNumber);
+      solutions.textContent = values.every(Number.isFinite)
+        ? solveEquation(...values)
+        : "Enter a valid number for each coefficient.";
+    });
+
+    form.addEventListener("input", () => { solutions.textContent = ""; });
+    document.getElementById("solve").disabled = false;
+    document.getElementById("open-file").hidden = true;
+
+    if (window.parent !== window) {
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          window.parent.postMessage("close-deck-activity", "*");
+        }
+      });
+    }
+  </script>
+</body>
+</html>

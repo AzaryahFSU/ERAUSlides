@@ -2,7 +2,7 @@
 
 [Open the Unit 2 deck](https://azaryahfsu.github.io/ERAUSlides/MATH_241/Unit_2/).
 
-Press Down from the cover to open the table of contents. The first section includes the differentiation rules, example galleries, three animations, homework answers, a Pearson preview, and group work.
+Press Down from the cover to open the table of contents. The deck covers differentiation rules and the derivative as a rate of change. Select the calculator thumbnail in the bowling-ball example or rate-of-change group work to open the quadratic equation calculator.
 
 ## Edit or export
 

@@ -26,6 +26,7 @@
             <p>Choose a starting point:</p>
             <nav class="contents-links unit-two-contents" aria-label="Presentation sections">
               <a href="#/differentiation-rules">3.3: Differentiation Rules Blitz</a>
+              <a href="#/derivative-rate-of-change">3.4: Derivative as a Rate of Change</a>
             </nav>
           </div>
         </section>
@@ -459,8 +460,294 @@
           </div>
         </div>
       </section>
+      <section id="derivative-rate-of-change" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>3.4: Derivative as a Rate of Change</h1></div>
+      </section>
+      <section id="rate-of-change" class="standard-slide">
+        <header class="theme-header"><h2>Rate of Change</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The following are equivalent:
+              <ul class="nested">
+                <li>Velocity at \(t = t_0\)</li>
+                <li>Instantaneous rate of change in position at \(t = t_0\)</li>
+                <li>Derivative of the position function at \(t = t_0\)</li>
+                <li>Value of the velocity function at \(t = t_0\)</li>
+              </ul>
+            </li>
+            <li>Velocity and Speed are two different concepts
+              <ul class="nested">
+                <li>Velocity incorporates direction, i.e. \(v(t) = -10\) m/s indicates movement backwards</li>
+                <li>Speed does not incorporate direction, and is the magnitude of velocity<div class="equation">\(\displaystyle \operatorname{speed}(t)=|v(t)|\)</div></li>
+              </ul>
+            </li>
+            <li>Acceleration is the instantaneous rate of change of velocity
+              <ul class="nested">
+                <li>First derivative of velocity</li>
+                <li>Second derivative of position</li>
+              </ul>
+            </li>
+            <li>The following are equivalent:
+              <ul class="nested">
+                <li>Instantaneous rate of change of quantity \(y\) with respect to the change of quantity \(x\) when \(x=x_0\)</li>
+                <li>Derivative of function \(y(x)\) evaluated at \(x=x_0\)</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="after">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item>Ex: How fast is the area of a circle changing with respect to its diameter when the diameter is 10 meters? Include units.</article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+      <section id="reading-velocity-graph" class="standard-slide">
+        <header class="theme-header"><h2>Reading a Velocity Graph</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Given the graph of velocity describing an oscillating particle, answer the following
+              <ul class="nested">
+                <li>Where is the object’s speed highest</li>
+                <li>Where is the object standing still?</li>
+                <li>When is the the object going backward?</li>
+                <li>When is the acceleration positive?</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame rate-graph">
+            <button class="zoom-trigger" type="button" data-zoom-image="Reading a Velocity Graph" aria-haspopup="dialog" aria-controls="deck-dialog" aria-label="Enlarge velocity graph">
+              <img src="assets/rate-of-change/velocity-graph.webp" alt="Velocity plotted against time for an oscillating particle" width="1727" height="681">
+            </button>
+          </figure>
+        </div>
+      </section>
+      <section id="bowling-ball-example" class="standard-slide">
+        <header class="theme-header"><h2>Example</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We return to Fie’s bowling ball, still in the air, following<div class="equation">\(\displaystyle h(t)=-5t^2+20t+1\)</div>with \(h\) in meters and \(t\) in seconds</li>
+            <li>Find the velocity and acceleration functions</li>
+            <li>What is the initial velocity?</li>
+            <li>What can we infer from the acceleration function?</li>
+            <li>When does the bowling ball reach its maximum height, and what height is that?</li>
+            <li>At what time(s) was the bowling ball at 10 feet in the air? Use the quadratic solver</li>
+          </ul>
+          <div class="rate-example-media">
+            <button class="calculator-thumbnail" type="button" data-open-activity data-reveal-with="last" aria-haspopup="dialog" aria-controls="deck-dialog" aria-label="Open quadratic calculator">
+              <span class="calculator-preview" aria-hidden="true">
+                <strong>Quadratic equation calculator</strong>
+                <span class="calculator-preview-equation"><i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i> = 0</span>
+                <span class="calculator-preview-coefficients">
+                  <span><i>a</i><span>1</span></span>
+                  <span><i>b</i><span>−3</span></span>
+                  <span><i>c</i><span>2</span></span>
+                </span>
+                <span class="calculator-preview-solve">Solve</span>
+              </span>
+              <span>Open calculator <span aria-hidden="true">↗</span></span>
+            </button>
+            <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+          </div>
+        </div>
+      </section>
+      <section id="rate-of-change-homework-1" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content rate-homework rate-homework-split">
+          <div class="rate-practice">
+            <h3 class="practice-heading">3.4 Practice Problems</h3>
+            <div class="tile-grid rate-practice-basics">
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-1">
+                <span class="tile-number">1)</span>
+                <span class="tile-problem">The area of a square is given by \(A=s^2\) where \(s\) is the side length in meters. How fast is the area changing with respect to the side length when \(s=12\text{m}\)?</span>
+                <span class="tile-answer" id="rate-answer-1" aria-hidden="true">\(\displaystyle \frac{24\,\text{m}^2}{\text{m}}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-2">
+                <span class="tile-number">2)</span>
+                <span class="tile-problem">The circumference of a circle is given by \(C=\pi D\) where \(D\) is the diameter. Find how fast the circumference changes with respect to the diameter.</span>
+                <span class="tile-answer" id="rate-answer-2" aria-hidden="true">\(\pi\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-3">
+                <span class="tile-number">3)</span>
+                <span class="tile-problem">The volume of a cube is given by \(V=s^3\) where \(s\) is the edge length. Find the rate of change of volume with respect to side length when \(s=4\).</span>
+                <span class="tile-answer" id="rate-answer-3" aria-hidden="true">48</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-4">
+                <span class="tile-number">4)</span>
+                <span class="tile-problem">The area of a circle is \(A=\pi r^2\). Find the rate of change of area with respect to the radius when \(r=7\).</span>
+                <span class="tile-answer" id="rate-answer-4" aria-hidden="true">\(14\pi\)</span>
+              </button>
+            </div>
+          </div>
+          <div class="rate-practice">
+            <p>5) A firework is launched from the ground with height function \(s(t)=70t-5t^2\) where \(s\) is measured in meters and \(t\) is measured in seconds. Find the following:</p>
+            <div class="tile-grid rate-practice-parts">
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-5-a">
+                <span class="tile-number">a.</span>
+                <span class="tile-problem">Find the velocity function.</span>
+                <span class="tile-answer" id="rate-answer-5-a" aria-hidden="true">\(v(t)=200-32t\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-5-b">
+                <span class="tile-number">b.</span>
+                <span class="tile-problem">Find the acceleration function.</span>
+                <span class="tile-answer" id="rate-answer-5-b" aria-hidden="true">\(a(t)=-32\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-5-c">
+                <span class="tile-number">c.</span>
+                <span class="tile-problem">When does the firework reach its maximum height?</span>
+                <span class="tile-answer" id="rate-answer-5-c" aria-hidden="true">6.25 sec</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-5-d">
+                <span class="tile-number">d.</span>
+                <span class="tile-problem">What is the maximum height reached by the firework?</span>
+                <span class="tile-answer" id="rate-answer-5-d" aria-hidden="true">625 ft</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-5-e">
+                <span class="tile-number">e.</span>
+                <span class="tile-problem">Find the velocity and speed of the firework after 3 seconds.</span>
+                <span class="tile-answer" id="rate-answer-5-e" aria-hidden="true">Velocity: 104 ft/sec and Speed: 104 ft/sec</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-5-f">
+                <span class="tile-number">f.</span>
+                <span class="tile-problem">Find the velocity when the firework is 100 m high on:<br>i. the way up<br>ii. the way down</span>
+                <span class="tile-answer" id="rate-answer-5-f" aria-hidden="true">Way up: 136 ft/sec and Way down: −136 ft/sec</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-5-g">
+                <span class="tile-number">g.</span>
+                <span class="tile-problem">When does the firework hit the ground again?</span>
+                <span class="tile-answer" id="rate-answer-5-g" aria-hidden="true">12.5 sec</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="rate-of-change-homework-2" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework">
+          <p>6) A baseball is hit straight upward from the top of a 64-ft building. Its height is modeled by \(s(t)=64+96t-16t^2\) where \(s\) is measured in feet and \(t\) is measured in seconds. Find the following:</p>
+          <div class="tile-grid rate-practice-parts">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-6-a">
+              <span class="tile-number">a.</span>
+              <span class="tile-problem">Find the velocity function.</span>
+              <span class="tile-answer" id="rate-answer-6-a" aria-hidden="true">\(v(t)=96-32t\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-6-b">
+              <span class="tile-number">b.</span>
+              <span class="tile-problem">Find the acceleration function.</span>
+              <span class="tile-answer" id="rate-answer-6-b" aria-hidden="true">\(a(t)=-32\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-6-c">
+              <span class="tile-number">c.</span>
+              <span class="tile-problem">When does the baseball reach its maximum height?</span>
+              <span class="tile-answer" id="rate-answer-6-c" aria-hidden="true">3 sec</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-6-d">
+              <span class="tile-number">d.</span>
+              <span class="tile-problem">What is the maximum height of the baseball?</span>
+              <span class="tile-answer" id="rate-answer-6-d" aria-hidden="true">208 ft</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-6-e">
+              <span class="tile-number">e.</span>
+              <span class="tile-problem">Find the velocity and speed after 2 seconds.</span>
+              <span class="tile-answer" id="rate-answer-6-e" aria-hidden="true">Velocity: 32 ft/sec and Speed: 32 ft/sec</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-6-f">
+              <span class="tile-number">f.</span>
+              <span class="tile-problem">Find the velocity when the baseball is 160 ft high on:<br>i. the way up<br>ii. the way down</span>
+              <span class="tile-answer" id="rate-answer-6-f" aria-hidden="true">Way up: 64 ft/sec and Way down: −64 ft/sec</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="rate-answer-6-g">
+              <span class="tile-number">g.</span>
+              <span class="tile-problem">When does the baseball hit the ground?</span>
+              <span class="tile-answer" id="rate-answer-6-g" aria-hidden="true">7.39 sec</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="rate-of-change-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-sources="assets/rate-of-change/pearson-01.webp assets/rate-of-change/pearson-02.webp assets/rate-of-change/pearson-03.webp assets/rate-of-change/pearson-04.webp">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview">
+                <img data-gallery-image alt="">
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+      <section id="rate-of-change-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-activity-layout">
+          <div class="rate-group">
+            <p><strong><u>Problem:</u></strong> A ball is thrown upward from the top of a 32-ft platform with height function \(s(t)=32+80t-16t^2\) where \(s\) is measured in feet and \(t\) in seconds.</p>
+            <p>Find the following:</p>
+            <div class="tile-grid rate-group-grid">
+              <article class="group-card">
+                <span class="tile-number">a)</span>
+                <p>The velocity function.</p>
+              </article>
+              <article class="group-card">
+                <span class="tile-number">b)</span>
+                <p>The acceleration function.</p>
+              </article>
+              <article class="group-card">
+                <span class="tile-number">c)</span>
+                <p>When does the ball reach its maximum height?</p>
+              </article>
+              <article class="group-card">
+                <span class="tile-number">d)</span>
+                <p>What is the maximum height?</p>
+              </article>
+              <article class="group-card">
+                <span class="tile-number">e)</span>
+                <p>When does the ball hit the ground?</p>
+              </article>
+            </div>
+          </div>
+          <button class="calculator-thumbnail" type="button" data-open-activity aria-haspopup="dialog" aria-controls="deck-dialog" aria-label="Open quadratic calculator">
+            <span class="calculator-preview" aria-hidden="true">
+              <strong>Quadratic equation calculator</strong>
+              <span class="calculator-preview-equation"><i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i> = 0</span>
+              <span class="calculator-preview-coefficients">
+                <span><i>a</i><span>1</span></span>
+                <span><i>b</i><span>−3</span></span>
+                <span><i>c</i><span>2</span></span>
+              </span>
+              <span class="calculator-preview-solve">Solve</span>
+            </span>
+            <span>Open calculator <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+      </section>
     </div>
   </div>
+
+  <dialog id="deck-dialog" class="deck-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <header>
+        <h2 id="dialog-title">Expanded view</h2>
+        <button class="dialog-close" type="button" aria-label="Close expanded view" autofocus>×</button>
+      </header>
+      <img alt="" hidden>
+      <iframe title="Quadratic equation calculator" data-src="assets/rate-of-change/quadratic-calculator.html" hidden></iframe>
+    </div>
+  </dialog>
+
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
   <script src="js/deck.js"></script>
 </body>
