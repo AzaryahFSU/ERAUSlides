@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MATH-241 Unit 2</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <script>
+    window.MathJax = {tex: {inlineMath: [['\\(', '\\)']]}, svg: {fontCache: 'global'}};
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <section id="cover" class="cover-space unit-two-cover" data-transition="fade">
+          <div class="cover-copy"><h1>MATH-241 Unit 2</h1></div>
+        </section>
+        <section id="contents" class="standard-slide">
+          <header class="theme-header"><h2>Table of Contents</h2></header>
+          <div class="theme-footer"></div>
+          <div class="content ">
+            <p>Choose a starting point:</p>
+            <nav class="contents-links unit-two-contents" aria-label="Presentation sections">
+              <a href="#/differentiation-rules">3.3: Differentiation Rules Blitz</a>
+            </nav>
+          </div>
+        </section>
+      </section>
+
+      <section id="differentiation-rules" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>3.3: Differentiation Rules Blitz</h1></div>
+      </section>
+
+      <section id="differentiation-shortcuts" class="standard-slide" style="--media-width: 418px">
+        <header class="theme-header"><h2>Differentiation Shortcuts</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rule-video-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>With results proven by the limit definition of the derivative, we now will build shortcuts and complex systems for differentiation</li>
+            <li>Derivative of a constant:<div class="equation">\(\displaystyle \frac{d}{dx}c=0\)</div>
+            <ul class="nested">
+              <li>A constant is unchanging, so the rate of change is 0</li>
+            </ul>
+          </li>
+            <li>Derivative of a power function: the Power Rule<div class="equation">\(\displaystyle \frac{d}{dx}x^n=nx^{n-1}\)</div>
+            <ul class="nested">
+              <li>This result will be shown using Logarithmic Differentiation toward the end of the unit.</li>
+            </ul>
+          </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="last" data-reveal-video>
+            <video controls muted playsinline loop preload="none" aria-label="A cubic curve, its moving tangent, and its derivative">
+              <source src="assets/differentiation-rules/cubic-derivative-tangent.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="power-rule-ooo" class="standard-slide">
+        <header class="theme-header"><h2>Power Rule OOO</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Order of Operations<div class="equation">\(\displaystyle \frac{d}{dx}x^n=nx^{n-1}\)</div></li>
+            <li>1. Drag the power to the front</li>
+            <li>2. Decrease the exponent by 1 (subtract 1 away)
+            <ul class="nested">
+              <li>May involve handling fractions or negatives</li>
+            </ul>
+          </li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}x^5\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\frac{1}{x^7}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}x^{-1/2}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="power-rule" class="standard-slide">
+        <header class="theme-header"><h2>Power Rule</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Extension: The rule applies for square roots and reciprocal functions as well</li>
+            <li>Reminders:
+            <ul class="nested">
+              <li>Reciprocals: \(\frac{1}{a^n} = a^{-n}\)</li>
+              <li>Roots: \(\sqrt[n]{a^m} = a^{m/n}\)</li>
+            </ul>
+          </li>
+            <li>To use the Power Rule you must have \(x^n\) in the top, for some value of \(n\)</li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\sqrt{x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\frac{1}{\sqrt{x}}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\sqrt{x^3}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="handling-numbers" class="standard-slide">
+        <header class="theme-header"><h2>Handling Numbers</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Differentiation can be split up by sums, and has two ways in can interact with numbers/scalars:<div class="equation">\(\displaystyle \frac{d}{dx}[f(x)\pm cg(x)]=\frac{d}{dx}f(x)\pm c\frac{d}{dx}g(x)\)</div>
+            <ul class="nested">
+              <li>If a number is alone, it dies, as the derivative of a constant is 0</li>
+              <li>If a number is attached to a variable, it gets a free pass, and multiplies with result</li>
+            </ul>
+          </li>
+            <li>So<div class="equation">\(\displaystyle \frac{d}{dx}(5+6x)=0+6=6\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="differentiation-examples" class="standard-slide">
+        <header class="theme-header"><h2>Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Example">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}4x^3\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\left(-\frac12x^{5/3}\right)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\left(\frac{1}{x^5}-\frac12x^2+x-\pi\right)\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="exponential-derivative" class="standard-slide" style="--media-width: 418px">
+        <header class="theme-header"><h2>The Easiest Derivative is…</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rule-video-content">
+          <div class="single-example-column">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>The derivative of the exponential function \(e^x\) is itself by definition
+              <ul class="nested">
+                <li>“the exponential function is the unique real function which [has \(f(0) = 1\)] and has a derivative everywhere equal to its value.” - Wikipedia<div class="equation">\(\displaystyle \frac{d}{dx}e^x=e^x\)</div></li>
+                <li>Example:</li>
+              </ul>
+            </li>
+            </ul>
+            <div class="gallery" data-gallery="Example" data-reveal-with="last">
+              <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+              <div class="gallery-stage">
+                <div class="gallery-copy rule-gallery-copy">
+                  <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                  <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\left(\frac1x+5e^x\right)\)</div></article>
+                </div>
+              </div>
+              <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+            </div>
+          </div>
+          <figure class="media-frame" data-reveal-with="last" data-reveal-video>
+            <video controls muted playsinline loop preload="none" aria-label="The exponential function and its equal derivative">
+              <source src="assets/differentiation-rules/exponential-derivative-tangent.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="product-rule" class="standard-slide">
+        <header class="theme-header"><h2>The Derivative of a Product</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li><a href="https://youtube.com/shorts/uewDje6_58w?si=95IYXX5GROqZf2OA" target="_blank" rel="noopener noreferrer">Visual Proof</a></li>
+            <li><a href="https://youtu.be/_ZrM29f9nSY?si=pobQcDL3kX6bkExZ" target="_blank" rel="noopener noreferrer">Algebra Proof</a></li>
+            <li>Result: The product of two functions makes an area, and thus has a change for the width and the height, two terms</li>
+            <li>The Product Rule:<div class="equation">\(\displaystyle \frac{d}{dx}(uv)=u\frac{dv}{dx}+v\frac{du}{dx}=uv^\prime+u^\prime v\)</div></li>
+            <li>Basic: “u dee vee + v dee u”</li>
+            <li>Advanced: “everyone gets derived once”</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="after">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}xe^x\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\sqrt{x}e^x\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\left(xe^x\sqrt{x}\right)\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="quotient-rule" class="standard-slide">
+        <header class="theme-header"><h2>The Derivative of a Quotient</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li><a href="https://youtu.be/GSSCfwNtlFM?si=KP_NgvybXMXvLoCC" target="_blank" rel="noopener noreferrer">Proof using Product Rule</a></li>
+            <li>Result: Since a quotient is really just a product, there are once again two terms</li>
+            <li>The Quotient Rule:<div class="equation">\(\displaystyle \frac{d}{dx}\left(\frac{u}{v}\right)=\frac{v\frac{du}{dx}-u\frac{dv}{dx}}{v^2}=\frac{u^\prime v-uv^\prime}{v^2}\)</div></li>
+            <li>“low d high minus high d low over low low”</li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dt}\frac{t^2+1}{t^3-1}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\frac{(x-1)(x^2-2x)}{x^4}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="higher-derivatives-notation" class="standard-slide">
+        <header class="theme-header"><h2>Higher Derivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The derivative of a derivative is called a second derivative, and this process proceeds to the nth derivative. For the first three derivatives, we use prime notation, then we switch (too many primes!)<div class="equation">\(\displaystyle f^\prime=\frac{dy}{dx},\qquad f^{\prime\prime}=\frac{d^2y}{dx^2},\qquad f^{\prime\prime\prime}=\frac{d^3y}{dx^3}\)</div><div class="equation">\(\displaystyle f^{(4)}=\frac{d^4y}{dx^4},\qquad f^{(5)}=\frac{d^5y}{dx^5},\qquad\ldots,\qquad f^{(n)}=\frac{d^ny}{dx^n}\)</div></li>
+            <li>The use of (n) in the exponent for a number n is reserved for showing the number of derivatives</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="second-derivative" class="standard-slide" style="--media-width: 477px">
+        <header class="theme-header"><h2>Second Derivative</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rule-video-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>While a first derivative \(f'\) tells you the slope of \(f\), the second derivative tells you the concavity of \(f\): how much of a smile or frown the function \(f\) has
+            <ul class="nested">
+              <li>Positive \(f''\): \(f\) is a smiley face</li>
+              <li>Negative \(f''\): \(f\) is a frown</li>
+            </ul>
+          </li>
+            <li>Watch the animation:</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="last" data-reveal-video>
+            <video controls muted playsinline loop preload="none" aria-label="A function changes concavity as its second derivative changes sign">
+              <source src="assets/differentiation-rules/concavity-second-derivative.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="higher-derivatives-examples" class="standard-slide">
+        <header class="theme-header"><h2>Higher Derivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Find the first 4 derivatives</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=x^3-3x^2+2\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=e^x\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="mandatory-homework" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <h3 class="practice-heading">3.3 Practice Problems</h3>
+          <p>Find derivatives of the following:</p>
+          <div class="tile-grid homework-grid homework-grid--dense">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-1">
+              <span class="tile-number">1)</span>
+              <span class="tile-problem">\(\displaystyle p(x)=x^5-3x^{\frac23}+8\pi\)</span>
+              <span class="tile-answer" id="answer-1" aria-hidden="true">\(\displaystyle p^\prime(x)=5x^4-2x^{-1/3}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-2">
+              <span class="tile-number">2)</span>
+              <span class="tile-problem">\(\displaystyle q(x)=7x^{-2/3}+4x^3-1\)</span>
+              <span class="tile-answer" id="answer-2" aria-hidden="true">\(\displaystyle q^\prime(x)=-\frac{14}{3}x^{-5/3}+12x^2\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-3">
+              <span class="tile-number">3)</span>
+              <span class="tile-problem">\(\displaystyle r(x)=7e^x\)</span>
+              <span class="tile-answer" id="answer-3" aria-hidden="true">\(\displaystyle r^\prime(x)=7e^x\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-4">
+              <span class="tile-number">4)</span>
+              <span class="tile-problem">\(\displaystyle f(x)=3e^x-2x^4\)</span>
+              <span class="tile-answer" id="answer-4" aria-hidden="true">\(\displaystyle f^\prime(x)=3e^x-8x^3\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-5">
+              <span class="tile-number">5)</span>
+              <span class="tile-problem">\(\displaystyle g(x)=x^2(x^3+1)\)</span>
+              <span class="tile-answer" id="answer-5" aria-hidden="true">\(\displaystyle g^\prime(x)=5x^4+2x\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-6">
+              <span class="tile-number">6)</span>
+              <span class="tile-problem">\(\displaystyle h(x)=(x^2+4)(x^3-2)\)</span>
+              <span class="tile-answer" id="answer-6" aria-hidden="true">\(\displaystyle h^\prime(x)=5x^4+12x^2-4x\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-7">
+              <span class="tile-number">7)</span>
+              <span class="tile-problem">\(\displaystyle p(x)=x^3e^x\)</span>
+              <span class="tile-answer" id="answer-7" aria-hidden="true">\(\displaystyle p^\prime(x)=x^3e^x+3x^2e^x\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-8">
+              <span class="tile-number">8)</span>
+              <span class="tile-problem">\(\displaystyle q(x)=\frac{x^3+1}{\sqrt{x}}\)</span>
+              <span class="tile-answer" id="answer-8" aria-hidden="true">\(\displaystyle q^\prime(x)=\frac52x^{3/2}-\frac12x^{-3/2}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-9">
+              <span class="tile-number">9)</span>
+              <span class="tile-problem">\(\displaystyle r(x)=\frac{x^2-4}{x^3}\)</span>
+              <span class="tile-answer" id="answer-9" aria-hidden="true">\(\displaystyle r^\prime(x)=-x^{-2}+12x^{-4}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-10">
+              <span class="tile-number">10)</span>
+              <span class="tile-problem">\(\displaystyle f(x)=\frac{2x+1}{x^2+5}\)</span>
+              <span class="tile-answer" id="answer-10" aria-hidden="true">\(\displaystyle f^\prime(x)=\frac{-2x^2-2x+10}{(x^2+5)^2}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-11">
+              <span class="tile-number">11)</span>
+              <span class="tile-problem">\(\displaystyle g(x)=\frac{e^x}{x}\)</span>
+              <span class="tile-answer" id="answer-11" aria-hidden="true">\(\displaystyle g^\prime(x)=\frac{xe^x-e^x}{x^2}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-12">
+              <span class="tile-number">12)</span>
+              <span class="tile-problem">\(\displaystyle h(x)=(x^2-1)e^x\)</span>
+              <span class="tile-answer" id="answer-12" aria-hidden="true">\(\displaystyle h^\prime(x)=2xe^x+(x^2-1)e^x\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-13">
+              <span class="tile-number">13)</span>
+              <span class="tile-problem">\(\displaystyle p(x)=\frac{x^4-3x}{x^2}\)</span>
+              <span class="tile-answer" id="answer-13" aria-hidden="true">\(\displaystyle p^\prime(x)=2x+3x^{-2}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-14">
+              <span class="tile-number">14)</span>
+              <span class="tile-problem">\(\displaystyle q(x)=x^{1/2}+5x^{-3}\)</span>
+              <span class="tile-answer" id="answer-14" aria-hidden="true">\(\displaystyle q^\prime(x)=\frac12x^{-1/2}-15x^{-4}\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="mandatory-homework-continued" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="tile-grid homework-grid">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-15">
+              <span class="tile-number">15)</span>
+              <span class="tile-problem">\(\displaystyle r(x)=(2x-1)(x^4+5)\)</span>
+              <span class="tile-answer" id="answer-15" aria-hidden="true">\(\displaystyle r^\prime(x)=10x^4-4x^3+10\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-16">
+              <span class="tile-number">16)</span>
+              <span class="tile-problem">\(\displaystyle f(x)=\frac{(x^2+1)(x^3-1)}{x}\)</span>
+              <span class="tile-answer" id="answer-16" aria-hidden="true">\(\displaystyle f^\prime(x)=4x^3-1+x^{-2}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-17">
+              <span class="tile-number">17)</span>
+              <span class="tile-problem">\(\displaystyle g(x)=\frac{x^2e^x}{x^3+1}\)</span>
+              <span class="tile-answer" id="answer-17" aria-hidden="true">\(\displaystyle g^\prime(x)=\frac{(2xe^x+x^2e^x)(x^3+1)-3x^4e^x}{(x^3+1)^2}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-18">
+              <span class="tile-number">18)</span>
+              <span class="tile-problem">\(\displaystyle f(t)=(5t-1)(6t-6)^{-1}\)</span>
+              <span class="tile-answer" id="answer-18" aria-hidden="true">\(\displaystyle f^\prime(t)=\frac1{(t-1)^2}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-19">
+              <span class="tile-number">19)</span>
+              <span class="tile-problem">\(\displaystyle g(x)=x^{11}e^x\)</span>
+              <span class="tile-answer" id="answer-19" aria-hidden="true">\(\displaystyle g^\prime(x)=11x^{10}e^x+x^{11}e^x\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="answer-20">
+              <span class="tile-number">20)</span>
+              <span class="tile-problem">\(\displaystyle h(y)=\frac{3e^y}{10y^3}\)</span>
+              <span class="tile-answer" id="answer-20" aria-hidden="true">\(\displaystyle h^\prime(y)=\frac{3e^y(10y^3)-3e^y(30y^2)}{100y^6}\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Preview" data-sources="assets/differentiation-rules/pearson-01.webp assets/differentiation-rules/pearson-02.webp assets/differentiation-rules/pearson-03.webp assets/differentiation-rules/pearson-04.webp assets/differentiation-rules/pearson-05.webp assets/differentiation-rules/pearson-06.webp assets/differentiation-rules/pearson-07.webp assets/differentiation-rules/pearson-08.webp assets/differentiation-rules/pearson-09.webp assets/differentiation-rules/pearson-10.webp" data-image-alts="First and second derivatives of a polynomial|First and second derivatives with an exponential term|First and second derivatives of reciprocal powers|Product rule and expansion methods|Quotient rule practice|Product and quotient rule practice|Power rule and constant practice|Derivatives of all orders of a cubic|First and second derivatives of a quotient|Tangent lines parallel to a given line">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview">
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+                <img data-gallery-image src="assets/differentiation-rules/pearson-01.webp" alt="First and second derivatives of a polynomial">
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p><strong>Find derivatives of the following:</strong></p>
+          <div class="tile-grid rules-group-grid">
+            <article class="group-card">
+              <span class="tile-number">1)</span>
+              <div class="equation">\(\displaystyle y=\frac1{x^6}-e^x-\sqrt[3]{x^2}\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2)</span>
+              <div class="equation">\(\displaystyle f(x)=x^3\sqrt{x}\)</div>
+              <p><strong><em>(Hint: DO NOT use product rule!)</em></strong></p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3)</span>
+              <div class="equation">\(\displaystyle y=\frac{x^2-1}{3x+2}\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">4)</span>
+              <div class="equation">\(\displaystyle y=\frac{5x^2-7}{x^3}\)</div>
+              <p><strong><em>(Hint: DO NOT use the quotient rule!)</em></strong></p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">5)</span>
+              <div class="equation">\(\displaystyle g(x)=x^4e^x\)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>
