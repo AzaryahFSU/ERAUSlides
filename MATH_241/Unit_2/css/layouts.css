@@ -622,3 +622,40 @@ a:focus-visible, button:focus-visible {
 .implicit-homework-grid { --columns: 6; }
 .implicit-homework-grid .answer-tile { grid-column: span 2; }
 .implicit-homework-grid .answer-tile:nth-last-child(-n + 2) { grid-column: span 3; }
+
+/* Logarithms and Differentiation */
+.unit-two-contents a { box-sizing: border-box; }
+
+.gallery.log-rule-gallery { --gallery-math-size: 33px; }
+.log-rule-gallery h3 { font-size: 23px; }
+
+.log-rule-table {
+  width: min(100%, 570px);
+  margin: 18px auto;
+  border-collapse: collapse;
+  color: var(--navy);
+  background: var(--soft);
+}
+.log-rule-table td {
+  width: 50%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.log-differentiation-content .gallery { --gallery-card-height: 170px; --gallery-math-size: 34px; }
+.log-differentiation-content .gallery:not([data-sources]) .gallery-stage { padding: 26px 22px 12px; }
+
+.log-homework { gap: 12px; }
+.log-homework .rate-practice { gap: 8px; }
+.log-homework .log-homework-derivatives { flex: 1; min-height: 0; }
+.log-homework-dense .answer-tile { min-height: 84px; }
+.log-homework-dense .tile-answer { padding-inline: 8px; font-size: 17px; }
+.log-homework .tile-answer { justify-items: center; }
+
+.log-group-work {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 20px;
+}
+.log-group-work .group-card .equation { margin: 0; font-size: 23px; }

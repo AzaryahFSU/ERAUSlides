@@ -2,7 +2,7 @@
 
 [Open the Unit 2 deck](https://azaryahfsu.github.io/ERAUSlides/MATH_241/Unit_2/).
 
-Press Down from the cover to open the table of contents. The deck covers differentiation rules, the derivative as a rate of change, trigonometric derivatives, the chain rule, and implicit differentiation. Select the calculator thumbnail in the bowling-ball example or rate-of-change group work to open the quadratic equation calculator.
+Press Down from the cover to open the table of contents. The deck covers differentiation rules, the derivative as a rate of change, trigonometric derivatives, the chain rule, implicit differentiation, and logarithmic differentiation. Select the calculator thumbnail in the bowling-ball example or rate-of-change group work to open the quadratic equation calculator.
 
 ## Edit or export
 

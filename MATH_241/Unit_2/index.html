@@ -29,6 +29,7 @@
               <a href="#/derivative-rate-of-change">3.4: Derivative as a Rate of Change</a>
               <a href="#/trig-chain-rule">3.5+3.6: Derivatives of Trigonometric Functions+Chain Rule</a>
               <a href="#/implicit-differentiation">3.7: Implicit Differentiation</a>
+              <a href="#/logarithms-and-differentiation">3.8: Logarithms and Differentiation</a>
             </nav>
           </div>
         </section>
@@ -1322,6 +1323,415 @@
               <span class="tile-number">2)</span>
               <div class="equation">\(\displaystyle x\sin(y)+y^2=5\)</div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="logarithms-and-differentiation" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>3.8: Logarithms and Differentiation</h1></div>
+      </section>
+
+      <section id="logarithms-and-exponentials" class="standard-slide">
+        <header class="theme-header"><h2>Logarithms and Exponentials</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The logarithm is the reverse operation of an exponential
+            <ul class="nested">
+              <li>Similar to addition &lt;-&gt; subtraction, multiplication &lt;-&gt; division, roots &lt;-&gt; power</li>
+              <li>Therefore, to remove exponents from a problem, a logarithm can be used:<div class="equation">\(\displaystyle e^x=5\to\ln(e^x=5)\to x=\ln(5)\)</div></li>
+              <li>Logarithms share the same rules as exponents in reverse, see the gallery below:</li>
+            </ul>
+          </li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><h3>Multiplication and addition</h3><div class="equation">\(\displaystyle e^x\cdot e^y=e^{x+y}\to\log(ab)=\log a+\log b\)</div></article>
+                <article data-gallery-item><h3>Powers and multiplication</h3><div class="equation">\(\displaystyle (e^x)^3=e^{3x}\to\log(a^b)=a\log b\)</div></article>
+                <article data-gallery-item><h3>Division and subtraction</h3><div class="equation">\(\displaystyle e^x/e^y=e^{x-y}\to\log(a/b)=\log a-\log b\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="logarithm-rules" class="standard-slide">
+        <header class="theme-header"><h2>Rules</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>I use ERMDAS as a cheat sheet for logarithm rules
+          <table class="log-rule-table" aria-label="ERMDAS">
+            <tbody>
+              <tr><td>E (Exponent)</td><td>R (Root)</td></tr>
+              <tr><td>M (Multiplication)</td><td>D (Division)</td></tr>
+              <tr><td>A (Addition)</td><td>S (Subtraction)</td></tr>
+            </tbody>
+          </table></li>
+            <li>An operation on this list <strong>inside </strong>the logarithm becomes the operation directly below on this list <strong>outside </strong>the logarithm</li>
+            <li>Works in reverse as well</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="logarithm-practice" class="standard-slide">
+        <header class="theme-header"><h2>Practice</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The skill used here is similar to the skill for Chain Rule</li>
+            <li>Identify the outermost operation
+            <ul class="nested">
+              <li>Example: \( (x-1)^2(x-3)^4\) has multiplication as its outermost operation, and the two terms are raised to separate exponent</li>
+              <li>Meanwhile, \( ((x-1)(x-3))^4\) has an exponent as its outermost operation</li>
+            </ul>
+          </li>
+            <li>Ex: Fully expand the following:</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=\ln((x-3)^2(x-1)^5)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=\ln\left(\sqrt[3]{\frac{x(x-2)}{x^2+1}}\right)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=\ln\left(\frac{1}{x\sqrt{x+1}}\right)\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="logarithm-inverse-function" class="standard-slide">
+        <header class="theme-header"><h2>Inverse Function</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>As stated previously, \(\ln x\) and \(e^x\) are inverse operations, they cancel each other out
+          <div class="equation">\(e^{\ln x} = x\)\(\qquad\)\(\ln(e^x) = x\)</div></li>
+            <li>\(ln(x)\) is short for <em>logarithmus naturalis</em>, the natural logarithm, which goes with the natural exponential \(e^x\)</li>
+            <li>For more general logarithms, we have that \(\log_a (x)\) is the inverse operation of \(a^x\)</li>
+            <li>Begin with the expression \(e^{\ln x} = x\).
+            <ul class="nested">
+              <li>Let \(y = \ln x\), such that \(e^y = x\)</li>
+              <li>Implicitly differentiate, to find \(dy/dx\)</li>
+              <li>Since \(y = \ln x\), you will derive our next derivative rule!</li>
+            </ul>
+          </li>
+            <li>Derivative of the natural logarithm:<div class="equation">\(\displaystyle \frac{d}{dx}\ln(x)=\frac1x\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="change-of-base-formula" class="standard-slide">
+        <header class="theme-header"><h2>Change of Base Formula</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider the expression \(x = \log_a b\)
+            <ul class="nested">
+              <li>Use the inverse operation: \(a^x = b\)</li>
+              <li>Take a natural logarithm: \(\ln(a^x) = \ln(b)\)</li>
+              <li>Apply log rule: \(x\ln a = \ln b\)</li>
+              <li>Solve: \(x = \ln b/\ln a\)</li>
+              <li>Returning to the first statement, we have the Change of Base Formula:<div class="equation">\(\displaystyle \log_a b=\frac{\ln b}{\ln a}\)</div></li>
+              <li>Takeaway: <strong>Every logarithm is a natural logarithm </strong>(\(\ln a\) is just a number)</li>
+              <li>Result:<div class="equation">\(\displaystyle \frac{d}{dx}\log_a x=\frac{d}{dx}\frac{\ln x}{\ln a}=\frac{1}{x\ln a}\)</div></li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="general-exponents" class="standard-slide">
+        <header class="theme-header"><h2>General Exponents</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider the expression \(y = a^x\)
+            <ul class="nested">
+              <li>Since the natural log and exponential cancel, \(y = e^{\ln a^x}\) is an equivalent expression</li>
+              <li>Apply the log rules: \(y = e^{x\ln a}\)</li>
+              <li>Takeaway: Every exponential is a natural exponential (\(\ln a\) is just a number):<div class="equation">\(\displaystyle a^x=e^{(\ln a)x}\)</div></li>
+              <li>Result (chain rule):<div class="equation">\(\displaystyle \frac{d}{dx}a^x=\frac{d}{dx}e^{(\ln a)x}=e^{(\ln a)x}\ln a=a^x\ln a\)</div></li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="logarithm-derivatives" class="standard-slide">
+        <header class="theme-header"><h2>Derivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Find the derivatives:</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\ln(x^3)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\ln(x^2-5)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}3^x\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}3^{x^2+5}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\log_2 x+\log_2 x^3\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="logarithmic-differentiation" class="standard-slide">
+        <header class="theme-header"><h2>Logarithmic Differentiation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content log-differentiation-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider a particularly nasty function:<div class="equation">\(\displaystyle y=\frac{(x^2+1)(x+1)^{1/2}}{x-1},\quad x&gt;1\)</div></li>
+            <li>Or even more nasty: \(y = x^x\)
+            <ul class="nested">
+              <li>Does the power rule apply?</li>
+              <li>Does the exponential rule apply?</li>
+            </ul>
+          </li>
+            <li>For function such as these, we can use <strong>logarithmic differentiation</strong>.
+            <ul class="nested">
+              <li>Take logarithm of both sides</li>
+              <li>Fully expand the right side using log rules</li>
+              <li>Perform implicit differentiation on the equation to solve for \(dy/dx\)</li>
+              <li>Use the original definition of \(y\) to find \(dy/dx = f(x)\)</li>
+            </ul>
+          </li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=\sqrt{\frac{(x+1)^{10}}{(2x+1)^5}}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=(\sin x)^x\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="proving-the-power-rule" class="standard-slide">
+        <header class="theme-header"><h2>Proving the Power Rule</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The second differentiation rule we learned in this unit was terrible to prove until now. Prove that <div class="equation">\(\displaystyle \frac{d}{dx}x^n=nx^{n-1}\)</div>using logarithmic differentiation, by beginning with \(y = x^n\) and solving for \(dy/dx\).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="logarithms-homework-1" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework log-homework log-homework-dense">
+          <h3 class="practice-heading">3.8 Practice Problems</h3>
+          <div class="rate-practice">
+            <p>Simplify each expression using logarithm properties.</p>
+            <div class="tile-grid" style="--columns: 4">
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-1">
+                <span class="tile-number">1)</span>
+                <span class="tile-problem">\(\displaystyle y=\ln(x^2)\)</span>
+                <span class="tile-answer" id="log-answer-1" aria-hidden="true">\(\displaystyle y=\ln(x^3)-\ln(x)\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-2">
+                <span class="tile-number">2)</span>
+                <span class="tile-problem">\(\displaystyle y=\ln((x+1)^2(x-5))\)</span>
+                <span class="tile-answer" id="log-answer-2" aria-hidden="true">\(\displaystyle \begin{aligned}y&amp;=2\ln(x+1)\\ &amp;\quad+\ln(x-5)\end{aligned}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-3">
+                <span class="tile-number">3)</span>
+                <span class="tile-problem">\(\displaystyle y=\ln\left(\frac{5a}{2b}\right)\)</span>
+                <span class="tile-answer" id="log-answer-3" aria-hidden="true">\(\displaystyle y=\ln(5a)-\ln(2b)\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-4">
+                <span class="tile-number">4)</span>
+                <span class="tile-problem">\(\displaystyle y=\ln\left(\frac{\sqrt[3]{m}}{n^2}\right)\)</span>
+                <span class="tile-answer" id="log-answer-4" aria-hidden="true">\(\displaystyle y=\tfrac13\ln(m)-2\ln(n)\)</span>
+              </button>
+            </div>
+          </div>
+          <div class="rate-practice log-homework-derivatives">
+            <p>Find the derivative of each function.</p>
+            <div class="tile-grid" style="--columns: 5">
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-5">
+                <span class="tile-number">5)</span>
+                <span class="tile-problem">\(\displaystyle f(x)=\ln(x^2+1)\)</span>
+                <span class="tile-answer" id="log-answer-5" aria-hidden="true">\(\displaystyle f^{\prime}(x)=\frac{2x}{x^2+1}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-6">
+                <span class="tile-number">6)</span>
+                <span class="tile-problem">\(\displaystyle g(x)=x^3\ln(3x)\)</span>
+                <span class="tile-answer" id="log-answer-6" aria-hidden="true">\(\displaystyle \begin{aligned}g^{\prime}(x)&amp;=3x^2\ln(3x)\\ &amp;\quad+x^2\end{aligned}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-7">
+                <span class="tile-number">7)</span>
+                <span class="tile-problem">\(\displaystyle h(x)=\frac{\ln x^4}{x}\)</span>
+                <span class="tile-answer" id="log-answer-7" aria-hidden="true">\(\displaystyle h^{\prime}(x)=\frac{4-4\ln x}{x^2}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-8">
+                <span class="tile-number">8)</span>
+                <span class="tile-problem">\(\displaystyle p(x)=\ln(\sin x)\)</span>
+                <span class="tile-answer" id="log-answer-8" aria-hidden="true">\(\displaystyle p^{\prime}(x)=\cot x\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-9">
+                <span class="tile-number">9)</span>
+                <span class="tile-problem">\(\displaystyle q(x)=(\ln(x))^2\)</span>
+                <span class="tile-answer" id="log-answer-9" aria-hidden="true">\(\displaystyle q^{\prime}(x)=\frac{2\ln x}{x}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-10">
+                <span class="tile-number">10)</span>
+                <span class="tile-problem">\(\displaystyle r(x)=e^x\ln(x^2+4)\)</span>
+                <span class="tile-answer" id="log-answer-10" aria-hidden="true">\(\displaystyle \begin{aligned}r^{\prime}(x)&amp;=e^x\ln(x^2+4)\\ &amp;\quad+\frac{2xe^x}{x^2+4}\end{aligned}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-11">
+                <span class="tile-number">11)</span>
+                <span class="tile-problem">\(\displaystyle f(x)=3^x\)</span>
+                <span class="tile-answer" id="log-answer-11" aria-hidden="true">\(\displaystyle f^{\prime}(x)=3^x\ln 3\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-12">
+                <span class="tile-number">12)</span>
+                <span class="tile-problem">\(\displaystyle g(x)=7\cdot2^x\)</span>
+                <span class="tile-answer" id="log-answer-12" aria-hidden="true">\(\displaystyle g^{\prime}(x)=7\cdot2^x\ln 2\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-13">
+                <span class="tile-number">13)</span>
+                <span class="tile-problem">\(\displaystyle h(x)=x^2(5^x)\)</span>
+                <span class="tile-answer" id="log-answer-13" aria-hidden="true">\(\displaystyle \begin{aligned}h^{\prime}(x)&amp;=2x5^x\\ &amp;\quad+x^25^x\ln 5\end{aligned}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-14">
+                <span class="tile-number">14)</span>
+                <span class="tile-problem">\(\displaystyle p(x)=\frac{4^x}{x}\)</span>
+                <span class="tile-answer" id="log-answer-14" aria-hidden="true">\(\displaystyle p^{\prime}(x)=\frac{x4^x\ln4-4^x}{x^2}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-15">
+                <span class="tile-number">15)</span>
+                <span class="tile-problem">\(\displaystyle f(x)=\log_2(5x)\)</span>
+                <span class="tile-answer" id="log-answer-15" aria-hidden="true">\(\displaystyle f^{\prime}(x)=\frac{1}{x\ln 2}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-16">
+                <span class="tile-number">16)</span>
+                <span class="tile-problem">\(\displaystyle g(x)=x^3\log_5(x)\)</span>
+                <span class="tile-answer" id="log-answer-16" aria-hidden="true">\(\displaystyle \begin{aligned}g^{\prime}(x)&amp;=3x^2\log_5 x\\ &amp;\quad+\frac{x^2}{\ln5}\end{aligned}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-17">
+                <span class="tile-number">17)</span>
+                <span class="tile-problem">\(\displaystyle h(x)=\log_3(x^2+1)\)</span>
+                <span class="tile-answer" id="log-answer-17" aria-hidden="true">\(\displaystyle h^{\prime}(x)=\frac{2x}{(x^2+1)\ln3}\)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="logarithms-homework-2" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework log-homework">
+          <p>Use the natural logarithm and logarithmic differentiation to find the following derivatives:</p>
+          <div class="tile-grid" style="--columns: 3">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-18">
+              <span class="tile-number">18)</span>
+              <span class="tile-problem">\(\displaystyle y=(x+1)^2(x-5)\)</span>
+              <span class="tile-answer" id="log-answer-18" aria-hidden="true">\(\displaystyle \begin{aligned}y^{\prime}&amp;=(x+1)^2(x-5)\\ &amp;\quad\cdot\left(\frac{2}{x+1}+\frac{1}{x-5}\right)\end{aligned}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-19">
+              <span class="tile-number">19)</span>
+              <span class="tile-problem">\(\displaystyle y=\frac{(x-5)^3(x+2)}{\sqrt{x-7}}\)</span>
+              <span class="tile-answer" id="log-answer-19" aria-hidden="true">\(\displaystyle \begin{aligned}y^{\prime}&amp;=\frac{(x-5)^3(x+2)}{\sqrt{x-7}}\\ &amp;\quad\cdot\left(\frac{3}{x-5}+\frac{1}{x+2}-\frac{1}{2(x-7)}\right)\end{aligned}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-20">
+              <span class="tile-number">20)</span>
+              <span class="tile-problem">\(\displaystyle y=x^x\)</span>
+              <span class="tile-answer" id="log-answer-20" aria-hidden="true">\(\displaystyle y^{\prime}=x^x(\ln x+1)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-21">
+              <span class="tile-number">21)</span>
+              <span class="tile-problem">\(\displaystyle y=(x^2+1)^x\)</span>
+              <span class="tile-answer" id="log-answer-21" aria-hidden="true">\(\displaystyle \begin{aligned}y^{\prime}&amp;=(x^2+1)^x\\ &amp;\quad\cdot\left(\ln(x^2+1)+\frac{2x^2}{x^2+1}\right)\end{aligned}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-22">
+              <span class="tile-number">22)</span>
+              <span class="tile-problem">\(\displaystyle y=\frac{(x^2+1)^3\sqrt{x-2}}{(x+4)^5}\)</span>
+              <span class="tile-answer" id="log-answer-22" aria-hidden="true">\(\displaystyle \begin{aligned}y^{\prime}&amp;=\frac{(x^2+1)^3\sqrt{x-2}}{(x+4)^5}\\ &amp;\quad\cdot\left(\frac{6x}{x^2+1}+\frac{1}{2(x-2)}-\frac{5}{x+4}\right)\end{aligned}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-23">
+              <span class="tile-number">23)</span>
+              <span class="tile-problem">\(\displaystyle y=(\sin x)^{x^2}\)</span>
+              <span class="tile-answer" id="log-answer-23" aria-hidden="true">\(\displaystyle \begin{aligned}y^{\prime}&amp;=(\sin x)^{x^2}\\ &amp;\quad\cdot(2x\ln(\sin x)+x^2\cot x)\end{aligned}\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="logarithms-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-sources="assets/logarithms-and-differentiation/pearson-01.webp assets/logarithms-and-differentiation/pearson-02.webp assets/logarithms-and-differentiation/pearson-03.webp assets/logarithms-and-differentiation/pearson-04.webp assets/logarithms-and-differentiation/pearson-05.webp assets/logarithms-and-differentiation/pearson-06.webp assets/logarithms-and-differentiation/pearson-07.webp assets/logarithms-and-differentiation/pearson-08.webp assets/logarithms-and-differentiation/pearson-09.webp assets/logarithms-and-differentiation/pearson-10.webp assets/logarithms-and-differentiation/pearson-11.webp assets/logarithms-and-differentiation/pearson-12.webp" data-image-alts="Find the derivative of a natural logarithm plus a linear term|Find the derivative of twice the logarithm of 15 divided by x|Differentiate the natural logarithm of sine|Differentiate the quotient of a logarithm and three plus that logarithm|Differentiate the logarithm of a square root of a quotient of powers|Use logarithmic differentiation on the cube root of a product|Use logarithmic differentiation on a product in t|Use logarithmic differentiation on the square root of a quotient of powers|Differentiate the logarithm of a quotient of exponentials in theta|Differentiate a base-two logarithm in theta|Differentiate the sum of two base-seven logarithms|Differentiate a variable base raised to a variable exponent">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview">
+                <img data-gallery-image alt="">
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="logarithms-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content rate-homework log-group-work">
+          <div class="rate-practice">
+            <p><strong>Find the derivatives for the following:</strong></p>
+            <div class="tile-grid" style="--columns: 2">
+              <article class="group-card">
+                <span class="tile-number">1)</span>
+                <div class="equation">\(\displaystyle f(x)=\ln(x^3+1)\)</div>
+              </article>
+              <article class="group-card">
+                <span class="tile-number">2)</span>
+                <div class="equation">\(\displaystyle h(x)=\frac{6^x}{x}\)</div>
+              </article>
+              <article class="group-card">
+                <span class="tile-number">3)</span>
+                <div class="equation">\(\displaystyle p(x)=x^2\ln x\)</div>
+              </article>
+              <article class="group-card">
+                <span class="tile-number">4)</span>
+                <div class="equation">\(\displaystyle q(x)=\log_4(x^2+5)\)</div>
+              </article>
+            </div>
+          </div>
+          <div class="rate-practice">
+            <p>Use logarithmic differentiation to find the following derivatives: <strong><em>(Hint: Use the natural log.)</em></strong></p>
+            <div class="tile-grid" style="--columns: 1">
+              <article class="group-card">
+                <span class="tile-number">5)</span>
+                <div class="equation">\(\displaystyle y=\frac{(x+1)^4\sqrt{x-3}}{(x^2+1)^2}\)</div>
+              </article>
+              <article class="group-card">
+                <span class="tile-number">6)</span>
+                <div class="equation">\(\displaystyle y=x^{x^2}\)</div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
