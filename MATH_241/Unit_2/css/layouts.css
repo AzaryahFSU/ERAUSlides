@@ -624,7 +624,7 @@ a:focus-visible, button:focus-visible {
 .implicit-homework-grid .answer-tile:nth-last-child(-n + 2) { grid-column: span 3; }
 
 /* Logarithms and Differentiation */
-.unit-two-contents a { box-sizing: border-box; }
+.unit-two-contents a { box-sizing: border-box; min-height: 72px; }
 
 .gallery.log-rule-gallery { --gallery-math-size: 33px; }
 .log-rule-gallery h3 { font-size: 23px; }
@@ -659,3 +659,8 @@ a:focus-visible, button:focus-visible {
   gap: 20px;
 }
 .log-group-work .group-card .equation { margin: 0; font-size: 23px; }
+
+/* Related Rates */
+.related-rates-group-grid { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr); }
+.related-rates-group-grid .group-card { font-size: 20px; }
+.related-rates-group-grid .group-card p + p { margin-top: 8px; }

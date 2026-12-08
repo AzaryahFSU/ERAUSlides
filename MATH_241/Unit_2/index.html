@@ -30,6 +30,7 @@
               <a href="#/trig-chain-rule">3.5+3.6: Derivatives of Trigonometric Functions+Chain Rule</a>
               <a href="#/implicit-differentiation">3.7: Implicit Differentiation</a>
               <a href="#/logarithms-and-differentiation">3.8: Logarithms and Differentiation</a>
+              <a href="#/related-rates">3.10: Related Rates</a>
             </nav>
           </div>
         </section>
@@ -1732,6 +1733,161 @@
                 <div class="equation">\(\displaystyle y=x^{x^2}\)</div>
               </article>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="related-rates" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>3.10: Related Rates</h1></div>
+      </section>
+
+      <section id="related-rates-setup" class="standard-slide">
+        <header class="theme-header"><h2>Setup</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Aliph entered the ROTC building, trying to find a flamethrower to borrow.</li>
+            <li>In the Commanding Officer’s office, she instead finds a classified document outlining a prototype stealth jet fighter and the existence of aliens, both at Area 51</li>
+            <li>Now Aliph, Kai and Fie are flying out to Prescott, then head to Rachel, Nevada</li>
+            <li>On their adventure, you’ll have to solve <strong>related rates problems</strong>
+            <ul class="nested">
+              <li>Take a standard equation, like \(A = \pi r^2\)</li>
+              <li>Differentiate implicitly with respect to time \(t\):
+              <ul class="nested">
+                <li>\( \frac{dA}{dt} = \pi \left(2r \frac{dr}{dt} \right) \)</li>
+                <li>The <strong>rates </strong>are <strong>related</strong></li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="related-rates-balloon-inflation" class="standard-slide">
+        <header class="theme-header"><h2>Roter Ballon Nr. Einundfünfzig</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Having arrived in Rachel, Fie gets to work inflating their bright red stealth balloon using a compressor
+            <ul class="nested">
+              <li>Shaped like a sphere</li>
+            </ul>
+          </li>
+            <li>Helium is being pumped into increase the size of the balloon at the rate of 300 cubic feet per minute</li>
+            <li>How fast is the radius increasing when the radius is currently exactly 12 feet?</li>
+            <li>Use the volume of a sphere equation:<div class="equation">\(\displaystyle V=\frac{4}{3}\pi r^3\)</div>
+            <ul class="nested">
+              <li>Note the lack of a time component</li>
+            </ul>
+          </li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="related-rates-balloon-ascent" class="standard-slide">
+        <header class="theme-header"><h2>Flieg, mein Ballon</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Kai stays behind as the balloon takes off, he’ll go to Las Vegas instead</li>
+            <li>Standing 30 meters away from the liftoff point, he uses his LiDAR to measure the speed they travel away from him (straight line measure)</li>
+            <li>When the balloon is 15 meters in the air, the LiDAR reads 2 m/s</li>
+            <li>How fast is the balloon rising at that moment?</li>
+            <li>This situation calls for a <strong>triangle!</strong></li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="related-rates-balloon-closing-rate" class="standard-slide">
+        <header class="theme-header"><h2>Oh Scheiße</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The balloon enters The Box (restricted airspace over Area 51) travelling due south toward the base at 10 mph</li>
+            <li>F-16’s are dispatched to destroy the aircraft, travelling due east toward the base at 1500 mph</li>
+            <li>When the balloon is 10 miles out, and the squadron is 100 miles out, how fast is the squadron closing on the balloon? (Straight-line speed)</li>
+            <li>Approximate how much time Aliph and Fie have to bail out</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="related-rates-resolution" class="standard-slide">
+        <header class="theme-header"><h2>Auflösung</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>After bailing out, and sneaking onto Area-51, Aliph and Fie discover the stealth jet is only a single seater.</li>
+            <li>They give themselves up to the ROTC Commanding Officer, who has followed them from Daytona</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="related-rates-homework" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework">
+          <h3 class="practice-heading">3.10 Practice Problems</h3>
+          <p>Solve the following problems:</p>
+          <div class="tile-grid" style="--columns: 1">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="related-rates-answer-1">
+              <span class="tile-number">1)</span>
+              <span class="tile-problem">A 13-ft ladder is leaning against a wall. The bottom of the ladder slides away from the wall at a rate of 2 ft/sec. How fast is the top of the ladder sliding down the wall when the bottom of the ladder is 5 ft from the wall?</span>
+              <span class="tile-answer" id="related-rates-answer-1" aria-hidden="true">\(\displaystyle \frac{dy}{dt}=-\frac{5}{2}\,\mathrm{ft/sec}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="related-rates-answer-2">
+              <span class="tile-number">2)</span>
+              <span class="tile-problem">Oil spilling into water forms a circular slick whose radius increases at a rate of 3m/min. How fast is the area of the oil slick increasing when the radius is 10m?</span>
+              <span class="tile-answer" id="related-rates-answer-2" aria-hidden="true">\(\displaystyle \frac{dA}{dt}=60\pi\,\frac{\mathrm{m}^2}{\mathrm{min}}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="related-rates-answer-3">
+              <span class="tile-number">3)</span>
+              <span class="tile-problem">A 20-ft ladder is leaning against a wall. The bottom of the ladder slides away from the wall at a rate of 3 ft/sec. Let \(\theta\) be the angle between the ladder and the ground. How fast is the angle \(\theta\) changing when the bottom of the ladder is 12 ft from the wall?</span>
+              <span class="tile-answer" id="related-rates-answer-3" aria-hidden="true">\(\displaystyle \frac{d\theta}{dt}=-\frac{3}{16}\,\mathrm{rad/sec}\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="related-rates-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-sources="assets/related-rates/pearson-01.webp assets/related-rates/pearson-02.webp assets/related-rates/pearson-03.webp assets/related-rates/pearson-04.webp assets/related-rates/pearson-05.webp assets/related-rates/pearson-06.webp assets/related-rates/pearson-07.webp assets/related-rates/pearson-08.webp assets/related-rates/pearson-09.webp" data-image-alts="Relate the rate of change of area to the rate of change of a dimension|Find the rate of change of y for a linear relation between x and y|Find the rate of change of y for a cubic relation between x and y|Find how quickly the area of a heated circular plate increases|Find how fast the height, area, and angle change as a ladder slides|Find how fast a child must let out a kite string|Find the rates of change of the radius and surface area of an inflating balloon|Find how fast a rope changes a dinghy’s distance from a dock and the rope’s angle|Find how fast the distance between a bicycle and a rising balloon changes">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview">
+                <img data-gallery-image alt="">
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="related-rates-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="tile-grid related-rates-group-grid" style="--columns: 1">
+            <article class="group-card">
+              <span class="tile-number">1)</span>
+              <p>After a huge rainstorm, a circular puddle begins evaporating. The radius of the puddle is decreasing at a rate of 0.5 cm per minute. How fast is the area of the puddle changing when the radius is 20 cm?</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2)</span>
+              <p>A person is sitting on the ground watching a rocket launch from a location 1500 ft from the launch pad. The rocket rises vertically. When the rocket is 2000 ft above the ground, the distance between the person and the rocket is increasing at 480 ft/s. How fast is the rocket rising at that instant?</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3)</span>
+              <p>(Extra fun, if you choose to accept the challenge…)</p>
+              <p>🛸 <strong>Don’t Miss the UFO!</strong> A UFO is hovering 1200 ft above the ground. A person spots the UFO and begins driving directly toward the point on the ground beneath it at 60 ft/s, hoping to be picked up before it leaves. When the person is 1600 ft horizontally from the point directly beneath the UFO, how fast is the distance between the person and the UFO changing?</p>
+            </article>
           </div>
         </div>
       </section>
