@@ -762,7 +762,10 @@
         <div class="content split-content">
           <ul class="bullet-list" data-reveal-bullets>
             <li>Fie bungee jumps off of the Student Union</li>
-            <li>Her height is given by<div class="equation">\(\displaystyle h(t)=40+37\cos t\)</div></li>
+            <li>Her height is given by
+              <div class="equation">\(\displaystyle h(t)=40+37\cos t\)</div>
+              Here \(h\) is measured in feet and \(t\) in seconds, with \(0\le t\le 2\pi\).
+            </li>
             <li>What is her initial height?</li>
             <li>What is the lowest she goes?</li>
             <li>When is she going the fastest, and at what speed?</li>
@@ -788,7 +791,7 @@
                 <li>Cover up the one you’re taking a derivative of</li>
               </ul>
             </li>
-            <li>Co-Rule: The derivative of any co- function is negative</li>
+            <li>The Co-Rule gives a minus sign in each derivative formula for cosine, cotangent, and cosecant.</li>
           </ul>
           <figure class="media-frame" data-reveal-with="3">
             <button class="zoom-trigger" type="button" data-zoom-image="Triforce of Power" aria-haspopup="dialog" aria-controls="deck-dialog" aria-label="Enlarge Triforce of Power">
@@ -835,7 +838,7 @@
             <li>How do we take the derivative of such an expression?
               <ul class="nested">
                 <li>Consider \(f\), \(u\) and \(x\) as spinning cogs</li>
-                <li>How does the spinning of \(x\) effect \(f\)? <a href="https://youtube.com/shorts/QVbLqz9sQSw?si=iyX4dAngTyCF6qZq" target="_blank" rel="noopener noreferrer">Watch this short to find out.</a><div class="equation">\(\displaystyle \frac{df}{dx}=\frac{df}{du}\frac{du}{dx}\)</div></li>
+                <li>How does the spinning of \(x\) affect \(f\)? <a href="https://youtube.com/shorts/QVbLqz9sQSw?si=iyX4dAngTyCF6qZq" target="_blank" rel="noopener noreferrer">Watch this short to find out.</a><div class="equation">\(\displaystyle \frac{df}{dx}=\frac{df}{du}\frac{du}{dx}\)</div></li>
                 <li>For each function in the chain from \(x\) to \(f\) there is a multiplied term</li>
               </ul>
             </li>
@@ -968,10 +971,11 @@
         <div class="content stack-content rate-homework">
           <h3 class="practice-heading">3.6 Practice Problems</h3>
           <div class="tile-grid chain-homework-grid">
-            <article class="group-card">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-1">
               <span class="tile-number">1)</span>
-              <div class="equation">\(\displaystyle f(x)=(3x^4+x)^5\)</div>
-            </article>
+              <span class="tile-problem">\(\displaystyle f(x)=(3x^4+x)^5\)</span>
+              <span class="tile-answer" id="chain-answer-1" aria-hidden="true">\(\displaystyle\begin{aligned}f'(x)&amp;=5(3x^4+x)^4\\ &amp;\quad{}\cdot(12x^3+1)\end{aligned}\)</span>
+            </button>
             <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-2">
               <span class="tile-number">2)</span>
               <span class="tile-problem">\(\displaystyle g(x)=\sqrt{2x^3-7}\)</span>

@@ -610,7 +610,6 @@ a:focus-visible, button:focus-visible {
 
 .chain-homework-grid { --columns: 4; }
 .chain-homework-grid > :last-child { grid-column: span 2; }
-.chain-homework-grid .group-card { padding: 24px 10px 8px; font-size: 18px; }
 
 .trig-group-grid { --columns: 4; }
 .trig-group-grid .group-card:nth-child(6) { grid-column: span 2; }
