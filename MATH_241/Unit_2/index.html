@@ -31,6 +31,7 @@
               <a href="#/implicit-differentiation">3.7: Implicit Differentiation</a>
               <a href="#/logarithms-and-differentiation">3.8: Logarithms and Differentiation</a>
               <a href="#/related-rates">3.10: Related Rates</a>
+              <a href="#/first-derivative-test">4.3: First Derivative Test</a>
             </nav>
           </div>
         </section>
@@ -1887,6 +1888,296 @@
               <span class="tile-number">3)</span>
               <p>(Extra fun, if you choose to accept the challenge…)</p>
               <p>🛸 <strong>Don’t Miss the UFO!</strong> A UFO is hovering 1200 ft above the ground. A person spots the UFO and begins driving directly toward the point on the ground beneath it at 60 ft/s, hoping to be picked up before it leaves. When the person is 1600 ft horizontally from the point directly beneath the UFO, how fast is the distance between the person and the UFO changing?</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="first-derivative-test" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>4.3: First Derivative Test</h1></div>
+      </section>
+
+      <section id="extrema" class="standard-slide">
+        <header class="theme-header"><h2>Extrema</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li><em>Extrema, </em>Latin for “outermost,” are where the function is furthest away from the \(x\)-axis</li>
+            <li>Different types of extrema:
+            <ul class="nested">
+              <li>Local maximum/minimum: No greater/lesser value of \(f\) nearby</li>
+              <li>Absolute/Global maximum/minimum: No greater/lesser value of \(f\) <strong>period</strong></li>
+            </ul>
+          </li>
+            <li>Consider the animation. What are the 3 conditions that allow a point to be an extrema?</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="last">Animation placeholder</div>
+        </div>
+      </section>
+
+      <section id="extrema-locations" class="standard-slide">
+        <header class="theme-header"><h2>Extrema Locations</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Extremas occur when either:
+            <ul class="nested">
+              <li>Derivative is 0 / Tangent line is horizontal
+              <ul class="nested">
+                <li>If \(f\) has a local min/max at an interior point \(c\), and \(f’(c)\) exists, then \(f’(c)=0\)</li>
+              </ul>
+            </li>
+              <li>Derivative is undefined</li>
+              <li>The function hits an endpoint in the domain</li>
+            </ul>
+          </li>
+            <li>To find extrema, find the <strong>critical points</strong>
+            <ul class="nested">
+              <li>Where \(f’(x)= 0\) or undefined</li>
+              <li>This is true of both local and global maxs/mins</li>
+            </ul>
+          </li>
+            <li>An interior extrema is a critical point, but a critical point need not be an extrema</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="local-maxs-and-mins" class="standard-slide">
+        <header class="theme-header"><h2>Local Maxs and Mins</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A point is a local minimum/maximum if the function was decreasing/increasing from the left of the point and increasing/decreasing to the right of the point</li>
+            <li>To find when a function is increasing or decreasing, we build a <strong>sign chart </strong>of the derivative
+            <ul class="nested">
+              <li>Tells you when the derivative is positive or negative, i.e. its sign</li>
+            </ul>
+          </li>
+            <li>Steps:
+            <ul class="nested">
+              <li>Find all critical points</li>
+              <li>Put them, and <strong>only them </strong>on a number line, labelled \(f’\)</li>
+              <li>Evaluate \(f’\) at a single point for each interval created</li>
+              <li>By the Intermediate Value Theorem, if a function is positive/negative at a single point in the interval, it is positive/negative everywhere in the interval</li>
+              <li>If \(f’\) is positive/negative, make that region with a plus/minus
+              <ul class="nested">
+                <li>\(f\) is increasing/decreasing there</li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+          <div class="fdt-extrema-notes" data-reveal-with="last">
+            <p>Mountaintop: Local Max</p>
+            <p>Valley: Local Min</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="local-maximums-and-minimums" class="standard-slide">
+        <header class="theme-header"><h2>Local Maximums and Minimums</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Find where each function is increasing or decreasing, and where each local max/min occurs</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/first-derivative-test/example-cubic.webp" data-zoom-alt="Plot f of x equals x cubed minus 12 x minus 5" aria-label="Plot f of x equals x cubed minus 12 x minus 5" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=x^3-12x-5\) <span aria-hidden="true">↗</span></button></div></article>
+                <article data-gallery-item><div class="equation"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/first-derivative-test/example-rational.webp" data-zoom-alt="Plot f of x equals x squared plus 5 over x minus 2" aria-label="Plot f of x equals x squared plus 5 over x minus 2" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=\frac{x^2+5}{x-2}\) <span aria-hidden="true">↗</span></button></div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="first-derivative-test-homework-1" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework fdt-homework">
+          <h3 class="practice-heading">Section 4.3 Practice Problems:</h3>
+          <div class="fdt-homework-grid">
+            <article class="fdt-practice" aria-label="Problem 1">
+              <div class="fdt-prompt"><strong>1.</strong> For the function <button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/first-derivative-test/homework-quadratic.webp" data-zoom-alt="Plot f of x equals 3 x times x plus 4" aria-label="Plot f of x equals 3 x times x plus 4" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=3x(x+4)\) <span aria-hidden="true">↗</span></button></div>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="fdt-answer-1">
+                <span class="tile-problem">
+                  <span>a) Find the critical points.</span>
+                  <span>b) Identify the open intervals on which \(f\) is increasing and decreasing.</span>
+                  <span>c) Find the function’s local extreme values.</span>
+                </span>
+                <span class="tile-answer" id="fdt-answer-1" aria-hidden="true">
+                  <span>a) \(x=-2\)</span>
+                  <span>b) Increasing on \((-2,\infty)\); Decreasing on \((-\infty,-2)\)</span>
+                  <span>c) Local max: none; Local min: \((-2,-12)\)</span>
+                </span>
+              </button>
+            </article>
+            <article class="fdt-practice" aria-label="Problem 2">
+              <div class="fdt-prompt"><strong>2.</strong> For the function <button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/first-derivative-test/homework-trigonometric.webp" data-zoom-alt="Plot f of x equals sine x minus cosine x from zero to two pi" aria-label="Plot f of x equals sine x minus cosine x from zero to two pi" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=\sin x-\cos x\) <span aria-hidden="true">↗</span></button>, \(0\leq x\leq2\pi\).</div>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="fdt-answer-2">
+                <span class="tile-problem">
+                  <span>a) Find the critical points.</span>
+                  <span>b) Identify the open intervals on which \(f\) is increasing and decreasing.</span>
+                  <span>c) Find the function’s local extreme values.</span>
+                </span>
+                <span class="tile-answer" id="fdt-answer-2" aria-hidden="true">
+                  <span>a) \(x=\frac{3\pi}{4},\frac{7\pi}{4}\)</span>
+                  <span>b) Increasing on \((0,\frac{3\pi}{4})\cup(\frac{7\pi}{4},2\pi)\); Decreasing on \((\frac{3\pi}{4},\frac{7\pi}{4})\)</span>
+                  <span>c) Local min: \((\frac{7\pi}{4},-\sqrt2)\); Local max: \((\frac{3\pi}{4},\sqrt2)\)</span>
+                </span>
+              </button>
+            </article>
+            <article class="fdt-practice" aria-label="Problem 3">
+              <div class="fdt-prompt"><strong>3.</strong> Answer the following questions about the function whose <strong>derivative</strong> is <button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/first-derivative-test/homework-derivative.webp" data-zoom-alt="Plot one function f whose derivative is (x minus 6)(x plus 8)(x minus 4)" aria-label="Plot one function f whose derivative is (x minus 6)(x plus 8)(x minus 4)" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f'(x)=(x-6)(x+8)(x-4)\) <span aria-hidden="true">↗</span></button></div>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="fdt-answer-3">
+                <span class="tile-problem">
+                  <span>a) Find the critical points.</span>
+                  <span>b) Identify the open intervals on which \(f\) is increasing and decreasing.</span>
+                  <span>c) At what \(x\)-values does \(f\) have a local maximum or minimum value?</span>
+                </span>
+                <span class="tile-answer" id="fdt-answer-3" aria-hidden="true">
+                  <span>a) \(x=-8,4,6\)</span>
+                  <span>b) Increasing on \((-8,4)\cup(6,\infty)\); Decreasing on \((-\infty,-8)\cup(4,6)\)</span>
+                  <span>c) Local mins at \(x=-8\) and \(x=6\); Local max at \(x=4\)</span>
+                </span>
+              </button>
+            </article>
+            <article class="fdt-practice" aria-label="Problem 4">
+              <div class="fdt-prompt"><strong>4.</strong> For the function shown in the graph: <button class="zoom-trigger fdt-graph-thumbnail" type="button" data-zoom-image="Enlarge the graph for problem 4" aria-label="Enlarge the graph for problem 4" aria-haspopup="dialog" aria-controls="deck-dialog"><img src="assets/first-derivative-test/homework-piecewise.webp" alt="The original piecewise function in homework problem 4"></button></div>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="fdt-answer-4">
+                <span class="tile-problem">
+                  <span>a) Find the open intervals on which the function is increasing.</span>
+                  <span>b) Find the open intervals on which the function is decreasing.</span>
+                  <span>c) Identify the function’s local and absolute extreme values, if any.</span>
+                </span>
+                <span class="tile-answer" id="fdt-answer-4" aria-hidden="true">
+                  <span>a) Increasing on \((-20,-5)\cup(2,10)\cup(10,20)\); b) Decreasing on \((-5,2)\)</span>
+                  <span>c) Local max: \((-5,10),(10,5),\) and \((20,15)\); Local min: \((-20,-5),(2,-5)\);</span>
+                  <span>Absolute max: \((20,15)\); Absolute min: None</span>
+                </span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="first-derivative-test-homework-2" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework fdt-homework">
+          <div class="fdt-homework-grid fdt-homework-long">
+            <article class="fdt-practice" aria-label="Problem 5">
+              <div class="fdt-prompt"><strong>5.</strong> To identify local maximum(s)/local minimum(s),</div>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="fdt-answer-5">
+                <span class="tile-problem">
+                  <span>a) Find the critical points by setting ____________________</span>
+                  <span>b) Create a ____________________ and evaluate the ____________________ at points between the critical points.</span>
+                  <span>c) If \(f^{\prime}(x)&gt;0\), the function is ______________ on the interval and if \(f^{\prime}(x)&lt;0\), the function is ______________ on the interval.</span>
+                  <span>d) If there is a local maximum at the critical point, then ____________________</span>
+                  <span>If there is a local minimum at the critical point, then ____________________</span>
+                  <span>If there is not a local maximum/minimum at the critical point, then ____________________</span>
+                </span>
+                <span class="tile-answer" id="fdt-answer-5" aria-hidden="true">
+                  <span>a) \(f^{\prime}(x)=0\) or DNE; b) sign chart; derivative;</span>
+                  <span>c) increasing; decreasing;</span>
+                  <span>d) \(f^{\prime}(x)\) changes from positive to negative;</span>
+                  <span>\(f^{\prime}(x)\) changes from negative to positive;</span>
+                  <span>\(f^{\prime}(x)\) does not change sign</span>
+                </span>
+              </button>
+            </article>
+            <article class="fdt-practice" aria-label="Problem 6">
+              <div class="fdt-prompt"><strong>6.</strong> Sketch the graph of a differentiable function \(y=f(x)\) through the point \((-2,3)\) and \((1,-3)\) if</div>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="fdt-answer-6">
+                <span class="tile-problem">
+                  <span>\(f^{\prime}(-2)=0\)</span>
+                  <span>\(f^{\prime}(1)=0\)</span>
+                  <span>\(f^{\prime}(x)&gt;0\) for \(x&lt;-2\)</span>
+                  <span>\(f^{\prime}(x)&gt;0\) for \(x&gt;1\)</span>
+                  <span>\(f^{\prime}(x)&lt;0\) for \(-2&lt;x&lt;1\)</span>
+                </span>
+                <span class="tile-answer" id="fdt-answer-6" aria-hidden="true">
+                  <span>Sketch with local max at \((-2,3)\), local min at \((1,-3)\), increasing on \((-\infty,-2)\) and \((1,\infty)\), decreasing on \((-2,1)\)</span>
+                </span>
+              </button>
+              <button class="zoom-trigger fdt-graph-thumbnail" type="button" data-zoom-image="Enlarge the axes for problem 6" aria-label="Enlarge the axes for problem 6" aria-haspopup="dialog" aria-controls="deck-dialog"><img src="assets/first-derivative-test/homework-sketch-axes.webp" alt="Blank coordinate axes supplied for the sketch"></button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="first-derivative-test-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:312.0px">
+                  <img src="assets/first-derivative-test/pearson-01.webp" alt="Determine the critical points of a cubic">
+
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:426.0px">
+                  <img src="assets/first-derivative-test/pearson-02.webp" alt="Determine the critical points of a rational function">
+
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:658.2px">
+                  <img src="assets/first-derivative-test/pearson-03.webp" alt="Find extrema from the derivative x times x minus 4">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/first-derivative-test/pearson-quadratic-derivative.webp" data-zoom-alt="Plot one function whose derivative is x times x minus 4" aria-label="Plot one function whose derivative is x times x minus 4" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:48.095%;top:0.000%;width:10.476%;height:3.284%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:674.8px">
+                  <img src="assets/first-derivative-test/pearson-04.webp" alt="Find extrema from a cubic derivative with a repeated root">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/first-derivative-test/pearson-cubic-derivative.webp" data-zoom-alt="Plot one function whose derivative is (x minus 2) squared times (x plus 5)" aria-label="Plot one function whose derivative is (x minus 2) squared times (x plus 5)" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:49.115%;top:0.000%;width:14.404%;height:3.945%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:744.0px">
+                  <img src="assets/first-derivative-test/pearson-05.webp" alt="Find extrema from a rational derivative with domain excluding minus 6">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/first-derivative-test/pearson-rational-derivative.webp" data-zoom-alt="Plot one function whose derivative is x squared times (x minus 3) over (x plus 6)" aria-label="Plot one function whose derivative is x squared times (x minus 3) over (x plus 6)" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:39.962%;top:0.000%;width:13.449%;height:5.666%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:698.3px">
+                  <img src="assets/first-derivative-test/pearson-06.webp" alt="Find extrema from the derivative 1 minus 49 over x squared">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/first-derivative-test/pearson-reciprocal-derivative.webp" data-zoom-alt="Plot one function whose derivative is 1 minus 49 over x squared" aria-label="Plot one function whose derivative is 1 minus 49 over x squared" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:40.680%;top:0.000%;width:11.843%;height:5.205%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:704.4px">
+                  <img src="assets/first-derivative-test/pearson-07.webp" alt="Find extrema of h of x equals x cubed plus 4 x squared">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/first-derivative-test/pearson-cubic.webp" data-zoom-alt="Plot h of x equals x cubed plus 4 x squared" aria-label="Plot h of x equals x cubed plus 4 x squared" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:2.840%;top:5.913%;width:9.011%;height:3.942%"></button>
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="first-derivative-test-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="tile-grid fdt-group-grid" style="--columns: 3">
+            <article class="group-card">
+              <span class="tile-number">1.</span>
+              <p>For the function \(f(x)=2x(x^2-3x)\)</p>
+              <p>a. Find the critical points.</p>
+              <p>b. Identify the open intervals where \(f\) is increasing and decreasing.</p>
+              <p>c. Find the function’s local extreme values.</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2.</span>
+              <p>For the function \(f(x)=\frac{2x}{3-x}\)</p>
+              <p>a. Find the critical points.</p>
+              <p>b. Identify the open intervals where \(f\) is increasing and decreasing.</p>
+              <p>c. Find the functions local extreme values.</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3.</span>
+              <p>If the <strong>derivative</strong> \(f'(x)=(x-2)^2(x+3)(2-x)\)</p>
+              <p>a. Find the critical points.</p>
+              <p>b. Identify the open intervals where \(f\) is increasing and decreasing.</p>
             </article>
           </div>
         </div>

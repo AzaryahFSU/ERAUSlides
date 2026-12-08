@@ -46,7 +46,7 @@
           items.forEach((item, index) => { item.hidden = index !== current; });
         }
 
-        counter.textContent = picture
+        counter.textContent = picture || gallery.hasAttribute('data-gallery-figures')
           ? (current + 1) + ' / ' + length
           : gallery.dataset.gallery + ' ' + (current + 1) + ' of ' + length;
         const atEnd = current === length - 1;
@@ -124,8 +124,8 @@
         } else {
           const source = button.querySelector('img');
           dialogTitle.textContent = button.dataset.zoomImage;
-          image.src = source.currentSrc || source.src;
-          image.alt = source.alt;
+          image.src = button.dataset.zoomSrc || source?.currentSrc || source?.src;
+          image.alt = button.dataset.zoomAlt || source?.alt || '';
         }
 
         dialog.showModal();
