@@ -556,3 +556,63 @@ a:focus-visible, button:focus-visible {
 
 .rate-group-grid .group-card { padding: 27px 14px 13px; font-size: 19px; }
 .rate-group-grid .group-card:last-child { grid-column: span 2; }
+
+/* Derivatives of trigonometric functions and the chain rule */
+.trig-lesson-media {
+  display: grid;
+  gap: 16px;
+}
+
+.trig-lesson-media .zoom-trigger {
+  width: 210px;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.trig-lesson-media img,
+#other-trigonometric-derivatives .media-frame img { height: auto; }
+
+.trig-derivative-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+}
+
+.trig-derivative-grid .equation { margin: 10px 0; font-size: 22px; }
+.trig-example-gallery { --gallery-math-size: 42px; }
+
+.trig-homework-columns {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.trig-practice-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trig-practice-grid {
+  --columns: 1;
+  flex: 1;
+  min-height: 0;
+}
+
+.trig-practice-grid .tile-answer,
+.chain-homework-grid .tile-answer {
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  font-size: 18px;
+}
+
+.chain-homework-grid { --columns: 4; }
+.chain-homework-grid > :last-child { grid-column: span 2; }
+.chain-homework-grid .group-card { padding: 24px 10px 8px; font-size: 18px; }
+
+.trig-group-grid { --columns: 4; }
+.trig-group-grid .group-card:nth-child(6) { grid-column: span 2; }
+.trig-group-grid .group-card { padding: 28px 12px 14px; font-size: 20px; }
+.trig-group-grid .equation { margin: 8px 0; }

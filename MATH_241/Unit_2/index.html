@@ -27,6 +27,7 @@
             <nav class="contents-links unit-two-contents" aria-label="Presentation sections">
               <a href="#/differentiation-rules">3.3: Differentiation Rules Blitz</a>
               <a href="#/derivative-rate-of-change">3.4: Derivative as a Rate of Change</a>
+              <a href="#/trig-chain-rule">3.5+3.6: Derivatives of Trigonometric Functions+Chain Rule</a>
             </nav>
           </div>
         </section>
@@ -732,6 +733,351 @@
             </span>
             <span>Open calculator <span aria-hidden="true">↗</span></span>
           </button>
+        </div>
+      </section>
+      <section id="trig-chain-rule" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>3.5+3.6: Derivatives of Trigonometric Functions+Chain Rule</h1></div>
+      </section>
+      <section id="trigonometric-derivatives" class="standard-slide" style="--media-width: 330px">
+        <header class="theme-header"><h2>Derivatives of Trigonometric Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The derivatives of sine and cosine are cyclical (see animation):<div class="equation">\(\displaystyle \frac{d}{dx}\sin x=\cos x,\qquad\frac{d}{dx}\cos x=-\sin x\)</div></li>
+            <li>See the image for the cycle</li>
+          </ul>
+          <div class="trig-lesson-media">
+            <figure class="media-frame" data-reveal-with="last">
+              <button class="zoom-trigger" type="button" data-zoom-image="sine and cosine derivative cycle" aria-haspopup="dialog" aria-controls="deck-dialog" aria-label="Enlarge sine and cosine derivative cycle">
+                <img src="assets/trig-chain/sine-cosine-cycle.webp" width="480" height="640" alt="The derivative cycle goes from sine to cosine, negative sine, negative cosine, and back to sine">
+              </button>
+            </figure>
+            <div class="rate-image-placeholder" data-reveal-with="1">Animation placeholder</div>
+          </div>
+        </div>
+      </section>
+      <section id="bungee-jump-example" class="standard-slide" style="--media-width: 330px">
+        <header class="theme-header"><h2>Example</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Fie bungee jumps off of the Student Union</li>
+            <li>Her height is given by<div class="equation">\(\displaystyle h(t)=40+37\cos t\)</div></li>
+            <li>What is her initial height?</li>
+            <li>What is the lowest she goes?</li>
+            <li>When is she going the fastest, and at what speed?</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image placeholder</div>
+        </div>
+      </section>
+      <section id="other-trigonometric-derivatives" class="standard-slide" style="--media-width: 215px">
+        <header class="theme-header"><h2>Other Trigonometric Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Derive the derivatives of tangent and secant using identities</li>
+            <li>Derivatives:
+            <div class="trig-derivative-grid">
+              <div class="equation">\(\displaystyle \frac{d}{dx}\tan x=\sec^2 x\)</div>
+              <div class="equation">\(\displaystyle \frac{d}{dx}\sec x=\sec x\tan x\)</div>
+              <div class="equation">\(\displaystyle \frac{d}{dx}\cot x=-\csc^2 x\)</div>
+              <div class="equation">\(\displaystyle \frac{d}{dx}\csc x=-\csc x\cot x\)</div>
+            </div></li>
+            <li>Triforce of Power (see image):
+              <ul class="nested">
+                <li>Cover up the one you’re taking a derivative of</li>
+              </ul>
+            </li>
+            <li>Co-Rule: The derivative of any co- function is negative</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3">
+            <button class="zoom-trigger" type="button" data-zoom-image="Triforce of Power" aria-haspopup="dialog" aria-controls="deck-dialog" aria-label="Enlarge Triforce of Power">
+              <img src="assets/trig-chain/triforce-of-power.webp" width="198" height="102" alt="Triangle with tan(x) at the top and sec(x) in both bottom corners">
+            </button>
+          </figure>
+        </div>
+      </section>
+      <section id="trig-derivative-examples" class="standard-slide">
+        <header class="theme-header"><h2>Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content trig-example-gallery">
+          <p>Find the derivative:</p>
+          <div class="gallery" data-gallery="Example">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=x^2\cos x\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x)=(\sec x+\tan x)(\sec x-\tan x)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=\csc x-6e^x\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+      <section id="chain-rule" class="standard-slide">
+        <header class="theme-header"><h2>Chain Rule</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To make more complicated relationships in Calculus, we compose functions
+              <ul class="nested">
+                <li>One function inside another</li>
+              </ul>
+            </li>
+            <li>Example: \(f(x) = \sin(x^2+1)\) is a complex function, that can be written as a composition:
+              <ul class="nested">
+                <li>\(f(u) = \sin(u)\), \(u(x) = x^2 + 1\)</li>
+                <li>The outside is sine, the inside is a polynomial</li>
+              </ul>
+            </li>
+            <li>How do we take the derivative of such an expression?
+              <ul class="nested">
+                <li>Consider \(f\), \(u\) and \(x\) as spinning cogs</li>
+                <li>How does the spinning of \(x\) effect \(f\)? <a href="https://youtube.com/shorts/QVbLqz9sQSw?si=iyX4dAngTyCF6qZq" target="_blank" rel="noopener noreferrer">Watch this short to find out.</a><div class="equation">\(\displaystyle \frac{df}{dx}=\frac{df}{du}\frac{du}{dx}\)</div></li>
+                <li>For each function in the chain from \(x\) to \(f\) there is a multiplied term</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section id="chain-rule-examples" class="standard-slide">
+        <header class="theme-header"><h2>Chain Rule</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Chain Rule is done most simply by absorbing the pattern:<div class="equation">\(\displaystyle \frac{df}{dx}=\frac{df}{du}\frac{du}{dx}\)</div>
+              <ul class="nested">
+                <li>Making tables is far too slow</li>
+                <li>The Chain Rule is
+                  <ul class="nested square">
+                    <li>Identify the outside function \(f\) mentally</li>
+                    <li>Derivative of the outside \(f\), inside stays the same (\(u\))</li>
+                    <li>Times derivative of the inside \(u\)</li>
+                  </ul>
+                </li>
+                <li>Follow the pattern, do it mentally, and you will master the Chain Rule</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="after">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <p>Ex:</p>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=e^{\cos x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=\cos(x^2+e^x)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=\tan(\sin(2t))\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=(5x^3-x^4)^7\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=\frac{1}{3x-2}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=\sin^5 x\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y=e^{\sqrt{3x+2}}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}e^{\sin(x^2)}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\sin(\sin(\sin(x)))\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\sqrt{\cos(e^x)}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+      <section id="trig-derivatives-homework" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework">
+          <h3 class="practice-heading">3.5 Practice Problems</h3>
+          <div class="trig-homework-columns">
+            <div class="trig-practice-group">
+              <p>1) A point moves along a line with position function \(s(t)=8\sin t\) where \(s\) is measured in centimeters and \(t\) in seconds. Find:</p>
+              <div class="tile-grid trig-practice-grid">
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="trig-answer-1-a">
+                  <span class="tile-number">a.</span>
+                  <span class="tile-problem">The velocity function.</span>
+                  <span class="tile-answer" id="trig-answer-1-a" aria-hidden="true"><span>\(v(t)=8\cos t\)</span></span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="trig-answer-1-b">
+                  <span class="tile-number">b.</span>
+                  <span class="tile-problem">The acceleration function.</span>
+                  <span class="tile-answer" id="trig-answer-1-b" aria-hidden="true"><span>\(a(t)=-8\sin t\)</span></span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="trig-answer-1-c">
+                  <span class="tile-number">c.</span>
+                  <span class="tile-problem">The velocity and acceleration at \(t=\pi\).</span>
+                  <span class="tile-answer" id="trig-answer-1-c" aria-hidden="true"><span>\(v(\pi)=-8\) and \(a(\pi)=0\)</span></span>
+                </button>
+              </div>
+            </div>
+            <div class="trig-practice-group">
+              <p>2) A mass attached to a spring oscillates with position function \(s(t)=3\cos(2t)\) where \(s\) is measured in inches and \(t\) in seconds. Find:</p>
+              <div class="tile-grid trig-practice-grid">
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="trig-answer-2-a">
+                  <span class="tile-number">a.</span>
+                  <span class="tile-problem">The velocity function.</span>
+                  <span class="tile-answer" id="trig-answer-2-a" aria-hidden="true"><span>\(v(t)=-6\sin(2t)\)</span></span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="trig-answer-2-b">
+                  <span class="tile-number">b.</span>
+                  <span class="tile-problem">The acceleration function.</span>
+                  <span class="tile-answer" id="trig-answer-2-b" aria-hidden="true"><span>\(a(t)=-12\cos(2t)\)</span></span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="trig-answer-2-c">
+                  <span class="tile-number">c.</span>
+                  <span class="tile-problem">The velocity and acceleration at \(t=\frac{\pi}{4}\).</span>
+                  <span class="tile-answer" id="trig-answer-2-c" aria-hidden="true"><span>\(v\left(\frac{\pi}{4}\right)=-6\) and \(a\left(\frac{\pi}{4}\right)=0\)</span></span>
+                </button>
+              </div>
+            </div>
+            <div class="trig-practice-group">
+              <p>3) Find the following derivatives:</p>
+              <div class="tile-grid trig-practice-grid">
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="trig-answer-3-a">
+                  <span class="tile-number">a.</span>
+                  <span class="tile-problem">\(\displaystyle h(x)=5\sin x-2\cos x\)</span>
+                  <span class="tile-answer" id="trig-answer-3-a" aria-hidden="true">\(\displaystyle h'(x)=5\cos x+2\sin x\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="trig-answer-3-b">
+                  <span class="tile-number">b.</span>
+                  <span class="tile-problem">\(\displaystyle f(x)=\sqrt{x}\sec x+5\)</span>
+                  <span class="tile-answer" id="trig-answer-3-b" aria-hidden="true">\(\displaystyle f'(x)=\frac{1}{2\sqrt{x}}\sec x+\sqrt{x}\sec x\tan x\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="trig-answer-3-c">
+                  <span class="tile-number">c.</span>
+                  <span class="tile-problem">\(\displaystyle g(x)=7\sec x\tan x\)</span>
+                  <span class="tile-answer" id="trig-answer-3-c" aria-hidden="true">\(\displaystyle g'(x)=7\sec x\tan^2 x+7\sec^3 x\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="trig-answer-3-d">
+                  <span class="tile-number">d.</span>
+                  <span class="tile-problem">\(\displaystyle f(x)=\frac{\cos x}{x}\)</span>
+                  <span class="tile-answer" id="trig-answer-3-d" aria-hidden="true">\(\displaystyle f'(x)=\frac{-x\sin x-\cos x}{x^2}\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="trig-answer-3-e">
+                  <span class="tile-number">e.</span>
+                  <span class="tile-problem">\(\displaystyle h(x)=3\csc x-5\cot x\)</span>
+                  <span class="tile-answer" id="trig-answer-3-e" aria-hidden="true">\(\displaystyle h'(x)=-3\csc x\cot x+5\csc^2 x\)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="chain-rule-homework" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework">
+          <h3 class="practice-heading">3.6 Practice Problems</h3>
+          <div class="tile-grid chain-homework-grid">
+            <article class="group-card">
+              <span class="tile-number">1)</span>
+              <div class="equation">\(\displaystyle f(x)=(3x^4+x)^5\)</div>
+            </article>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-2">
+              <span class="tile-number">2)</span>
+              <span class="tile-problem">\(\displaystyle g(x)=\sqrt{2x^3-7}\)</span>
+              <span class="tile-answer" id="chain-answer-2" aria-hidden="true">\(\displaystyle g'(x)=\frac{3x^2}{\sqrt{2x^3-7}}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-3">
+              <span class="tile-number">3)</span>
+              <span class="tile-problem">\(\displaystyle h(x)=\frac{3}{(5x-4)^8}\)</span>
+              <span class="tile-answer" id="chain-answer-3" aria-hidden="true">\(\displaystyle h'(x)=-\frac{120}{(5x-4)^9}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-4">
+              <span class="tile-number">4)</span>
+              <span class="tile-problem">\(\displaystyle p(x)=\sin(4x^2)\)</span>
+              <span class="tile-answer" id="chain-answer-4" aria-hidden="true">\(\displaystyle p'(x)=8x\cos(4x^2)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-5">
+              <span class="tile-number">5)</span>
+              <span class="tile-problem">\(\displaystyle q(x)=\cos(3x^3-2x)\)</span>
+              <span class="tile-answer" id="chain-answer-5" aria-hidden="true">\(\displaystyle q'(x)=-(9x^2-2)\sin(3x^3-2x)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-6">
+              <span class="tile-number">6)</span>
+              <span class="tile-problem">\(\displaystyle r(t)=e^{t^2+1}\)</span>
+              <span class="tile-answer" id="chain-answer-6" aria-hidden="true">\(\displaystyle r'(t)=2te^{t^2+1}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-7">
+              <span class="tile-number">7)</span>
+              <span class="tile-problem">\(\displaystyle f(x)=(x^2-5x)^4\)</span>
+              <span class="tile-answer" id="chain-answer-7" aria-hidden="true">\(\displaystyle f'(x)=4(x^2-5x)^3(2x-5)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-8">
+              <span class="tile-number">8)</span>
+              <span class="tile-problem">\(\displaystyle g(\theta)=\tan(2\theta^2+1)\)</span>
+              <span class="tile-answer" id="chain-answer-8" aria-hidden="true">\(\displaystyle g'(\theta)=4\theta\sec^2(2\theta^2+1)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-9">
+              <span class="tile-number">9)</span>
+              <span class="tile-problem">\(\displaystyle h(t)=\left(\frac{1}{t}+3\right)^6\)</span>
+              <span class="tile-answer" id="chain-answer-9" aria-hidden="true">\(\displaystyle h'(t)=-\frac{6\left(\frac{1}{t}+3\right)^5}{t^2}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-10">
+              <span class="tile-number">10)</span>
+              <span class="tile-problem">\(\displaystyle p(x)=\sec(x^3)\)</span>
+              <span class="tile-answer" id="chain-answer-10" aria-hidden="true">\(\displaystyle p'(x)=3x^2\sec(x^3)\tan(x^3)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="chain-answer-11">
+              <span class="tile-number">11)</span>
+              <span class="tile-problem">\(\displaystyle f(\theta)=\cos^2(3\theta^2-2)\)</span>
+              <span class="tile-answer" id="chain-answer-11" aria-hidden="true">\(\displaystyle f'(\theta)=-12\theta\cos(3\theta^2-2)\sin(3\theta^2-2)\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="trig-chain-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-sources="assets/trig-chain/pearson-01.webp assets/trig-chain/pearson-02.webp assets/trig-chain/pearson-03.webp assets/trig-chain/pearson-04.webp assets/trig-chain/pearson-05.webp assets/trig-chain/pearson-06.webp assets/trig-chain/pearson-07.webp assets/trig-chain/pearson-08.webp assets/trig-chain/pearson-09.webp assets/trig-chain/pearson-10.webp assets/trig-chain/pearson-11.webp assets/trig-chain/pearson-12.webp" data-image-alts="Differentiate a sum involving a reciprocal and a sine term|Differentiate an expression involving reciprocals of trigonometric functions|Differentiate a product involving sine and cosine|Trigonometric differentiation exercise with a worked answer|Differentiate a sum of polynomial, trigonometric, and exponential terms|Differentiate a product involving a power and sine|Differentiate a product involving secant and sine|Trigonometric differentiation exercise|Find equations of tangent lines and sketch them with the curve|Determine whether a trigonometric graph has horizontal tangent lines|Find velocity, speed, acceleration, and jerk from a position function|Analyze a mass oscillating on a spring">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview">
+                <img data-gallery-image alt="">
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+      <section id="trig-chain-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p><strong>Find the following derivatives:</strong></p>
+          <div class="tile-grid trig-group-grid">
+            <article class="group-card">
+              <span class="tile-number">1.</span>
+              <div class="equation">\(\displaystyle q(x)=(x^2-6x)^4\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2.</span>
+              <div class="equation">\(\displaystyle \tan(3x^2-1)\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3.</span>
+              <div class="equation">\(\displaystyle q(x)=e^{3x^2-2x}\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">4.</span>
+              <div class="equation">\(\displaystyle h(x)=\sec(x^4)\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">5.</span>
+              <div class="equation">\(\displaystyle f(\theta)=\sin\theta\,\csc\theta\)</div>
+              <p><strong>(Hint: DO NOT use product rule!)</strong></p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">6.</span>
+              <div class="equation">\(\displaystyle f(x)=\frac{3}{(2x^3-5)^4}\)</div>
+              <p><strong>(Hint: DO NOT use quotient rule!)</strong></p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">7.</span>
+              <div class="equation">\(\displaystyle h(x)=\sin^3(5x^2)\)</div>
+            </article>
+          </div>
         </div>
       </section>
     </div>
