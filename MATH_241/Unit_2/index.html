@@ -1339,7 +1339,7 @@
             <li>The logarithm is the reverse operation of an exponential
             <ul class="nested">
               <li>Similar to addition &lt;-&gt; subtraction, multiplication &lt;-&gt; division, roots &lt;-&gt; power</li>
-              <li>Therefore, to remove exponents from a problem, a logarithm can be used:<div class="equation">\(\displaystyle e^x=5\to\ln(e^x=5)\to x=\ln(5)\)</div></li>
+              <li>Therefore, to remove exponents from a problem, a logarithm can be used:<div class="equation">\(\displaystyle e^x=5\to\ln(e^x)=\ln 5\to x=\ln 5\)</div></li>
               <li>Logarithms share the same rules as exponents in reverse, see the gallery below:</li>
             </ul>
           </li>
@@ -1350,7 +1350,7 @@
               <div class="gallery-copy rule-gallery-copy">
                 <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
                 <article data-gallery-item><h3>Multiplication and addition</h3><div class="equation">\(\displaystyle e^x\cdot e^y=e^{x+y}\to\log(ab)=\log a+\log b\)</div></article>
-                <article data-gallery-item><h3>Powers and multiplication</h3><div class="equation">\(\displaystyle (e^x)^3=e^{3x}\to\log(a^b)=a\log b\)</div></article>
+                <article data-gallery-item><h3>Powers and multiplication</h3><div class="equation">\(\displaystyle (e^x)^3=e^{3x}\to\log(a^b)=b\log a\)</div></article>
                 <article data-gallery-item><h3>Division and subtraction</h3><div class="equation">\(\displaystyle e^x/e^y=e^{x-y}\to\log(a/b)=\log a-\log b\)</div></article>
               </div>
             </div>
@@ -1372,7 +1372,7 @@
               <tr><td>A (Addition)</td><td>S (Subtraction)</td></tr>
             </tbody>
           </table></li>
-            <li>An operation on this list <strong>inside </strong>the logarithm becomes the operation directly below on this list <strong>outside </strong>the logarithm</li>
+            <li>An operation on this list <strong>inside </strong>the logarithm becomes the operation one row down in the same column <strong>outside </strong>the logarithm</li>
             <li>Works in reverse as well</li>
           </ul>
         </div>
@@ -1530,7 +1530,7 @@
         <div class="theme-footer"></div>
         <div class="content stack-content">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>The second differentiation rule we learned in this unit was terrible to prove until now. Prove that <div class="equation">\(\displaystyle \frac{d}{dx}x^n=nx^{n-1}\)</div>using logarithmic differentiation, by beginning with \(y = x^n\) and solving for \(dy/dx\).</li>
+            <li>The second differentiation rule we learned in this unit was terrible to prove until now. Prove that <div class="equation">\(\displaystyle \frac{d}{dx}x^n=nx^{n-1}\)</div>using logarithmic differentiation, by beginning with \(y = x^n\) for \(x&gt;0\) and solving for \(dy/dx\).</li>
           </ul>
         </div>
       </section>
@@ -1546,7 +1546,7 @@
               <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-1">
                 <span class="tile-number">1)</span>
                 <span class="tile-problem">\(\displaystyle y=\ln(x^2)\)</span>
-                <span class="tile-answer" id="log-answer-1" aria-hidden="true">\(\displaystyle y=\ln(x^3)-\ln(x)\)</span>
+                <span class="tile-answer" id="log-answer-1" aria-hidden="true">\(\displaystyle y=2\ln|x|\)</span>
               </button>
               <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-2">
                 <span class="tile-number">2)</span>
@@ -1581,7 +1581,7 @@
               <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-7">
                 <span class="tile-number">7)</span>
                 <span class="tile-problem">\(\displaystyle h(x)=\frac{\ln x^4}{x}\)</span>
-                <span class="tile-answer" id="log-answer-7" aria-hidden="true">\(\displaystyle h^{\prime}(x)=\frac{4-4\ln x}{x^2}\)</span>
+                <span class="tile-answer" id="log-answer-7" aria-hidden="true">\(\displaystyle h^{\prime}(x)=\frac{4-4\ln|x|}{x^2}\)</span>
               </button>
               <button class="answer-tile" type="button" aria-expanded="false" aria-controls="log-answer-8">
                 <span class="tile-number">8)</span>
