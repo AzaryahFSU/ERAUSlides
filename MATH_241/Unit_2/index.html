@@ -28,6 +28,7 @@
               <a href="#/differentiation-rules">3.3: Differentiation Rules Blitz</a>
               <a href="#/derivative-rate-of-change">3.4: Derivative as a Rate of Change</a>
               <a href="#/trig-chain-rule">3.5+3.6: Derivatives of Trigonometric Functions+Chain Rule</a>
+              <a href="#/implicit-differentiation">3.7: Implicit Differentiation</a>
             </nav>
           </div>
         </section>
@@ -1080,6 +1081,246 @@
             <article class="group-card">
               <span class="tile-number">7.</span>
               <div class="equation">\(\displaystyle h(x)=\sin^3(5x^2)\)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="implicit-differentiation" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>3.7: Implicit Differentiation</h1></div>
+      </section>
+
+      <section id="implicit-equations" class="standard-slide">
+        <header class="theme-header"><h2>Implicit Differentiation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>An equation that is <strong>implicit</strong> does not have a variable solved for:
+            <ul class="nested">
+              <li>Explicit: \(y = e^{3x}\)
+              <ul class="nested square">
+                <li>\(y = f(x)\)</li>
+              </ul>
+            </li>
+              <li>Implicit: \(y^2 + xy = 4\)
+              <ul class="nested square">
+                <li>\(f(x,y) = 0\)
+                <ul class="nested">
+                  <li>Where \(f(x,y)\) means a function that depends on both \(x\) and \(y\)</li>
+                </ul>
+              </li>
+              </ul>
+            </li>
+              <li>Often we cannot solve for \(y\)</li>
+            </ul>
+          </li>
+            <li><strong>Implicit Differentiation</strong> allows us to still find the derivative \(dy/dx\) in a more complicated expression
+            <ul class="nested">
+              <li>The method itself is therefore equally more complicated</li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="implicit-chain-rule" class="standard-slide">
+        <header class="theme-header"><h2>Chain Rule (Implicit)</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We assume \(y\) to depend on \(x\), in some impossible to solve fashion
+            <ul class="nested">
+              <li>\(y = f(x)\), where we may lack an explicit formula for \(y\).</li>
+            </ul>
+          </li>
+            <li>Therefore, if we have a function involving \(y\), the chain rule applies:<div class="equation">\(\displaystyle \frac{d}{dx}f(y)=\frac{df}{dy}\frac{dy}{dx}=f'(y)y'\)</div>
+            <ul class="nested">
+              <li>Takeaway: If you take a derivative of \(y\) with respect to \(x\), there will always be a \(dy/dx\) involved</li>
+            </ul>
+          </li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}y^2\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}xy\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\sin(x^2+y^2)\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="implicit-differentiation-steps" class="standard-slide">
+        <header class="theme-header"><h2>Implicit Differentiation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Steps to solve for \(dy/dx = y’\) in an expression \(f(x,y) = 0\):
+            <ul class="nested">
+              <li>Take the derivative of the expression with respect to \(x\)</li>
+              <li>Expand completely
+              <ul class="nested square">
+                <li>Parentheses and distribution are key</li>
+              </ul>
+            </li>
+              <li>Move all terms with \(y’\) to the left side of the equation, other terms to the right
+              <ul class="nested square">
+                <li>Use only subtraction and addition</li>
+              </ul>
+            </li>
+              <li>Factor \(y’\) out of the left, your expression is now \(ay’ = b\)</li>
+              <li>Divide by \(a\) for the solution: \(y’ = b/a\)</li>
+            </ul>
+          </li>
+            <li>Ex: find \(dy/dx\)</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle y^2=x\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle y^2=x^2+\cos(xy)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle x^3+y^3=12xy\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="implicit-further-derivatives" class="standard-slide">
+        <header class="theme-header"><h2>Further Derivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rule-example-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Having solved for \(y'\) by differentiating \(F(x,y)=0\), we now have \(y'=g(x,y)\)</li>
+            <li>To find a second derivative, take the derivative of your new expression with respect to \(x\):
+            <ul class="nested">
+              <li>\(y'' = \frac{d}{dx}g(x,y)\)</li>
+              <li>Requires implicit differentiation on the right, which will cause new \(y'\) terms to appear</li>
+              <li>Use the fact that you solved for \(y'\) already! \(y'=g(x,y)\)</li>
+            </ul>
+          </li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle y^2=x\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="applying-implicit-differentiation" class="standard-slide" style="--media-width: 380px">
+        <header class="theme-header"><h2>Applying Implicit Differentiation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rule-video-content implicit-application">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We can apply implicit differentiation to find tangent and normal lines at a point \((x_0,y_0)\)
+            <ul class="nested">
+              <li>Tangent Line
+              <ul class="nested square">
+                <li>Slope: \(m = \left.\frac{dy}{dx}\right|_{(x_0,y_0)}\)</li>
+                <li>Point: \((x_0,y_0)\)</li>
+              </ul>
+            </li>
+              <li>Normal Line (perpendicular to tangent line)
+              <ul class="nested square">
+                <li>Slope: \(m_\perp = -1/m\) if the tangent slope \(m\) is finite and nonzero</li>
+                <li>A horizontal tangent has a vertical normal, and a vertical tangent has a horizontal normal.</li>
+                <li>Point \((x_0,y_0)\)</li>
+              </ul>
+            </li>
+              <li>Point-slope formula: \(y - y_0 = m(x-x_0)\)</li>
+            </ul>
+          </li>
+            <li>Ex: Show that the point \((2,-4)\) lies on the implicit equation \(xy+2x-y = 0\), and then find the tangent and normal lines at that point.</li>
+            <li>Watch the animation to verify your work:</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="last" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Tangent and normal lines to the curve at (2, −4)">
+              <source src="assets/implicit-differentiation/tangent-and-normal.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="implicit-homework" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <h3 class="practice-heading">3.7 Practice Problems</h3>
+          <div class="tile-grid homework-grid implicit-homework-grid">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="implicit-answer-1">
+              <span class="tile-number">1)</span>
+              <span class="tile-problem">\(\displaystyle x^2+y^2=25\)</span>
+              <span class="tile-answer" id="implicit-answer-1" aria-hidden="true">\(\displaystyle \frac{dy}{dx}=-\frac{x}{y}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="implicit-answer-2">
+              <span class="tile-number">2)</span>
+              <span class="tile-problem">\(\displaystyle x^3+y^3=6xy\)</span>
+              <span class="tile-answer" id="implicit-answer-2" aria-hidden="true">\(\displaystyle \frac{dy}{dx}=\frac{2y-x^2}{y^2-2x}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="implicit-answer-3">
+              <span class="tile-number">3)</span>
+              <span class="tile-problem">\(\displaystyle x^2+xy+y^2=12\)</span>
+              <span class="tile-answer" id="implicit-answer-3" aria-hidden="true">\(\displaystyle \frac{dy}{dx}=\frac{-2x-y}{x+2y}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="implicit-answer-4">
+              <span class="tile-number">4)</span>
+              <span class="tile-problem">\(\displaystyle \sin(y)=x^2+y\)</span>
+              <span class="tile-answer" id="implicit-answer-4" aria-hidden="true">\(\displaystyle \frac{dy}{dx}=\frac{2x}{\cos(y)-1}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="implicit-answer-5">
+              <span class="tile-number">5)</span>
+              <span class="tile-problem">\(\displaystyle x^2y+y^3=10\)</span>
+              <span class="tile-answer" id="implicit-answer-5" aria-hidden="true">\(\displaystyle \frac{dy}{dx}=\frac{-2xy}{x^2+3y^2}\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="implicit-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-sources="assets/implicit-differentiation/pearson-01.webp assets/implicit-differentiation/pearson-02.webp assets/implicit-differentiation/pearson-03.webp assets/implicit-differentiation/pearson-04.webp assets/implicit-differentiation/pearson-05.webp assets/implicit-differentiation/pearson-06.webp" data-image-alts="Find the derivative for x to the sixth minus 12xy plus y to the sixth equals 1|Find the derivative for 4y squared equal to a rational expression in x|Find the derivative for x equal to cosecant of y|Find the slope of an implicit curve at (1, 1)|Verify a point on a circle and find its tangent and normal lines|Find the slopes at two labeled points on an implicit curve">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview">
+                <img data-gallery-image alt="">
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="implicit-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p><strong>Find \(\frac{dy}{dx}\) for the following:</strong></p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card">
+              <span class="tile-number">1)</span>
+              <div class="equation">\(\displaystyle x^2+xy+y^2=20\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2)</span>
+              <div class="equation">\(\displaystyle x\sin(y)+y^2=5\)</div>
             </article>
           </div>
         </div>
