@@ -33,6 +33,7 @@
               <a href="#/related-rates">3.10: Related Rates</a>
               <a href="#/first-derivative-test">4.3: First Derivative Test</a>
               <a href="#/global-extrema">4.1: Global Extrema</a>
+              <a href="#/concavity">4.4: Concavity and Curve Sketching</a>
             </nav>
           </div>
         </section>
@@ -2418,6 +2419,328 @@
         <div class="theme-footer"></div>
         <div class="content stack-content">
           <p>No group work for this section!</p>
+        </div>
+      </section>
+
+      <section id="concavity" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>4.4: Concavity and Curve Sketching</h1></div>
+      </section>
+
+      <section id="concavity-definition" class="standard-slide">
+        <header class="theme-header"><h2>Concavity</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A curve is said to be <strong>concave up</strong> if it is part of a smiley face 🙂</li>
+            <li>A curve is said to be <strong>concave down </strong>if it is part of a sad face 🙁</li>
+            <li>Concavity is to the second derivative as increasing/decreasing was for the first derivative</li>
+            <li>The Following are Equivalent:
+            <ul class="nested">
+              <li>The second derivative is positive at a point</li>
+              <li>The first derivative is increasing at a point</li>
+              <li>The function is concave up at a point</li>
+            </ul>
+          </li>
+            <li>An object decelerating on an interval would have a position function that is concave down on that interval</li>
+          </ul>
+          <div class="rate-example-media concavity-illustrations">
+            <figure class="media-frame" data-reveal-with="1">
+              <img src="assets/concavity/concave-up.webp" alt="The graph of y equals x squared is concave up on every interval.">
+            </figure>
+            <figure class="media-frame" data-reveal-with="2">
+              <img src="assets/concavity/concavity-cubic.webp" alt="The graph of y equals x cubed is concave down to the left of zero and concave up to the right.">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="concavity-inflection-point" class="standard-slide">
+        <header class="theme-header"><h2>Inflection Point</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson concavity-inflection">
+          <div class="split-content concavity-inflection-intro">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>An <strong>inflection point </strong>is where concavity changes, where \(f''\) switches signs</li>
+              <li>See the animation for examples of inflection points</li>
+              <li>To find them:
+              <ul class="nested">
+                <li>Find the second derivative \(f''\)</li>
+                <li>Find where \(f''\) is 0 or undefined
+                <ul class="nested">
+                  <li>These are not critical points, but instead are <em>potential </em>inflection points</li>
+                </ul>
+              </li>
+                <li>Create a sign chart of \(f''\)</li>
+                <li>If \(f''\) changes sign, the point is an inflection point</li>
+                <li>Otherwise, no</li>
+              </ul>
+            </li>
+              <li>Putting together first and second derivative information, we can <strong>sketch a graph of the function</strong></li>
+              <li>Ex: Find all local max/mins, inflection points, and sketch the graph:</li>
+            </ul>
+            <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+              <video controls muted playsinline preload="none" aria-label="Sine curve animation marking inflection points and showing concave up and concave down intervals">
+                <source src="assets/concavity/sine-concavity.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/example-cubic.webp" data-zoom-alt="Plot f of x equals x cubed minus twelve x squared minus five" aria-label="Plot f of x equals x cubed minus twelve x squared minus five" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=x^3-12x^2-5\) <span aria-hidden="true">↗</span></button></div></article>
+                <article data-gallery-item><div class="equation"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/example-quartic.webp" data-zoom-alt="Plot f of x equals x to the fourth minus four x cubed plus ten" aria-label="Plot f of x equals x to the fourth minus four x cubed plus ten" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=x^4-4x^3+10\) <span aria-hidden="true">↗</span></button></div></article>
+                <article data-gallery-item><div class="equation"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/example-rational.webp" data-zoom-alt="Plot the rational function, including its hole and vertical asymptote" aria-label="Plot the rational function, including its hole and vertical asymptote" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=\frac{4x^2+3x-1}{x^2-1}\) <span aria-hidden="true">↗</span></button>\(\displaystyle ,\quadf^\prime(x)=\frac{-3}{(x-1)^2},\quadf^{\prime\prime}(x)=\frac{6}{(x-1)^3}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="concavity-second-derivative-test" class="standard-slide">
+        <header class="theme-header"><h2>Second Derivative Test</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>If, at a point, the tangent line is flat, and the curve is concave up, is this a local max or min?</li>
+            <li>What if it is concave down?</li>
+            <li>Second Derivative Test:
+            <ul class="nested">
+              <li>If \(f'(c) = 0\) and \(f''(c) &lt; 0\), we have a local max</li>
+              <li>If \(f'(c) = 0\) and \(f''(c) &gt; 0\), we have a local min</li>
+              <li>If \(f'(c) = 0\) and \(f''(c) = 0\), we do not know</li>
+            </ul>
+          </li>
+            <li>The Second Derivative Test is unreliable
+            <ul class="nested">
+              <li>Sign chart does not have such a weakness</li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="concavity-homework-1" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework fdt-homework concavity-homework">
+          <h3 class="practice-heading">Section 4.4 Practice Problems:</h3>
+          <div class="fdt-homework-grid fdt-homework-long concavity-homework-grid">
+            <div class="concavity-homework-column">
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="concavity-answer-1">
+                <span class="tile-problem">
+                  <span class="tile-number">1.</span>
+                  <span>Find the inflection points and determine the intervals where the function \(f(x)=x^{5/3}\) is concave up and concave down.</span>
+                </span>
+                <span class="tile-answer" id="concavity-answer-1" aria-hidden="true">
+                  <span>Inflection point: \((0,0)\);</span>
+                  <span>Concave up: \((0,\infty)\); Concave down: \((-\infty,0)\);</span>
+                </span>
+              </button>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="concavity-answer-2">
+                <span class="tile-problem">
+                  <span class="tile-number">2.</span>
+                  <span>Find the inflection points and determine the intervals where the function \(f(x)=x^4\) is concave up and concave down.</span>
+                </span>
+                <span class="tile-answer" id="concavity-answer-2" aria-hidden="true">
+                  <span>Inflection points: None;</span>
+                  <span>Concave up: \((-\infty,0)\cup(0,\infty)\) or \((-\infty,\infty)\);</span>
+                  <span>Concave down: None</span>
+                </span>
+              </button>
+              <div class="fdt-prompt"><strong>3.</strong> Curve sketching:</div>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="concavity-answer-3a">
+                <span class="tile-problem">
+                  <span class="tile-number">a)</span>
+                  <span>How do you identify intervals where the function is increasing and decreasing and local maximum(s)/minimum(s) of a function?</span>
+                </span>
+                <span class="tile-answer" id="concavity-answer-3a" aria-hidden="true">
+                  <span>- Find critical points by solving \(f'(x)=0\) or DNE.</span>
+                  <span>- Create a sign chart for \(f'(x)\) and mark the critical points.</span>
+                  <span>- Test \(f'(x)\) for a value on each interval on the sign chart. If \(f'(x)&gt;0\), the function is increasing. If \(f'(x)&lt;0\), the function is decreasing.</span>
+                  <span>- Local max: \(f'(x)\) changes from positive to negative. Local min: \(f'(x)\) changes from negative to positive.</span>
+                </span>
+              </button>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="concavity-answer-3b">
+                <span class="tile-problem">
+                  <span class="tile-number">b)</span>
+                  <span>How do you identify points of inflection and intervals where a function is concave up or concave down?</span>
+                </span>
+                <span class="tile-answer" id="concavity-answer-3b" aria-hidden="true">
+                  <span>- Find potential inflection points by solving \(f''(x)=0\) or DNE.</span>
+                  <span>- Create a sign chart for \(f''(x)\) and mark potential inflection points.</span>
+                  <span>- Test \(f''(x)\) for a value on each interval on the sign chart. If \(f''(x)&gt;0\), the function is concave up. If \(f''(x)&lt;0\), the function is concave down.</span>
+                  <span>- An inflection point occurs where \(f''(x)\) changes sign.</span>
+                </span>
+              </button>
+            </div>
+            <div class="concavity-homework-column">
+              <article class="fdt-practice"><div class="fdt-prompt"><strong>4.</strong> Sketch a graph of the function <button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/homework-cubic.webp" data-zoom-alt="Plot f of x equals negative x cubed plus three x squared minus three" aria-label="Plot f of x equals negative x cubed plus three x squared minus three" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=-x^3+3x^2-3\) <span aria-hidden="true">↗</span></button>.</div><button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="concavity-answer-4">
+                <span class="tile-problem">
+                  <span>Identify the intervals on which the function is increasing or decreasing, any local maximum or minimum points, the inflection points, and the intervals on which the function is concave up and concave down.</span>
+                </span>
+                <span class="tile-answer" id="concavity-answer-4" aria-hidden="true">
+                  <span>Increasing: \((0,2)\); Decreasing: \((-\infty,0)\cup(2,\infty)\);</span>
+                  <span>Local min: \((0,-3)\); Local max: \((2,1)\);</span>
+                  <span>Inflection point: \((1,-1)\); Concave up: \((-\infty,1)\); Concave down: \((1,\infty)\)</span>
+                </span>
+              </button><div class="concavity-axes"><button class="zoom-trigger fdt-graph-thumbnail" type="button" data-zoom-image="Enlarge the blank axes for problem 4" aria-label="Enlarge the blank axes for problem 4" aria-haspopup="dialog" aria-controls="deck-dialog"><img src="assets/concavity/homework-axes-4.webp" alt="Blank coordinate axes for problem 4"></button></div></article>
+              <article class="fdt-practice"><div class="fdt-prompt"><strong>5.</strong> Sketch the graph of the twice-differentiable function <button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/homework-sign-charts.webp" data-zoom-alt="Plot one curve satisfying the points and both derivative sign charts" aria-label="Plot one curve satisfying the points and both derivative sign charts" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle y=f(x)\) <span aria-hidden="true">↗</span></button> that passes through the points \((-3,-2),(-2,0),(0,1),(1,2),\) and \((2,3)\) and whose first two derivatives have the following sign patterns.</div><button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="concavity-answer-5">
+                <span class="tile-problem">
+                  <span><img class="concavity-sign-chart" src="assets/concavity/homework-sign-patterns.webp" alt="f prime is negative left of negative 3, positive on each side of zero between negative 3 and 2, and negative after 2. f double prime is positive left of negative 2, negative from negative 2 to zero, positive from zero to one, and negative after one."></span>
+                </span>
+                <span class="tile-answer" id="concavity-answer-5" aria-hidden="true">
+                  <span>- Passes through:\((-3,-2),(-2,0),(0,1),(1,2),(2,3)\)</span>
+                  <span>- Increasing: \((-3,0)\cup(0,2)\) or \((-3,2)\), Decreasing: \((-\infty,-3)\cup(2,\infty)\), Local min at \((-3,-2)\), Local max at \((2,3)\); (\(x=0\) is a critical point but <strong>not</strong> a local extrema (no sign change))</span>
+                  <span>- POI at \((-2,0),(0,1),\) and \((1,2)\); Concave up on \((-\infty,-2)\cup(0,1)\); Concave down on \((-2,0)\cup(1,\infty)\)</span>
+                </span>
+              </button><div class="concavity-axes"><button class="zoom-trigger fdt-graph-thumbnail" type="button" data-zoom-image="Enlarge the blank axes for problem 5" aria-label="Enlarge the blank axes for problem 5" aria-haspopup="dialog" aria-controls="deck-dialog"><img src="assets/concavity/homework-axes-5.webp" alt="Blank coordinate axes for problem 5"></button></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="concavity-homework-2" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework fdt-homework concavity-homework">
+          <div class="fdt-prompt"><strong>6.</strong> Sketch a graph of the function <button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/homework-rational.webp" data-zoom-alt="Plot f of x equals four x over x squared minus sixteen" aria-label="Plot f of x equals four x over x squared minus sixteen" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=\frac{4x}{x^2-16}\) <span aria-hidden="true">↗</span></button></div>
+          <div class="fdt-homework-grid fdt-homework-long concavity-rational-homework">
+            <div class="fdt-practice">
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="concavity-answer-6a">
+                <span class="tile-problem">
+                  <span class="tile-number">a)</span>
+                  <span>What is the domain of \(f\)? Are there any vertical asymptotes?</span>
+                </span>
+                <span class="tile-answer" id="concavity-answer-6a" aria-hidden="true">
+                  <span>Domain: \((-\infty,-4)\cup(-4,4)\cup(4,\infty)\); Vertical asymptotes at \(x=-4,4\)</span>
+                </span>
+              </button>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="concavity-answer-6b">
+                <span class="tile-problem">
+                  <span class="tile-number">b)</span>
+                  <span>Given \(f'\) and \(f''\).</span>
+                  <span>\(\displaystyle f^\prime(x)=\frac{-4x^2-64}{(x^2-16)^2},\quad f^{\prime\prime}(x)=\frac{8x(x^2+48)}{(x^2-16)^3}\)</span>
+                  <span>Find the critical points. Determine the intervals where the function is increasing and decreasing and identify any local maximums and minimums.</span>
+                </span>
+                <span class="tile-answer" id="concavity-answer-6b" aria-hidden="true">
+                  <span>Critical points: None; Increasing: Never; Decreasing on \((-\infty,-4)\cup(-4,4)\cup(4,\infty)\);</span>
+                  <span>Local max: None; Local min: None</span>
+                </span>
+              </button>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="concavity-answer-6c">
+                <span class="tile-problem">
+                  <span class="tile-number">c)</span>
+                  <span>Find the points of inflection, if any. Determine the intervals where the function is concave up and concave down.</span>
+                </span>
+                <span class="tile-answer" id="concavity-answer-6c" aria-hidden="true">
+                  <span>Inflection point: \((0,0)\); Concave down on \((-\infty,-4)\cup(0,4)\); Concave up on \((-4,0)\cup(4,\infty)\)</span>
+                </span>
+              </button>
+            </div>
+            <div class="fdt-practice">
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="concavity-answer-6d">
+                <span class="tile-problem">
+                  <span class="tile-number">d)</span>
+                  <span>Identify any horizontal asymptotes that may exist.</span>
+                </span>
+                <span class="tile-answer" id="concavity-answer-6d" aria-hidden="true">
+                  <span>Horizontal asymptote at \(y=0\)</span>
+                </span>
+              </button>
+              <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="concavity-answer-6e">
+                <span class="tile-problem">
+                  <span class="tile-number">e)</span>
+                  <span>Plot key points and sketch the curve along with any asymptotes.</span>
+                </span>
+                <span class="tile-answer" id="concavity-answer-6e" aria-hidden="true">
+                  <span>Graph: Inflection Point: \((0,0)\); VA at \(x=-4,4\); HA at \(y=0\); No local extrema.</span>
+                  <span>Use previous for concavity and increasing/decreasing</span>
+                </span>
+              </button>
+              <div class="concavity-axes"><button class="zoom-trigger fdt-graph-thumbnail" type="button" data-zoom-image="Enlarge the blank axes for problem 6" aria-label="Enlarge the blank axes for problem 6" aria-haspopup="dialog" aria-controls="deck-dialog"><img src="assets/concavity/homework-axes-6.webp" alt="Blank coordinate axes for problem 6"></button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="concavity-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:577.2px">
+                  <img src="assets/concavity/pearson-01.webp" alt="Inflection points, extrema, and concavity of a graphed cubic">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:744.0px">
+                  <img src="assets/concavity/pearson-02.webp" alt="Sketch a function from its given derivative">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/pearson-antiderivative.webp" data-zoom-alt="Plot one antiderivative of twelve plus x minus x squared" aria-label="Plot one antiderivative of twelve plus x minus x squared" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:0.497%;top:9.904%;width:10.186%;height:8.626%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:496.0px">
+                  <img src="assets/concavity/pearson-03.webp" alt="Signs of the function and its derivatives from a graph">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:744.0px">
+                  <img src="assets/concavity/pearson-04.webp" alt="Sketch a function from points and derivative signs">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/pearson-sign-charts.webp" data-zoom-alt="Plot one curve satisfying the points and both derivative sign charts" aria-label="Plot one curve satisfying the points and both derivative sign charts" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:31.375%;top:0.282%;width:4.700%;height:5.932%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:681.0px">
+                  <img src="assets/concavity/pearson-05.webp" alt="Inflection points of a general quadratic">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:567.8px">
+                  <img src="assets/concavity/pearson-06.webp" alt="Analyze and sketch a quadratic">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/pearson-quadratic.webp" data-zoom-alt="Plot y equals x squared minus six x plus eight" aria-label="Plot y equals x squared minus six x plus eight" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:12.321%;top:0.129%;width:9.211%;height:2.846%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:558.3px">
+                  <img src="assets/concavity/pearson-07.webp" alt="Analyze and sketch a scaled cubic">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/pearson-scaled-cubic.webp" data-zoom-alt="Plot y equals negative ten x cubed plus fifteen x squared minus ten" aria-label="Plot y equals negative ten x cubed plus fifteen x squared minus ten" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:12.530%;top:0.000%;width:14.439%;height:3.173%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:571.5px">
+                  <img src="assets/concavity/pearson-08.webp" alt="Analyze and sketch a shifted cubic">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/pearson-shifted-cubic.webp" data-zoom-alt="Plot y equals x minus three cubed minus one" aria-label="Plot y equals x minus three cubed minus one" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:12.440%;top:0.000%;width:11.244%;height:2.865%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:582.3px">
+                  <img src="assets/concavity/pearson-09.webp" alt="Analyze and sketch a rational function with a hole">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/pearson-rational-hole.webp" data-zoom-alt="Plot the rational function with its hole and vertical asymptote" aria-label="Plot the rational function with its hole and vertical asymptote" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:12.218%;top:0.000%;width:10.795%;height:6.316%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:560.2px">
+                  <img src="assets/concavity/pearson-10.webp" alt="Analyze and sketch a rational function with two vertical asymptotes">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/concavity/pearson-rational-poles.webp" data-zoom-alt="Plot y equals thirty-two over x squared minus sixteen" aria-label="Plot y equals thirty-two over x squared minus sixteen" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:12.440%;top:0.000%;width:8.575%;height:6.057%"></button>
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="concavity-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="tile-grid concavity-group-work" style="--columns: 2">
+            <article class="group-card">
+              <span class="tile-number">1.</span>
+              <p>For the function \(f(x)=2x(x^2-3x)\)</p>
+              <p>a. Find the potential points of inflection.</p>
+              <p>b. Identify the open intervals where \(f\) is concave up and concave down.</p>
+              <p>c. Find the functions points of inflection, if any exist.</p>
+              <p>d. Graph the curve using the information here and information from the Graded Activity for Section 4.3, Part 2. (\(f\) is increasing on \((-\infty,0)\cup(2,\infty)\), decreasing on \((0,2)\), local max at \((0,0)\), and local min at \((2,-8)\))</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2.</span>
+              <p>For the function \(f(x)=\frac{2x}{3-x}\)</p>
+              <p>a. Find the potential points of inflection. (Be sure to check for vertical asymptotes and test around them.)</p>
+              <p>b. Identify the open intervals where \(f\) is concave up and concave down.</p>
+              <p>c. Find the functions points of inflection, if any exist.</p>
+              <p>d. Graph the curve using the information here and information from the Graded Activity for Section 4.3, Part 2. Be sure to include any vertical asymptotes AND horizontal asymptotes on the graph. (\(f\) is increasing on \((-\infty,3)\cup(3,\infty)\), \(f\) is decreasing never, no local max or local min.</p>
+            </article>
+          </div>
         </div>
       </section>
     </div>
