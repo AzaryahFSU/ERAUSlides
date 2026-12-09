@@ -2434,14 +2434,14 @@
             <li>A curve is said to be <strong>concave up</strong> if it is part of a smiley face 🙂</li>
             <li>A curve is said to be <strong>concave down </strong>if it is part of a sad face 🙁</li>
             <li>Concavity is to the second derivative as increasing/decreasing was for the first derivative</li>
-            <li>The Following are Equivalent:
+            <li>Use the second derivative to test for concavity on an interval
             <ul class="nested">
-              <li>The second derivative is positive at a point</li>
-              <li>The first derivative is increasing at a point</li>
-              <li>The function is concave up at a point</li>
+              <li>If \(f''&gt;0\) throughout an interval, \(f'\) is increasing and \(f\) is concave up there.</li>
+              <li>If \(f''&lt;0\) throughout an interval, \(f'\) is decreasing and \(f\) is concave down there.</li>
+              <li>\(f(x)=x^4\) is concave up through \(x=0\), where \(f''(0)=0\).</li>
             </ul>
           </li>
-            <li>An object decelerating on an interval would have a position function that is concave down on that interval</li>
+            <li>An object with negative acceleration throughout an interval has a position function that is concave down on that interval.</li>
           </ul>
           <div class="rate-example-media concavity-illustrations">
             <figure class="media-frame" data-reveal-with="1">
@@ -2460,19 +2460,18 @@
         <div class="content stack-content rate-lesson concavity-inflection">
           <div class="split-content concavity-inflection-intro">
             <ul class="bullet-list" data-reveal-bullets>
-              <li>An <strong>inflection point </strong>is where concavity changes, where \(f''\) switches signs</li>
+              <li>An <strong>inflection point</strong> is a point \((c,f(c))\) where \(f\) is continuous at \(c\) and concavity changes across \(c\).</li>
               <li>See the animation for examples of inflection points</li>
               <li>To find them:
               <ul class="nested">
                 <li>Find the second derivative \(f''\)</li>
                 <li>Find where \(f''\) is 0 or undefined
                 <ul class="nested">
-                  <li>These are not critical points, but instead are <em>potential </em>inflection points</li>
+                  <li>A <em>potential</em> inflection point must be in the domain of \(f\), and \(f\) must be continuous there.</li>
                 </ul>
               </li>
-                <li>Create a sign chart of \(f''\)</li>
-                <li>If \(f''\) changes sign, the point is an inflection point</li>
-                <li>Otherwise, no</li>
+                <li>Create a sign chart of \(f''\). Use holes and vertical asymptotes as interval boundaries.</li>
+                <li>Mark an inflection point where \(f''\) changes sign across a candidate.</li>
               </ul>
             </li>
               <li>Putting together first and second derivative information, we can <strong>sketch a graph of the function</strong></li>
@@ -2510,14 +2509,10 @@
             <ul class="nested">
               <li>If \(f'(c) = 0\) and \(f''(c) &lt; 0\), we have a local max</li>
               <li>If \(f'(c) = 0\) and \(f''(c) &gt; 0\), we have a local min</li>
-              <li>If \(f'(c) = 0\) and \(f''(c) = 0\), we do not know</li>
+              <li>If \(f'(c) = 0\) and \(f''(c) = 0\), the test is <strong>inconclusive</strong>.</li>
             </ul>
           </li>
-            <li>The Second Derivative Test is unreliable
-            <ul class="nested">
-              <li>Sign chart does not have such a weakness</li>
-            </ul>
-          </li>
+            <li>Use a sign chart for \(f'\) when the Second Derivative Test is inconclusive.</li>
           </ul>
         </div>
       </section>
@@ -2546,7 +2541,7 @@
                 </span>
                 <span class="tile-answer" id="concavity-answer-2" aria-hidden="true">
                   <span>Inflection points: None;</span>
-                  <span>Concave up: \((-\infty,0)\cup(0,\infty)\) or \((-\infty,\infty)\);</span>
+                  <span>Concave up: \((-\infty,\infty)\), including \(x=0\);</span>
                   <span>Concave down: None</span>
                 </span>
               </button>
@@ -2572,7 +2567,7 @@
                   <span>- Find potential inflection points by solving \(f''(x)=0\) or DNE.</span>
                   <span>- Create a sign chart for \(f''(x)\) and mark potential inflection points.</span>
                   <span>- Test \(f''(x)\) for a value on each interval on the sign chart. If \(f''(x)&gt;0\), the function is concave up. If \(f''(x)&lt;0\), the function is concave down.</span>
-                  <span>- An inflection point occurs where \(f''(x)\) changes sign.</span>
+                  <span>- A sign change in \(f''\) gives an inflection point where \(f\) is continuous.</span>
                 </span>
               </button>
             </div>
