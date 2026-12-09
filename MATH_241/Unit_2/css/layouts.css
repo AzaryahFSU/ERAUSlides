@@ -744,10 +744,14 @@ a:focus-visible, button:focus-visible {
 }
 .fdt-pearson-plot:hover { background: rgba(176, 212, 249, .35); }
 
+.fdt-extrema-video { --media-width: 420px; }
+.fdt-extrema-video video { aspect-ratio: 4 / 3; }
+
 .fdt-group-grid .group-card {
   place-items: start;
   align-content: center;
-  gap: 12px;
-  font-size: 20px;
+  gap: 5px;
+  padding: 12px 18px 12px 44px;
+  font-size: 18px;
   text-align: left;
 }
