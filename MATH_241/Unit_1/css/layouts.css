@@ -2084,8 +2084,23 @@
 
 .continuity-video video { background: #000; }
 
-.continuity-compositions .example-explainer-copy { height: 266px; }
-.continuity-compositions > .example-gallery { inset-block-start: 375px; }
+.continuity-compositions .example-explainer-copy {
+  position: static;
+  height: auto;
+  padding: 104px 48px 0;
+}
+
+.continuity-compositions > .example-gallery {
+  position: static;
+  margin: 12px 38px 0;
+}
+
+.continuity-compositions > .example-gallery .example-gallery-stage { height: 270px; }
+
+.continuity-compositions > .example-gallery .example-gallery-item {
+  box-sizing: border-box;
+  height: 240px;
+}
 
 .continuity-ivt { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
 .continuity-ivt a { color: var(--navy); text-decoration: underline; }
