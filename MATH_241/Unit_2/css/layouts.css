@@ -375,7 +375,7 @@ a:focus-visible, button:focus-visible {
 .reveal .slides .unit-two-cover { background: #0b203c; }
 .unit-two-cover .cover-copy h1 { font-size: 88px; letter-spacing: -.045em; }
 
-.unit-two-contents { grid-template-columns: 1fr; }
+.unit-two-contents { grid-template-columns: 1fr; gap: 12px; }
 
 .rule-video-content .bullet-list { font-size: 21px; }
 .rule-video-content .bullet-list > li { margin-bottom: 16px; }
@@ -624,7 +624,7 @@ a:focus-visible, button:focus-visible {
 .implicit-homework-grid .answer-tile:nth-last-child(-n + 2) { grid-column: span 3; }
 
 /* Logarithms and Differentiation */
-.unit-two-contents a { box-sizing: border-box; min-height: 60px; }
+.unit-two-contents a { box-sizing: border-box; min-height: 52px; }
 
 .gallery.log-rule-gallery { --gallery-math-size: 33px; }
 .log-rule-gallery h3 { font-size: 23px; }
@@ -755,3 +755,24 @@ a:focus-visible, button:focus-visible {
   font-size: 18px;
   text-align: left;
 }
+
+/* Global Extrema */
+.global-extrema-method { gap: 6px; }
+.global-extrema-method .bullet-list > li { margin-bottom: 9px; }
+.global-extrema-method .gallery { --gallery-card-height: 128px; --gallery-math-size: 29px; }
+.global-extrema-method .gallery .equation { font-size: var(--gallery-math-size); }
+
+.global-homework-grid { gap: 18px; }
+.global-homework-column {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+.global-homework-column:last-child { grid-template-rows: minmax(0, 1fr) minmax(0, 3fr); }
+.global-homework .fdt-multipart { padding-top: 24px; font-size: 17px; }
+.global-homework .fdt-multipart .tile-number { margin: 0; }
+.global-homework-plot { align-self: center; text-align: center; font-size: 19px; }
+.global-homework-plot .fdt-graph-thumbnail { margin: 0; }
+.global-homework-plot .fdt-graph-thumbnail img { width: 192px; }

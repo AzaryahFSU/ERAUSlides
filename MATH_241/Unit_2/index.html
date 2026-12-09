@@ -32,6 +32,7 @@
               <a href="#/logarithms-and-differentiation">3.8: Logarithms and Differentiation</a>
               <a href="#/related-rates">3.10: Related Rates</a>
               <a href="#/first-derivative-test">4.3: First Derivative Test</a>
+              <a href="#/global-extrema">4.1: Global Extrema</a>
             </nav>
           </div>
         </section>
@@ -2190,6 +2191,233 @@
               <p>b. Identify the open intervals where \(f\) is increasing and decreasing.</p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section id="global-extrema" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>4.1: Global Extrema</h1></div>
+      </section>
+
+      <section id="global-extrema-method" class="standard-slide">
+        <header class="theme-header"><h2>Global Extrema</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson global-extrema-method">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Finding the global extrema is far easier than the local extrema
+            <ul class="nested">
+              <li>Key concept of local extrema: <strong>Sign charts</strong></li>
+              <li>Key concept of global extrema: <strong>Critical points and endpoints</strong></li>
+              <li>Yes, both use critical points, but global extrema doesn’t need sign charts!</li>
+            </ul>
+          </li>
+            <li>Extreme Value Theorem: If \(f\) is continuous on a closed interval, there will be both a global max and min</li>
+            <li>Method:
+            <ul class="nested">
+              <li>Find all critical points</li>
+              <li>List all critical points and endpoints</li>
+              <li>Evaluate the <strong>original function </strong>at those points</li>
+              <li>Biggest/smallest result(s) are global max/min
+              <ul class="nested">
+                <li>A function can have a global max/min at two places if they have the same value</li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+            <li>Ex: find the absolute max or min:</li>
+          </ul>
+          <div class="gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/example-quadratic.webp" data-zoom-alt="Plot f of x equals negative x squared minus four from negative three to five" aria-label="Plot f of x equals negative x squared minus four from negative three to five" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=-x^2-4,\quad -3\leq x\leq 5\) <span aria-hidden="true">↗</span></button></div></article>
+                <article data-gallery-item><div class="equation"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/example-rational.webp" data-zoom-alt="Plot f of x equals negative eight over x plus one squared from zero to three" aria-label="Plot f of x equals negative eight over x plus one squared from zero to three" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=-\frac{8}{(x+1)^2},\quad 0\leq x\leq 3\) <span aria-hidden="true">↗</span></button></div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="global-extrema-kais-day" class="standard-slide">
+        <header class="theme-header"><h2>Kai’s Day</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>It’s up to Kai to sneak into Area 51 and break Aliph and Fie out</li>
+            <li>He’ll take certain stimulants to give him an edge and reaction time</li>
+            <li>His stealth effectiveness, as a percentage, is given as a function of the number of milligrams he takes:
+          <div class="equation"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/kai-model.webp" data-zoom-alt="Plot the fictional effectiveness model S of m" aria-label="Plot the fictional effectiveness model S of m" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle S(m)=\frac{21}{500}m(100-m)\) <span aria-hidden="true">↗</span></button></div></li>
+            <li>Exactly how much should he take?</li>
+          </ul>
+          <div class="rate-image-placeholder">Image placeholder</div>
+        </div>
+      </section>
+
+      <section id="global-extrema-fly-away" class="standard-slide">
+        <header class="theme-header"><h2>Fly Away</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The ROTC commanding officer, who doesn’t like it when Eagles are put into blacksites, helps them escape by car</li>
+            <li>They go to Nellis Air Force Base, directly outside of Las Vegas</li>
+            <li>They borrow a Globemaster for the flight back to Daytona</li>
+            <li>Their fuel in mpg is a function of the altitude they fly at, \(h\)
+          <div class="equation"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/fly-away-model.webp" data-zoom-alt="Plot f of h equals h to the fifth times e to the negative h from zero to sixteen" aria-label="Plot f of h equals h to the fifth times e to the negative h from zero to sixteen" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(h)=h^5e^{-h},\quad 0\leq h\leq 16\) <span aria-hidden="true">↗</span></button></div></li>
+            <li>At what altitude should they fly?</li>
+          </ul>
+          <div class="rate-image-placeholder">Image placeholder</div>
+        </div>
+      </section>
+
+      <section id="global-extrema-homework" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework fdt-homework global-homework">
+          <h3 class="practice-heading">Section 4.1 Practice Problems:</h3>
+          <div class="fdt-homework-grid fdt-homework-long global-homework-grid">
+            <div class="global-homework-column">
+              <article class="fdt-practice" aria-label="Problem 1">
+                <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="global-answer-1">
+                  <span class="tile-problem">
+                    <span class="tile-number">1.</span>
+                    <span>Find the absolute maximum and minimum values of the following function on the given interval. Then graph the function.</span>
+                  </span>
+                  <span class="tile-answer" id="global-answer-1" aria-hidden="true">
+                    <span>Absolute maximum: 7 at \(x=3\);</span>
+                    <span>Absolute minimum: 3 at \(x=-3\)</span>
+                  </span>
+                </button>
+                <div class="global-homework-plot"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/homework-linear.webp" data-zoom-alt="Plot f of x equals two thirds x plus five from negative three to three" aria-label="Plot f of x equals two thirds x plus five from negative three to three" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=\frac{2}{3}x+5,\quad -3\leq x\leq 3\) <span aria-hidden="true">↗</span></button></div>
+              </article>
+              <article class="fdt-practice" aria-label="Problem 2">
+                <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="global-answer-2">
+                  <span class="tile-problem">
+                    <span class="tile-number">2.</span>
+                    <span>Find the absolute maximum and minimum values of the following function on the given interval. Then graph the function. (You may use an online graphing calculator if needed.)</span>
+                  </span>
+                  <span class="tile-answer" id="global-answer-2" aria-hidden="true">
+                    <span>Absolute maximum: 29 at \(x=4\);</span>
+                    <span>Absolute minimum: \(-3\) at \(x=0\)</span>
+                  </span>
+                </button>
+                <div class="global-homework-plot"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/homework-quadratic.webp" data-zoom-alt="Plot f of x equals two x squared minus three from negative one to four" aria-label="Plot f of x equals two x squared minus three from negative one to four" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=2x^2-3,\quad -1\leq x\leq 4\) <span aria-hidden="true">↗</span></button></div>
+              </article>
+              <article class="fdt-practice" aria-label="Problem 3">
+                <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="global-answer-3">
+                  <span class="tile-problem">
+                    <span class="tile-number">3.</span>
+                    <span>Find the absolute maximum and minimum values of the following function on the given interval. Then graph the function. (You may use an online graphing calculator if needed.)</span>
+                  </span>
+                  <span class="tile-answer" id="global-answer-3" aria-hidden="true">
+                    <span>Absolute maximum: \(-\frac{1}{5}\) at \(x=5\);</span>
+                    <span>Absolute minimum: \(-\frac{500}{9}\approx -55.56\) at \(x=0.3\).</span>
+                  </span>
+                </button>
+                <div class="global-homework-plot"><button class="function-plot-trigger" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/homework-reciprocal-square.webp" data-zoom-alt="Plot f of x equals negative five over x squared from zero point three to five" aria-label="Plot f of x equals negative five over x squared from zero point three to five" aria-haspopup="dialog" aria-controls="deck-dialog">\(\displaystyle f(x)=-\frac{5}{x^2},\quad 0.3\leq x\leq 5\) <span aria-hidden="true">↗</span></button></div>
+              </article>
+            </div>
+            <div class="global-homework-column">
+              <article class="fdt-practice" aria-label="Problem 4">
+                <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="global-answer-4">
+                  <span class="tile-problem">
+                    <span class="tile-number">4.</span>
+                    <span>Does every continuous function have an absolute max and absolute min on a closed interval?</span>
+                  </span>
+                  <span class="tile-answer" id="global-answer-4" aria-hidden="true">
+                    <span>Yes</span>
+                  </span>
+                </button>
+              </article>
+              <article class="fdt-practice" aria-label="Problem 5">
+                <button class="answer-tile fdt-multipart" type="button" aria-expanded="false" aria-controls="global-answer-5">
+                  <span class="tile-problem">
+                    <span class="tile-number">5.</span>
+                    <span>Find the absolute and local (relative) extrema.</span>
+                    <span>a) Local maximum(s):</span>
+                    <span>b) Absolute maximum:</span>
+                    <span>c) Local minimum(s):</span>
+                    <span>d) Absolute minimum:</span>
+                  </span>
+                  <span class="tile-answer" id="global-answer-5" aria-hidden="true">
+                    <span>a) Local max: \((-0.9,3)\);</span>
+                    <span>b) Absolute max: None</span>
+                    <span>c) Local min: \((-2,-6)\) and \((0.9,-3)\);</span>
+                    <span>d) Absolute min: \((-2,-6)\)</span>
+                  </span>
+                </button>
+                <div class="global-homework-plot"><button class="zoom-trigger fdt-graph-thumbnail" type="button" data-zoom-image="Enlarge the graph for problem 5" aria-label="Enlarge the graph for problem 5" aria-haspopup="dialog" aria-controls="deck-dialog"><img src="assets/global-extrema/homework-extrema-graph.webp" alt="The original function graph for problem 5, with a closed left endpoint and an open right endpoint"></button></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="global-extrema-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:676.8px">
+                  <img src="assets/global-extrema/pearson-01.webp" alt="Pearson Preview exercise 1. Enlarge the first Pearson function graph on the open interval">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/pearson-graph-open-interval.webp" data-zoom-alt="Enlarge the first Pearson function graph on the open interval" aria-label="Enlarge the first Pearson function graph on the open interval" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:77.694%;top:0.969%;width:18.546%;height:25.202%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:683.0px">
+                  <img src="assets/global-extrema/pearson-02.webp" alt="Pearson Preview exercise 2. Enlarge the Pearson function graph with a hole and a filled point at the same input">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/pearson-graph-hole.webp" data-zoom-alt="Enlarge the Pearson function graph with a hole and a filled point at the same input" aria-label="Enlarge the Pearson function graph with a hole and a filled point at the same input" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:76.989%;top:1.274%;width:17.870%;height:25.000%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:744.0px">
+                  <img src="assets/global-extrema/pearson-03.webp" alt="Pearson Preview exercise 3. Enlarge the Pearson function graph with a jump">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/pearson-graph-jump.webp" data-zoom-alt="Enlarge the Pearson function graph with a jump" aria-label="Enlarge the Pearson function graph with a jump" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:72.090%;top:1.584%;width:24.406%;height:25.743%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:614.0px">
+                  <img src="assets/global-extrema/pearson-04.webp" alt="Pearson Preview exercise 4. Enlarge the Pearson line segment with an open and a closed endpoint">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/pearson-graph-line-segment.webp" data-zoom-alt="Enlarge the Pearson line segment with an open and a closed endpoint" aria-label="Enlarge the Pearson line segment with an open and a closed endpoint" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:59.609%;top:2.296%;width:24.104%;height:37.755%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:587.7px">
+                  <img src="assets/global-extrema/pearson-05.webp" alt="Pearson Preview exercise 5. Plot y equals twice sine x on the open interval from zero to two pi">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/pearson-sine.webp" data-zoom-alt="Plot y equals twice sine x on the open interval from zero to two pi" aria-label="Plot y equals twice sine x on the open interval from zero to two pi" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:3.226%;top:6.389%;width:17.618%;height:3.750%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:581.8px">
+                  <img src="assets/global-extrema/pearson-06.webp" alt="Pearson Preview exercise 6. Enlarge the Pearson function graph with two closed endpoints">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/pearson-graph-curve.webp" data-zoom-alt="Enlarge the Pearson function graph with two closed endpoints" aria-label="Enlarge the Pearson function graph with two closed endpoints" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:74.411%;top:0.498%;width:25.589%;height:18.905%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:586.6px">
+                  <img src="assets/global-extrema/pearson-07.webp" alt="Pearson Preview exercise 7. Enlarge the Pearson piecewise function graph">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/pearson-graph-piecewise.webp" data-zoom-alt="Enlarge the Pearson piecewise function graph" aria-label="Enlarge the Pearson piecewise function graph" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:76.790%;top:0.774%;width:22.633%;height:20.387%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:711.7px">
+                  <img src="assets/global-extrema/pearson-08.webp" alt="Pearson Preview exercise 8. Plot f of x equals seven eighths x minus two from zero to three">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/pearson-linear.webp" data-zoom-alt="Plot f of x equals seven eighths x minus two from zero to three" aria-label="Plot f of x equals seven eighths x minus two from zero to three" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:3.571%;top:5.676%;width:16.010%;height:6.678%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:721.2px">
+                  <img src="assets/global-extrema/pearson-09.webp" alt="Pearson Preview exercise 9. Plot f of x equals negative x squared plus four from negative three to two">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/pearson-quadratic.webp" data-zoom-alt="Plot f of x equals negative x squared plus four from negative three to two" aria-label="Plot f of x equals negative x squared plus four from negative three to two" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:3.576%;top:7.544%;width:19.157%;height:5.263%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:644.9px">
+                  <img src="assets/global-extrema/pearson-10.webp" alt="Pearson Preview exercise 10. Plot f of x equals negative five over x squared from zero point five to four">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/pearson-reciprocal-square.webp" data-zoom-alt="Plot f of x equals negative five over x squared from zero point five to four" aria-label="Plot f of x equals negative five over x squared from zero point five to four" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:3.346%;top:8.980%;width:16.976%;height:6.697%"></button>
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:733.2px">
+                  <img src="assets/global-extrema/pearson-11.webp" alt="Pearson Preview exercise 11. Plot h of x equals twice the cube root of x from negative one to eight">
+                  <button class="fdt-pearson-plot" type="button" data-zoom-image="Function plot" data-zoom-src="assets/global-extrema/pearson-cube-root.webp" data-zoom-alt="Plot h of x equals twice the cube root of x from negative one to eight" aria-label="Plot h of x equals twice the cube root of x from negative one to eight" aria-haspopup="dialog" aria-controls="deck-dialog" style="left:3.210%;top:7.759%;width:17.037%;height:4.828%"></button>
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="global-extrema-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <p>No group work for this section!</p>
         </div>
       </section>
     </div>
