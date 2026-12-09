@@ -375,7 +375,7 @@ a:focus-visible, button:focus-visible {
 .reveal .slides .unit-two-cover { background: #0b203c; }
 .unit-two-cover .cover-copy h1 { font-size: 88px; letter-spacing: -.045em; }
 
-.unit-two-contents { grid-template-columns: 1fr; gap: 10px; }
+.unit-two-contents { grid-template-columns: 1fr; gap: 8px; }
 
 .rule-video-content .bullet-list { font-size: 21px; }
 .rule-video-content .bullet-list > li { margin-bottom: 16px; }
@@ -624,7 +624,7 @@ a:focus-visible, button:focus-visible {
 .implicit-homework-grid .answer-tile:nth-last-child(-n + 2) { grid-column: span 3; }
 
 /* Logarithms and Differentiation */
-.unit-two-contents a { box-sizing: border-box; min-height: 48px; padding-block: 10px; }
+.unit-two-contents a { box-sizing: border-box; min-height: 44px; padding-block: 8px; }
 
 .gallery.log-rule-gallery { --gallery-math-size: 33px; }
 .log-rule-gallery h3 { font-size: 23px; }
@@ -823,3 +823,17 @@ a:focus-visible, button:focus-visible {
   font-size: 19px;
   text-align: left;
 }
+
+/* L’Hôpital’s Rule */
+.lhop-indeterminate .equation { margin-block: 18px; font-size: 1.4em; }
+.lhop-limit-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lhop-algebra-gallery[data-reveal-with] { --gallery-card-height: 330px; --gallery-math-size: 33px; }
+.lhop-algebra-gallery .gallery-copy h3 { line-height: 1.25; }
+.lhop-story { --media-width: 220px; }
+.lhop-portraits .media-frame img { width: auto; height: 178px; max-width: 100%; margin-inline: auto; }
+.lhop-inverse-equations { display: grid; gap: 15px; }
+.lhop-inverse-equations .equation, .lhop-power-example .equation { font-size: 34px; }
+.lhop-extension-gallery[data-reveal-with] { --gallery-card-height: 170px; }
+.lhop-homework-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.lhop-homework-grid .rate-practice { min-width: 0; min-height: 0; }
+.lhop-homework-grid .answer-tile { font-size: 21px; }

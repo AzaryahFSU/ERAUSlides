@@ -34,6 +34,7 @@
               <a href="#/first-derivative-test">4.3: First Derivative Test</a>
               <a href="#/global-extrema">4.1: Global Extrema</a>
               <a href="#/concavity">4.4: Concavity and Curve Sketching</a>
+              <a href="#/lhopitals-rule">4.5: L’Hôpital’s Rule</a>
             </nav>
           </div>
         </section>
@@ -2734,6 +2735,356 @@
               <p>b. Identify the open intervals where \(f\) is concave up and concave down.</p>
               <p>c. Find the functions points of inflection, if any exist.</p>
               <p>d. Graph the curve using the information here and information from the Graded Activity for Section 4.3, Part 2. Be sure to include any vertical asymptotes AND horizontal asymptotes on the graph. (\(f\) is increasing on \((-\infty,3)\cup(3,\infty)\), \(f\) is decreasing never, no local max or local min.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="lhopitals-rule" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>4.5: L’Hôpital’s Rule</h1></div>
+      </section>
+
+      <section id="lhopitals-indeterminate-forms" class="standard-slide">
+        <header class="theme-header"><h2>Indeterminate Forms</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson lhop-indeterminate">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>When we plug in values into a limit, we will often reach ones of these forms:
+          <div class="equation">\(\displaystyle 0/0,\quad\infty/\infty,\quad 0\cdot\infty,\quad\infty-\infty,\quad 0^0,\quad\infty^0,\quad1^\infty\)</div></li>
+            <li>Your intuition will tell you \(0/0\) and \(\infty/\infty\) are 1. They are not (necessarily).
+            <ul class="nested">
+              <li>They are called <strong>indeterminate, </strong>as in you <strong>must determine it</strong></li>
+            </ul>
+          </li>
+            <li>Ex: Here are three examples of the form \(0/0\). Determine their limit:
+          <div class="lhop-limit-row">
+            <div class="equation">\(\displaystyle \lim_{x\to 0}\frac{x}{x}\)</div>
+            <div class="equation">\(\displaystyle \lim_{x\to 0}\frac{x}{x^2}\)</div>
+            <div class="equation">\(\displaystyle \lim_{x\to 0}\frac{x^2}{x}\)</div>
+          </div></li>
+            <li>So what is \(0/0\)?</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="lhopitals-algebra" class="standard-slide">
+        <header class="theme-header"><h2>L’Hôpital’s Rule</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We now unlock the most powerful shortcut in taking limits. It is not visually intuitive, I instead give a algebra explanation in the gallery below:</li>
+          </ul>
+          <div class="gallery log-rule-gallery lhop-algebra-gallery" data-gallery="Algebra" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><h3>Assume \(f(c) = 0\), and \(g(c) = 0\). Then</h3><div class="equation">\(\displaystyle \lim_{x\to c}\frac{f(x)}{g(x)}=\frac{0}{0}\)</div></article>
+                <article data-gallery-item><h3>Rewriting in terms of \(h\), the equivalent limit:</h3><div class="equation">\(\displaystyle \lim_{h\to 0}\frac{f(c+h)}{g(c+h)}=\frac{0}{0}\)</div></article>
+                <article data-gallery-item><h3>Introduce terms that do not change the value:</h3><div class="equation">\(\displaystyle \lim_{h\to 0}\frac{f(c+h)}{g(c+h)}=\lim_{h\to 0}\frac{f(c+h)-f(c)}{g(c+h)-g(c)}\)</div></article>
+                <article data-gallery-item><h3>Multiply top and bottom by \(1/h\), not changing the value:</h3><div class="equation">\(\displaystyle \lim_{h\to 0}\frac{f(c+h)}{g(c+h)}=\lim_{h\to 0}\frac{\frac{f(c+h)-f(c)}{h}}{\frac{g(c+h)-g(c)}{h}}\)</div></article>
+                <article data-gallery-item><h3>Apply limit rule:</h3><div class="equation">\(\displaystyle \lim_{h\to 0}\frac{f(c+h)}{g(c+h)}=\frac{\lim_{h\to 0}\frac{f(c+h)-f(c)}{h}}{\lim_{h\to 0}\frac{g(c+h)-g(c)}{h}}\)</div></article>
+                <article data-gallery-item><h3>Recognize the form of the derivative, and you have, if the result was \(0/0\):</h3><div class="equation">\(\displaystyle \lim_{x\to c}\frac{f(x)}{g(x)}=\lim_{h\to 0}\frac{f(c+h)}{g(c+h)}=\lim_{x\to c}\frac{f^\prime(x)}{g^\prime(x)}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="lhopitals-examples" class="standard-slide">
+        <header class="theme-header"><h2>L’Hôpital’s Rule</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>If your limit is of the form \(0/0\) or \(\infty/\infty\), then
+          <div class="equation">\(\displaystyle \lim_{x\to c}\frac{f(x)}{g(x)}=\lim_{x\to c}\frac{f^\prime(x)}{g^\prime(x)}\)</div>
+            <ul class="nested">
+              <li>No quotient rule required</li>
+              <li>Can be used repeatedly so long as the limit outputs \(0/0\) or \(\infty/\infty\)</li>
+            </ul>
+          </li>
+            <li>Ex: These limits from Unit 1 now become very simple:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to 0}\frac{3x-\sin x}{x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to 0}\frac{\sqrt{1+x}-1}{x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to 0^+}\frac{\sin x}{x^2}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="lhopitals-story" class="standard-slide">
+        <header class="theme-header"><h2>The Story of the Rule</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout lhop-story">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The inventor of L’Hôpital’s Rule is Johann Bernoulli
+            <ul class="nested">
+              <li>Terrible guy</li>
+              <li>Hated his brother most of his life, took his brother’s job when he died</li>
+              <li>Disowned and plagiarized from his own son</li>
+            </ul>
+          </li>
+            <li>The namesake of L’Hôpital’s Rule is Guillaume de l'Hôpital
+            <ul class="nested">
+              <li>Math teacher from a very rich family</li>
+              <li>Paid Bernoulli well for exclusive access to discoveries</li>
+              <li>Published the first Calculus textbook</li>
+            </ul>
+          </li>
+            <li>After l'Hôpital dies, Bernoulli claimed credit for everything that l'Hôpital did</li>
+          </ul>
+          <div class="rate-example-media lhop-portraits">
+            <figure class="media-frame" data-reveal-with="1">
+              <img src="assets/lhopitals-rule/johann-bernoulli.webp" alt="Portrait of Johann Bernoulli">
+            </figure>
+            <figure class="media-frame" data-reveal-with="2">
+              <img src="assets/lhopitals-rule/guillaume-de-lhopital.webp" alt="Portrait of Guillaume de l’Hôpital">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="lhopitals-exponential-log-limits" class="standard-slide">
+        <header class="theme-header"><h2>Limits of Exponentials and Logarithms</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Recall that logarithms are the inverse operation of exponentials</li>
+            <li>This makes memorizing their limits take half the work:</li>
+          </ul>
+          <div class="lhop-inverse-equations" data-reveal-with="last">
+            <div class="equation">\(\displaystyle \lim_{x\to{\color{blue}\infty}}e^x={\color{red}\infty}\iff\lim_{x\to{\color{red}\infty}}\ln(x)={\color{blue}\infty}\)</div>
+            <div class="equation">\(\displaystyle \lim_{x\to{\color{blue}-\infty}}e^x={\color{red}0}\iff\lim_{x\to{\color{red}0^+}}\ln(x)={\color{blue}-\infty}\)</div>
+            <div class="equation">\(\displaystyle e^{\color{blue}0}={\color{red}1}\iff\ln({\color{red}1})={\color{blue}0}\)</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lhopitals-exponential-log-examples" class="standard-slide">
+        <header class="theme-header"><h2>Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Take these limits:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to\pi/2^-}\frac{\sec x}{1+\tan x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to\infty}\frac{\ln x}{2\sqrt{x}}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="lhopitals-product-difference" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>If your indeterminate form is \(0 \cdot \infty\) or \(\infty - \infty\), <strong>you cannot use L’Hopital’s Rule</strong></li>
+            <li>First convert the problem to \(\infty/\infty\) or \(0/0\)
+            <ul class="nested">
+              <li>\(0 \cdot \infty\): Either move an negative exponent to the other side of a fraction, or Keep, Change, Flip
+              <ul class="nested">
+                <li>Keep one term</li>
+                <li>Change from multiplication to division</li>
+                <li>Flip the other term</li>
+                <li>Informally: \(0 \cdot \infty = 0 / (1/\infty) = 0/0\)</li>
+              </ul>
+            </li>
+              <li>\(\infty - \infty\): Force a common denominator that is also \(\infty\), making it into \(\infty/\infty\)</li>
+            </ul>
+          </li>
+            <li>Ex: Find these limits:</li>
+          </ul>
+          <div class="gallery log-rule-gallery lhop-extension-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to\infty}x\sin\left(\frac{1}{x}\right)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to 0^+}\frac{1}{x}-\frac{1}{\sin(x)}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="lhopitals-indeterminate-powers" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>For indeterminate forms \(0^0, \infty^0, 1^\infty\), we use logarithms:
+            <ul class="nested">
+              <li>Informally, let \(y = 0^0\)</li>
+              <li>Take the logarithm: \(\ln y = \ln (0^0)\)</li>
+              <li>Apply logarithm rules: \(\ln y = 0 \cdot \ln(0)\)</li>
+              <li>Recall logarithm limits: \(\ln y = 0 \cdot - \infty\)</li>
+              <li>Apply strategies from the previous slide to find the limit of the right side, \(L\): \(\ln y = L\)</li>
+              <li>Reverse the logarithm: \(y = e^L\)</li>
+            </ul>
+          </li>
+            <li>Takeway: We work our way down in complexity:
+            <ul class="nested">
+              <li>Convert \(0^0, \infty^0, 1^\infty\) to \(0 \cdot \infty\)</li>
+              <li>Convert \(0 \cdot \infty\) into \(0/0\) or \(\infty/\infty\)</li>
+              <li>Use L’Hopital’s Rule to solve</li>
+            </ul>
+          </li>
+            <li>Ex:</li>
+          </ul>
+          <div class="lhop-power-example" data-reveal-with="last"><div class="equation">\(\displaystyle \lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n\)</div></div>
+        </div>
+      </section>
+
+      <section id="lhopitals-homework" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework lhop-homework">
+          <h3 class="practice-heading">Section 4.5 Practice Problems:</h3>
+          <div class="fdt-homework-grid fdt-homework-long lhop-homework-grid">
+            <div class="rate-practice">
+              <div class="fdt-prompt"><strong>1.</strong> Determine the following limits.</div>
+              <div class="tile-grid" style="--columns: 2">
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="lhop-answer-1a">
+                  <span class="tile-number">a)</span>
+                  <span class="tile-problem">\(\displaystyle \lim_{x\to-3}\frac{x^3-2x+21}{x^2-x-12}\)</span>
+                  <span class="tile-answer" id="lhop-answer-1a" aria-hidden="true">\(\displaystyle -\frac{25}{7}\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="lhop-answer-1b">
+                  <span class="tile-number">b)</span>
+                  <span class="tile-problem">\(\displaystyle \lim_{x\to 0}\frac{\sqrt{1+x}-1-\frac{x}{2}}{x^2}\)</span>
+                  <span class="tile-answer" id="lhop-answer-1b" aria-hidden="true">\(\displaystyle -\frac18\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="lhop-answer-1c">
+                  <span class="tile-number">c)</span>
+                  <span class="tile-problem">\(\displaystyle \lim_{t\to 0}\frac{4\sin(7t^9)}{2t}\)</span>
+                  <span class="tile-answer" id="lhop-answer-1c" aria-hidden="true">\(\displaystyle 0\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="lhop-answer-1d">
+                  <span class="tile-number">d)</span>
+                  <span class="tile-problem">\(\displaystyle \lim_{x\to 0}\frac{x^3}{1-\cos x}\)</span>
+                  <span class="tile-answer" id="lhop-answer-1d" aria-hidden="true">\(\displaystyle 0\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="lhop-answer-1e">
+                  <span class="tile-number">e)</span>
+                  <span class="tile-problem">\(\displaystyle \lim_{x\to 0^-}\frac{\sin x}{x^2}\)</span>
+                  <span class="tile-answer" id="lhop-answer-1e" aria-hidden="true">\(\displaystyle -\infty\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="lhop-answer-1f">
+                  <span class="tile-number">f)</span>
+                  <span class="tile-problem">\(\displaystyle \lim_{x\to\infty}\frac{e^x}{x^2}\)</span>
+                  <span class="tile-answer" id="lhop-answer-1f" aria-hidden="true">\(\displaystyle \infty\)</span>
+                </button>
+              </div>
+            </div>
+            <div class="rate-practice">
+              <div class="fdt-prompt"><strong>2.</strong> Rewrite the expression then evaluate the following limit.</div>
+              <div class="tile-grid" style="--columns: 3">
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="lhop-answer-2a">
+                  <span class="tile-number">a)</span>
+                  <span class="tile-problem">\(\displaystyle \lim_{x\to 0^+}\sqrt{x}\ln x\)</span>
+                  <span class="tile-answer" id="lhop-answer-2a" aria-hidden="true">\(\displaystyle 0\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="lhop-answer-2b">
+                  <span class="tile-number">b)</span>
+                  <span class="tile-problem">\(\displaystyle \lim_{x\to 0^+}\left(\frac{1}{\sin x}-\frac{1}{x}\right)\)</span>
+                  <span class="tile-answer" id="lhop-answer-2b" aria-hidden="true">\(\displaystyle 0\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="lhop-answer-2c">
+                  <span class="tile-number">c)</span>
+                  <span class="tile-problem">\(\displaystyle \lim_{x\to\infty}3x^{-2}e^x\)</span>
+                  <span class="tile-answer" id="lhop-answer-2c" aria-hidden="true">\(\displaystyle \infty\)</span>
+                </button>
+              </div>
+              <div class="tile-grid" style="--columns: 2">
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="lhop-answer-3">
+                  <span class="tile-number">3.</span>
+                  <span class="tile-problem">Find \(\displaystyle \lim_{x\to\infty}x^{1/x}\)</span>
+                  <span class="tile-answer" id="lhop-answer-3" aria-hidden="true">\(\displaystyle 1\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="lhop-answer-4">
+                  <span class="tile-number">4.</span>
+                  <span class="tile-problem">Find \(\displaystyle \lim_{x\to\infty}(\ln x)^{6/x}\)</span>
+                  <span class="tile-answer" id="lhop-answer-4" aria-hidden="true">\(\displaystyle 1\)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lhopitals-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/lhopitals-rule/pearson-01.webp" alt="Evaluate the limit of a rational function at negative six">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/lhopitals-rule/pearson-02.webp" alt="Evaluate a trigonometric quotient at zero">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/lhopitals-rule/pearson-03.webp" alt="Evaluate the limit of a polynomial times a decaying exponential">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/lhopitals-rule/pearson-04.webp" alt="Evaluate a logarithm raised to a variable exponent">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:715.6px">
+                  <img src="assets/lhopitals-rule/pearson-05.webp" alt="Evaluate a variable power as x approaches zero from above">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:520.6px">
+                  <img src="assets/lhopitals-rule/pearson-06.webp" alt="Decide which limit calculations are valid in four parts">
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="lhopitals-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-group">
+          <p>Use L’Hôpital’s Rule to evaluate the following limits. Be sure to show that the rule can be used before applying it.</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card">
+              <span class="tile-number">1.</span>
+              \(\displaystyle \lim_{x\to-\infty}x^2e^x\)
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2.</span>
+              \(\displaystyle \lim_{x\to\infty}x\sin\left(\frac{7}{x}\right)\)
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3.</span>
+              \(\displaystyle \lim_{t\to 0^+}(\cos(2t))^{\frac{1}{t^2}}\)
+            </article>
+            <article class="group-card">
+              <span class="tile-number">4.</span>
+              \(\displaystyle \lim_{x\to\infty}(e^{-x}+2x)^{1/x}\)
             </article>
           </div>
         </div>
