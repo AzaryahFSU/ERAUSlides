@@ -2772,19 +2772,19 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>We now unlock the most powerful shortcut in taking limits. It is not visually intuitive, I instead give a algebra explanation in the gallery below:</li>
+            <li>We now unlock the most powerful shortcut in taking limits. The gallery uses the definition of the derivative to explain a special case.</li>
           </ul>
           <div class="gallery log-rule-gallery lhop-algebra-gallery" data-gallery="Algebra" data-reveal-with="last">
             <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
             <div class="gallery-stage">
               <div class="gallery-copy rule-gallery-copy">
                 <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
-                <article data-gallery-item><h3>Assume \(f(c) = 0\), and \(g(c) = 0\). Then</h3><div class="equation">\(\displaystyle \lim_{x\to c}\frac{f(x)}{g(x)}=\frac{0}{0}\)</div></article>
-                <article data-gallery-item><h3>Rewriting in terms of \(h\), the equivalent limit:</h3><div class="equation">\(\displaystyle \lim_{h\to 0}\frac{f(c+h)}{g(c+h)}=\frac{0}{0}\)</div></article>
+                <article data-gallery-item><h3>Assume \(f(c)=g(c)=0\), both functions are differentiable at \(c\), and \(g^\prime(c)\ne0\).</h3><div class="equation">\(\displaystyle \lim_{x\to c}\frac{f(x)}{g(x)}\quad\text{has the form }0/0.\)</div></article>
+                <article data-gallery-item><h3>Rewrite the limit with \(x=c+h\).</h3><div class="equation">\(\displaystyle \lim_{x\to c}\frac{f(x)}{g(x)}=\lim_{h\to0}\frac{f(c+h)}{g(c+h)}\)</div></article>
                 <article data-gallery-item><h3>Introduce terms that do not change the value:</h3><div class="equation">\(\displaystyle \lim_{h\to 0}\frac{f(c+h)}{g(c+h)}=\lim_{h\to 0}\frac{f(c+h)-f(c)}{g(c+h)-g(c)}\)</div></article>
                 <article data-gallery-item><h3>Multiply top and bottom by \(1/h\), not changing the value:</h3><div class="equation">\(\displaystyle \lim_{h\to 0}\frac{f(c+h)}{g(c+h)}=\lim_{h\to 0}\frac{\frac{f(c+h)-f(c)}{h}}{\frac{g(c+h)-g(c)}{h}}\)</div></article>
-                <article data-gallery-item><h3>Apply limit rule:</h3><div class="equation">\(\displaystyle \lim_{h\to 0}\frac{f(c+h)}{g(c+h)}=\frac{\lim_{h\to 0}\frac{f(c+h)-f(c)}{h}}{\lim_{h\to 0}\frac{g(c+h)-g(c)}{h}}\)</div></article>
-                <article data-gallery-item><h3>Recognize the form of the derivative, and you have, if the result was \(0/0\):</h3><div class="equation">\(\displaystyle \lim_{x\to c}\frac{f(x)}{g(x)}=\lim_{h\to 0}\frac{f(c+h)}{g(c+h)}=\lim_{x\to c}\frac{f^\prime(x)}{g^\prime(x)}\)</div></article>
+                <article data-gallery-item><h3>Use the quotient limit rule because the denominator tends to \(g^\prime(c)\ne0\).</h3><div class="equation">\(\displaystyle \lim_{h\to 0}\frac{f(c+h)}{g(c+h)}=\frac{\lim_{h\to 0}\frac{f(c+h)-f(c)}{h}}{\lim_{h\to 0}\frac{g(c+h)-g(c)}{h}}\)</div></article>
+                <article data-gallery-item><h3>Recognize the two derivative definitions.</h3><div class="equation">\(\displaystyle \lim_{x\to c}\frac{f(x)}{g(x)}=\frac{f^\prime(c)}{g^\prime(c)}\)</div></article>
               </div>
             </div>
             <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
@@ -2797,13 +2797,17 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>If your limit is of the form \(0/0\) or \(\infty/\infty\), then
-          <div class="equation">\(\displaystyle \lim_{x\to c}\frac{f(x)}{g(x)}=\lim_{x\to c}\frac{f^\prime(x)}{g^\prime(x)}\)</div>
-            <ul class="nested">
-              <li>No quotient rule required</li>
-              <li>Can be used repeatedly so long as the limit outputs \(0/0\) or \(\infty/\infty\)</li>
-            </ul>
-          </li>
+            <li>For a limit of the form \(0/0\) or \(\infty/\infty\), check the following conditions.
+              <ul class="nested">
+                <li>On each interval of approach, \(f\) and \(g\) are differentiable and \(g^\prime(x)\ne0\).</li>
+                <li>The limit of \(f^\prime(x)/g^\prime(x)\) exists, either finite or infinite.</li>
+              </ul>
+              <div class="equation">\(\displaystyle \lim_{x\to c}\frac{f(x)}{g(x)}=\lim_{x\to c}\frac{f^\prime(x)}{g^\prime(x)}\)</div>
+              <ul class="nested">
+                <li>No quotient rule required</li>
+                <li>Before applying the rule again, recheck the indeterminate form and both conditions.</li>
+              </ul>
+            </li>
             <li>Ex: These limits from Unit 1 now become very simple:</li>
           </ul>
           <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
@@ -2895,18 +2899,22 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>If your indeterminate form is \(0 \cdot \infty\) or \(\infty - \infty\), <strong>you cannot use L’Hopital’s Rule</strong></li>
-            <li>First convert the problem to \(\infty/\infty\) or \(0/0\)
+            <li>L’Hôpital’s Rule applies to quotients, so first rewrite a product or difference.</li>
+            <li>Check whether the resulting quotient has the form \(0/0\) or \(\infty/\infty\).
             <ul class="nested">
-              <li>\(0 \cdot \infty\): Either move an negative exponent to the other side of a fraction, or Keep, Change, Flip
+              <li>For \(0\cdot\infty\), move a negative exponent across the fraction bar or use Keep, Change, Flip.
               <ul class="nested">
                 <li>Keep one term</li>
                 <li>Change from multiplication to division</li>
                 <li>Flip the other term</li>
-                <li>Informally: \(0 \cdot \infty = 0 / (1/\infty) = 0/0\)</li>
+                <li>If \(A(x)\to0\) and \(\lvert B(x)\rvert\to\infty\), then \(A(x)B(x)=\frac{A(x)}{1/B(x)}\) has the form \(0/0\).</li>
               </ul>
             </li>
-              <li>\(\infty - \infty\): Force a common denominator that is also \(\infty\), making it into \(\infty/\infty\)</li>
+              <li>For \(\infty-\infty\), combine the terms over a common denominator or rationalize.
+                <ul class="nested">
+                  <li>For example, \(\frac1x-\frac1{\sin x}=\frac{\sin x-x}{x\sin x}\) has the form \(0/0\) as \(x\to0^+\).</li>
+                </ul>
+              </li>
             </ul>
           </li>
             <li>Ex: Find these limits:</li>
@@ -2930,23 +2938,21 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>For indeterminate forms \(0^0, \infty^0, 1^\infty\), we use logarithms:
-            <ul class="nested">
-              <li>Informally, let \(y = 0^0\)</li>
-              <li>Take the logarithm: \(\ln y = \ln (0^0)\)</li>
-              <li>Apply logarithm rules: \(\ln y = 0 \cdot \ln(0)\)</li>
-              <li>Recall logarithm limits: \(\ln y = 0 \cdot - \infty\)</li>
-              <li>Apply strategies from the previous slide to find the limit of the right side, \(L\): \(\ln y = L\)</li>
-              <li>Reverse the logarithm: \(y = e^L\)</li>
-            </ul>
-          </li>
-            <li>Takeway: We work our way down in complexity:
-            <ul class="nested">
-              <li>Convert \(0^0, \infty^0, 1^\infty\) to \(0 \cdot \infty\)</li>
-              <li>Convert \(0 \cdot \infty\) into \(0/0\) or \(\infty/\infty\)</li>
-              <li>Use L’Hopital’s Rule to solve</li>
-            </ul>
-          </li>
+            <li>For indeterminate forms \(0^0,\ \infty^0,\ 1^\infty\), we use logarithms.
+              <ul class="nested">
+                <li>Let \(y(x)=a(x)^{b(x)}\), with \(a(x)&gt;0\) near the approach point.</li>
+                <li>Take logarithms to get \(\ln y(x)=b(x)\ln a(x)\).</li>
+                <li>Find \(L=\lim_{x\to c}b(x)\ln a(x)\).</li>
+                <li>If that limit exists, exponentiate to get \(\lim_{x\to c}y(x)=e^L\).</li>
+              </ul>
+            </li>
+            <li>We work our way down in complexity.
+              <ul class="nested">
+                <li>Take a logarithm to turn the power into a product of the form \(0\cdot\infty\).</li>
+                <li>Rewrite the product as a quotient and check its form.</li>
+                <li>Use L’Hôpital’s Rule when its hypotheses hold.</li>
+              </ul>
+            </li>
             <li>Ex:</li>
           </ul>
           <div class="lhop-power-example" data-reveal-with="last"><div class="equation">\(\displaystyle \lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n\)</div></div>
