@@ -14,7 +14,7 @@ Reveal.js lecture decks organized by course and unit. The repository [home page]
 2. Put the deck in `index.html` in that directory. Keep its media and styles in `assets/` and `css/` beside the deck, using relative paths.
 3. Add the deck's link to the course's `index.html`. For a new course, link its course page from the repository's root `index.html`.
 
-GitHub Pages publishes the directory structure under `https://azaryahfsu.github.io/ERAUSlides/`. Older Unit 1 links with slide anchors or the `print-pdf` option redirect to the new folder.
+GitHub Pages publishes the directory structure under `https://azaryahfsu.github.io/ERAUSlides/`. Older Unit 1 links with slide anchors or the `print-pdf` option redirect to the new folder. Bookmarks for slides moved from Unit 2 open the matching slide in Unit 3.
 
 ## Open or export locally
 
