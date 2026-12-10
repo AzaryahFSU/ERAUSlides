@@ -3364,9 +3364,9 @@
         <div class="content split-content rate-lesson rate-activity-layout fdt-extrema-video">
           <ul class="bullet-list" data-reveal-bullets>
             <li>We use linearization for approximating functions. Consider the animation; when is the approximation accurate? When is it not accurate?</li>
-            <li>The closer we are to the center, the better the approximation</li>
-            <li>Beyond a certain point all accuracy is lost</li>
-            <li>Most common use of linearization is in the small angle approximation, used extensively by engineers and pilots: for a small angle,
+            <li>Linearization gives a good local approximation near the center.</li>
+            <li>Farther from the center, the accuracy depends on the function and the interval.</li>
+            <li>The small-angle approximation is widely used by engineers and pilots. For small angles \(\theta\) measured in radians,
           <div class="equation">\(\displaystyle \sin(\theta)\approx\theta,\quad \cos(\theta)\approx1\)</div></li>
           </ul>
           <figure class="media-frame" data-reveal-with="1" data-reveal-video>
@@ -3378,23 +3378,21 @@
       </section>
 
       <section id="linearization-infinitesimal" class="standard-slide">
-        <header class="theme-header"><h2>Infinitesimal</h2></header>
+        <header class="theme-header"><h2>Differentials</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>An <strong>infinitesimal,</strong> as we will use it in this class, is an infinitely small, but non-zero, change in a variable.
-            <ul class="nested">
-              <li>Smaller than any number you can name, except 0</li>
-              <li>For larger changes in a variable \(x\), we use \(\Delta x\), but for infinitesimal changes, we instead write \(dx\)</li>
-              <li>We have we seen \(dx\) before?</li>
-            </ul>
-          </li>
-            <li>The derivative is the ratio of the two infinitesimals: \(dy/dx\) is the ratio considering how much \(y\) changes when \(x\) changes</li>
+            <li>To estimate a change near \(x=a\), choose a small input change \(dx=\Delta x\).
+              <ul class="nested">
+                <li>Where have we seen \(dx\) before?</li>
+              </ul>
+            </li>
+            <li>The actual change in \(y\) is \(\Delta y=f(a+dx)-f(a)\).</li>
             <li>The <strong>differential form </strong>is a different viewpoint on the derivative:
             <ul class="nested">
               <li>Let \(y = f(x)\)</li>
               <li>Derivative: \(dy/dx = f^\prime(x)\)</li>
-              <li>Differential: \(dy = f^\prime(x) dx\)</li>
+              <li>The differential \(dy=f^\prime(a)\,dx\) estimates the change in \(y\) at \(x=a\).</li>
             </ul>
           </li>
             <li>We can use this to estimate sensitivity in variables</li>
@@ -3435,14 +3433,14 @@
           <div class="equation">\(\displaystyle f({\color{blue}x})\approx f(a)+f^\prime(a)({\color{blue}x}-a)\)</div>
             <ul class="nested">
               <li>Where \(a\) is the center</li>
-              <li>\(x\) is assumed to be close to \(a\), otherwise the approximation is meaningless</li>
+              <li>We choose \(x\) close to \(a\).</li>
             </ul>
           </li>
-            <li>Consider approximating the value of a point infinitesimally shifted from \(a\):
+            <li>Consider approximating the value after a small input change \(dx\) from \(a\).
           <div class="equation">\(\displaystyle f({\color{blue}a+dx})\approx f(a)+f^\prime(a)({\color{blue}a+dx}-a)=f(a)+f^\prime(a)dx\)</div></li>
             <li>The \(f^\prime(a)dx\) term is the differential of \(f(x)\) at \(x = a\), linking the concepts of linearization and differentials</li>
             <li>We can therefore rearrange terms above to conclude:
-          <div class="equation">\(\displaystyle f(a+dx)-f(a)\approx f^\prime(a)dx\)</div></li>
+          <div class="equation">\(\displaystyle \Delta y=f(a+dx)-f(a)\approx f^\prime(a)\,dx=dy\)</div></li>
           </ul>
         </div>
       </section>
@@ -3460,8 +3458,12 @@
               <tr><th scope="row">Relative change</th><td>\(\displaystyle \frac{\Delta f}{f(a)}\)</td><td>\(\displaystyle \frac{df}{f(a)}\)</td></tr>
               <tr><th scope="row">Percentage change</th><td>\(\displaystyle \frac{\Delta f}{f(a)}\times100\)</td><td>\(\displaystyle \frac{df}{f(a)}\times100\)</td></tr>
             </tbody>
-          </table></li>
-            <li>Ex: You measure the length of a cube with up to 5% error tolerance. Use the percentage error formula to find how much percentage error tolerance there will be in the calculated volume</li>
+          </table>
+            <ul class="nested">
+              <li>The relative and percentage change formulas require \(f(a)\ne0\).</li>
+            </ul>
+          </li>
+            <li>You measure the edge length of a cube with up to 5% error. Use differentials to estimate the maximum percentage error in the calculated volume.</li>
           </ul>
         </div>
       </section>
@@ -3507,8 +3509,8 @@
             <div class="tile-grid linearization-homework-more" style="--columns: 1">
               <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-7">
                 <span class="tile-number">7.</span>
-                <span class="tile-problem">Explain why a linearization becomes less accurate farther away from the point of tangency (center of linearization).</span>
-                <span class="tile-answer" id="linearization-answer-7" aria-hidden="true">A linearization becomes less accurate farther from the point of tangency because the curve bends away from the tangent line.</span>
+                <span class="tile-problem">Explain why a linearization can become less accurate farther away from the point of tangency (center of linearization).</span>
+                <span class="tile-answer" id="linearization-answer-7" aria-hidden="true">A linearization can become less accurate farther from the point of tangency as the curve bends away from the tangent line. The error depends on the function and the interval.</span>
               </button>
               <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-8">
                 <span class="tile-number">8.</span>
