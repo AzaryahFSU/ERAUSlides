@@ -6,6 +6,6 @@ Press Down from the cover to open the table of contents. The deck covers the fir
 
 ## Edit or export
 
-Edit `index.html` for slide content. Add media under `assets/` and link to it with paths relative to the deck. Reuse the layouts and interaction attributes described in the [Demo guide](../Demo/README.md).
+Edit `index.html` for slide content. Existing lesson media is served from `../Unit_2/assets/`. Add new media under `assets/` and use paths relative to this deck. Reuse the layouts and interaction attributes described in the [Demo guide](../Demo/README.md).
 
 From the repository root, run `npm run build -- MATH_241/Unit_3` to write `MATH_241/Unit_3/standalone.html`.
