@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const repository = path.dirname(fileURLToPath(import.meta.url));
 const unitOne = path.join(repository, 'MATH_241', 'Unit_1');
+const unitThree = path.join(repository, 'MATH_241', 'Unit_3');
 const root = path.resolve(repository, process.argv[2] ?? unitOne);
 const output = root === unitOne ? 'MATH-241_Unit1_Lapis_reveal.html' : 'standalone.html';
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -42,8 +43,12 @@ function collectAssets(directory) {
   return files;
 }
 
-const assets = path.join(root, 'assets');
-for (const file of fs.existsSync(assets) ? collectAssets(assets) : []) {
+const mediaDirectories = [path.join(root, 'assets')];
+if (root === unitThree) {
+  mediaDirectories.unshift(path.join(repository, 'MATH_241', 'Unit_2', 'assets'));
+}
+
+for (const file of mediaDirectories.filter(directory => fs.existsSync(directory)).flatMap(collectAssets)) {
   const extension = path.extname(file).toLowerCase();
   const mimeType = mimeTypes[extension];
   const relativeAsset = path.relative(root, file).split(path.sep).join('/');
