@@ -36,6 +36,7 @@
               <a href="#/concavity">4.4: Concavity and Curve Sketching</a>
               <a href="#/lhopitals-rule">4.5: L’Hôpital’s Rule</a>
               <a href="#/optimization">4.6: Optimization</a>
+              <a href="#/linearization">3.11: Linearization and Differentials</a>
             </nav>
           </div>
         </section>
@@ -3287,6 +3288,361 @@
             <article class="group-card">
               <span class="tile-number">2)</span>
               <p>A rectangular plot of farmland for ostriches will be bounded on one side by a cliff and on the other three sides by a single-strand electric fence. With 1100 m of wire at your disposal, what is the largest area you can enclose, and what are its dimensions?</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="linearization" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>3.11: Linearization and Differentials</h1></div>
+      </section>
+
+      <section id="linearization-and-differentials" class="standard-slide">
+        <header class="theme-header"><h2>Linearization and Differentials</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout fdt-extrema-video">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Linearization and differentials are just a different viewpoint on a skill you’ve already mastered
+            <ul class="nested">
+              <li>Linearization: Tangent line</li>
+              <li>Differentials: Derivatives</li>
+            </ul>
+          </li>
+            <li>Suppose we zoom far into a function like \(f(x) = x \sin(x)\)
+            <ul class="nested">
+              <li>The function is very curvy</li>
+              <li>But on the animation, as we zoom in, what happens?</li>
+            </ul>
+          </li>
+            <li>The function becomes indistinguishable from its tangent line!
+            <ul class="nested">
+              <li>Works for any differentiable function</li>
+            </ul>
+          </li>
+            <li>Takeaway: We can approximate nearby values of a function using its tangent line
+            <ul class="nested">
+              <li>Helpful when evaluating the function takes hours or days, in realistic applications</li>
+            </ul>
+          </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Zooming in on the graph of x sine x and its tangent line">
+              <source src="assets/linearization/tangent-zoom.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="linearization-tangent-line" class="standard-slide">
+        <header class="theme-header"><h2>Linearization</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The linearization of a function around \(x = a\) is the tangent line of the function at \(x = a\)
+            <ul class="nested">
+              <li>We write \(L(x)\) instead of \(y\), to show that we will be plugging in values of \(x\)</li>
+              <li>We call \(x = a\) the <strong>center </strong>of the approximation</li>
+            </ul>
+          </li>
+            <li>Slope: \(f^\prime(a)\)</li>
+            <li>Point: \((a,f(a)\)</li>
+            <li>Point-Slope: \( y - f(a) = f^\prime(a)(x-a) \)</li>
+            <li>Linearization: \(L(x) = f(a) + f^\prime(a)(x-a)\)
+            <ul class="nested">
+              <li>Difference is that it’s \(L(x)\) instead of \(y\)</li>
+            </ul>
+          </li>
+            <li>Ex: Find the linearization at the given center:
+          <div class="equation">\(\displaystyle f(x)=\sqrt{x+1},\quad x=0\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="linearization-error" class="standard-slide">
+        <header class="theme-header"><h2>Linearization Error</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout fdt-extrema-video">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We use linearization for approximating functions. Consider the animation; when is the approximation accurate? When is it not accurate?</li>
+            <li>The closer we are to the center, the better the approximation</li>
+            <li>Beyond a certain point all accuracy is lost</li>
+            <li>Most common use of linearization is in the small angle approximation, used extensively by engineers and pilots: for a small angle,
+          <div class="equation">\(\displaystyle \sin(\theta)\approx\theta,\quad \cos(\theta)\approx1\)</div></li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Comparing x sine x to its tangent line as points move away from the center">
+              <source src="assets/linearization/approximation-error.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="linearization-infinitesimal" class="standard-slide">
+        <header class="theme-header"><h2>Infinitesimal</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>An <strong>infinitesimal,</strong> as we will use it in this class, is an infinitely small, but non-zero, change in a variable.
+            <ul class="nested">
+              <li>Smaller than any number you can name, except 0</li>
+              <li>For larger changes in a variable \(x\), we use \(\Delta x\), but for infinitesimal changes, we instead write \(dx\)</li>
+              <li>We have we seen \(dx\) before?</li>
+            </ul>
+          </li>
+            <li>The derivative is the ratio of the two infinitesimals: \(dy/dx\) is the ratio considering how much \(y\) changes when \(x\) changes</li>
+            <li>The <strong>differential form </strong>is a different viewpoint on the derivative:
+            <ul class="nested">
+              <li>Let \(y = f(x)\)</li>
+              <li>Derivative: \(dy/dx = f^\prime(x)\)</li>
+              <li>Differential: \(dy = f^\prime(x) dx\)</li>
+            </ul>
+          </li>
+            <li>We can use this to estimate sensitivity in variables</li>
+            <li>The differential form will be invaluable in the next unit and beyond</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="linearization-finding-differentials" class="standard-slide">
+        <header class="theme-header"><h2>Finding Differentials</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Find the differentials of each:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle u=2x\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle u=\sin\theta\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle u=\tan 2z\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle u=x^2\sin(x)\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="linearization-differential-approximation" class="standard-slide">
+        <header class="theme-header"><h2>Using Differentials for Approximation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The linearization gives us the approximation:
+          <div class="equation">\(\displaystyle f({\color{blue}x})\approx f(a)+f^\prime(a)({\color{blue}x}-a)\)</div>
+            <ul class="nested">
+              <li>Where \(a\) is the center</li>
+              <li>\(x\) is assumed to be close to \(a\), otherwise the approximation is meaningless</li>
+            </ul>
+          </li>
+            <li>Consider approximating the value of a point infinitesimally shifted from \(a\):
+          <div class="equation">\(\displaystyle f({\color{blue}a+dx})\approx f(a)+f^\prime(a)({\color{blue}a+dx}-a)=f(a)+f^\prime(a)dx\)</div></li>
+            <li>The \(f^\prime(a)dx\) term is the differential of \(f(x)\) at \(x = a\), linking the concepts of linearization and differentials</li>
+            <li>We can therefore rearrange terms above to conclude:
+          <div class="equation">\(\displaystyle f(a+dx)-f(a)\approx f^\prime(a)dx\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="linearization-differential-formulae" class="standard-slide">
+        <header class="theme-header"><h2>Differential Formulae</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We’ll use this table of formulae:
+          <table class="log-rule-table linearization-formula-table" aria-label="True and estimated change">
+            <thead><tr><th></th><th scope="col">True</th><th scope="col">Estimated</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Absolute change</th><td>\(\displaystyle \Delta f=f(a+dx)-f(a)\)</td><td>\(\displaystyle df=f^\prime(a)dx\)</td></tr>
+              <tr><th scope="row">Relative change</th><td>\(\displaystyle \frac{\Delta f}{f(a)}\)</td><td>\(\displaystyle \frac{df}{f(a)}\)</td></tr>
+              <tr><th scope="row">Percentage change</th><td>\(\displaystyle \frac{\Delta f}{f(a)}\times100\)</td><td>\(\displaystyle \frac{df}{f(a)}\times100\)</td></tr>
+            </tbody>
+          </table></li>
+            <li>Ex: You measure the length of a cube with up to 5% error tolerance. Use the percentage error formula to find how much percentage error tolerance there will be in the calculated volume</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="linearization-homework-1" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework linearization-homework">
+          <h3 class="practice-heading">Section 3.11 Practice Problems:</h3>
+          <div class="fdt-homework-grid fdt-homework-long linearization-homework-dense">
+            <div class="tile-grid linearization-homework-first" style="--columns: 1">
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-1">
+                <span class="tile-number">1.</span>
+                <span class="tile-problem">Find the linearization of \(f(x)=\ln(x)\) at \(x=1\).</span>
+                <span class="tile-answer" id="linearization-answer-1" aria-hidden="true">\(L(x)=x-1\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-2">
+                <span class="tile-number">2.</span>
+                <span class="tile-problem">Use the linearization of \(f(x)=\ln x\) at \(x=1\) to approximate:<span class="linearization-subparts"><span>a) \(\ln(1.1)\)</span><span>b) \(\ln(0.97)\)</span></span></span>
+                <span class="tile-answer" id="linearization-answer-2" aria-hidden="true"><span class="linearization-subparts"><span>a) \(\ln(1.1)\approx0.1\)</span><span>b) \(\ln(0.97)\approx-0.03\)</span></span></span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-3">
+                <span class="tile-number">3.</span>
+                <span class="tile-problem">Find the linearization of \(f(x)=\sin x\) at \(x=0\).</span>
+                <span class="tile-answer" id="linearization-answer-3" aria-hidden="true">\(L(x)=x\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-4">
+                <span class="tile-number">4.</span>
+                <span class="tile-problem">Use the linearization of \(f(x)=\sin x\) at \(x=0\) to approximate:<span class="linearization-subparts"><span>a) \(\sin(0.05)\)</span><span>b) \(\sin(-0.12)\)</span></span></span>
+                <span class="tile-answer" id="linearization-answer-4" aria-hidden="true"><span class="linearization-subparts"><span>a) \(\sin(0.05)\approx0.05\)</span><span>b) \(\sin(-0.12)\approx-0.12\)</span></span></span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-5">
+                <span class="tile-number">5.</span>
+                <span class="tile-problem">Find the linearization of \(f(x)=\frac1x\) at \(x=2\).</span>
+                <span class="tile-answer" id="linearization-answer-5" aria-hidden="true">\(L(x)=1-\frac14x\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-6">
+                <span class="tile-number">6.</span>
+                <span class="tile-problem">Use the linearization of \(f(x)=\frac1x\) at \(x=2\) to approximate:<span class="linearization-subparts"><span>a) \(\frac{1}{2.1}\)</span><span>b) \(\frac{1}{1.9}\)</span></span></span>
+                <span class="tile-answer" id="linearization-answer-6" aria-hidden="true"><span class="linearization-subparts"><span>a) \(\frac{1}{2.1}\approx0.475\)</span><span>b) \(\frac{1}{1.9}\approx0.525\)</span></span></span>
+              </button>
+            </div>
+            <div class="tile-grid linearization-homework-more" style="--columns: 1">
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-7">
+                <span class="tile-number">7.</span>
+                <span class="tile-problem">Explain why a linearization becomes less accurate farther away from the point of tangency (center of linearization).</span>
+                <span class="tile-answer" id="linearization-answer-7" aria-hidden="true">A linearization becomes less accurate farther from the point of tangency because the curve bends away from the tangent line.</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-8">
+                <span class="tile-number">8.</span>
+                <span class="tile-problem">Find \(dy\) if<span class="linearization-subparts"><span>a) \(y=\tan(\theta^3-1)\)</span><span>b) \(y=\sqrt{4x^7-x^2}\)</span><span>c) \(y=\frac{5}{x^2+4}\)</span><span>d) \(y=e^{3t^2+2}\)</span></span></span>
+                <span class="tile-answer" id="linearization-answer-8" aria-hidden="true"><span class="linearization-subparts"><span>a) \(dy=3\theta^2\sec^2(\theta^3-1)\,d\theta\)</span><span>b) \(dy=\frac{14x^6-x}{\sqrt{4x^7-x^2}}\,dx\)</span><span>c) \(dy=-\frac{10x}{(x^2+4)^2}\,dx\)</span><span>d) \(dy=6te^{3t^2+2}\,dt\)</span></span></span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-9">
+                <span class="tile-number">9.</span>
+                <span class="tile-problem">Find the value of \(dy\) when<span class="linearization-subparts"><span>a) \(y=x^2+5x,\ x=2,\ dx=0.1\)</span><span>b) \(y=\sqrt{x},\ x=9,\ dx=-0.3\)</span><span>c) \(y=\frac1x,\ x=4,\ dx=0.05\)</span></span></span>
+                <span class="tile-answer" id="linearization-answer-9" aria-hidden="true"><span class="linearization-subparts"><span>a) \(dy=0.9\)</span><span>b) \(dy=-0.05\)</span><span>c) \(dy=-0.003125\)</span></span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="linearization-homework-2" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework linearization-homework">
+          <div class="tile-grid linearization-homework-review" style="--columns: 2">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-10">
+              <span class="tile-number">10.</span>
+              <span class="tile-problem">The side length of a square increases from 12 cm to 12.1 cm. Use differentials to estimate the increase in area.</span>
+              <span class="tile-answer" id="linearization-answer-10" aria-hidden="true">Increase in area = \(dA\approx2.4\text{ cm}^2\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-11">
+              <span class="tile-number">11.</span>
+              <span class="tile-problem">The radius of a sphere changes from 5 m to 5.02 m. Use differentials to estimate the change in volume. \((V_{sphere}=\frac43\pi r^3)\)</span>
+              <span class="tile-answer" id="linearization-answer-11" aria-hidden="true">Change in volume = \(dV=2\pi\text{ m}^3\approx6.28\text{ m}^3\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-12">
+              <span class="tile-number">12.</span>
+              <span class="tile-problem">A cube has sides of length 8 ft and the sides length increases by 0.05 ft. Estimate the change in volume using differentials.</span>
+              <span class="tile-answer" id="linearization-answer-12" aria-hidden="true">Change in volume = \(dV\approx9.6\text{ ft}^3\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-13">
+              <span class="tile-number">13.</span>
+              <span class="tile-problem">The radius of a circle is measured with a possible error of 1.5%. Estimate the maximum percentage error in the area.</span>
+              <span class="tile-answer" id="linearization-answer-13" aria-hidden="true">Maximum percentage error in area \(\approx3\%\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-14">
+              <span class="tile-number">14.</span>
+              <span class="tile-problem">The edge length of a cube is measured with a possible error of 2%. Estimate the maximum percentage error in the volume.</span>
+              <span class="tile-answer" id="linearization-answer-14" aria-hidden="true">Maximum percentage error in volume \(\approx6\%\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-15">
+              <span class="tile-number">15.</span>
+              <span class="tile-problem">What is the relationship between: \(dy\) and \(\Delta y\)?</span>
+              <span class="tile-answer" id="linearization-answer-15" aria-hidden="true">\(dy\) is the differential (linear approximation to the change), while \(\Delta y\) is the actual change in the function.</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="linearization-answer-16">
+              <span class="tile-number">16.</span>
+              <span class="tile-problem">Why is the differential approximation more accurate when \(dx\) is small?</span>
+              <span class="tile-answer" id="linearization-answer-16" aria-hidden="true">The differential approximation is more accurate when \(dx\) is small because the tangent line stays very close to the curve near the point of tangency.</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="linearization-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:710.8px">
+                  <img src="assets/linearization/pearson-01.webp" alt="Find the linearization of a square-root function at the given center">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/linearization/pearson-02.webp" alt="Choose a nearby integer for a cube-root linearization">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:690.3px">
+                  <img src="assets/linearization/pearson-03.webp" alt="Find the differential of a polynomial plus a square-root expression">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:381.8px">
+                  <img src="assets/linearization/pearson-04.webp" alt="Find the differential of a rational function">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:695.9px">
+                  <img src="assets/linearization/pearson-05.webp" alt="Find the differential of a cosine function">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:474.4px">
+                  <img src="assets/linearization/pearson-06.webp" alt="Find the differential of a logarithm">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/linearization/pearson-07.webp" alt="Select the differential formula for the change in volume of a sphere">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/linearization/pearson-08.webp" alt="Estimate the change and percentage change in a circle’s area">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/linearization/pearson-09.webp" alt="Estimate change in diameter and cross-sectional area of a tree">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/linearization/pearson-10.webp" alt="Estimate the tolerated measurement error from a volume error limit">
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="linearization-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="tile-grid linearization-group-work" style="--columns: 2">
+            <article class="group-card">
+              <span class="tile-number">1)</span>
+              <p>An aircraft design team models the drag coefficient of a new wing component by</p>
+              <div class="equation">\(\displaystyle D(x)=\frac{12}{x+3}\)</div>
+              <p>where \(x\) is a small design adjustment in centimeters. Find the <strong><em><u>linearization</u></em></strong> of \(D(x)\) at \(x=1\), and use it to estimate the drag coefficient when \(x=1.1\).</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2)</span>
+              <p>A satellite’s solar panel efficiency depends on its angle in relation to direct sunlight and is modeled by</p>
+              <div class="equation">\(\displaystyle E(\theta)=100\cos(\theta)\)</div>
+              <p>where \(\theta\) is measured in radians. Find the <strong><em><u>linearization</u></em></strong> of \(E(\theta)\) at \(\theta=\frac{\pi}{6}\), and use it to estimate the efficiency when \(\theta=0.55\) radians.</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3)</span>
+              <p>The height of a model rocket after launch is modeled by</p>
+              <div class="equation">\(\displaystyle h(t)=-16t^2+96t+5\)</div>
+              <p>where \(h(t)\) is the height in feet and \(t\) is time in seconds. Find the <strong><em><u>linearization</u></em></strong> of \(h(t)\) at \(t=2\), and use it to estimate the rocket height at 2.1 seconds.</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">4)</span>
+              <p>A biomedical engineer models the response of a sensor to a chemical concentration by</p>
+              <div class="equation">\(\displaystyle R(c)=8\ln(c+1)\)</div>
+              <p>where \(c\) is the concentration in mmol/L. Find the <strong><em><u>linearization</u></em></strong> of \(R(c)\) at \(c=3\), and use it to estimate the sensor response at \(c=3.2\).</p>
             </article>
           </div>
         </div>
