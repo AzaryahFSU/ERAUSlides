@@ -158,7 +158,7 @@
             <ul class="nested">
               <li>1. Add 1 to the exponent</li>
               <li>2. New exponent moves to the bottom</li>
-              <li>\(\int x^n \, dx = x^{n+1}/(n+1) + C\)</li>
+              <li>\(\int x^n \, dx = x^{n+1}/(n+1) + C\), for \(n\ne-1\)</li>
               <li>See above bullets!</li>
             </ul>
           </li>
@@ -195,12 +195,13 @@
               <li>The domain of \(1/x\) is \((-\infty,0)\cup(0,\infty)\)</li>
               <li>The domain of \(\ln(x)\) is \((0,\infty)\)</li>
               <li>The domain of \(f^\prime\) is always a subset of the domain of \(f\)</li>
-              <li>So \(\ln(x)\) is not a valid antiderivative</li>
+              <li>So \(\ln(x)\) is a valid antiderivative on \(x>0\), while \(\ln|x|\) also works on \(x<0\)</li>
             </ul>
           </li>
-            <li>So,
+            <li>So, on either interval,
           <div class="equation">\(\displaystyle \int \frac{1}{x}\,dx=\ln|x|+C\)</div>
             <ul class="nested">
+              <li>The constant \(C\) can be different on the two intervals</li>
               <li>See animation</li>
             </ul>
           </li>
@@ -225,10 +226,10 @@
           <ul class="bullet-list" data-reveal-bullets>
             <li>If your function is \(f(ax+b)\), and you know how to take the antiderivative of \(f\), we only need to recall the chain rule for derivatives:
           <div class="equation">\(\displaystyle \frac{d}{dx}f(ax+b)=f^\prime(ax+b)\cdot a\)</div></li>
-            <li>…and reverse it:
+            <li>…and reverse it when \(a\ne0\):
           <div class="equation">\(\displaystyle \int f(ax+b)\,dx=\frac{F(ax+b)}{a}+C\)</div></li>
-            <li>where \(F(x) = \int f(x) \, dx\)</li>
-            <li>Verify that that the derivative of the right hand side is the left hand side!</li>
+            <li>where \(F\) is one particular antiderivative of \(f\), so \(F^\prime(x)=f(x)\)</li>
+            <li>Verify that the derivative of the right hand side is \(f(ax+b)\)!</li>
             <li>Takeaway: In the case of \(f(ax+b)\), divide by the constant attached to \(x\)</li>
             <li>For anything more complicated, we will use a special method called \(u\)-substitution</li>
           </ul>
@@ -263,10 +264,10 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>A <strong>differential equation, </strong>or DiffEq, is an equation that gives two pieces of information about a function:
+            <li>An <strong>initial value problem</strong> gives two pieces of information about a function:
             <ul class="nested">
-              <li>Its derivative</li>
-              <li>It’s value at a particular input
+              <li>A <strong>differential equation</strong>, or DiffEq, that gives its derivative</li>
+              <li>Its value at a particular input (the initial condition)
             <div class="equation">\(\displaystyle y^\prime(x)=f(x),\qquad y(x_0)=y_0\)</div></li>
             </ul>
           </li>
@@ -275,7 +276,7 @@
             <ul class="nested">
               <li>Given \(y^\prime(x) = f(x)\), we find that \(y(x) = F(x) + C\)
               <ul class="nested">
-                <li>Where \(F(x) = \int f(x) \, dx\)</li>
+                <li>Where \(F\) is one particular antiderivative of \(f\), so \(F^\prime(x)=f(x)\)</li>
                 <li>That \(+C\) is essential</li>
               </ul>
             </li>
@@ -283,7 +284,7 @@
               <li>With two equivalent expressions of \(y(x_0)\), we can solve for C, completing the problem: \(y_0 = F(x_0) + C\)</li>
             </ul>
           </li>
-            <li>Ex: Solve the DiffEq:
+            <li>Ex: Solve the initial value problem:
           <div class="equation">\(\displaystyle y^\prime(x)=\sin(x),\qquad y(0)=4\)</div></li>
           </ul>
         </div>
@@ -399,10 +400,11 @@
         <div class="theme-footer"></div>
         <div class="content split-content linearization-homework-dense antiderivative-columns antiderivative-homework">
           <div class="tile-grid " style="--columns: 1">
-            <article class="group-card">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-13">
               <span class="tile-number">13)</span>
-              <p>Find the function \(y(x)\) satisfying \(\frac{dy}{dx}=9-3x^2\) and \(y(-1)=4\).</p>
-            </article>
+              <span class="tile-problem">Find the function \(y(x)\) satisfying \(\frac{dy}{dx}=9-3x^2\) and \(y(-1)=4\).</span>
+              <span class="tile-answer" id="antiderivatives-answer-13" aria-hidden="true">\(\displaystyle y(x)=9x-x^3+12\)</span>
+            </button>
             <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-14">
               <span class="tile-number">14)</span>
               <span class="tile-problem">Find the function \(y(x)\) satisfying \(\frac{dy}{dx}=\frac1x+2\) and \(y(1)=0\).</span>
@@ -420,18 +422,21 @@
             </button>
           </div>
           <div class="tile-grid " style="--columns: 1">
-            <article class="group-card">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-17">
               <span class="tile-number">17)</span>
-              <p>A rocket is ascending at a rate of <strong>18 ft/sec</strong> and is at a height of <strong>80 feet</strong> above the ground when a piece breaks off. How long does it take the object to reach the ground? (<strong>Note:</strong> \(\frac{dv}{dt}=-32\,\mathrm{ft/s^2}\))</p>
-            </article>
-            <article class="group-card">
+              <span class="tile-problem">A rocket is ascending at a rate of <strong>18 ft/sec</strong> and is at a height of <strong>80 feet</strong> above the ground when a piece breaks off. How long does it take the object to reach the ground? (<strong>Note:</strong> \(\frac{dv}{dt}=-32\,\mathrm{ft/s^2}\))</span>
+              <span class="tile-answer" id="antiderivatives-answer-17" aria-hidden="true">\(\displaystyle t\approx2.87\,\text{seconds}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-18">
               <span class="tile-number">18)</span>
-              <p>A rocket is descending at a rate of <strong>12 ft/sec</strong> and is at a height of <strong>100 feet</strong> above the ground when a part falls off. How long does it take the object to reach the ground? (<strong>Note:</strong> \(\frac{dv}{dt}=-32\,\mathrm{ft/s^2}\))</p>
-            </article>
-            <article class="group-card">
+              <span class="tile-problem">A rocket is descending at a rate of <strong>12 ft/sec</strong> and is at a height of <strong>100 feet</strong> above the ground when a part falls off. How long does it take the object to reach the ground? (<strong>Note:</strong> \(\frac{dv}{dt}=-32\,\mathrm{ft/s^2}\))</span>
+              <span class="tile-answer" id="antiderivatives-answer-18" aria-hidden="true">\(\displaystyle t\approx2.15\,\text{seconds}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-19">
               <span class="tile-number">19)</span>
-              <p>A rocket is ascending at a rate of <strong>25 ft/sec</strong> and is at a height of <strong>150 feet</strong> above the ground when debris falls off. How long does it take the object to reach the ground? (<strong>Note:</strong> \(\frac{dv}{dt}=-32\,\mathrm{ft/s^2}\))</p>
-            </article>
+              <span class="tile-problem">A rocket is ascending at a rate of <strong>25 ft/sec</strong> and is at a height of <strong>150 feet</strong> above the ground when debris falls off. How long does it take the object to reach the ground? (<strong>Note:</strong> \(\frac{dv}{dt}=-32\,\mathrm{ft/s^2}\))</span>
+              <span class="tile-answer" id="antiderivatives-answer-19" aria-hidden="true">\(\displaystyle t\approx3.94\,\text{seconds}\)</span>
+            </button>
           </div>
         </div>
       </section>
