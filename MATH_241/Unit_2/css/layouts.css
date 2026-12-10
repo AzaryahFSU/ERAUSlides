@@ -375,7 +375,7 @@ a:focus-visible, button:focus-visible {
 .reveal .slides .unit-two-cover { background: #0b203c; }
 .unit-two-cover .cover-copy h1 { font-size: 88px; letter-spacing: -.045em; }
 
-.unit-two-contents { grid-template-columns: 1fr; gap: 6px; }
+.unit-two-contents { grid-template-columns: 1fr; gap: 12px; }
 
 .rule-video-content .bullet-list { font-size: 21px; }
 .rule-video-content .bullet-list > li { margin-bottom: 16px; }
@@ -624,7 +624,7 @@ a:focus-visible, button:focus-visible {
 .implicit-homework-grid .answer-tile:nth-last-child(-n + 2) { grid-column: span 3; }
 
 /* Logarithms and Differentiation */
-.unit-two-contents a { box-sizing: border-box; min-height: 38px; padding-block: 6px; }
+.unit-two-contents a { box-sizing: border-box; min-height: 70px; padding-block: 11px; }
 
 .gallery.log-rule-gallery { --gallery-math-size: 33px; }
 .log-rule-gallery h3 { font-size: 23px; }
