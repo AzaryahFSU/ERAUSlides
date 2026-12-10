@@ -35,6 +35,7 @@
               <a href="#/global-extrema">4.1: Global Extrema</a>
               <a href="#/concavity">4.4: Concavity and Curve Sketching</a>
               <a href="#/lhopitals-rule">4.5: L’Hôpital’s Rule</a>
+              <a href="#/optimization">4.6: Optimization</a>
             </nav>
           </div>
         </section>
@@ -3091,6 +3092,201 @@
             <article class="group-card">
               <span class="tile-number">4.</span>
               \(\displaystyle \lim_{x\to\infty}(e^{-x}+2x)^{1/x}\)
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="optimization" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>4.6: Optimization</h1></div>
+      </section>
+
+      <section id="optimization-method" class="standard-slide">
+        <header class="theme-header"><h2>Optimization</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Optimization is selecting an option from many possibilities that gives the best outcome</li>
+            <li>In mathematics, it means creating a Calculus problem out of a practical scenario, and then identifying its global extrema</li>
+            <li>Method:
+            <ul class="nested">
+              <li>Read the problem</li>
+              <li>Sketch a diagram</li>
+              <li>Introduce variables</li>
+              <li>Write 2 expressions:
+              <ul class="nested">
+                <li>Constraint equation (what must physically be true)</li>
+                <li>Optimization function (function that ties choice to outcome)</li>
+              </ul>
+            </li>
+              <li>Use the constraint to write Optimization function in terms of 1 variable</li>
+              <li>Find critical points</li>
+              <li>Identify the valid critical point – this is your answer</li>
+            </ul>
+          </li>
+            <li>Base ex: If you have 10 meters of fence, what is the largest area you can enclose?</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="optimization-homecoming" class="standard-slide">
+        <header class="theme-header"><h2>Homecoming</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Aliph, Fie and Kai made it back to Daytona Beach in their borrowed Globemaster
+            <ul class="nested">
+              <li>Aliph finds coca seeds and refined uranium aboard the aircraft</li>
+              <li>Possibly intended for a South American venture</li>
+            </ul>
+          </li>
+            <li>The ROTC Commanding Officer gives them a choice between imprisonment or working a farm in a quiet corner of the airport
+            <ul class="nested">
+              <li>Hard work will reform them(?)</li>
+            </ul>
+          </li>
+            <li>We’re off to the farm…</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="optimization-creating-a-field" class="standard-slide">
+        <header class="theme-header"><h2>Creating a Field</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Kai wants a rectangular field, split in two down the middle</li>
+            <li>One side for standard crops, the other for coca</li>
+            <li>To encompass an area of 220 square meters, what is the minimal amount of fencing required?</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="optimization-safety-first" class="standard-slide">
+        <header class="theme-header"><h2>Safety First</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Aliph wants to conduct experiments on the refined uranium, so she needs a lead box without a bottom</li>
+            <li>She gets a thick square sheet of lead</li>
+            <li>She’ll cut off equally sized square corners, then weld and fold the other pieces into the correct shape</li>
+            <li>To maximize the volume, what size corners should she cut off?</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="optimization-animal-control" class="standard-slide">
+        <header class="theme-header"><h2>Animal Control</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Fie wants goats on the farm, but they only have 50 meters of fencing left for a rectangular pen</li>
+            <li>She can set up the fencing along the main airport fence, saving her a need for one side of fencing</li>
+            <li>What is the largest area she can fence in?</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="optimization-homework-1" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework">
+          <h3 class="practice-heading">Section 4.6 Practice Problems</h3>
+          <div class="tile-grid optimization-homework" style="--columns: 1">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="optimization-answer-1">
+              <span class="tile-number">1.</span>
+              <span class="tile-problem">A regional airport is building a rectangular emergency helicopter staging area along its tarmac. The airport authority has 1,400 \(ft\) of runway barrier cable to enclose the area on all four sides. What dimensions maximize the staging area, and what is the maximum area?</span>
+              <span class="tile-answer" id="optimization-answer-1" aria-hidden="true">350 ft × 350 ft; Maximum Area = 122,500 \(ft^2\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="optimization-answer-2">
+              <span class="tile-number">2.</span>
+              <span class="tile-problem">An airport needs to construct a rectangular quarantine zone for an aircraft next to an existing hanger building wall, which forms one side of the enclosure. They have 2000 \(m\) of temporary fencing for the remaining three sides. What dimensions maximize the quarantine area and how large is the area?</span>
+              <span class="tile-answer" id="optimization-answer-2" aria-hidden="true">500 m × 1000 m; Maximum Area = 500,000 \(m^2\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="optimization-answer-3">
+              <span class="tile-number">3.</span>
+              <span class="tile-problem">Blue Origin needs a rectangular testing pad with an area of exactly 1,200 \(m^2\), enclosed by security fencing. Which dimensions for the testing pad minimizes the total length of fencing needed?</span>
+              <span class="tile-answer" id="optimization-answer-3" aria-hidden="true">34.64 m × 34.64 m (approximate answer) or \(20\sqrt{3}\) m × \(20\sqrt{3}\) m (exact answer)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="optimization-homework-2" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-homework">
+          <div class="tile-grid optimization-homework optimization-homework-dense" style="--columns: 1">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="optimization-answer-4">
+              <span class="tile-number">4.</span>
+              <span class="tile-problem">A rectangular solar panel array is to be mounted on the flat roof of a 4-story building. The full roof has an area of 600 \(m^2\). Local regulations require a 1 \(m\) clearance along the two longer sides, and a 2 \(m\) clearance along the two shorter sides for roof access and emergency egress. What roof dimensions would maximize the usable solar panel area? What would be the dimensions of the solar panels? (Round all answers to the tenths.)</span>
+              <span class="tile-answer" id="optimization-answer-4" aria-hidden="true">Roof dimensions: 34.6 m × 17.3 m; Solar array dimensions: 30.6 m × 15.3 m</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="optimization-answer-5">
+              <span class="tile-number">5.</span>
+              <span class="tile-problem">Engineers are designing a stainless-steel storage container that will use a flexible lid (made of a lightweight material) for a Lunar Sample return mission. Every square centimeter of material adds mass to the spacecraft and increases launch costs. The engineering team has allocated 2700 cm\(^2\) of stainless steel for the sample container. The container should have a square base and no lid. Determine the dimensions that maximize the volume available for storing Lunar samples.</span>
+              <span class="tile-answer" id="optimization-answer-5" aria-hidden="true">Box dimensions: 30 cm × 30 cm × 15 cm</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="optimization-answer-6a">
+              <span class="tile-number">6. a)</span>
+              <span class="tile-problem">You have been asked to design a one-liter (1000 cm\(^3\)) aluminum container to send food to the ISS. The can is shaped like a right circular cylinder with a bottom and lid to keep the food fresh. We would like to use the least amount of aluminum since it costs more to launch heavier payloads. What dimensions will lead to the least aluminum material use? Round answers to the hundredths. (Note: \(V_{cylinder}=\pi r^2h\) and \(A_{cylinder}=2\pi r^2+2\pi rh\))</span>
+              <span class="tile-answer" id="optimization-answer-6a" aria-hidden="true">Radius ≈ 5.42 cm, Height ≈ 10.84 cm</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="optimization-answer-6b">
+              <span class="tile-number">b)</span>
+              <span class="tile-problem">How would our approach in part a) change if the can had no lid?</span>
+              <span class="tile-answer" id="optimization-answer-6b" aria-hidden="true">Similar approach with same volume formula \(V_{cylinder}=\pi r^2h\) but \(A_{cylinder}=\pi r^2+2\pi rh\) since there is no top \((A_{top}=\pi r^2)\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="optimization-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/optimization/pearson-01.webp" alt="Find the minimum perimeter of a rectangle with fixed area">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/optimization/pearson-02.webp" alt="Maximize the area of a rectangular plot bounded by a river">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/optimization/pearson-03.webp" alt="Maximize the volume of an open cardboard box">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/optimization/pearson-04.webp" alt="Find the maximum height and velocities of an object moving vertically">
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="optimization-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="tile-grid optimization-group-work" style="--columns: 1">
+            <article class="group-card">
+              <span class="tile-number">1)</span>
+              <p>A student aerospace engineering team launches a model rocket. It’s height above the ground is modeled by</p>
+              <div class="equation">\(\displaystyle h(t)=-5t^2+50t+5\)</div>
+              <p>Where \(h(t)\) is the height in meters and \(t\) is the time in seconds after launch. Find the time when the rocket reaches its maximum height and the maximum height of the rocket.</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2)</span>
+              <p>A rectangular plot of farmland for ostriches will be bounded on one side by a cliff and on the other three sides by a single-strand electric fence. With 1100 m of wire at your disposal, what is the largest area you can enclose, and what are its dimensions?</p>
             </article>
           </div>
         </div>
