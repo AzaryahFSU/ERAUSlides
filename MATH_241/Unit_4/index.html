@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MATH-241 Unit 4</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <script>
+    window.MathJax = {tex: {inlineMath: [['\\(', '\\)']]}, svg: {fontCache: 'global'}};
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <section id="cover" class="cover-space unit-four-cover" data-transition="fade">
+          <div class="cover-copy"><h1>MATH-241 Unit 4</h1></div>
+        </section>
+        <section id="contents" class="standard-slide">
+          <header class="theme-header"><h2>Table of Contents</h2></header>
+          <div class="theme-footer"></div>
+          <div class="content ">
+            <p>Choose a starting point:</p>
+            <nav class="contents-links unit-four-contents" aria-label="Presentation sections">
+              <a href="#/antiderivatives">4.8: Antiderivatives</a>
+            </nav>
+          </div>
+        </section>
+      </section>
+
+      <section id="antiderivatives" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>4.8: Antiderivatives</h1></div>
+      </section>
+
+      <section id="antiderivative-definition" class="standard-slide">
+        <header class="theme-header"><h2>Antiderivative</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To find velocity given position, we take a derivative
+            <ul class="nested">
+              <li>Derivative gives instantaneous rate of change</li>
+            </ul>
+          </li>
+            <li>To find position given velocity, we take an <strong>antiderivative</strong>
+            <ul class="nested">
+              <li>Undo the derivative</li>
+              <li>Antiderivative gives an accumulation of change</li>
+            </ul>
+          </li>
+            <li>A function \(F\) is an antiderivative of \(f\) if \(F^\prime(x) = f(x)\)</li>
+            <li>“Little \(f\) is a derivative of big \(F\)” = “Big \(F\) is an antiderivative of little \(f\)”</li>
+            <li>For the function \(f(x) = 2x\), come up with 3 different antiderivatives</li>
+            <li>Possibilities: \(F(x) = x^2\), \(F(x) = x^2 + 1\), \(F(x) = x^2 + \pi^2\)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="antiderivative-notation" class="standard-slide">
+        <header class="theme-header"><h2>The Antiderivative</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson antiderivative-document">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To cover the entire family of antiderivatives, we define <strong>The Antiderivative </strong>of a function as an antiderivative with a \(+C\) attached
+            <ul class="nested">
+              <li>The antiderivative of \(f(x)=2x\) is \(F(x) = x^2 + C\)</li>
+              <li>\(C\) stands for constant, i.e. a number whose derivative is 0</li>
+              <li>The \(+C\) will be worth points on the exam</li>
+            </ul>
+          </li>
+            <li>We use this notation for the antiderivative:
+          <div class="equation">\(\displaystyle \int f(x)\,dx\)</div>
+            <ul class="nested">
+              <li>∫ is an S, for sum</li>
+              <li>The symbol used to be common on documents such as the U.S. Bill of Rights (See image.)</li>
+            </ul>
+          </li>
+          </ul>
+          <button class="zoom-trigger antiderivative-thumbnail" type="button" data-reveal-with="last" data-zoom-image="U.S. Bill of Rights" data-zoom-src="assets/antiderivatives/bill-of-rights.webp" aria-label="Enlarge U.S. Bill of Rights" aria-haspopup="dialog" aria-controls="deck-dialog">
+            <img src="assets/antiderivatives/bill-of-rights-thumbnail.webp" alt="Opening lines of the U.S. Bill of Rights">
+          </button>
+        </div>
+      </section>
+
+      <section id="parts-of-the-antiderivative" class="standard-slide">
+        <header class="theme-header"><h2>The Antiderivative</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Why an S for sum? It won’t be made clear until we reach the Fundamental Theorem of Calculus
+            <ul class="nested">
+              <li>For now, consider that this function considers the accumulation of change
+            <div class="equation">\(\displaystyle \int f(x)\,dx\)</div></li>
+            </ul>
+          </li>
+            <li>\(dx\) gives us the variable we are taking an antiderivative with respect to</li>
+            <li>Every part of this notation is important, and must always be written</li>
+            <li>\(\int\) begins the antiderivative, \(dx\) ends it. If you leave off either one you are liable to lose points
+            <ul class="nested">
+              <li>Similar to leaving off parentheses</li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="antiderivative-rules" class="standard-slide">
+        <header class="theme-header"><h2>Antiderivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Work backwards to determine each of these in the gallery.
+            <ul class="nested">
+              <li>What do you take a derivative of to get these?</li>
+            </ul>
+          </li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Rule" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int 0\,dx=\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int c\,dx=\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int e^x\,dx=\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \sin x\,dx=\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \cos x\,dx=\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \sec x\tan x\,dx=\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \sec^2x\,dx=\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \csc^2x\,dx=\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \csc x\cot x\,dx=\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int a^x\,dx=\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="antiderivative-power-rule" class="standard-slide">
+        <header class="theme-header"><h2>Antiderivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson antiderivative-power">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Power Rule for derivatives of functions of the form \(f(x) = x^n\):
+            <ul class="nested">
+              <li>1. \(n\) moves to the front</li>
+              <li>2. Subtract 1 from the exponent</li>
+              <li>\(f^\prime(x) = nx^{n-1}\)</li>
+              <li>Order is important!</li>
+              <li>You have to convert roots and fractions into this form to use this rule, i.e. \(\sqrt{x} = x^{1/2}\), and \(1/x = x^{-1}\)</li>
+            </ul>
+          </li>
+            <li>Power Rule for <strong>antiderivatives </strong>of functions of the form \(f(x) = x^n\):
+            <ul class="nested">
+              <li>1. Add 1 to the exponent</li>
+              <li>2. New exponent moves to the bottom</li>
+              <li>\(\int x^n \, dx = x^{n+1}/(n+1) + C\)</li>
+              <li>See above bullets!</li>
+            </ul>
+          </li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int x^7\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int\frac{1}{\sqrt{x}}\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="antiderivative-reciprocal" class="standard-slide">
+        <header class="theme-header"><h2>Antiderivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson antiderivative-reciprocal">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The antiderivative of \(1/x = x^{-1}\) is a special case</li>
+            <li>Applying the power rule, we would get division by 0</li>
+            <li>Instead, the antiderivative is \(\ln |x|\)
+            <ul class="nested">
+              <li>Recall the derivative of \(\ln(x)\) is \(1/x\)</li>
+            </ul>
+          </li>
+            <li>Why \(|x|\)? See the attached image:
+            <ul class="nested">
+              <li>The domain of \(1/x\) is \((-\infty,0)\cup(0,\infty)\)</li>
+              <li>The domain of \(\ln(x)\) is \((0,\infty)\)</li>
+              <li>The domain of \(f^\prime\) is always a subset of the domain of \(f\)</li>
+              <li>So \(\ln(x)\) is not a valid antiderivative</li>
+            </ul>
+          </li>
+            <li>So,
+          <div class="equation">\(\displaystyle \int \frac{1}{x}\,dx=\ln|x|+C\)</div>
+            <ul class="nested">
+              <li>See animation</li>
+            </ul>
+          </li>
+          </ul>
+          <div class="rate-example-media">
+            <button class="zoom-trigger antiderivative-thumbnail" type="button" data-reveal-with="4" data-zoom-image="logarithm and reciprocal graphs" aria-label="Enlarge logarithm and reciprocal graphs" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <img src="assets/antiderivatives/logarithms-and-reciprocal.webp" alt="Graphs comparing 1/x with ln(x) and with ln|x|">
+            </button>
+            <figure class="media-frame" data-reveal-with="last" data-reveal-video>
+              <video controls muted playsinline preload="none" aria-label="The derivative of the natural logarithm of absolute x">
+                <source src="assets/antiderivatives/log-absolute-value-derivative.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="antiderivative-chain-rule" class="standard-slide">
+        <header class="theme-header"><h2>Antiderivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>If your function is \(f(ax+b)\), and you know how to take the antiderivative of \(f\), we only need to recall the chain rule for derivatives:
+          <div class="equation">\(\displaystyle \frac{d}{dx}f(ax+b)=f^\prime(ax+b)\cdot a\)</div></li>
+            <li>…and reverse it:
+          <div class="equation">\(\displaystyle \int f(ax+b)\,dx=\frac{F(ax+b)}{a}+C\)</div></li>
+            <li>where \(F(x) = \int f(x) \, dx\)</li>
+            <li>Verify that that the derivative of the right hand side is the left hand side!</li>
+            <li>Takeaway: In the case of \(f(ax+b)\), divide by the constant attached to \(x\)</li>
+            <li>For anything more complicated, we will use a special method called \(u\)-substitution</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="antiderivative-examples" class="standard-slide">
+        <header class="theme-header"><h2>Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Find the antiderivatives of the following:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int\cos(3x)\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int e^{-4x}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int\sec(2x)\tan(2x)\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int\frac1x-2x^{-5}+e^x\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="differential-equation" class="standard-slide">
+        <header class="theme-header"><h2>Differential Equation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A <strong>differential equation, </strong>or DiffEq, is an equation that gives two pieces of information about a function:
+            <ul class="nested">
+              <li>Its derivative</li>
+              <li>It’s value at a particular input
+            <div class="equation">\(\displaystyle y^\prime(x)=f(x),\qquad y(x_0)=y_0\)</div></li>
+            </ul>
+          </li>
+            <li>The objective is to find the function</li>
+            <li>Method:
+            <ul class="nested">
+              <li>Given \(y^\prime(x) = f(x)\), we find that \(y(x) = F(x) + C\)
+              <ul class="nested">
+                <li>Where \(F(x) = \int f(x) \, dx\)</li>
+                <li>That \(+C\) is essential</li>
+              </ul>
+            </li>
+              <li>We now have \(y(x)\), so we know that \(y(x_0) = F(x_0) + C\)</li>
+              <li>With two equivalent expressions of \(y(x_0)\), we can solve for C, completing the problem: \(y_0 = F(x_0) + C\)</li>
+            </ul>
+          </li>
+            <li>Ex: Solve the DiffEq:
+          <div class="equation">\(\displaystyle y^\prime(x)=\sin(x),\qquad y(0)=4\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="differential-equation-extension" class="standard-slide">
+        <header class="theme-header"><h2>DiffEq Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To find the equations of motion using Calculus skills, we solve two DiffEqs in a row
+            <ul class="nested">
+              <li>Physics methods are worth no points</li>
+              <li>This method allows for non-constant acceleration</li>
+            </ul>
+          </li>
+            <li>Method:
+            <ul class="nested">
+              <li>Get info from the problem:
+              <ul class="nested">
+                <li>Acceleration at any time \(a(t)\)</li>
+                <li>Initial velocity \(v(0) = v_0\)
+                <ul class="nested">
+                  <li>If being dropped, assume \(v(0)=0\)</li>
+                </ul>
+              </li>
+                <li>Initial position \(s(0) = s_0\)
+                <ul class="nested">
+                  <li>If initial position is not given, assume \(s(0)=0\)</li>
+                </ul>
+              </li>
+              </ul>
+            </li>
+              <li>Solve DiffEq: \(v^\prime(t) = a(t), \quad v(0) = v_0\)
+              <ul class="nested">
+                <li>This gives you \(v(t)\)</li>
+              </ul>
+            </li>
+              <li>Solve DiffEq: \(s^\prime(t) = v(t), \quad s(0) = s_0\)</li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="antiderivative-homework-1" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content linearization-homework-dense antiderivative-homework">
+          <h3 class="practice-heading">4.8 Practice Problems</h3>
+          <div class="tile-grid antiderivative-integrals">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-2">
+              <span class="tile-number">2)</span>
+              <span class="tile-problem">\(\displaystyle \int\left(5+x^3\right)\,dx\)</span>
+              <span class="tile-answer" id="antiderivatives-answer-2" aria-hidden="true">\(\displaystyle 5x+\frac{x^4}{4}+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-3">
+              <span class="tile-number">3)</span>
+              <span class="tile-problem">\(\displaystyle \int\left(\frac5x+e^x\right)\,dx\)</span>
+              <span class="tile-answer" id="antiderivatives-answer-3" aria-hidden="true">\(\displaystyle 5\ln|x|+e^x+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-4">
+              <span class="tile-number">4)</span>
+              <span class="tile-problem">\(\displaystyle \int\left(4\sin x+\cos x\right)\,dx\)</span>
+              <span class="tile-answer" id="antiderivatives-answer-4" aria-hidden="true">\(\displaystyle -4\cos x+\sin x+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-5">
+              <span class="tile-number">5)</span>
+              <span class="tile-problem">\(\displaystyle \int\left(3^x+\sec^2x\right)\,dx\)</span>
+              <span class="tile-answer" id="antiderivatives-answer-5" aria-hidden="true">\(\displaystyle \frac{3^x}{\ln 3}+\tan x+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-6">
+              <span class="tile-number">6)</span>
+              <span class="tile-problem">\(\displaystyle \int\left(2x^4+6\sec x\tan x\right)\,dx\)</span>
+              <span class="tile-answer" id="antiderivatives-answer-6" aria-hidden="true">\(\displaystyle \frac{2x^5}{5}+6\sec x+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-7">
+              <span class="tile-number">7)</span>
+              <span class="tile-problem">\(\displaystyle \int\left(3e^{2x}+\frac7{x^3}\right)\,dx\)</span>
+              <span class="tile-answer" id="antiderivatives-answer-7" aria-hidden="true">\(\displaystyle \frac32e^{2x}-\frac7{2x^2}+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-8">
+              <span class="tile-number">8)</span>
+              <span class="tile-problem">\(\displaystyle \int\left(\sec^2(5x)\right)\,dx\)</span>
+              <span class="tile-answer" id="antiderivatives-answer-8" aria-hidden="true">\(\displaystyle \frac15\tan(5x)+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-9">
+              <span class="tile-number">9)</span>
+              <span class="tile-problem">\(\displaystyle \int\left(x\sqrt{x^3}\right)\,dx\)</span>
+              <span class="tile-answer" id="antiderivatives-answer-9" aria-hidden="true">\(\displaystyle \frac27x^{7/2}+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-10">
+              <span class="tile-number">10)</span>
+              <span class="tile-problem">\(\displaystyle \int\left(\frac{x}{\sqrt{x}}\right)\,dx\)</span>
+              <span class="tile-answer" id="antiderivatives-answer-10" aria-hidden="true">\(\displaystyle \frac23x^{3/2}+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-11">
+              <span class="tile-number">11)</span>
+              <span class="tile-problem">\(\displaystyle \int\left((x-2)(x+2)\right)\,dx\)</span>
+              <span class="tile-answer" id="antiderivatives-answer-11" aria-hidden="true">\(\displaystyle \frac{x^3}3-4x+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-12">
+              <span class="tile-number">12)</span>
+              <span class="tile-problem">Find the function \(y(x)\) satisfying \(\frac{dy}{dx}=6-2x\) and \(y(0)=3\).</span>
+              <span class="tile-answer" id="antiderivatives-answer-12" aria-hidden="true">\(\displaystyle y(x)=6x-x^2+3\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="antiderivative-homework-2" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content linearization-homework-dense antiderivative-columns antiderivative-homework">
+          <div class="tile-grid " style="--columns: 1">
+            <article class="group-card">
+              <span class="tile-number">13)</span>
+              <p>Find the function \(y(x)\) satisfying \(\frac{dy}{dx}=9-3x^2\) and \(y(-1)=4\).</p>
+            </article>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-14">
+              <span class="tile-number">14)</span>
+              <span class="tile-problem">Find the function \(y(x)\) satisfying \(\frac{dy}{dx}=\frac1x+2\) and \(y(1)=0\).</span>
+              <span class="tile-answer" id="antiderivatives-answer-14" aria-hidden="true">\(\displaystyle y(x)=\ln|x|+2x-2\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-15">
+              <span class="tile-number">15)</span>
+              <span class="tile-problem">Find the function \(y(x)\) satisfying \(\frac{dy}{dx}=\cos x+3\) and \(y(0)=2\).</span>
+              <span class="tile-answer" id="antiderivatives-answer-15" aria-hidden="true">\(\displaystyle y(x)=\sin x+3x+2\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="antiderivatives-answer-16">
+              <span class="tile-number">16)</span>
+              <span class="tile-problem">Find the function \(y(x)\) satisfying \(\frac{dy}{dx}=e^{2x}-1\) and \(y(0)=-3\)</span>
+              <span class="tile-answer" id="antiderivatives-answer-16" aria-hidden="true">\(\displaystyle y(x)=\frac12e^{2x}-x-\frac72\)</span>
+            </button>
+          </div>
+          <div class="tile-grid " style="--columns: 1">
+            <article class="group-card">
+              <span class="tile-number">17)</span>
+              <p>A rocket is ascending at a rate of <strong>18 ft/sec</strong> and is at a height of <strong>80 feet</strong> above the ground when a piece breaks off. How long does it take the object to reach the ground? (<strong>Note:</strong> \(\frac{dv}{dt}=-32\,\mathrm{ft/s^2}\))</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">18)</span>
+              <p>A rocket is descending at a rate of <strong>12 ft/sec</strong> and is at a height of <strong>100 feet</strong> above the ground when a part falls off. How long does it take the object to reach the ground? (<strong>Note:</strong> \(\frac{dv}{dt}=-32\,\mathrm{ft/s^2}\))</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">19)</span>
+              <p>A rocket is ascending at a rate of <strong>25 ft/sec</strong> and is at a height of <strong>150 feet</strong> above the ground when debris falls off. How long does it take the object to reach the ground? (<strong>Note:</strong> \(\frac{dv}{dt}=-32\,\mathrm{ft/s^2}\))</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="antiderivative-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/antiderivatives/pearson-01.webp" alt="Antiderivative of a polynomial">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/antiderivatives/pearson-02.webp" alt="Antiderivative of a sum of inverse, positive and constant powers">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/antiderivatives/pearson-03.webp" alt="Antiderivative of a sum of two roots">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/antiderivatives/pearson-04.webp" alt="Antiderivative of a product with a negative power">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/antiderivatives/pearson-05.webp" alt="Antiderivative of ten times secant squared">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/antiderivatives/pearson-06.webp" alt="Antiderivative of cosine with a scaled argument">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/antiderivatives/pearson-07.webp" alt="Antiderivative of two exponentials">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/antiderivatives/pearson-08.webp" alt="Initial value problem with a linear derivative">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/antiderivatives/pearson-09.webp" alt="Position from constant acceleration and initial conditions">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/antiderivatives/pearson-10.webp" alt="Initial value problem with a trigonometric derivative">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/antiderivatives/pearson-11.webp" alt="Position from sinusoidal acceleration and initial conditions">
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="antiderivative-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content antiderivative-columns antiderivative-group-work">
+          <div class="tile-grid fdt-group-grid" style="--columns: 1">
+            <article class="group-card">
+              <span class="tile-number">1)</span>
+              <p>\(\displaystyle \int\frac1{x^6}+e^{3x}-\sqrt[3]{x^2}\,dx\)</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2)</span>
+              <p>\(\displaystyle \int\frac1\theta-\sec^2\theta\,d\theta\)</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3)</span>
+              <p>\(\displaystyle \int x^3(5x^2-7)\,dx\) <strong><em>(Hint: There is NO product rule!)</em></strong></p>
+            </article>
+          </div>
+          <div class="tile-grid fdt-group-grid" style="--columns: 1">
+            <article class="group-card">
+              <span class="tile-number">4)</span>
+              <p>\(\displaystyle \int\frac{5x^2-7}{x^3}\,dx\) <strong><em>(Hint: There is NO quotient rule!)</em></strong></p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">5)</span>
+              <p>\(\displaystyle \int t^2\sqrt{t}\,dt\) <strong><em>(Hint: There is NO product rule!)</em></strong></p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">6)</span>
+              <p>Find the function \(y(x)\) satisfying \(\frac{dy}{dx}=\sin(x)\) and \(y(\pi)=-1\).</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">7)</span>
+              <p>a. Find \(v(t)\) and \(s(t)\) for a particle whose acceleration is given as \(a=\frac{dv}{dt}=-9.8\,\text{m/s}^2\) when \(v(0)=25\,\text{m/s}\) and \(s(0)=3\,\text{m}\).<br>b. What is the velocity at \(t=2\) seconds?<br>c. What is the position when \(t=2\) seconds?</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="deck-dialog" class="deck-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <header>
+        <h2 id="dialog-title">Expanded view</h2>
+        <button class="dialog-close" type="button" aria-label="Close expanded view" autofocus>×</button>
+      </header>
+      <img alt="" hidden>
+      <iframe title="Deck activity" hidden></iframe>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>
