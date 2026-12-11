@@ -1011,3 +1011,19 @@ a:focus-visible, button:focus-visible {
   }
 }
 
+
+/* Area and Estimating with Finite Sums */
+.finite-sums-animation { --media-width: 360px; }
+.finite-sums-animation video { aspect-ratio: 4 / 3; }
+
+.finite-sums-practice {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+}
+
+.finite-sums-preview { display: grid; place-items: center; }
+.finite-sums-preview .media-frame { width: min(100%, 780px); }
+.finite-sums-preview .zoom-trigger { width: 100%; }

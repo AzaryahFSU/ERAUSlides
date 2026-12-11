@@ -27,6 +27,7 @@
             <nav class="contents-links unit-four-contents" aria-label="Presentation sections">
               <a href="#/antiderivatives">4.8: Antiderivatives</a>
               <a href="#/substitution-method">5.5: Indefinite Integrals and the Substitution Method</a>
+              <a href="#/finite-sums">5.1: Area and Estimating with Finite Sums</a>
             </nav>
           </div>
         </section>
@@ -779,6 +780,184 @@
             <article class="group-card">
               <span class="tile-number">4)</span>
               <div class="equation">\(\displaystyle \int \frac{1}{x\ln(x^5)}\,dx\)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="finite-sums" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>5.1: Area and Estimating with Finite Sums</h1></div>
+      </section>
+
+      <section id="finite-sums-integral" class="standard-slide">
+        <header class="theme-header"><h2>Integral</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson finite-sums-animation">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>An <strong>integral </strong>measures the accumulated change in a quantity.
+            <ul class="nested">
+              <li>Contrast with how a derivative found the instantaneous rate of change in a quantity</li>
+              <li>Example: If the integral of the <strong>velocity</strong> function from 0 to 10 seconds was -5, then your <strong>position</strong> shifted backward by 5</li>
+            </ul>
+          </li>
+            <li>Visually, it is the amount of area above the \(x\)-axis minus the area below the \(x\)-axis on an interval</li>
+            <li><strong>For a strictly positive function, an integral coincides with the area under the curve</strong></li>
+            <li>Before we unleash the <strong><span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span>, </strong>we will first define the integral using rectangles</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Signed area under a velocity curve and the resulting position">
+              <source src="assets/finite-sums/velocity-position.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="finite-sums-rectangles" class="standard-slide">
+        <header class="theme-header"><h2>Rectangles</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson finite-sums-animation">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider estimating the area under \(f(x) = 2x-x^2\), on the interval \([1,2]\), using \(n=2\), \(n=4\), and \(n=8\) rectangles. View the animation as many times as necessary to get an idea of what we’re attempting to do</li>
+            <li>First question: What is the total width of the interval?
+            <ul class="nested">
+              <li>What about an arbitrary interval \([a,b]\)?</li>
+            </ul>
+          </li>
+            <li>what is the width of each rectangle \(\Delta x\) when
+            <ul class="nested">
+              <li>\(n = 2\)</li>
+              <li>\(n=4\)</li>
+              <li>\(n=8\)</li>
+              <li>Arbitrary \(n\) on an arbitrary interval \([a,b]\)</li>
+            </ul>
+          </li>
+            <li>What is the height of each rectangle?
+            <ul class="nested">
+              <li>There are three ways we consider, the animation is only one, called <strong>left-hand </strong></li>
+            </ul>
+          </li>
+            <li>Make a formula for an arbitrary function \(f(x)\) on an arbitrary interval \([a,b]\) with an arbitrary number of rectangles \(n\)</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Left-endpoint estimates using two, four and eight rectangles">
+              <source src="assets/finite-sums/left-riemann-sums.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="finite-sums-approximating-area" class="standard-slide">
+        <header class="theme-header"><h2>Approximating the Area</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Problem: Approximate the integral of \(f(x)\) on \([a,b]\) using \(n\) rectangles</li>
+            <li>Method:
+            <ul class="nested">
+              <li>Determine the width of each rectangle: \(\Delta x = (b-a)/n\)</li>
+              <li>Determine your \(n\) sub-intervals (where each rectangle would be): \([a,a+\Delta x], [a+\Delta x, a + 2\Delta x], \dots [b - \Delta x,b]\)</li>
+              <li>Determine the height of the rectangle in each sub-interval:
+              <ul class="nested">
+                <li>Left: Use the left bound</li>
+                <li>Right: Use the right bound</li>
+                <li>Midpoint: Use the average of the left and right bounds</li>
+              </ul>
+            </li>
+              <li>Add up the heights</li>
+              <li>Multiply by the width
+              <ul class="nested">
+                <li>This is the same as adding up the individual areas, since they share the width</li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+            <li>Ex: Estimate the integral of \(f(x) = 2x-x^2\) on \([1,2]\) using 4 rectangles, using left, right, and midpoint methods</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="finite-sums-homework" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content linearization-homework-dense">
+          <div class="finite-sums-practice">
+            <div class="rate-practice">
+              <div class="fdt-prompt"><strong>1)</strong> Use the Riemann sum for finite approximations to estimate the area under the graph of the function \(f(x)=x^2\) over the interval \([0,4]\) using 2 rectangles of equal width.</div>
+              <div class="tile-grid" style="--columns: 2">
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="finite-sums-answer-1-a">
+                  <span class="tile-number">a.</span>
+                  <span class="tile-problem">Use the Left-hand sum technique</span>
+                  <span class="tile-answer" id="finite-sums-answer-1-a" aria-hidden="true">\(\displaystyle 8\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="finite-sums-answer-1-b">
+                  <span class="tile-number">b.</span>
+                  <span class="tile-problem">Use the Right-hand sum technique</span>
+                  <span class="tile-answer" id="finite-sums-answer-1-b" aria-hidden="true">\(\displaystyle 40\)</span>
+                </button>
+              </div>
+            </div>
+            <div class="rate-practice">
+              <div class="fdt-prompt"><strong>2)</strong> Use the Riemann sum for finite approximations to estimate the area under the graph of the function \(f(x)=\sqrt{x}\) over the interval \([0,6]\) using 3 rectangles of equal width.</div>
+              <div class="tile-grid" style="--columns: 2">
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="finite-sums-answer-2-a">
+                  <span class="tile-number">a.</span>
+                  <span class="tile-problem">Use the Left-hand sum technique.</span>
+                  <span class="tile-answer" id="finite-sums-answer-2-a" aria-hidden="true">\(\displaystyle 6.828\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="finite-sums-answer-2-b">
+                  <span class="tile-number">b.</span>
+                  <span class="tile-problem">Use the Right-hand sum technique.</span>
+                  <span class="tile-answer" id="finite-sums-answer-2-b" aria-hidden="true">\(\displaystyle 11.727\)</span>
+                </button>
+              </div>
+            </div>
+            <div class="rate-practice">
+              <div class="fdt-prompt"><strong>3)</strong> Use the Riemann sum for finite approximations to estimate the area under the graph of the function \(f(x)=\sin x\) over the interval \([0,\pi]\) using 4 rectangles of equal width.</div>
+              <div class="tile-grid" style="--columns: 2">
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="finite-sums-answer-3-a">
+                  <span class="tile-number">a.</span>
+                  <span class="tile-problem">Use the Left-hand sum technique.</span>
+                  <span class="tile-answer" id="finite-sums-answer-3-a" aria-hidden="true">\(\displaystyle 1.896\)</span>
+                </button>
+                <button class="answer-tile" type="button" aria-expanded="false" aria-controls="finite-sums-answer-3-b">
+                  <span class="tile-number">b.</span>
+                  <span class="tile-problem">Use the Right-hand sum technique.</span>
+                  <span class="tile-answer" id="finite-sums-answer-3-b" aria-hidden="true">\(\displaystyle 1.896\)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="finite-sums-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content finite-sums-preview">
+          <figure class="media-frame">
+            <button class="zoom-trigger" type="button" data-zoom-image="Pearson Preview" aria-haspopup="dialog" aria-controls="deck-dialog" aria-label="Enlarge Pearson preview">
+              <img src="assets/finite-sums/pearson-preview.webp" alt="Pearson exercise estimating the area under f of x equals 4 x cubed with lower and upper sums">
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <section id="finite-sums-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="tile-grid fdt-group-grid" style="--columns: 1">
+            <article class="group-card">
+              <span class="tile-number">1)</span>
+              <p>Estimate the area under the curve \(f(x)=x^3-1\) using a Riemann sum from \(x=1\) to \(x=3\) by partitioning the interval \([1,3]\) into 4 subintervals of equal length and using the <strong><em><u>left hand</u></em></strong> endpoints of each subinterval.</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2)</span>
+              <div class="equation">\(\displaystyle \int(\sec x\tan x)\sqrt{\sec x}\,dx\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3)</span>
+              <div class="equation">\(\displaystyle \int\frac{20x}{(5x^2-2)^5}\,dx\)</div>
             </article>
           </div>
         </div>
