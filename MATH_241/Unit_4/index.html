@@ -29,6 +29,7 @@
               <a href="#/substitution-method">5.5: Indefinite Integrals and the Substitution Method</a>
               <a href="#/finite-sums">5.1: Area and Estimating with Finite Sums</a>
               <a href="#/sigma-notation">5.2: Sigma Notation and Finite Sums</a>
+              <a href="#/definite-integral">5.3: The Definite Integral</a>
             </nav>
           </div>
         </section>
@@ -1286,6 +1287,240 @@
             <article class="group-card">
               <span class="tile-number">3)</span>
               <div class="equation">\(\displaystyle \int\theta^2\cos(4\theta^3)\,d\theta\)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="definite-integral" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>5.3: The Definite Integral</h1></div>
+      </section>
+
+      <section id="definite-integral-definition" class="standard-slide">
+        <header class="theme-header"><h2>Definite Integral</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The antiderivative/indefinite integral notation:
+          <div class="equation">\(\displaystyle F(x)=\int f(x)\,dx\)</div>
+            <ul class="nested">
+              <li>The reverse of the derivative</li>
+              <li>Why is there an S there?</li>
+            </ul>
+          </li>
+            <li>The Definite Integral:
+          <div class="equation">\(\displaystyle \lim_{n\to\infty}\sum_{k=1}^n f(c_k)\Delta x=\int_a^b f(x)\,dx\)</div></li>
+            <li>Two completely separate concepts, only connected by <strong>THE <span class="ftc-neon__text" data-text="FUNDAMENTAL THEOREM OF CALCULUS">FUNDAMENTAL THEOREM OF CALCULUS</span></strong></li>
+            <li>The ‘definite’ refers notationally to the fact that is has bounds, so it’s definitely an integral</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="definite-integral-notation" class="standard-slide">
+        <header class="theme-header"><h2>Notation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Read: Integral from \(a\) to \(b\) of \(f(x)\) with respect to \(x\):
+          <div class="equation">\(\displaystyle \int_a^b f(x)\,dx\)</div>
+            <ul class="nested">
+              <li>The inside \(f(x)\) is called the <strong>integrand</strong></li>
+              <li>\(a\) and \(b\) are called the bounds of integration</li>
+            </ul>
+          </li>
+            <li>The word <em>integral </em>actually comes from the word <em>integer </em>in Latin, which means whole or complete
+            <ul class="nested">
+              <li>It became <em>integralis: </em>to form a whole</li>
+              <li>Which is what an integral does, it adds up many different things into a whole</li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="definite-integral-rules" class="standard-slide">
+        <header class="theme-header"><h2>Rules for Integration</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson finite-sums-animation definite-integral-rules">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Integrals follow the same rules as antiderivatives, derivatives, and sums:
+          <div class="equation">\(\displaystyle \int_a^b f(x)\pm kg(x)\,dx=\int_a^b f(x)\,dx\pm k\int_a^b g(x)\,dx\)</div></li>
+            <li>Bound rules:
+            <ul class="nested">
+              <li>\(\displaystyle \int_{a}^a f(x) \, dx = 0\)
+              <ul class="nested">
+                <li>The area under a single point is 0</li>
+              </ul>
+            </li>
+              <li>\(\displaystyle \int_a^c f(x) \, dx = \int_a^b f(x) \, dx + \int_b^c f(x) \, dx\)
+              <ul class="nested">
+                <li>So long as each integral exists</li>
+                <li>\(b\) can be anything, but intuitively imagine \(b\) between \(a\) and \(c\)</li>
+                <li>See animation</li>
+              </ul>
+            </li>
+              <li>\(\displaystyle \int_a^b f(x) \, dx = - \int_b^a f(x) \, dx\)
+              <ul class="nested">
+                <li>Proof uses the two other rules:
+                <ul class="nested">
+                  <li>\(\int_a^b f(x) dx + \int_b^a f(x) dx = \int_a^a f(x) dx = 0\)</li>
+                </ul>
+              </li>
+                <li>Takeaway: Flip the bounds, flip the sign</li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Definite integral with equal bounds and the rule for splitting an interval">
+              <source src="assets/definite-integral/integral-properties.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="definite-integral-rules-application" class="standard-slide">
+        <header class="theme-header"><h2>Rules Application</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson sigma-examples">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: If
+          <div class="equation">\(\displaystyle \int_{-1}^{1}f(x)\,dx=5,\quad \int_1^4 f(x)\,dx=-2,\quad \int_{-1}^{1}h(x)\,dx=7\)</div>
+          find the following:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_1^{-1} f(x)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_4^1 f(x)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{-1}^1 2f(x)+3h(x)\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{-1}^4 f(x)\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="definite-integral-area" class="standard-slide">
+        <header class="theme-header"><h2>Area Under the Curve</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson sigma-examples">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>When a function is strictly positive, its integral coincides with the <strong>area under the curve</strong>
+            <ul class="nested">
+              <li>Two separate concepts, same value</li>
+            </ul>
+          </li>
+            <li>We’re about to learn the main tool for integrals, The <span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span>, but before we do…</li>
+            <li>Ex: Use graphing skills and basic knowledge to determine the following:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{-5}^0 \sqrt{25-x^2}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{-1}^1 1-|x|\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="definite-integral-homework" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson linearization-homework-dense antiderivative-homework">
+          <p>For #1-4, to illustrate some of the rules, suppose that</p>
+          <div class="equation">\(\displaystyle \int_0^2 f(x)\,dx=4,\quad\int_2^5 f(x)\,dx=-3,\quad\int_0^2 g(x)\,dx=6.\)</div>
+          <p>Find the following definite integrals:</p>
+          <div class="tile-grid" style="--columns: 4">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="definite-integral-answer-1">
+              <span class="tile-number">1.</span>
+              <span class="tile-problem">\(\displaystyle \int_2^2 f(x)\,dx=\)</span>
+              <span class="tile-answer" id="definite-integral-answer-1" aria-hidden="true">\(\displaystyle 0\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="definite-integral-answer-2">
+              <span class="tile-number">2.</span>
+              <span class="tile-problem">\(\displaystyle \int_5^2 7f(x)\,dx=\)</span>
+              <span class="tile-answer" id="definite-integral-answer-2" aria-hidden="true">\(\displaystyle 21\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="definite-integral-answer-3">
+              <span class="tile-number">3.</span>
+              <span class="tile-problem">\(\displaystyle \int_0^2 [3f(x)-2g(x)]\,dx=\)</span>
+              <span class="tile-answer" id="definite-integral-answer-3" aria-hidden="true">\(\displaystyle 0\)</span>
+            </button>
+            <article class="group-card">
+              <span class="tile-number">4.</span>
+              <p class="tile-problem">\(\displaystyle \int_0^5 f(x)\,dx=\)</p>
+            </article>
+          </div>
+          <div class="tile-grid" style="--columns: 1">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="definite-integral-answer-5">
+              <span class="tile-number">5.</span>
+              <span class="tile-problem">Graph the integrand and use the known area formulas to evaluate the integral.<br>\(\displaystyle \int_{1/2}^{3/2}(2x+1)\,dx\)</span>
+              <span class="tile-answer" id="definite-integral-answer-5" aria-hidden="true">\(\displaystyle 3\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="definite-integral-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:305.5px">
+                  <img src="assets/definite-integral/pearson-01.webp" alt="Definite integral properties using given values for two functions">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:514.4px">
+                  <img src="assets/definite-integral/pearson-02.webp" alt="Definite integral properties using a given value of seven">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/definite-integral/pearson-03.webp" alt="Using the area of a semicircle to evaluate a definite integral">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/definite-integral/pearson-04.webp" alt="Using a graph and the areas of triangles to integrate an absolute value">
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="definite-integral-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p><strong><u>Problem:</u></strong> Use the definite integral values given to calculate additional definite integrals below.</p>
+          <div class="equation">\(\displaystyle \int_{-2}^4 f(x)\,dx=5,\quad \int_4^7 f(x)\,dx=-2,\quad \int_{-2}^4 h(x)\,dx=7.\)</div>
+          <p>Find the following definite integrals:</p>
+          <div class="tile-grid fdt-group-grid" style="--columns: 2">
+            <article class="group-card">
+              <span class="tile-number">a)</span>
+              <div class="equation">\(\displaystyle \int_4^{-2}3f(x)\,dx=\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">b)</span>
+              <div class="equation">\(\displaystyle \int_{-2}^4 [5f(x)-2h(x)]\,dx=\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">c)</span>
+              <div class="equation">\(\displaystyle \int_{-2}^7 f(x)\,dx=\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">d)</span>
+              <div class="equation">\(\displaystyle \int_4^4 f(x)\,dx=\)</div>
             </article>
           </div>
         </div>

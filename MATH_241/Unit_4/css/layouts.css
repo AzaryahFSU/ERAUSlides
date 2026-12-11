@@ -1032,3 +1032,6 @@ a:focus-visible, button:focus-visible {
 .sigma-examples .gallery { --gallery-card-height: 146px; }
 .sigma-homework > .tile-grid { flex: 2; }
 .sigma-riemann-exercise { flex: 1; min-height: 0; }
+
+/* The Definite Integral */
+.definite-integral-rules .equation { font-size: 1em; }
