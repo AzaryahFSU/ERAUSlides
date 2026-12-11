@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algebra Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.45 system-ui, sans-serif;
+      --ink: #edf2fd;
+      --panel: #232d3d;
+      --readout-ink: #22331e;
+      --readout-background: #c9d7ad;
+      --mono: "Lucida Console", "Courier New", monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e8edf4; }
+    main {
+      width: min(28rem, calc(100% - 1.5rem));
+      margin: clamp(.75rem, 5vh, 3rem) auto;
+      padding: clamp(.75rem, 4vw, 1.35rem);
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid #39475c;
+      border-radius: 1rem;
+      box-shadow: 0 .45rem 1.25rem #24344e24;
+    }
+    h1 { font-size: 1.17rem; margin: 0 0 .8rem; font-weight: 650; }
+    .lcd {
+      color: var(--readout-ink);
+      background: repeating-linear-gradient(0deg, #33461707 0 1px, transparent 1px 3px), var(--readout-background);
+      border: 2px solid #111c16;
+      border-radius: .35rem;
+      padding: .55rem .7rem;
+      box-shadow: inset 0 2px 6px #33461730;
+      font: 700 1.05rem/1.45 var(--mono);
+    }
+    .history { height: 7.4rem; overflow: auto; scrollbar-width: thin; }
+    .entry { margin: .12rem 0 .4rem; padding-inline-end: .15rem; overflow-wrap: anywhere; }
+    .entry p { margin: 0; white-space: pre-line; }
+    .entry .answer { text-align: right; }
+    .expression {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-top: 1px solid #52663f6e;
+      border-radius: 0;
+      padding: .5rem 0 .1rem;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+    }
+    .expression::placeholder { color: #44583a; opacity: 1; }
+    .error { font-size: .875rem; margin: .25rem 0 0; overflow-wrap: anywhere; }
+    .error:empty { display: none; }
+    .variable { display: flex; align-items: center; gap: .65rem; margin: .8rem 0; font-size: .9rem; }
+    .variable input {
+      width: 8rem;
+      min-width: 0;
+      padding: .32rem .45rem;
+      color: var(--ink);
+      background: #192331;
+      border: 1px solid #7b8ba5;
+      border-radius: .35rem;
+      font: inherit;
+    }
+    .variable input::placeholder { color: #bbcadf; }
+    .keypad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .43rem; }
+    button {
+      min-height: 2.65rem;
+      padding: .3rem .13rem;
+      font: 650 1.02rem/1 system-ui, sans-serif;
+      color: #142031;
+      background: #eff3fa;
+      border: 1px solid transparent;
+      border-radius: .4rem;
+      cursor: pointer;
+    }
+    button:hover { background: #dce7f6; }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: .55; cursor: default; }
+    .op { background: #3a4b65; color: #fff; border-color: #61728d; }
+    .op:hover { background: #4d6280; }
+    .utility { font-size: .84rem; background: #d5dfef; }
+    .enter { background: #c1d1ff; font-size: .86rem; }
+    .enter:hover { background: #aebffa; }
+    :focus-visible { outline: 2px solid #adc5ff; outline-offset: 2px; }
+    .expression:focus-visible { outline-color: #3b522c; outline-offset: 2px; }
+    .hint { margin: .75rem 0 0; color: #ced9ec; font-size: .88rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Algebra Calculator</h1>
+    <div id="calculator">
+      <div class="lcd">
+        <div class="history" id="history" role="region" aria-label="Calculation history" tabindex="0"></div>
+        <input id="expression" class="expression" type="text" maxlength="180"
+               autocomplete="off" spellcheck="false" aria-label="Expression or equation"
+               placeholder="Enter an expression">
+        <p id="error" class="error" role="alert"></p>
+        <span id="announcement" class="sr-only" role="status"></span>
+      </div>
+
+      <label class="variable" for="variable"><span>Value of <i>x</i></span>
+        <input id="variable" type="number" step="any" placeholder="Optional">
+      </label>
+
+      <div class="keypad" id="keypad" role="group" aria-label="Calculator keys">
+        <button type="button" class="op" data-insert="e^(" aria-label="e to the power of">e<sup>x</sup></button>
+        <button type="button" class="op" data-insert="^" aria-label="Power">x<sup>y</sup></button>
+        <button type="button" class="op" data-insert="(" aria-label="Open parenthesis">(</button>
+        <button type="button" class="op" data-insert=")" aria-label="Close parenthesis">)</button>
+        <button type="button" class="utility" data-action="delete" aria-label="Delete character">DEL</button>
+        <button type="button" data-insert="7">7</button>
+        <button type="button" data-insert="8">8</button>
+        <button type="button" data-insert="9">9</button>
+        <button type="button" class="op" data-insert="÷" aria-label="Divide">÷</button>
+        <button type="button" class="utility" data-action="clear" aria-label="Clear all">AC</button>
+        <button type="button" data-insert="4">4</button>
+        <button type="button" data-insert="5">5</button>
+        <button type="button" data-insert="6">6</button>
+        <button type="button" class="op" data-insert="×" aria-label="Multiply">×</button>
+        <button type="button" class="op" data-insert="=" aria-label="Equals sign">=</button>
+        <button type="button" data-insert="1">1</button>
+        <button type="button" data-insert="2">2</button>
+        <button type="button" data-insert="3">3</button>
+        <button type="button" class="op" data-insert="−" aria-label="Minus">−</button>
+        <button type="button" class="utility" data-insert="Ans" aria-label="Previous numeric answer">Ans</button>
+        <button type="button" data-insert="0">0</button>
+        <button type="button" data-insert="." aria-label="Decimal point">.</button>
+        <button type="button" data-insert="x">x</button>
+        <button type="button" class="op" data-insert="+" aria-label="Plus">+</button>
+        <button id="enter" type="button" class="enter" disabled>Enter</button>
+      </div>
+    </div>
+    <p class="hint" id="loading-note">Open the downloaded file in your browser to use the calculator.</p>
+    <p class="hint" id="examples" hidden>Try <code>e^(2)</code>, <code>2(x+3)</code>, or <code>x^2−4=0</code>.</p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const calculator = document.getElementById("calculator");
+    const expression = document.getElementById("expression");
+    const variable = document.getElementById("variable");
+    const enter = document.getElementById("enter");
+    const error = document.getElementById("error");
+    const calculationHistory = document.getElementById("history");
+    const announcement = document.getElementById("announcement");
+    const evaluationNeedsX = "Enter a value for x to evaluate this expression.";
+    const constants = new Map([["e", Math.E], ["pi", Math.PI], ["π", Math.PI]]);
+    let lastAnswer;
+
+    function parse(source) {
+      const normalized = source.toLowerCase()
+        .replace(/−/g, "-").replace(/×/g, "*").replace(/÷/g, "/")
+        .replace(/²/g, "^2").replace(/³/g, "^3");
+      const tokens = normalized.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-z]+|[^\s]/g) || [];
+      let position = 0;
+      const peek = () => tokens[position];
+      const read = () => tokens[position++];
+      const numberToken = /^(?:\d|\.\d)/;
+
+      function sum() {
+        let left = product();
+        while (peek() === "+" || peek() === "-") {
+          left = { type: read(), left, right: product() };
+        }
+        return left;
+      }
+
+      function product() {
+        let left = signed();
+        while (position < tokens.length) {
+          const next = peek();
+          if (next === "*" || next === "/") {
+            left = { type: read(), left, right: signed() };
+          } else if (next === "(" || numberToken.test(next) || /^[a-z]+$/.test(next) || next === "π") {
+            left = { type: "*", left, right: signed() };
+          } else {
+            break;
+          }
+        }
+        return left;
+      }
+
+      function signed() {
+        if (peek() === "+") { read(); return signed(); }
+        if (peek() === "-") { read(); return { type: "negate", operand: signed() }; }
+        const left = atom();
+        if (peek() !== "^") return left;
+        read();
+        return { type: "^", left, right: signed() };
+      }
+
+      function atom() {
+        const token = read();
+        if (token === "(") {
+          const inside = sum();
+          if (read() !== ")") throw new Error("Close the open parenthesis with ).");
+          return inside;
+        }
+        if (token === "x") return { type: "x" };
+        if (token === "ans") {
+          if (lastAnswer === undefined) throw new Error("Calculate a numeric answer before using Ans.");
+          return { type: "number", value: lastAnswer };
+        }
+        if (constants.has(token)) return { type: "number", value: constants.get(token) };
+        if (token && numberToken.test(token)) return { type: "number", value: finite(Number(token)) };
+        throw new Error(token ? "Unexpected input: " + token : "Finish the expression.");
+      }
+
+      const left = sum();
+      let right;
+      if (peek() === "=") {
+        read();
+        right = sum();
+      }
+      if (position < tokens.length) throw new Error("Unexpected input: " + peek());
+      return { left, right };
+    }
+
+    function finite(value) {
+      if (!Number.isFinite(value)) throw new Error("This calculation has no finite real value.");
+      return value;
+    }
+
+    function operation(type, a, b) {
+      switch (type) {
+        case "+": return finite(a + b);
+        case "-": return finite(a - b);
+        case "*": return finite(a * b);
+        case "/":
+          if (b === 0) throw new Error("Division by zero is undefined.");
+          return finite(a / b);
+        case "^": return finite(a ** b);
+      }
+    }
+
+    function evaluate(node, x) {
+      if (node.type === "number") return node.value;
+      if (node.type === "x") return x;
+      if (node.type === "negate") return -evaluate(node.operand, x);
+      return operation(node.type, evaluate(node.left, x), evaluate(node.right, x));
+    }
+
+    function usesVariable(node) {
+      if (!node) return false;
+      if (node.type === "x") return true;
+      if (node.type === "negate") return usesVariable(node.operand);
+      return usesVariable(node.left) || usesVariable(node.right);
+    }
+
+    const maxDegree = 12;
+
+    function trimPolynomial(coefficients) {
+      while (coefficients.length > 1 && coefficients[coefficients.length - 1] === 0) coefficients.pop();
+      return coefficients;
+    }
+
+    function addPolynomials(a, b, sign) {
+      return trimPolynomial(Array.from({ length: Math.max(a.length, b.length) },
+        (_, i) => finite((a[i] ?? 0) + sign * (b[i] ?? 0))));
+    }
+
+    function multiplyPolynomials(a, b) {
+      if (a.length + b.length - 2 > maxDegree) throw new Error("Use a polynomial of degree 12 or less.");
+      const coefficients = Array(a.length + b.length - 1).fill(0);
+      for (const [i, left] of a.entries()) {
+        for (const [j, right] of b.entries()) {
+          coefficients[i + j] = finite(coefficients[i + j] + left * right);
+        }
+      }
+      return trimPolynomial(coefficients);
+    }
+
+    function polynomial(node) {
+      if (node.type === "number") return [node.value];
+      if (node.type === "x") return [0, 1];
+      if (node.type === "negate") return polynomial(node.operand).map((value) => -value);
+      const a = polynomial(node.left);
+      const b = polynomial(node.right);
+      if (a.length === 1 && b.length === 1) return [operation(node.type, a[0], b[0])];
+      switch (node.type) {
+        case "+": return addPolynomials(a, b, 1);
+        case "-": return addPolynomials(a, b, -1);
+        case "*": return multiplyPolynomials(a, b);
+        case "/":
+          if (b.length === 1) return trimPolynomial(a.map((value) => operation("/", value, b[0])));
+          break;
+        case "^":
+          if (b.length === 1 && Number.isInteger(b[0]) && b[0] >= 0) {
+            if ((a.length - 1) * b[0] > maxDegree) throw new Error("Use a polynomial of degree 12 or less.");
+            let power = [1];
+            for (let i = 0; i < b[0]; i++) power = multiplyPolynomials(power, a);
+            return power;
+          }
+          break;
+      }
+      throw new Error(evaluationNeedsX);
+    }
+
+    function numberText(value) {
+      return String(Number(finite(value).toPrecision(12))).replace(/-/g, "−");
+    }
+
+    function polynomialText(coefficients) {
+      let answer = "";
+      for (let degree = coefficients.length - 1; degree >= 0; degree--) {
+        const coefficient = coefficients[degree];
+        if (coefficient === 0) continue;
+        const magnitude = Math.abs(coefficient);
+        const factor = degree && magnitude === 1 ? "" : numberText(magnitude);
+        const power = degree > 1 ? "x^" + degree : degree === 1 ? "x" : "";
+        const sign = coefficient < 0 ? "−" : "+";
+        answer += (answer ? " " + sign + " " : coefficient < 0 ? sign : "") + factor + power;
+      }
+      return answer || "0";
+    }
+
+    function solvePolynomial(coefficients) {
+      if (coefficients.length > 3) throw new Error("Enter a linear or quadratic equation to solve for x.");
+      const [c, b = 0, a = 0] = coefficients;
+      if (a === 0 && b === 0) {
+        return { text: c === 0 ? "All real x" : "No solution" };
+      }
+      if (a === 0) {
+        const root = finite(-c / b);
+        return { text: "x = " + numberText(root), value: root };
+      }
+      // Scaling and using the product of the roots help retain precision for uneven coefficients.
+      const largest = Math.max(Math.abs(a), Math.abs(b), Math.abs(c));
+      const scale = 2 ** Math.min(1023, Math.floor(Math.log2(largest)));
+      const [leading, middle, constant] = [a / scale, b / scale, c / scale];
+      const square = middle ** 2;
+      const product = 4 * leading * constant;
+      const discriminant = square - product;
+      if (Math.abs(discriminant) <= Number.EPSILON * Math.max(square, Math.abs(product))) {
+        const root = finite(-middle / (2 * leading));
+        return { text: "x = " + numberText(root), value: root };
+      }
+      if (discriminant < 0) {
+        const real = -middle / (2 * leading);
+        const imaginary = Math.sqrt(-discriminant) / (2 * Math.abs(leading));
+        const imaginaryText = (imaginary === 1 ? "" : numberText(imaginary)) + "i";
+        const pair = real === 0 ? "±" + imaginaryText : numberText(real) + " ± " + imaginaryText;
+        return { text: "x = " + pair };
+      }
+      const q = -(middle + (middle < 0 ? -1 : 1) * Math.sqrt(discriminant)) / 2;
+      const roots = [q / leading, constant / q].sort((first, second) => first - second);
+      return { text: "x = " + roots.map(numberText).join(", ") };
+    }
+
+    function calculate(source) {
+      const { left, right } = parse(source);
+      if (right) {
+        let coefficients;
+        try {
+          coefficients = addPolynomials(polynomial(left), polynomial(right), -1);
+        } catch (failure) {
+          if (failure.message === evaluationNeedsX) {
+            throw new Error("Enter a linear or quadratic equation to solve for x.");
+          }
+          throw failure;
+        }
+        return solvePolynomial(coefficients);
+      }
+      if (usesVariable(left) && variable.value === "") {
+        if (variable.validity.badInput) throw new Error("Enter a valid value for x.");
+        const coefficients = polynomial(left);
+        if (coefficients.length === 1) return { text: numberText(coefficients[0]), value: coefficients[0] };
+        return { text: polynomialText(coefficients) };
+      }
+      const value = evaluate(left, variable.valueAsNumber);
+      return { text: numberText(value), value };
+    }
+
+    function record(source, result) {
+      const entry = document.createElement("div");
+      entry.className = "entry";
+      const inputLine = document.createElement("p");
+      inputLine.textContent = source;
+      const answerLine = document.createElement("p");
+      answerLine.className = "answer";
+      answerLine.textContent = result.text;
+      entry.append(inputLine, answerLine);
+      calculationHistory.append(entry);
+      if (calculationHistory.childElementCount > 20) calculationHistory.firstElementChild.remove();
+      calculationHistory.scrollTop = calculationHistory.scrollHeight;
+      if (result.value !== undefined) lastAnswer = result.value;
+      announcement.textContent = source + " gives " + result.text;
+    }
+
+    function runCalculation() {
+      const source = expression.value.trim();
+      if (!source) {
+        error.textContent = "Enter an expression first, such as 2+2.";
+        expression.focus({ preventScroll: true });
+        return;
+      }
+      try {
+        const result = calculate(source);
+        record(source, result);
+        expression.value = "";
+        error.textContent = "";
+      } catch (failure) {
+        error.textContent = failure.message;
+      }
+      expression.focus({ preventScroll: true });
+    }
+
+    enter.addEventListener("click", runCalculation);
+    calculator.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.isComposing) return;
+      if (event.target !== expression && event.target !== variable) return;
+      event.preventDefault();
+      if (!event.repeat) runCalculation();
+    });
+
+    calculator.addEventListener("input", () => { error.textContent = ""; });
+    document.getElementById("keypad").addEventListener("click", (event) => {
+      const key = event.target.closest("button");
+      if (!key || key === enter) return;
+      const start = expression.selectionStart;
+      const end = expression.selectionEnd;
+      if (key.dataset.action === "clear") {
+        expression.value = "";
+        variable.value = "";
+        calculationHistory.replaceChildren();
+        announcement.textContent = "";
+        lastAnswer = undefined;
+      } else if (key.dataset.action === "delete") {
+        const from = start === end ? Math.max(0, start - 1) : start;
+        expression.setRangeText("", from, end, "end");
+      } else if (expression.value.length - (end - start) + key.dataset.insert.length <= expression.maxLength) {
+        expression.setRangeText(key.dataset.insert, start, end, "end");
+      }
+      error.textContent = "";
+      expression.focus({ preventScroll: true });
+    });
+
+    enter.disabled = false;
+    document.getElementById("loading-note").hidden = true;
+    document.getElementById("examples").hidden = false;
+  </script>
+</body>
+</html>

@@ -1035,3 +1035,9 @@ a:focus-visible, button:focus-visible {
 
 /* The Definite Integral */
 .definite-integral-rules .equation { font-size: 1em; }
+
+/* Fundamental Theorem of Calculus */
+.ftc-divider .divider-content h1 { font-size: 48px; }
+.ftc-area { --media-width: 315px; }
+.ftc-area .bullet-list > li { font-size: 20px; margin-bottom: 8px; }
+.ftc-homework-columns { grid-auto-flow: column; grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); }

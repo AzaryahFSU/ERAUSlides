@@ -30,6 +30,7 @@
               <a href="#/finite-sums">5.1: Area and Estimating with Finite Sums</a>
               <a href="#/sigma-notation">5.2: Sigma Notation and Finite Sums</a>
               <a href="#/definite-integral">5.3: The Definite Integral</a>
+              <a href="#/fundamental-theorem-of-calculus">5.4: The <span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span></a>
             </nav>
           </div>
         </section>
@@ -1530,6 +1531,354 @@
           </div>
         </div>
       </section>
+
+      <section id="fundamental-theorem-of-calculus" class="divider-slide ftc-divider" data-transition="fade">
+        <div class="divider-content"><h1>5.4: The <span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span></h1></div>
+      </section>
+
+      <section id="ftc-introduction" class="standard-slide">
+        <header class="theme-header"><h2>The Big One</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Augustin-Louis Cauchy was a mathematician, civil engineer and physicist
+            <ul class="nested">
+              <li>He published 800 academic papers in his lifetime</li>
+              <li>He has more concepts named after him than any other mathematician</li>
+              <li>In 1823, he discovered a very important theory</li>
+              <li>Half a century later, it was given a catchy name: <em>Fundamentalsatz der Integralrechnung</em></li>
+            </ul>
+          </li>
+            <li>The <span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span> deals with the interactions between derivatives and antiderivatives:
+            <ul class="nested">
+              <li>First part (integral inside derivative):
+            <div class="equation">\(\displaystyle \frac{d}{dx}\int_a^x f(t)\,dt=f(x)\)</div>
+              <ul class="nested">
+                <li><a href="https://youtube.com/shorts/BbCEv6L9_oA?si=qP5uwMuhqOmZ23zT" target="_blank" rel="noopener">Youtube Short</a> Proof</li>
+              </ul>
+            </li>
+              <li>Second part (derivative inside integral):
+            <div class="equation">\(\displaystyle \int_a^b F^{\prime}(x)\,dx=F(b)-F(a)\)</div>
+              <ul class="nested">
+                <li><a href="https://youtube.com/shorts/UY7T0GI-4j0?si=W7wssfkydjzMhzdM" target="_blank" rel="noopener">Youtube</a><a href="https://youtube.com/shorts/UY7T0GI-4j0?si=W7wssfkydjzMhzdM" target="_blank" rel="noopener"> Short (This one is dense, but valuable)</a> Proof</li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="ftc-part-1" class="standard-slide">
+        <header class="theme-header"><h2>FTOC Part 1</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson sigma-examples">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Notice that \(t\) disappears, as that was the variable of integration (which always disappears from the answer):
+          <div class="equation">\(\displaystyle \frac{d}{dx}\int_a^x f(t)\,dt=f(x)\)</div></li>
+            <li>Let \(F(x) = \int_a^{\textcolor{blue}{x}} f(t) \, dt\), such that \(\frac{d}{dx} F(\textcolor{blue}{x}) = F^{\prime}(\textcolor{blue}{x}) =  f(\textcolor{blue}{x})\)
+            <ul class="nested">
+              <li>Simple restatement of the above</li>
+            </ul>
+          </li>
+            <li>Then, by the chain rule, we have
+          <div class="equation">\(\displaystyle \frac{d}{dx}\int_a^{{\color{blue}g(x)}}f(t)\,dt=\frac{d}{dx}F({\color{blue}g(x)})=F^{\prime}({\color{blue}g(x)})g^{\prime}(x)=f({\color{blue}g(x)})g^{\prime}(x)\)</div></li>
+            <li>Takeaway: Treat the <strong>bound </strong>as the <strong>inside </strong>of a integral function</li>
+            <li>Ex: Determine the following:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\int_a^x t^2-2t\,dt\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\int_2^{x^2}\sin t\,dt\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{d}{dx}\int_x^3\cos t\,dt\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="ftc-part-2" class="standard-slide">
+        <header class="theme-header"><h2>FTOC Part 2</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>FTOC Part 2 is the most powerful tool you’ll use in Calculus, as integration gains all the strategies of antiderivatives:
+          <div class="equation">\(\displaystyle \int_a^b F^{\prime}(x)\,dx=F(b)-F(a)\)</div>
+            <ul class="nested">
+              <li>Recall that if \(F^{\prime}(x) = f(x)\), then \(F(x) = \int f(x) \, dx\)</li>
+            </ul>
+          </li>
+            <li>This compact notation will save lots of room:
+          <div class="equation">\(\displaystyle \left.F(x)\right|_a^b=F(b)-F(a)\)</div></li>
+            <li>Ex: Evaluate both; what do you notice?</li>
+          </ul>
+          <div class="tile-grid" style="--columns: 2" data-reveal-with="last">
+            <div class="group-card"><div class="equation">\(\displaystyle \left.-\frac1x\right|_1^3\)</div></div>
+            <div class="group-card"><div class="equation">\(\displaystyle \left.-\frac1x+C\right|_1^3\)</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ftc-integrate" class="standard-slide">
+        <header class="theme-header"><h2>Integrate</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Finally, we give you the simple task: Integrate.</li>
+          </ul>
+          <div class="tile-grid" style="--columns: 1" data-reveal-with="last">
+            <div class="group-card"><div class="equation">\(\displaystyle \int_{-2}^3 x^3-2x+3\,dx\)</div></div>
+            <div class="group-card"><div class="equation">\(\displaystyle \int_0^\pi 1+\cos x\,dx\)</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ftc-skateboard" class="standard-slide">
+        <header class="theme-header"><h2>Gotta Go Fast</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Fie has successfully designed a nuclear generator for her electric skateboard, using their uranium stockpile. She hopes it will be able to get her to and from class quickly. Her velocity in feet per second for the first 10 seconds is given by
+          <div class="equation">\(\displaystyle v(t)=400\left(e^{t/10}-1\right)+2t\)</div></li>
+            <li>What are her initial and final velocities?</li>
+            <li>How far did she travel?</li>
+          </ul>
+          <div class="rate-example-media">
+            <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+            <button class="calculator-thumbnail" type="button" data-open-activity data-reveal-with="2" aria-haspopup="dialog" aria-controls="deck-dialog">Open Algebra Calculator <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="ftc-average-value" class="standard-slide">
+        <header class="theme-header"><h2>Average Value</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Recall that \(\int_a^b v(t) \, dt\) would add up the momentary shifts in position, to give the total change in position from \(t = a\) to \(t = b\)</li>
+            <li>If we wanted to know the average velocity on that interval, we need to divide total change in position by total change in time:
+          <div class="equation">\(\displaystyle v_{\mathrm{avg}}(a,b)=\frac{\Delta s}{\Delta t}=\frac{\int_a^b v(t)\,dt}{b-a}\)</div></li>
+            <li>This motivates the average value of a general function:
+          <div class="equation">\(\displaystyle \mathrm{avg}(f)=\frac{1}{b-a}\int_a^b f(x)\,dx\)</div></li>
+            <li>Ex: Find the average value of \(f(x) = \sin(x)\) on \([0,\pi]\)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="ftc-area" class="standard-slide">
+        <header class="theme-header"><h2>Area</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson finite-sums-animation ftc-area">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Visually, the integral is the amount of area the curve \(f\) encloses above the \(x\)-axis minus the area the curve \(f\) encloses below the \(x\)-axis on an interval</li>
+            <li>If we are asked simply for the <strong>total area </strong>between a function and \(x\)-axis, we need to compute the amount of area \(f\) encloses above the \(x\)-axis <strong>plus </strong>the amount of area \(f\) encloses below the \(x\)-axis
+            <ul class="nested">
+              <li>See the animation:</li>
+            </ul>
+          </li>
+            <li>Method: Assume the function is continuous on the given interval
+            <ul class="nested">
+              <li>Recall the Intermediate Value Theorem: The only time a function can swap signs is by passing through \(f(x) = 0\)</li>
+              <li>Find where \(f(x) = 0\)</li>
+              <li>Split interval into subintervals, like the sign chart</li>
+              <li>For each subinterval, take the <strong>absolute value </strong>of the sub-integral</li>
+              <li>Add them all up</li>
+            </ul>
+          </li>
+            <li>Ex:
+            <ul class="nested">
+              <li>Find the total area between the graph of \(f(x)=\sin(x)\) and the x-axis over the interval \([0,2\pi]\)</li>
+              <li>Setup the integral for the total area between the graph of \(f(x)=-x^2-2x\) and the x-axis over \([-3,2]\)</li>
+            </ul>
+          </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Comparing the signed integral of x cubed with the total area between the curve and the x-axis">
+              <source src="assets/fundamental-theorem/integral-vs-total-area.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="ftc-homework" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content linearization-homework-dense antiderivative-homework">
+          <h3 class="practice-heading">5.4 Practice Problems</h3>
+          <div class="tile-grid ftc-homework-columns" style="--columns: 2; --rows: 5">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-1">
+              <span class="tile-number">1.</span>
+              <span class="tile-problem">\(\displaystyle \frac{d}{dx}\int_1^x (3t^2-4t+5)\,dt\)</span>
+              <span class="tile-answer" id="ftc-answer-1" aria-hidden="true">\(\displaystyle 3x^2-4x+5\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-2">
+              <span class="tile-number">2.</span>
+              <span class="tile-problem">\(\displaystyle \frac{d}{dx}\int_0^x \sqrt{1+t^3}\,dt\)</span>
+              <span class="tile-answer" id="ftc-answer-2" aria-hidden="true">\(\displaystyle \sqrt{1+x^3}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-3">
+              <span class="tile-number">3.</span>
+              <span class="tile-problem">\(\displaystyle \frac{d}{dx}\int_x^4 (2t^3+1)\,dt\)</span>
+              <span class="tile-answer" id="ftc-answer-3" aria-hidden="true">\(\displaystyle -(2x^3+1)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-4">
+              <span class="tile-number">4.</span>
+              <span class="tile-problem">\(\displaystyle \frac{d}{dx}\int_2^{x^2}\ln(1+t)\,dt\)</span>
+              <span class="tile-answer" id="ftc-answer-4" aria-hidden="true">\(\displaystyle 2x\ln(1+x^2)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-5">
+              <span class="tile-number">5.</span>
+              <span class="tile-problem">\(\displaystyle \int_0^3 (2x^2-5x+1)\,dx\)</span>
+              <span class="tile-answer" id="ftc-answer-5" aria-hidden="true">\(\displaystyle -\frac32\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-6">
+              <span class="tile-number">6.</span>
+              <span class="tile-problem">\(\displaystyle \int_{-2}^2 (x^3+4x)\,dx\)</span>
+              <span class="tile-answer" id="ftc-answer-6" aria-hidden="true">\(\displaystyle 0\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-7">
+              <span class="tile-number">7.</span>
+              <span class="tile-problem">\(\displaystyle \int_0^{\pi/2}\sin x\,dx\)</span>
+              <span class="tile-answer" id="ftc-answer-7" aria-hidden="true">\(\displaystyle 1\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-8">
+              <span class="tile-number">8.</span>
+              <span class="tile-problem">\(\displaystyle \int_1^4\frac1x\,dx\)</span>
+              <span class="tile-answer" id="ftc-answer-8" aria-hidden="true">\(\displaystyle \ln 4\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-9">
+              <span class="tile-number">9.</span>
+              <span class="tile-problem">\(\displaystyle \int_0^2 e^x\,dx\)</span>
+              <span class="tile-answer" id="ftc-answer-9" aria-hidden="true">\(\displaystyle e^2-1\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-10">
+              <span class="tile-number">10.</span>
+              <span class="tile-problem">\(\displaystyle \int_0^9\sqrt{x}\,dx\)</span>
+              <span class="tile-answer" id="ftc-answer-10" aria-hidden="true">\(\displaystyle 18\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="ftc-homework-applications" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content linearization-homework-dense antiderivative-homework">
+          <div class="tile-grid ftc-homework-columns" style="--columns: 2; --rows: 3">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-11">
+              <span class="tile-number">11.</span>
+              <span class="tile-problem">Find the average value of \(f(x)=2x^2-x\) on \([1,4]\).</span>
+              <span class="tile-answer" id="ftc-answer-11" aria-hidden="true">\(\displaystyle \frac{23}{2}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-12">
+              <span class="tile-number">12.</span>
+              <span class="tile-problem">Find the average value of \(f(x)=\sec^2 x\) on \([0,\frac{\pi}{4}]\).</span>
+              <span class="tile-answer" id="ftc-answer-12" aria-hidden="true">\(\displaystyle \frac4\pi\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-13">
+              <span class="tile-number">13.</span>
+              <span class="tile-problem">Find the average value of \(f(x)=2x\sqrt{x^2+1}\) on \([0,3]\).</span>
+              <span class="tile-answer" id="ftc-answer-13" aria-hidden="true">\(\displaystyle \frac29(10\sqrt{10}-1)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-14">
+              <span class="tile-number">14.</span>
+              <span class="tile-problem">Find the total area between the curve \(f(x)=x^2-4\) and the x-axis over the interval \([-3,3]\).</span>
+              <span class="tile-answer" id="ftc-answer-14" aria-hidden="true">\(\displaystyle \frac{46}{3}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-15">
+              <span class="tile-number">15.</span>
+              <span class="tile-problem">Find the total area between the curve \(f(x)=x^3-4x\) and the x-axis over the interval \([-3,3]\).</span>
+              <span class="tile-answer" id="ftc-answer-15" aria-hidden="true">\(\displaystyle \frac{41}{2}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="ftc-answer-16">
+              <span class="tile-number">16.</span>
+              <span class="tile-problem">Find the total area between the curve \(f(x)=\cos x\) and the x-axis over the interval \([0,2\pi]\).</span>
+              <span class="tile-answer" id="ftc-answer-16" aria-hidden="true">\(\displaystyle 4\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="ftc-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:666.0px">
+                  <img src="assets/fundamental-theorem/pearson-01.webp" alt="Evaluating a definite integral of a quadratic">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:311.7px">
+                  <img src="assets/fundamental-theorem/pearson-02.webp" alt="Evaluating an indefinite and a definite integral of a shifted cube">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/fundamental-theorem/pearson-03.webp" alt="Integrating a polynomial and a square root">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/fundamental-theorem/pearson-04.webp" alt="Integrating secant squared">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/fundamental-theorem/pearson-05.webp" alt="Average value of a quadratic">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:566.0px">
+                  <img src="assets/fundamental-theorem/pearson-06.webp" alt="Graphing a quadratic and finding its average value">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/fundamental-theorem/pearson-07.webp" alt="Evaluating a definite integral from negative five pi over two to five pi over two">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:712.7px">
+                  <img src="assets/fundamental-theorem/pearson-08.webp" alt="Comparing two ways to differentiate an integral with a variable bound">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:420.4px">
+                  <img src="assets/fundamental-theorem/pearson-09.webp" alt="Applying the theorem to differentiate an integral with a square-root integrand">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:549.4px">
+                  <img src="assets/fundamental-theorem/pearson-10.webp" alt="Differentiating an integral with a cosine upper bound">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/fundamental-theorem/pearson-11.webp" alt="Total area between a quadratic and the x-axis">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/fundamental-theorem/pearson-12.webp" alt="Total area between a cubic and the x-axis">
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="ftc-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="tile-grid fdt-group-grid" style="--columns: 2">
+            <article class="group-card">
+              <span class="tile-number">1)</span>
+              <p>Find the average of the function \(f(x)=3x^2-3,\quad -1\le x\le 2\)</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2)</span>
+              <p>Evaluate the following.</p><p>a. \(\displaystyle \frac{d}{dx}\int_{x^2}^{2}\sqrt{t-2}\,dt\)</p><p>b. \(\displaystyle \frac{d}{dx}\int_3^{\sec x}\frac4{t^2}\,dt\)</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3)</span>
+              <p>Find the <strong><em>total area</em></strong> between the region and the x-axis.</p><div class="equation">\(\displaystyle y=3x^2-3,\qquad -2\le x\le 2\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">4)</span>
+              <p>Evaluate the integral.</p><p>a. \(\displaystyle \int 3y\sqrt{7-3y^2}\,dy\)</p><p>b. \(\displaystyle \int\frac{\sec z\tan z}{\sqrt{\sec z}}\,dz\)</p><p>c. \(\displaystyle \int\frac{x}{(x^2-4)^3}\,dx\)</p>
+            </article>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -1540,7 +1889,7 @@
         <button class="dialog-close" type="button" aria-label="Close expanded view" autofocus>×</button>
       </header>
       <img alt="" hidden>
-      <iframe title="Deck activity" hidden></iframe>
+      <iframe title="Algebra Calculator" data-src="assets/fundamental-theorem/algebra-calculator.html" hidden></iframe>
     </div>
   </dialog>
 
