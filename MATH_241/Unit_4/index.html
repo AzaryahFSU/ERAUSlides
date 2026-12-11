@@ -26,6 +26,7 @@
             <p>Choose a starting point:</p>
             <nav class="contents-links unit-four-contents" aria-label="Presentation sections">
               <a href="#/antiderivatives">4.8: Antiderivatives</a>
+              <a href="#/substitution-method">5.5: Indefinite Integrals and the Substitution Method</a>
             </nav>
           </div>
         </section>
@@ -90,7 +91,7 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Why an S for sum? It won’t be made clear until we reach the Fundamental Theorem of Calculus
+            <li>Why an S for sum? It won’t be made clear until we reach the <span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span>
             <ul class="nested">
               <li>For now, consider that this function considers the accumulation of change
             <div class="equation">\(\displaystyle \int f(x)\,dx\)</div></li>
@@ -540,6 +541,241 @@
             <article class="group-card">
               <span class="tile-number">7)</span>
               <p>a. Find \(v(t)\) and \(s(t)\) for a particle whose acceleration is given as \(a=\frac{dv}{dt}=-9.8\,\text{m/s}^2\) when \(v(0)=25\,\text{m/s}\) and \(s(0)=3\,\text{m}\).<br>b. What is the velocity at \(t=2\) seconds?<br>c. What is the position when \(t=2\) seconds?</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="substitution-method" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>5.5: Indefinite Integrals and the Substitution Method</h1></div>
+      </section>
+
+      <section id="substitution-indefinite-integrals" class="standard-slide">
+        <header class="theme-header"><h2>A Bit Confusing</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>An antiderivative is also called an <strong>Indefinite Integral</strong>
+            <ul class="nested">
+              <li>It is not an integral</li>
+              <li>It is <em>connected </em>with integrals through the 
+            <strong><span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span></strong></li>
+              <li>It won’t make sense why its called indefinite until we define what a definite integral is</li>
+            </ul>
+          </li>
+            <li>In any case, an antiderivative is also called an indefinite integral</li>
+            <li>In this section, we learn how to reverse the chain rule. This is further confusing, as that was the <strong>last </strong>core technique learned for differentiation
+            <ul class="nested">
+              <li>The reason for this is that the chain rule is the one derivative rule that kept the number of terms the same
+              <ul class="nested">
+                <li>\(d/dx f(g(x)) = f^{\prime}(g(x))g^{\prime}(x)\): one term -&gt; one term</li>
+                <li>\( (uv)^{\prime} = uv^{\prime} + vu^{\prime} \): one term -&gt; two terms</li>
+                <li>\( (u/v)^{\prime} = (vu^{\prime} - uv^{\prime})/v^2 \): one term -&gt; two terms</li>
+              </ul>
+            </li>
+              <li>It is for this reason the simplest technique for antidifferentiation</li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="substitution-derivation" class="standard-slide">
+        <header class="theme-header"><h2>U-Substitution</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Suppose we were finding the antiderivative of the result of a chain rule:
+          <div class="equation">\(\displaystyle \int f({\color{blue}g(x)}){\color{red}g^{\prime}(x)\,dx}\)</div></li>
+            <li>Suppose we chose a variable to be the <strong>inside of the outer function </strong>
+            <ul class="nested">
+              <li>I choose \(u\) because my professors always chose \(u\). You are now part of a continuing legacy.</li>
+              <li>\( \textcolor{blue}{u = g(x)} \)</li>
+            </ul>
+          </li>
+            <li>What then is the differential of \(u\)?</li>
+            <li>\(\textcolor{red}{du = g^{\prime}(x)dx}\)</li>
+            <li>If we then substitute the left-sides into the original expression:
+          <div class="equation">\(\displaystyle \int f({\color{blue}u}){\color{red}\,du}\)</div></li>
+            <li>Et Voila, no chain rule! It’s just an elementary antiderivative.
+            <ul class="nested">
+              <li>\(\int f(u) \, du = F(u) + C\)</li>
+              <li>Then we conclude by returning to \(x\): \(F(g(x))+C\)</li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="substitution-in-action" class="standard-slide">
+        <header class="theme-header"><h2>U-Sub in Action</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson substitution-action">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Pick \(u = g(x)\)
+            <ul class="nested">
+              <li>Typically the inside of the outer function</li>
+              <li>May require trial and error</li>
+            </ul>
+          </li>
+            <li>Calculate differential \(du = g^{\prime}(x)dx\)
+            <ul class="nested">
+              <li>If right expression is in the problem, directly substitute</li>
+              <li>Otherwise, multiply or divide differential equation until right expression is in the problem</li>
+            </ul>
+          </li>
+            <li>Substitute
+            <ul class="nested">
+              <li>All \(x\) terms <strong>must disappear</strong></li>
+              <li>If they don’t consider whether they can be cancelled, or if you can solve \(u = g(x)\) <strong>for x</strong></li>
+            </ul>
+          </li>
+            <li>Take the antiderivative \(\int f(u) du = F(u) + C\)</li>
+            <li>Replace \(u\) <strong>AFTER </strong>taking the antiderivative: \(F(g(x))+C\)</li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int (x^2+3x)^5(2x+3)\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \sqrt{3x-5}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int 8x\sec(4x^2)\tan(4x^2)\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \frac{1}{x\ln x}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int x\sqrt{3x-1}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \frac{1}{x\ln x}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \tan(x)\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \sec x\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="substitution-homework" class="standard-slide">
+        <header class="theme-header"><h2>Mandatory Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content linearization-homework-dense antiderivative-homework">
+          <h3 class="practice-heading">5.5 Practice Problems</h3>
+          <p class="substitution-homework-prompt"><strong>1)</strong> Determine \(u\), \(du\), the integral with respect to \(u\), and the antiderivative.</p>
+          <div class="tile-grid substitution-homework-grid">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-a">
+              <span class="tile-number">a.</span>
+              <span class="tile-problem">\(\displaystyle \int (2x)(x^2+3)^5\,dx\)</span>
+              <span class="tile-answer" id="substitution-answer-a" aria-hidden="true">\(\displaystyle \begin{gathered}u=x^2+3,\quad du=2x\,dx\\\int u^5\,du,\quad \frac{(x^2+3)^6}{6}+C\end{gathered}\)</span>
+            </button>
+            <article class="group-card">
+              <span class="tile-number">b.</span>
+              <p class="tile-problem">\(\displaystyle \int \frac{3x^2}{x^3+1}\,dx\)</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2)</span>
+              <p class="tile-problem">\(\displaystyle \int \frac{5}{2x+1}\,dx\)</p>
+            </article>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-3">
+              <span class="tile-number">3)</span>
+              <span class="tile-problem">\(\displaystyle \int e^{4x}\,dx\)</span>
+              <span class="tile-answer" id="substitution-answer-3" aria-hidden="true">\(\displaystyle \tfrac14 e^{4x}+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-4">
+              <span class="tile-number">4)</span>
+              <span class="tile-problem">\(\displaystyle \int \cos(3x)\,dx\)</span>
+              <span class="tile-answer" id="substitution-answer-4" aria-hidden="true">\(\displaystyle \tfrac13\sin(3x)+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-5">
+              <span class="tile-number">5)</span>
+              <span class="tile-problem">\(\displaystyle \int \sec^2(2x)\,dx\)</span>
+              <span class="tile-answer" id="substitution-answer-5" aria-hidden="true">\(\displaystyle \tfrac12\tan(2x)+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-6">
+              <span class="tile-number">6)</span>
+              <span class="tile-problem">\(\displaystyle \int \frac{6x}{\sqrt{x^2+4}}\,dx\)</span>
+              <span class="tile-answer" id="substitution-answer-6" aria-hidden="true">\(\displaystyle 6\sqrt{x^2+4}+C\)</span>
+            </button>
+            <article class="group-card">
+              <span class="tile-number">7)</span>
+              <p class="tile-problem">\(\displaystyle \int x\sqrt{5x+2}\,dx\)</p>
+            </article>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-8">
+              <span class="tile-number">8)</span>
+              <span class="tile-problem">\(\displaystyle \int (x+1)^7\,dx\)</span>
+              <span class="tile-answer" id="substitution-answer-8" aria-hidden="true">\(\displaystyle \frac{(x+1)^8}{8}+C\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-9">
+              <span class="tile-number">9)</span>
+              <span class="tile-problem">\(\displaystyle \int \frac{2}{x\ln x}\,dx\)</span>
+              <span class="tile-answer" id="substitution-answer-9" aria-hidden="true">\(\displaystyle 2\ln|\ln x|+C\)</span>
+            </button>
+            <article class="group-card">
+              <span class="tile-number">10)</span>
+              <p class="tile-problem">\(\displaystyle \int x\sqrt{3x+1}\,dx\)</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="substitution-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/substitution/pearson-01.webp" alt="Substitution with a power of a quadratic">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:602.1px">
+                  <img src="assets/substitution/pearson-02.webp" alt="Substitution with a squared denominator">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:565.4px">
+                  <img src="assets/substitution/pearson-03.webp" alt="Integral of sine with a scaled argument">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:615.3px">
+                  <img src="assets/substitution/pearson-04.webp" alt="Integral of cosecant times cotangent">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:646.0px">
+                  <img src="assets/substitution/pearson-05.webp" alt="Substitution with a square root in the denominator">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:570.0px">
+                  <img src="assets/substitution/pearson-06.webp" alt="Integral of an inverse square root">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:517.2px">
+                  <img src="assets/substitution/pearson-07.webp" alt="Change of variables with a remaining factor of x">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/substitution/pearson-08.webp" alt="Substitution with an exponential of cosine">
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="substitution-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="tile-grid fdt-group-grid" style="--columns: 2">
+            <article class="group-card">
+              <span class="tile-number">1)</span>
+              <div class="equation">\(\displaystyle \int \sin x\sqrt{\cos x}\,dx\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2)</span>
+              <div class="equation">\(\displaystyle \int \frac{6x}{(3x^2-2)^5}\,dx\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3)</span>
+              <div class="equation">\(\displaystyle \int \frac{3x}{3x^2+1}\,dx\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">4)</span>
+              <div class="equation">\(\displaystyle \int \frac{1}{x\ln(x^5)}\,dx\)</div>
             </article>
           </div>
         </div>

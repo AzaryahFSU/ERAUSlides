@@ -921,3 +921,93 @@ a:focus-visible, button:focus-visible {
 .antiderivative-group-work .tile-grid:last-child {
   grid-template-rows: repeat(3, minmax(0, 1fr)) minmax(0, 1.55fr);
 }
+
+/* Indefinite integrals and substitution */
+.substitution-action .gallery { --gallery-card-height: 142px; }
+.substitution-homework-prompt { font-size: 20px; }
+.substitution-homework-grid { --columns: 6; gap: 9px; }
+.substitution-homework-grid > * { grid-column: span 2; }
+.substitution-homework-grid > :nth-child(-n+2) { grid-column: span 3; }
+.substitution-homework-grid .group-card { padding: 18px 9px 6px; font-size: 17px; }
+
+/* Neon glow and sweeping highlight inspired by Red Stapler:
+   https://redstapler.co/diy-css-neon-glow-text-effect-tutorial/ */
+.ftc-neon__text {
+  color: #194dac;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.022em #273069;
+  text-shadow:
+    0 0 0.14em #13a8d8a6,
+    0 0 0.30em #8e56deb0,
+    0 0 0.55em #a271e866;
+  position: relative;
+  display: inline-block;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .ftc-neon__text {
+    color: transparent;
+    text-shadow: none;
+    background-image: linear-gradient(
+      95deg,
+      #006274 10%,
+      #194dac 34%,
+      #5132a5 60%,
+      #78278a 90%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter:
+      drop-shadow(-0.05em 0 0.12em #13a8d8a6)
+      drop-shadow(0.07em 0 0.22em #8e56deb0)
+      drop-shadow(0 0 0.34em #a271e866);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ftc-neon__text::after {
+      content: attr(data-text);
+      content: attr(data-text) / "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      color: transparent;
+      -webkit-text-stroke: 0;
+      text-shadow: none;
+      background-image: linear-gradient(
+        108deg,
+        transparent 33%,
+        #d9edff2e 47%,
+        #d9edff2e 53%,
+        transparent 67%
+      );
+      background-repeat: no-repeat;
+      background-size: 320% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: ftc-neon-sweep 6s ease-in-out infinite;
+    }
+
+    @keyframes ftc-neon-sweep {
+      0%, 12% { background-position: 100% 0; }
+      64%, 100% { background-position: 0 0; }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .ftc-neon__text {
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    color: CanvasText;
+    background-image: none;
+    filter: none;
+  }
+
+  .ftc-neon__text::after {
+    display: none;
+  }
+}
+
