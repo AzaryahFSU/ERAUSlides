@@ -794,14 +794,15 @@
         <div class="theme-footer"></div>
         <div class="content split-content rate-lesson finite-sums-animation">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>An <strong>integral </strong>measures the accumulated change in a quantity.
+            <li>Integrating a rate gives the net change in the quantity.
             <ul class="nested">
               <li>Contrast with how a derivative found the instantaneous rate of change in a quantity</li>
               <li>Example: If the integral of the <strong>velocity</strong> function from 0 to 10 seconds was -5, then your <strong>position</strong> shifted backward by 5</li>
+              <li>The animation is a separate example. The positive and negative areas cancel, so the position returns to its starting value.</li>
             </ul>
           </li>
             <li>Visually, it is the amount of area above the \(x\)-axis minus the area below the \(x\)-axis on an interval</li>
-            <li><strong>For a strictly positive function, an integral coincides with the area under the curve</strong></li>
+            <li><strong>For a nonnegative function on the interval, the integral equals the area under the curve.</strong></li>
             <li>Before we unleash the <strong><span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span>, </strong>we will first define the integral using rectangles</li>
           </ul>
           <figure class="media-frame" data-reveal-with="1" data-reveal-video>
@@ -856,11 +857,11 @@
             <ul class="nested">
               <li>Determine the width of each rectangle: \(\Delta x = (b-a)/n\)</li>
               <li>Determine your \(n\) sub-intervals (where each rectangle would be): \([a,a+\Delta x], [a+\Delta x, a + 2\Delta x], \dots [b - \Delta x,b]\)</li>
-              <li>Determine the height of the rectangle in each sub-interval:
+              <li>Evaluate \(f\) at the sample point to find the height of the rectangle in each sub-interval.
               <ul class="nested">
-                <li>Left: Use the left bound</li>
-                <li>Right: Use the right bound</li>
-                <li>Midpoint: Use the average of the left and right bounds</li>
+                <li>For a left sum, use the left endpoint.</li>
+                <li>For a right sum, use the right endpoint.</li>
+                <li>For a midpoint sum, use the midpoint.</li>
               </ul>
             </li>
               <li>Add up the heights</li>
