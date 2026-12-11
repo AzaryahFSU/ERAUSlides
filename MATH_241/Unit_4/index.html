@@ -1302,15 +1302,19 @@
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
             <li>The antiderivative/indefinite integral notation:
-          <div class="equation">\(\displaystyle F(x)=\int f(x)\,dx\)</div>
+          <div class="equation">\(\displaystyle \int f(x)\,dx=F(x)+C,\qquad F^\prime(x)=f(x)\)</div>
             <ul class="nested">
-              <li>The reverse of the derivative</li>
+              <li>An indefinite integral represents a family of antiderivatives.</li>
               <li>Why is there an S there?</li>
             </ul>
           </li>
             <li>The Definite Integral:
-          <div class="equation">\(\displaystyle \lim_{n\to\infty}\sum_{k=1}^n f(c_k)\Delta x=\int_a^b f(x)\,dx\)</div></li>
-            <li>Two completely separate concepts, only connected by <strong>THE <span class="ftc-neon__text" data-text="FUNDAMENTAL THEOREM OF CALCULUS">FUNDAMENTAL THEOREM OF CALCULUS</span></strong></li>
+          <div class="equation">\(\displaystyle \lim_{n\to\infty}\sum_{k=1}^n f(c_k)\Delta x=\int_a^b f(x)\,dx\)</div>
+            <ul class="nested">
+              <li>A definite integral gives a number representing signed accumulation over an interval.</li>
+            </ul>
+          </li>
+            <li>The <strong><span class="ftc-neon__text" data-text="FUNDAMENTAL THEOREM OF CALCULUS">FUNDAMENTAL THEOREM OF CALCULUS</span></strong> connects definite integrals with antiderivatives.</li>
             <li>The ‘definite’ refers notationally to the fact that is has bounds, so it’s definitely an integral</li>
           </ul>
         </div>
@@ -1394,8 +1398,8 @@
             <div class="gallery-stage">
               <div class="gallery-copy rule-gallery-copy">
                 <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
-                <article data-gallery-item><div class="equation">\(\displaystyle \int_1^{-1} f(x)\)</div></article>
-                <article data-gallery-item><div class="equation">\(\displaystyle \int_4^1 f(x)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_1^{-1} f(x)\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_4^1 f(x)\,dx\)</div></article>
                 <article data-gallery-item><div class="equation">\(\displaystyle \int_{-1}^1 2f(x)+3h(x)\,dx\)</div></article>
                 <article data-gallery-item><div class="equation">\(\displaystyle \int_{-1}^4 f(x)\,dx\)</div></article>
               </div>
@@ -1410,7 +1414,7 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson sigma-examples">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>When a function is strictly positive, its integral coincides with the <strong>area under the curve</strong>
+            <li>When a function is nonnegative on the interval, its integral coincides with the <strong>area under the curve</strong>
             <ul class="nested">
               <li>Two separate concepts, same value</li>
             </ul>
@@ -1455,10 +1459,11 @@
               <span class="tile-problem">\(\displaystyle \int_0^2 [3f(x)-2g(x)]\,dx=\)</span>
               <span class="tile-answer" id="definite-integral-answer-3" aria-hidden="true">\(\displaystyle 0\)</span>
             </button>
-            <article class="group-card">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="definite-integral-answer-4">
               <span class="tile-number">4.</span>
-              <p class="tile-problem">\(\displaystyle \int_0^5 f(x)\,dx=\)</p>
-            </article>
+              <span class="tile-problem">\(\displaystyle \int_0^5 f(x)\,dx=\)</span>
+              <span class="tile-answer" id="definite-integral-answer-4" aria-hidden="true">\(\displaystyle 4+(-3)=1\)</span>
+            </button>
           </div>
           <div class="tile-grid" style="--columns: 1">
             <button class="answer-tile" type="button" aria-expanded="false" aria-controls="definite-integral-answer-5">
