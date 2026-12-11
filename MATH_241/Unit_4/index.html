@@ -1087,7 +1087,7 @@
         <div class="content split-content rate-lesson finite-sums-animation">
           <ul class="bullet-list" data-reveal-bullets>
             <li>We approximated the definite integral by <strong>summing</strong> up the areas of rectangles</li>
-            <li>We will now write that sum in closed form, for integrating \(f(x)\) on the interval \([a,b]\)
+            <li>The finite <strong>Riemann sum</strong> for \(f(x)\) on \([a,b]\) adds the rectangle contributions.
           <div class="equation">\(\displaystyle \sum_{k=1}^n f(c_k)\Delta x\)</div>
             <ul class="nested">
               <li>\(c_k\) is any \(x\) value in the \(k\)th subinterval</li>
@@ -1096,12 +1096,12 @@
               <li>Hey doesn’t this look a little like the antiderivative notation?</li>
             </ul>
           </li>
-            <li>We can then take a limit, as the number of rectangles \(n\) grows to infinity
+            <li>If \(f\) is continuous on \([a,b]\), the limit of the Riemann sum as \(n\to\infty\) is the definite integral.
             <ul class="nested">
               <li>No longer an approximation</li>
             </ul>
           </li>
-            <li>This sum is called a <strong>Riemann Sum, </strong>after the very boring German mathematician Bernhard Riemann
+            <li>The Riemann sum is named after the very boring German mathematician Bernhard Riemann
             <ul class="nested">
               <li>His personal life was boring, his mathematical life was wild</li>
               <li>He’s the namesake for 50+ important mathematical concepts</li>
@@ -1149,9 +1149,9 @@
           <div class="equation">\(\displaystyle \int_a^b v(t)\,dt=\lim_{n\to\infty}\sum_{k=1}^n v(c_k)\Delta t\)</div>
             <ul class="nested">
               <li>\(v(c_k)\): Velocity at a moment, units in meters/seconds</li>
-              <li>\(\Delta t\): How long that moment lasts, units in seconds</li>
-              <li>\(v(c_k)\Delta t\): rate \(\times \) time = momentary displacement, units in meters</li>
-              <li>We sum up the moment to moment changes in displacement, which gives the overall displacement</li>
+              <li>\(\Delta t\) is the length of one time subinterval, in seconds.</li>
+              <li>\(v(c_k)\Delta t\) is the estimated displacement over that subinterval, in meters.</li>
+              <li>We add the estimated displacements to approximate the overall displacement.</li>
               <li>The integral of the velocity function gives the change in position</li>
             </ul>
           </li>
@@ -1165,22 +1165,26 @@
         <div class="content stack-content linearization-homework-dense antiderivative-homework sigma-homework">
           <h3 class="practice-heading">5.2 Practice Problems</h3>
           <div class="tile-grid" style="--columns: 4">
-            <article class="group-card">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="sigma-answer-1">
               <span class="tile-number">1.</span>
-              <p class="tile-problem">\(\displaystyle \sum_{k=1}^4(-1)^k\,3k=\)</p>
-            </article>
-            <article class="group-card">
+              <span class="tile-problem">\(\displaystyle \sum_{k=1}^4(-1)^k\,3k=\)</span>
+              <span class="tile-answer" id="sigma-answer-1" aria-hidden="true">\(\displaystyle 6\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="sigma-answer-2">
               <span class="tile-number">2.</span>
-              <p class="tile-problem">\(\displaystyle \sum_{k=3}^5\frac{k^2}{k-2}=\)</p>
-            </article>
-            <article class="group-card">
+              <span class="tile-problem">\(\displaystyle \sum_{k=3}^5\frac{k^2}{k-2}=\)</span>
+              <span class="tile-answer" id="sigma-answer-2" aria-hidden="true">\(\displaystyle \frac{76}{3}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="sigma-answer-3">
               <span class="tile-number">3.</span>
-              <p class="tile-problem">\(\displaystyle \sum_{k=2}^4(k^2-3k)=\)</p>
-            </article>
-            <article class="group-card">
+              <span class="tile-problem">\(\displaystyle \sum_{k=2}^4(k^2-3k)=\)</span>
+              <span class="tile-answer" id="sigma-answer-3" aria-hidden="true">\(\displaystyle 2\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="sigma-answer-4">
               <span class="tile-number">4.</span>
-              <p class="tile-problem">\(\displaystyle \sum_{k=1}^4(-1)^{k+1}(2k+1)=\)</p>
-            </article>
+              <span class="tile-problem">\(\displaystyle \sum_{k=1}^4(-1)^{k+1}(2k+1)=\)</span>
+              <span class="tile-answer" id="sigma-answer-4" aria-hidden="true">\(\displaystyle -4\)</span>
+            </button>
             <button class="answer-tile" type="button" aria-expanded="false" aria-controls="sigma-answer-5">
               <span class="tile-number">5.</span>
               <span class="tile-problem">Express the sum in sigma notation \(3-5+7-9+11-13\). Use \(k=1\).</span>
