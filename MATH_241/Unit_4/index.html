@@ -2305,11 +2305,11 @@
             <li>How do we take this integral?
           <div class="equation">\(\displaystyle \int_0^1 e^{-x^2}\,dx\)</div>
             <ul class="nested">
-              <li>This integrand is called the normal distribution, or bell curve, pictured</li>
-              <li>It’s what decides your height, IQ, and other basic life outcomes</li>
+              <li>The graph shows the Gaussian curve \(y=e^{-x^2}\).</li>
+              <li>Normal distributions can model variation in measurements such as height.</li>
             </ul>
           </li>
-            <li>It is impossible, it is a <strong>non-integrable function: No anti-derivative exists in the elementary functions.</strong></li>
+            <li>The definite integral exists, and \(e^{-x^2}\) <strong>has no elementary antiderivative.</strong></li>
             <li>We instead turn to estimation using sums</li>
             <li>For rectangles, we get Riemann sums, but now we consider better alternatives</li>
           </ul>
@@ -2353,7 +2353,7 @@
         <div class="theme-footer"></div>
         <div class="content split-content rate-lesson numerical-integration-animation">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>If, instead of trapezoids, we consider each subinterval as a quadratic, and integrate it, we reach <strong>Simpson’s Rule</strong>
+            <li><strong>Simpson’s Rule</strong> fits and integrates one quadratic across each pair of equal subintervals.
             <ul class="nested">
               <li>For rectangles, we have the rectangle’s top be the best choice of a constant function: \(ax^0\)</li>
               <li>For trapezoids, we have the trapezoid’s top be the best choice of a line: \(ax+b\)</li>
