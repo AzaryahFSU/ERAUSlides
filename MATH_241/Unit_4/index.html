@@ -557,7 +557,7 @@
           <ul class="bullet-list" data-reveal-bullets>
             <li>An antiderivative is also called an <strong>Indefinite Integral</strong>
             <ul class="nested">
-              <li>It is not an integral</li>
+              <li>An indefinite integral represents a family of antiderivatives.</li>
               <li>It is <em>connected </em>with integrals through the 
             <strong><span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span></strong></li>
               <li>It won’t make sense why its called indefinite until we define what a definite integral is</li>
@@ -644,7 +644,6 @@
                 <article data-gallery-item><div class="equation">\(\displaystyle \int 8x\sec(4x^2)\tan(4x^2)\,dx\)</div></article>
                 <article data-gallery-item><div class="equation">\(\displaystyle \int \frac{1}{x\ln x}\,dx\)</div></article>
                 <article data-gallery-item><div class="equation">\(\displaystyle \int x\sqrt{3x-1}\,dx\)</div></article>
-                <article data-gallery-item><div class="equation">\(\displaystyle \int \frac{1}{x\ln x}\,dx\)</div></article>
                 <article data-gallery-item><div class="equation">\(\displaystyle \int \tan(x)\,dx\)</div></article>
                 <article data-gallery-item><div class="equation">\(\displaystyle \int \sec x\,dx\)</div></article>
               </div>
@@ -666,14 +665,16 @@
               <span class="tile-problem">\(\displaystyle \int (2x)(x^2+3)^5\,dx\)</span>
               <span class="tile-answer" id="substitution-answer-a" aria-hidden="true">\(\displaystyle \begin{gathered}u=x^2+3,\quad du=2x\,dx\\\int u^5\,du,\quad \frac{(x^2+3)^6}{6}+C\end{gathered}\)</span>
             </button>
-            <article class="group-card">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-b">
               <span class="tile-number">b.</span>
-              <p class="tile-problem">\(\displaystyle \int \frac{3x^2}{x^3+1}\,dx\)</p>
-            </article>
-            <article class="group-card">
+              <span class="tile-problem">\(\displaystyle \int \frac{3x^2}{x^3+1}\,dx\)</span>
+              <span class="tile-answer" id="substitution-answer-b" aria-hidden="true">\(\displaystyle \begin{gathered}u=x^3+1,\quad du=3x^2\,dx\\\int\frac{1}{u}\,du,\quad \ln|x^3+1|+C\end{gathered}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-2">
               <span class="tile-number">2)</span>
-              <p class="tile-problem">\(\displaystyle \int \frac{5}{2x+1}\,dx\)</p>
-            </article>
+              <span class="tile-problem">\(\displaystyle \int \frac{5}{2x+1}\,dx\)</span>
+              <span class="tile-answer" id="substitution-answer-2" aria-hidden="true">\(\displaystyle \frac52\ln|2x+1|+C\)</span>
+            </button>
             <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-3">
               <span class="tile-number">3)</span>
               <span class="tile-problem">\(\displaystyle \int e^{4x}\,dx\)</span>
@@ -694,10 +695,11 @@
               <span class="tile-problem">\(\displaystyle \int \frac{6x}{\sqrt{x^2+4}}\,dx\)</span>
               <span class="tile-answer" id="substitution-answer-6" aria-hidden="true">\(\displaystyle 6\sqrt{x^2+4}+C\)</span>
             </button>
-            <article class="group-card">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-7">
               <span class="tile-number">7)</span>
-              <p class="tile-problem">\(\displaystyle \int x\sqrt{5x+2}\,dx\)</p>
-            </article>
+              <span class="tile-problem">\(\displaystyle \int x\sqrt{5x+2}\,dx\)</span>
+              <span class="tile-answer" id="substitution-answer-7" aria-hidden="true">\(\displaystyle \frac{2}{375}(5x+2)^{3/2}(15x-4)+C\)</span>
+            </button>
             <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-8">
               <span class="tile-number">8)</span>
               <span class="tile-problem">\(\displaystyle \int (x+1)^7\,dx\)</span>
@@ -708,10 +710,11 @@
               <span class="tile-problem">\(\displaystyle \int \frac{2}{x\ln x}\,dx\)</span>
               <span class="tile-answer" id="substitution-answer-9" aria-hidden="true">\(\displaystyle 2\ln|\ln x|+C\)</span>
             </button>
-            <article class="group-card">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="substitution-answer-10">
               <span class="tile-number">10)</span>
-              <p class="tile-problem">\(\displaystyle \int x\sqrt{3x+1}\,dx\)</p>
-            </article>
+              <span class="tile-problem">\(\displaystyle \int x\sqrt{3x+1}\,dx\)</span>
+              <span class="tile-answer" id="substitution-answer-10" aria-hidden="true">\(\displaystyle \frac{2}{135}(3x+1)^{3/2}(9x-2)+C\)</span>
+            </button>
           </div>
         </div>
       </section>
