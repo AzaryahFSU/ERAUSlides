@@ -1027,3 +1027,8 @@ a:focus-visible, button:focus-visible {
 .finite-sums-preview { display: grid; place-items: center; }
 .finite-sums-preview .media-frame { width: min(100%, 780px); }
 .finite-sums-preview .zoom-trigger { width: 100%; }
+
+/* Sigma Notation and Finite Sums */
+.sigma-examples .gallery { --gallery-card-height: 146px; }
+.sigma-homework > .tile-grid { flex: 2; }
+.sigma-riemann-exercise { flex: 1; min-height: 0; }

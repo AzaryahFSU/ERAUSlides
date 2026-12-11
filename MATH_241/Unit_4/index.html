@@ -28,6 +28,7 @@
               <a href="#/antiderivatives">4.8: Antiderivatives</a>
               <a href="#/substitution-method">5.5: Indefinite Integrals and the Substitution Method</a>
               <a href="#/finite-sums">5.1: Area and Estimating with Finite Sums</a>
+              <a href="#/sigma-notation">5.2: Sigma Notation and Finite Sums</a>
             </nav>
           </div>
         </section>
@@ -959,6 +960,328 @@
             <article class="group-card">
               <span class="tile-number">3)</span>
               <div class="equation">\(\displaystyle \int\frac{20x}{(5x^2-2)^5}\,dx\)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="sigma-notation" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>5.2: Sigma Notation and Finite Sums</h1></div>
+      </section>
+
+      <section id="sigma-notation-intro" class="standard-slide">
+        <header class="theme-header"><h2>Sigma Notation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson sigma-examples">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li><a href="https://youtube.com/shorts/SKOZ6ZGrI9Q?si=X06yM6t_621cRWLU" target="_blank" rel="noopener">Introductory Short</a></li>
+            <li>Sigma Notation:
+          <div class="equation">\(\displaystyle \sum_{k=1}^n a_k\)</div>
+            <ul class="nested">
+              <li>\(\Sigma\) (Sum): Shows we’re adding up terms</li>
+              <li>\(k = 1\): The value \(k\) begins at, and then increases by 1 until it reaches \(n\)</li>
+              <li>\(a_k\): A function that takes in integers, also known as a <strong>sequence</strong></li>
+            </ul>
+          </li>
+            <li>Ex: Find the following:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{i=3}^{5}(2i+1)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{k=1}^{5}(-1)^k\frac{1}{k}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{k=-1}^{3}2^k\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sigma-notation-patterns" class="standard-slide">
+        <header class="theme-header"><h2>Sigma Notation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson sigma-examples">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>This notation allows us to express summations of millions, or infinitely many terms, in a compact form, like the sum of the first one billion powers of 2:
+          <div class="equation">\(\displaystyle \sum_{k=1}^{10^9}2^k=2+4+\cdots\)</div></li>
+            <li>A more difficult skill is to reverse engineer a sum to sigma notation</li>
+            <li>Method:
+            <ul class="nested">
+              <li>Choose a starting value for \(k\)
+              <ul class="nested">
+                <li>0 is valid</li>
+              </ul>
+            </li>
+              <li>Write out each term as \(k = 0\), \(k = 1\), etc.</li>
+              <li>Find the pattern that matches the value of \(k\) with the corresponding term</li>
+              <li>If each term is increasing by the same amount, consider a linear function \(ak + b\)</li>
+              <li>If each term is growing by the same factor, consider an exponential \(a^k\)</li>
+              <li>If the terms are alternating, you need to include a \((-1)^k\)</li>
+            </ul>
+          </li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle 1 - 3 + 5 - 7 + 9 - 11\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle 4 + 8/3 + 12/9 + 16/27 + 20/81\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sigma-sum-rules" class="standard-slide">
+        <header class="theme-header"><h2>Sum Rules</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson sigma-examples">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Sums follow the same rules as derivatives and antiderivatives:
+          <div class="equation">\(\displaystyle \sum_k(a_k\pm cb_k)=\sum_k a_k\pm c\sum_k b_k\)</div></li>
+            <li>Basic formulae for sums:
+            <ul class="nested">
+              <li>Summing a constant: \(\sum_{k=1}^n c = n\cdot c\)
+              <ul class="nested">
+                <li>Self-evident</li>
+              </ul>
+            </li>
+              <li>Sum of the first \(n\) numbers: \(\sum_{k=1}^n k = \frac{n(n+1)}{2}\)
+              <ul class="nested">
+                <li><a href="https://youtube.com/shorts/6eFac7ZAu7k?si=P3ZlG80zkA1CNrKJ" target="_blank" rel="noopener">Visual proof (play at 1.5 speed)</a></li>
+              </ul>
+            </li>
+              <li>Sum of the first \(n\) squares: \(\sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}\)
+              <ul class="nested">
+                <li><a href="https://youtube.com/shorts/PVH5uxHFIGQ?si=Ymaok4dOqy6SuM39" target="_blank" rel="noopener">Visual proof</a></li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+            <li>Ex: Use sum rules and formulae to calculate:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{k=1}^n(3k-k^2)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{k=1}^{50}(k+4)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{k=1}^n\frac1n\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sigma-riemann-sums" class="standard-slide">
+        <header class="theme-header"><h2>Integral</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson finite-sums-animation">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We approximated the definite integral by <strong>summing</strong> up the areas of rectangles</li>
+            <li>We will now write that sum in closed form, for integrating \(f(x)\) on the interval \([a,b]\)
+          <div class="equation">\(\displaystyle \sum_{k=1}^n f(c_k)\Delta x\)</div>
+            <ul class="nested">
+              <li>\(c_k\) is any \(x\) value in the \(k\)th subinterval</li>
+              <li>\(f(c_k)\) is the height of the \(k\)th rectangle</li>
+              <li>\(\Delta x = (b-a)/n\) is the width of each rectangle</li>
+              <li>Hey doesn’t this look a little like the antiderivative notation?</li>
+            </ul>
+          </li>
+            <li>We can then take a limit, as the number of rectangles \(n\) grows to infinity
+            <ul class="nested">
+              <li>No longer an approximation</li>
+            </ul>
+          </li>
+            <li>This sum is called a <strong>Riemann Sum, </strong>after the very boring German mathematician Bernhard Riemann
+            <ul class="nested">
+              <li>His personal life was boring, his mathematical life was wild</li>
+              <li>He’s the namesake for 50+ important mathematical concepts</li>
+            </ul>
+          </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Left-endpoint Riemann sums for sine on zero to pi with up to 2048 rectangles">
+              <source src="assets/sigma-notation/sine-riemann-sums.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="sigma-definite-integral" class="standard-slide">
+        <header class="theme-header"><h2>Riemann Sum</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>For the right sum, it can be shown that \(c_k = a + k\Delta x\)</li>
+            <li>Ex: Find the Riemann Sum for the integral of \(f(x) = 4 - x^2\) on \([0,2]\)
+            <ul class="nested">
+              <li>Use series rules and formulae to simplify</li>
+              <li>Take the limit as \(n \to \infty\)</li>
+            </ul>
+          </li>
+            <li>We mathematically define <strong>The Definite Integral </strong>as the limit of the Riemann Sum:
+          <div class="equation">\(\displaystyle \int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{k=1}^n f(c_k)\Delta x\)</div>
+            <ul class="nested">
+              <li>The left side is the <strong>notation</strong> for the definite integral, which we’ll explain next section</li>
+              <li>Conceptually the integral is a measure of the accumulated change in a quantity</li>
+              <li>Above is the mathematical means to do just that</li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sigma-physics" class="standard-slide">
+        <header class="theme-header"><h2>Physics</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Suppose we were integrating a velocity function:
+          <div class="equation">\(\displaystyle \int_a^b v(t)\,dt=\lim_{n\to\infty}\sum_{k=1}^n v(c_k)\Delta t\)</div>
+            <ul class="nested">
+              <li>\(v(c_k)\): Velocity at a moment, units in meters/seconds</li>
+              <li>\(\Delta t\): How long that moment lasts, units in seconds</li>
+              <li>\(v(c_k)\Delta t\): rate \(\times \) time = momentary displacement, units in meters</li>
+              <li>We sum up the moment to moment changes in displacement, which gives the overall displacement</li>
+              <li>The integral of the velocity function gives the change in position</li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sigma-homework" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content linearization-homework-dense antiderivative-homework sigma-homework">
+          <h3 class="practice-heading">5.2 Practice Problems</h3>
+          <div class="tile-grid" style="--columns: 4">
+            <article class="group-card">
+              <span class="tile-number">1.</span>
+              <p class="tile-problem">\(\displaystyle \sum_{k=1}^4(-1)^k\,3k=\)</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2.</span>
+              <p class="tile-problem">\(\displaystyle \sum_{k=3}^5\frac{k^2}{k-2}=\)</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3.</span>
+              <p class="tile-problem">\(\displaystyle \sum_{k=2}^4(k^2-3k)=\)</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">4.</span>
+              <p class="tile-problem">\(\displaystyle \sum_{k=1}^4(-1)^{k+1}(2k+1)=\)</p>
+            </article>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="sigma-answer-5">
+              <span class="tile-number">5.</span>
+              <span class="tile-problem">Express the sum in sigma notation \(3-5+7-9+11-13\). Use \(k=1\).</span>
+              <span class="tile-answer" id="sigma-answer-5" aria-hidden="true">\(\displaystyle \sum_{k=1}^6(-1)^{k+1}(2k+1)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="sigma-answer-6">
+              <span class="tile-number">6.</span>
+              <span class="tile-problem">Express the sum in sigma notation \(3+\frac{6}{2}+\frac{9}{4}+\frac{12}{8}+\frac{15}{16}\). Use \(k=1\).</span>
+              <span class="tile-answer" id="sigma-answer-6" aria-hidden="true">\(\displaystyle \sum_{k=1}^5\frac{3k}{2^{k-1}}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="sigma-answer-7">
+              <span class="tile-number">7.</span>
+              <span class="tile-problem">Express the sum in sigma notation \(-5+10-15+20-25\). Use \(k=1\).</span>
+              <span class="tile-answer" id="sigma-answer-7" aria-hidden="true">\(\displaystyle \sum_{k=1}^5(-1)^k(5k)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="sigma-answer-8">
+              <span class="tile-number">8.</span>
+              <span class="tile-problem">Express the sum in sigma notation \(\frac21+\frac43+\frac69+\frac8{27}+\frac{10}{81}\). Use \(k=1\).</span>
+              <span class="tile-answer" id="sigma-answer-8" aria-hidden="true">\(\displaystyle \sum_{k=1}^5\frac{2k}{3^{k-1}}\)</span>
+            </button>
+          </div>
+          <div class="rate-practice sigma-riemann-exercise">
+            <div class="fdt-prompt"><strong>9.</strong> For the function \(f(x)=4x\),</div>
+            <div class="tile-grid" style="--columns: 2">
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="sigma-answer-9-a">
+                <span class="tile-number">9(a)</span>
+                <span class="tile-problem">Find the Riemann sum obtained by dividing the interval \([0,4]\) into \(n\) equal subintervals and using the right-hand endpoint for each \(c_k\).</span>
+                <span class="tile-answer" id="sigma-answer-9-a" aria-hidden="true">\(\displaystyle S_n=32+\frac{32}{n}\)</span>
+              </button>
+              <button class="answer-tile" type="button" aria-expanded="false" aria-controls="sigma-answer-9-b">
+                <span class="tile-number">9(b)</span>
+                <span class="tile-problem">Then take a limit of the sum as \(n\to\infty\) to calculate the area under the curve over \([0,4]\).</span>
+                <span class="tile-answer" id="sigma-answer-9-b" aria-hidden="true">\(\displaystyle 32\)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sigma-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:712.4px">
+                  <img src="assets/sigma-notation/pearson-01.webp" alt="Expanding and evaluating a trigonometric sum">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:719.8px">
+                  <img src="assets/sigma-notation/pearson-02.webp" alt="Choosing sigma expressions for a geometric sum">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:673.5px">
+                  <img src="assets/sigma-notation/pearson-03.webp" alt="Choosing sigma expressions for an alternating geometric sum">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/sigma-notation/pearson-04.webp" alt="Writing consecutive integers in sigma notation">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/sigma-notation/pearson-05.webp" alt="Writing the sum of squares in sigma notation">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/sigma-notation/pearson-06.webp" alt="Writing a sum with powers of two in the denominator">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:363.6px">
+                  <img src="assets/sigma-notation/pearson-07.webp" alt="Choosing sigma notation for an alternating reciprocal sum">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:623.6px">
+                  <img src="assets/sigma-notation/pearson-08.webp" alt="Matching graphs to left, right and midpoint sums">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:577.1px">
+                  <img src="assets/sigma-notation/pearson-09.webp" alt="Matching graphs to Riemann sums with different sample points">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/sigma-notation/pearson-10.webp" alt="Finding a right-endpoint sum and evaluating its limit">
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sigma-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="tile-grid fdt-group-grid" style="--columns: 1">
+            <article class="group-card">
+              <span class="tile-number">1)</span>
+              <p>Express the sum in sigma notation. Let \(k\) start at 1.</p><p>a. \(\frac12-\frac34+\frac58-\frac7{16}\)</p><p>b. \(-3+6-9+12-15\)</p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2)</span>
+              <div class="equation">\(\displaystyle \int\frac{6x}{4x^2-1}\,dx\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">3)</span>
+              <div class="equation">\(\displaystyle \int\theta^2\cos(4\theta^3)\,d\theta\)</div>
             </article>
           </div>
         </div>
