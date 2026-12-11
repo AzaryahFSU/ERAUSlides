@@ -375,7 +375,7 @@ a:focus-visible, button:focus-visible {
 .reveal .slides .unit-four-cover { background: #0b203c; }
 .unit-four-cover .cover-copy h1 { font-size: 88px; letter-spacing: -.045em; }
 
-.unit-four-contents { grid-template-columns: 1fr; gap: 12px; }
+.unit-four-contents { grid-template-columns: 1fr; gap: 10px; }
 
 .rule-video-content .bullet-list { font-size: 21px; }
 .rule-video-content .bullet-list > li { margin-bottom: 16px; }
@@ -1043,7 +1043,7 @@ a:focus-visible, button:focus-visible {
 .ftc-homework-columns { grid-auto-flow: column; grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); }
 
 /* Definite Integral Substitutions, Symmetry and the Area Between Curves */
-.unit-four-contents a { min-height: 64px; }
+.unit-four-contents a { min-height: 54px; }
 .area-between-curves-divider .divider-content h1 { font-size: 56px; }
 .integral-symmetry { --media-width: 300px; }
 .area-lesson-copy { display: grid; min-width: 0; gap: 10px; }
@@ -1066,3 +1066,11 @@ a:focus-visible, button:focus-visible {
 .area-group-work .area-substitution-group { flex: 3; }
 .area-group-work .area-symmetry-group { flex: 2; }
 .area-group-work .equation { margin-block: 4px; }
+
+/* Numerical Integration */
+.numerical-integration-problem { --media-width: 350px; }
+.numerical-integration-animation { --media-width: 450px; gap: 24px; }
+.numerical-integration-animation video { aspect-ratio: 16 / 9; }
+.numerical-integration-trapezoids { --media-width: 380px; }
+.numerical-integration-trapezoids .nested .equation,
+.numerical-integration-simpson .nested .equation { font-size: 1em; }

@@ -32,6 +32,7 @@
               <a href="#/definite-integral">5.3: The Definite Integral</a>
               <a href="#/fundamental-theorem-of-calculus">5.4: The <span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span></a>
               <a href="#/area-between-curves">5.6: Definite Integral Substitutions, Symmetry and the Area Between Curves</a>
+              <a href="#/numerical-integration">8.7: Numerical Integration</a>
             </nav>
           </div>
         </section>
@@ -2289,6 +2290,149 @@
               <div class="equation">\(\displaystyle \int_{-2}^2 \cos x-4\sin^3 x\,dx\)</div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section id="numerical-integration" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>8.7: Numerical Integration</h1></div>
+      </section>
+
+      <section id="numerical-integration-problem" class="standard-slide">
+        <header class="theme-header"><h2>A Problem</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson numerical-integration-problem">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>How do we take this integral?
+          <div class="equation">\(\displaystyle \int_0^1 e^{-x^2}\,dx\)</div>
+            <ul class="nested">
+              <li>This integrand is called the normal distribution, or bell curve, pictured</li>
+              <li>It’s what decides your height, IQ, and other basic life outcomes</li>
+            </ul>
+          </li>
+            <li>It is impossible, it is a <strong>non-integrable function: No anti-derivative exists in the elementary functions.</strong></li>
+            <li>We instead turn to estimation using sums</li>
+            <li>For rectangles, we get Riemann sums, but now we consider better alternatives</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1">
+            <button class="zoom-trigger" type="button" data-zoom-image="area under e to the negative x squared from zero to one" aria-label="Enlarge area under e to the negative x squared from zero to one" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <img src="assets/numerical-integration/gaussian-area.webp" alt="area under e to the negative x squared from zero to one">
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <section id="trapezoid-rule" class="standard-slide">
+        <header class="theme-header"><h2>Trapezoids</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson numerical-integration-animation numerical-integration-trapezoids">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>If we instead do trapezoids instead of rectangles, we can include the general slope of the curve, getting rid of some error (see the animation). This is called the <strong>Trapezoid Rule</strong>:</li>
+            <li><a href="https://youtu.be/Ozjb86I_JHE?si=XDr1wl_vUbX-zGLW" target="_blank" rel="noopener">Deriving the rule</a></li>
+            <li>Method for \(n\) trapezoids on the interval \([a,b]\):
+            <ul class="nested">
+              <li>Determine \(\Delta x = (b-a)/n\)</li>
+              <li>Get a list of all \(x\) values where the trapezoid vertices are: \(a, a+ \Delta x, \dots, b\)</li>
+              <li>Calculate:
+            <div class="equation">\(\displaystyle \begin{aligned}\int_a^b f(x)\,dx &amp;\approx \frac{1}{2}\Delta x\big(f(a)+2f(a+\Delta x)+\cdots\\&amp;\qquad +2f(a+(n-1)\Delta x)+f(b)\big)\end{aligned}\)</div></li>
+              <li>Endpoints are counted once, all interior points twice</li>
+            </ul>
+          </li>
+            <li>Ex: Estimate the integral shown given 2 trapezoids
+          <div class="equation">\(\displaystyle \int_0^1 e^{-x^2}\,dx\)</div></li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Left-endpoint rectangles and trapezoids for the same integral">
+              <source src="assets/numerical-integration/riemann-vs-trapezoidal.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="integration-polynomials" class="standard-slide">
+        <header class="theme-header"><h2>Polynomials</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson numerical-integration-animation">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>If, instead of trapezoids, we consider each subinterval as a quadratic, and integrate it, we reach <strong>Simpson’s Rule</strong>
+            <ul class="nested">
+              <li>For rectangles, we have the rectangle’s top be the best choice of a constant function: \(ax^0\)</li>
+              <li>For trapezoids, we have the trapezoid’s top be the best choice of a line: \(ax+b\)</li>
+              <li>For Simpson’s rule, we have the thingy’s top be the best choice of a quadratic: \(ax^2 + bx + c\)</li>
+              <li>Each is more accurate, and you could keep going</li>
+              <li>The more accurate the method, the less times the function needs to be called</li>
+              <li>Essential if evaluating the function takes minutes, as is common</li>
+            </ul>
+          </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Comparing the left-endpoint Riemann sum, Trapezoid Rule, and Simpson’s Rule">
+              <source src="assets/numerical-integration/integration-method-comparison.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="simpsons-rule" class="standard-slide">
+        <header class="theme-header"><h2>Simpson’s Rule</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson numerical-integration-simpson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li><a href="https://youtu.be/7MoRzPObRf0?si=_OXjazg4Tg2aNgY0" target="_blank" rel="noopener">Deriving the rule</a></li>
+            <li>Method for \(n\) sub-intervals on the interval \([a,b]\):
+            <ul class="nested">
+              <li>Determine \(\Delta x = (b-a)/n\)</li>
+              <li>Get a list of all \(x\) values where the sub-intervals are: \(a, a+ \Delta x, \dots, b\)</li>
+              <li>Calculate:
+            <div class="equation">\(\displaystyle \int_a^b f(x)\,dx\approx \frac{\Delta x}{3}\big(f(a)+4f(a+\Delta x)+2f(a+2\Delta x)+4f(a+3\Delta x)+\cdots+4f(a+(n-1)\Delta x)+f(b)\big)\)</div></li>
+              <li>Must be an even number of subintervals</li>
+              <li>Pattern is 1,4,2,4,2,4,...,2,4,1</li>
+            </ul>
+          </li>
+            <li>Ex: Estimate the integral shown given 2 sub-intervals:
+          <div class="equation">\(\displaystyle \int_0^1 e^{-x^2}\,dx\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="numerical-integration-homework" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>There isn’t any!</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="numerical-integration-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:575.7px">
+                  <img src="assets/numerical-integration/pearson-01.webp" alt="Midpoint, trapezoid, and Simpson estimates for the integral of two x">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:600.5px">
+                  <img src="assets/numerical-integration/pearson-02.webp" alt="Midpoint, trapezoid, and Simpson estimates for the integral of x squared plus six">
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="numerical-integration-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>There isn’t any!</li>
+          </ul>
         </div>
       </section>
     </div>
