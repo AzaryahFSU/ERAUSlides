@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exponential Equation Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #1c2535; background: #f7f8fb; font: 1rem/1.5 system-ui, sans-serif; }
+    main {
+      width: min(37rem, calc(100% - 1.5rem));
+      margin: clamp(.75rem, 5vh, 3rem) auto;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      background: #fff;
+      border: 1px solid #d6deeb;
+      border-radius: .75rem;
+    }
+    h1 { margin: 0; font-size: 1.3rem; line-height: 1.25; }
+    .equation { margin: .65rem 0 1rem; font: 1.55rem Cambria, Georgia, serif; }
+    .coefficients { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+    input, button { color: inherit; font: inherit; }
+    input {
+      display: block;
+      width: 100%;
+      margin-top: .2rem;
+      padding: .45rem .5rem;
+      border: 1px solid #8999b3;
+      border-radius: .4rem;
+    }
+    button {
+      margin-top: .9rem;
+      background: #3940a8;
+      color: white;
+      border: 0;
+      border-radius: .42rem;
+      padding: .55rem 1.05rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 2px solid #3940a8; outline-offset: 3px; }
+    .result { margin-top: 1rem; padding: .85rem; background: #eff2fb; border-radius: .5rem; }
+    .result h2 { margin: 0; font-size: 1.05rem; }
+    .result p { margin: .4rem 0 0; overflow-wrap: anywhere; }
+    .result ol { margin: .45rem 0 0; padding-inline-start: 1.5rem; }
+    .result li + li { margin-top: .55rem; }
+    .math { font: 1.15rem/1.4 Cambria, Georgia, serif; }
+    .decimal { color: #303687; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .note, .fallback { color: #465671; font-size: .9rem; }
+    details { margin-top: 1rem; color: #465671; font-size: .9rem; }
+    summary { cursor: pointer; }
+    details p { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Exponential Equation Calculator</h1>
+    <p class="equation"><i>ae</i><sup><i>bx</i></sup> + <i>cx</i> + <i>d</i> = 0</p>
+
+    <div id="controls">
+      <div class="coefficients">
+        <label for="a"><i>a</i><input id="a" type="text" inputmode="decimal" maxlength="64" value="1" spellcheck="false"></label>
+        <label for="b"><i>b</i><input id="b" type="text" inputmode="decimal" maxlength="64" value="1" spellcheck="false"></label>
+        <label for="c"><i>c</i><input id="c" type="text" inputmode="decimal" maxlength="64" value="-2" spellcheck="false"></label>
+        <label for="d"><i>d</i><input id="d" type="text" inputmode="decimal" maxlength="64" value="-1" spellcheck="false"></label>
+      </div>
+      <button id="solve" type="button" disabled>Solve</button>
+    </div>
+
+    <p class="fallback" id="fallback">Open the downloaded HTML in your browser to use the calculator.</p>
+    <section class="result" id="result" aria-live="polite" aria-atomic="true" hidden></section>
+
+    <details>
+      <summary>What is Lambert W?</summary>
+      <p>Lambert W reverses the operation <i>w</i> ↦ <i>we</i><sup><i>w</i></sup>. When the equation has two real roots, W₀ and W₋₁ give the two real values needed to write them exactly.</p>
+    </details>
+  </main>
+
+  <script>
+    "use strict";
+
+    const inputs = ["a", "b", "c", "d"].map((id) => document.getElementById(id));
+    const button = document.getElementById("solve");
+    const resultPanel = document.getElementById("result");
+    const zero = { n: 0n, d: 1n };
+
+    function fraction(n, d = 1n) {
+      if (n === 0n) return zero;
+      if (d < 0n) { n = -n; d = -d; }
+      let first = n < 0n ? -n : n;
+      let second = d;
+      while (second !== 0n) [first, second] = [second, first % second];
+      return { n: n / first, d: d / first };
+    }
+
+    function decimalFraction(source) {
+      const value = source.trim().replace(/−/g, "-");
+      const match = /^([+-]?)(\d*\.?\d+|\d+\.)(?:e([+-]?\d+))?$/i.exec(value);
+      if (!match) throw new Error("Enter a decimal number or scientific notation.");
+      const [, sign, mantissa, exponent = "0"] = match;
+      const [whole, decimals = ""] = mantissa.split(".");
+      const integer = BigInt((sign === "-" ? "-" : "") + whole + decimals);
+      if (integer === 0n) return zero;
+      if (!Number.isFinite(Number(value)) || Number(value) === 0) {
+        throw new Error("This coefficient is outside the calculator’s numeric range.");
+      }
+      const power = Number(exponent) - decimals.length;
+      return power >= 0
+        ? fraction(integer * 10n ** BigInt(power))
+        : fraction(integer, 10n ** BigInt(-power));
+    }
+
+    const add = (a, b) => fraction(a.n * b.d + b.n * a.d, a.d * b.d);
+    const multiply = (a, b) => fraction(a.n * b.n, a.d * b.d);
+    const divide = (a, b) => fraction(a.n * b.d, a.d * b.n);
+    const negate = (a) => ({ n: -a.n, d: a.d });
+    const isInteger = (a, n) => a.n === BigInt(n) * a.d;
+
+    function scientificParts(integer) {
+      const digits = integer.toString();
+      const mantissa = digits[0] + "." + digits.slice(1, 17);
+      return { mantissa: Number(mantissa), exponent: digits.length - 1 };
+    }
+
+    function approximateFraction(value) {
+      if (value.n === 0n) return 0;
+      const n = Number(value.n);
+      const d = Number(value.d);
+      if (Number.isFinite(n) && Number.isFinite(d)) return n / d;
+
+      const numerator = scientificParts(value.n < 0n ? -value.n : value.n);
+      const denominator = scientificParts(value.d);
+      const magnitude = Number((numerator.mantissa / denominator.mantissa) + "e"
+        + (numerator.exponent - denominator.exponent));
+      return value.n < 0n ? -magnitude : magnitude;
+    }
+
+    function logMagnitude(value) {
+      const numerator = value.n < 0n ? -value.n : value.n;
+      const difference = numerator - value.d;
+      if (2n * (difference < 0n ? -difference : difference) < value.d) {
+        return Math.log1p(approximateFraction({ n: difference, d: value.d }));
+      }
+      const magnitude = Math.abs(approximateFraction(value));
+      if (magnitude >= 1e-300 && Number.isFinite(magnitude)) return Math.log(magnitude);
+      const n = scientificParts(numerator);
+      const d = scientificParts(value.d);
+      return Math.log(n.mantissa / d.mantissa) + (n.exponent - d.exponent) * Math.LN10;
+    }
+
+    function fractionText(value) {
+      const numerator = value.n.toString().replace("-", "−");
+      return value.d === 1n ? numerator : numerator + "/" + value.d;
+    }
+
+    function rationalRoot(value) {
+      const approximation = approximateFraction(value);
+      return {
+        exact: fractionText(value),
+        approximation: value.n !== 0n && approximation === 0 ? NaN : approximation,
+        integer: value.d === 1n
+      };
+    }
+
+    function solveLinear(c, constant) {
+      if (c.n === 0n) {
+        return { message: constant.n === 0n ? "Every real number is a solution." : "No real solutions." };
+      }
+      return { roots: [rationalRoot(divide(negate(constant), c))] };
+    }
+
+    function bisectIncreasing(fn, low, high) {
+      for (let i = 0; i < 100; i++) {
+        const middle = low + (high - low) / 2;
+        if (middle === low || middle === high) return middle;
+        if (fn(middle) < 0) low = middle;
+        else high = middle;
+      }
+      return low + (high - low) / 2;
+    }
+
+    function expRemainder(u) {
+      if (Math.abs(u) < 0.001) {
+        return u * u * (1/2 + u * (1/6 + u * (1/24 + u * (1/120 + u/720))));
+      }
+      return Math.expm1(u) - u;
+    }
+
+    // Solve for u = ln(|W(z)|), using ln(|z|) instead of constructing z.
+    function logLambertW(logZ, negative, branch, gap) {
+      if (!Number.isFinite(logZ)) return NaN;
+      if (!negative) {
+        if (logZ < -40) return logZ;
+        const upper = logZ >= 1 ? Math.log(logZ) : logZ;
+        return bisectIncreasing((u) => u + Math.exp(u) - logZ, upper - 1, upper);
+      }
+      if (gap <= 0) return NaN;
+      if (branch === 0) {
+        if (logZ < -40) return logZ;
+        return bisectIncreasing((u) => gap - expRemainder(u), logZ, 0);
+      }
+      const lower = Math.log1p(gap);
+      return bisectIncreasing((u) => expRemainder(u) - gap, lower, lower + 1);
+    }
+
+    function approximateRoot(u, b, shift, exponent, logRatio, negative) {
+      if (!Number.isFinite(u)) return NaN;
+      const divisor = approximateFraction(b);
+      const signedW = negative ? -Math.exp(u) : Math.exp(u);
+      const shifted = (exponent - signedW) / divisor;
+      const fromLogarithms = (u - logRatio) / divisor;
+      // When W itself underflows, W / b can still be representable.
+      if (Math.abs(signedW) < 1e-300) {
+        const magnitude = Math.exp(u - logMagnitude(b));
+        return approximateFraction(shift) - Math.sign(divisor) * (negative ? -magnitude : magnitude);
+      }
+      if (!Number.isFinite(shifted)) return fromLogarithms;
+      if (!Number.isFinite(fromLogarithms)) return shifted;
+      return Math.abs(exponent) + Math.abs(signedW) <= Math.abs(u) + Math.abs(logRatio)
+        ? shifted
+        : fromLogarithms;
+    }
+
+    function solve(a, b, c, d) {
+      if (a.n === 0n) return solveLinear(c, d);
+      const atZero = add(a, d);
+      if (b.n === 0n) return solveLinear(c, atZero);
+      if (c.n === 0n) {
+        const target = divide(negate(d), a);
+        if (target.n <= 0n) return { message: "No real solutions." };
+        if (isInteger(target, 1)) return { roots: [rationalRoot(zero)] };
+        return { roots: [{
+          exact: "ln(" + fractionText(target) + ") / (" + fractionText(b) + ")",
+          approximation: logMagnitude(target) / approximateFraction(b)
+        }] };
+      }
+
+      const shift = divide(negate(d), c);
+      const ratio = divide(multiply(a, b), c);
+      const exponent = multiply(b, shift);
+      const negative = ratio.n < 0n;
+      const zeroIsRoot = atZero.n === 0n;
+      if (isInteger(ratio, -1) && isInteger(exponent, -1)) {
+        return { roots: [rationalRoot(zero)], repeated: true };
+      }
+
+      const logRatio = logMagnitude(ratio);
+      const exponentValue = approximateFraction(exponent);
+      const logZ = logRatio + exponentValue;
+      let gap = -1 - logZ;
+      if (negative && zeroIsRoot) {
+        // Here ratio = exponent. A series avoids losing the gap when both are near −1.
+        const delta = approximateFraction(add(negate(ratio), fraction(-1n)));
+        if (Math.abs(delta) < 1e-4) gap = delta ** 2 * (0.5 - delta / 3 + delta ** 2 / 4);
+      }
+
+      const argument = "z = (" + fractionText(ratio) + ") · exp(" + fractionText(exponent) + ")";
+      const tolerance = 8 * Number.EPSILON * (1 + Math.abs(logRatio) + Math.abs(exponentValue));
+      if (negative && !zeroIsRoot) {
+        if (gap === -Infinity || gap < -tolerance) return { message: "No real solutions." };
+        if (Number.isFinite(gap) && Math.abs(gap) <= tolerance) {
+          return {
+            message: "The number of real roots is too close to the double-root boundary to resolve numerically.",
+            argument,
+            note: "Compare z with −1/e. There are no real roots below it, one double root at it, and two real roots between −1/e and 0."
+          };
+        }
+      }
+
+      const branches = negative ? [0, -1] : [0];
+      const zeroBranch = negative && exponent.n < -exponent.d ? -1 : 0;
+      const roots = branches.map((branch) => {
+        if (zeroIsRoot && branch === zeroBranch) return rationalRoot(zero);
+        const w = branch === 0 ? "W₀(z)" : "W₋₁(z)";
+        const offset = shift.n === 0n ? "−" : fractionText(shift) + " − ";
+        const exact = offset + w + " / (" + fractionText(b) + ")";
+        const u = logLambertW(logZ, negative, branch, gap);
+        const approximation = approximateRoot(u, b, shift, exponentValue, logRatio, negative);
+        return { exact, approximation: approximation === 0 ? NaN : approximation, usesLambertW: true };
+      });
+      if (roots.every((root) => Number.isFinite(root.approximation))) {
+        roots.sort((first, second) => first.approximation - second.approximation);
+      }
+      return { roots, argument: roots.some((root) => root.usesLambertW) ? argument : "" };
+    }
+
+    function paragraph(parent, text, className) {
+      const line = document.createElement("p");
+      line.className = className;
+      line.textContent = text;
+      parent.append(line);
+    }
+
+    function render(result) {
+      resultPanel.textContent = "";
+      const heading = document.createElement("h2");
+      heading.textContent = result.roots
+        ? (result.repeated ? "One real solution (double root)" : result.roots.length === 1 ? "One real solution" : "Two real solutions")
+        : result.message;
+      resultPanel.append(heading);
+      if (result.argument) paragraph(resultPanel, result.argument, "math");
+      if (result.note) paragraph(resultPanel, result.note, "note");
+      if (result.roots) {
+        const list = document.createElement("ol");
+        for (const root of result.roots) {
+          const item = document.createElement("li");
+          paragraph(item, "x = " + root.exact, "math");
+          if (!root.integer) {
+            if (Number.isFinite(root.approximation)) {
+              const shown = String(Number(root.approximation.toPrecision(12))).replace(/-/g, "−");
+              paragraph(item, "x ≈ " + shown, "decimal");
+            } else {
+              paragraph(item, "Decimal approximation unavailable at calculator precision.", "note");
+            }
+          }
+          list.append(item);
+        }
+        resultPanel.append(list);
+      }
+      resultPanel.hidden = false;
+    }
+
+    function calculate() {
+      try {
+        const coefficients = inputs.map((input) => {
+          try {
+            return decimalFraction(input.value);
+          } catch (failure) {
+            input.focus();
+            throw new Error(input.id + ": " + failure.message);
+          }
+        });
+        render(solve(...coefficients));
+      } catch (failure) {
+        render({ message: failure.message });
+      }
+    }
+
+    button.addEventListener("click", calculate);
+    for (const input of inputs) {
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.isComposing && !event.repeat) {
+          event.preventDefault();
+          calculate();
+        }
+      });
+      input.addEventListener("input", () => { resultPanel.hidden = true; });
+    }
+    button.disabled = false;
+    document.getElementById("fallback").hidden = true;
+    calculate();
+  </script>
+</body>
+</html>

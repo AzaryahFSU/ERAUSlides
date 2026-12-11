@@ -375,7 +375,7 @@ a:focus-visible, button:focus-visible {
 .reveal .slides .unit-four-cover { background: #0b203c; }
 .unit-four-cover .cover-copy h1 { font-size: 88px; letter-spacing: -.045em; }
 
-.unit-four-contents { grid-template-columns: 1fr; gap: 10px; }
+.unit-four-contents { grid-template-columns: 1fr; gap: 8px; }
 
 .rule-video-content .bullet-list { font-size: 21px; }
 .rule-video-content .bullet-list > li { margin-bottom: 16px; }
@@ -1043,7 +1043,7 @@ a:focus-visible, button:focus-visible {
 .ftc-homework-columns { grid-auto-flow: column; grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); }
 
 /* Definite Integral Substitutions, Symmetry and the Area Between Curves */
-.unit-four-contents a { min-height: 54px; }
+.unit-four-contents a { min-height: 52px; }
 .area-between-curves-divider .divider-content h1 { font-size: 56px; }
 .integral-symmetry { --media-width: 300px; }
 .area-lesson-copy { display: grid; min-width: 0; gap: 10px; }

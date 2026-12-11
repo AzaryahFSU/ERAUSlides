@@ -101,25 +101,25 @@
     if (!dialog) return;
     const dialogTitle = dialog.querySelector('h2');
     const image = dialog.querySelector('img');
-    const activity = dialog.querySelector('iframe');
+    const activities = [...dialog.querySelectorAll('iframe')];
+    let activity;
     let trigger;
     let previousKeyboard;
-    let activityUrl;
 
     document.querySelectorAll('[data-zoom-image], [data-open-activity]').forEach(button => {
       button.addEventListener('click', () => {
         if (dialog.open) return;
         trigger = button;
         previousKeyboard = deck.getConfig().keyboard;
-        const showActivity = button.hasAttribute('data-open-activity');
-        activity.hidden = !showActivity;
-        image.hidden = showActivity;
+        const activityId = button.dataset.openActivity;
+        activity = activityId === '' ? activities[0] : activities.find(frame => frame.id === activityId);
+        for (const frame of activities) frame.hidden = frame !== activity;
+        image.hidden = Boolean(activity);
 
-        if (showActivity) {
+        if (activity) {
           dialogTitle.textContent = activity.title;
-          if (!activity.hasAttribute('srcdoc') && activityUrl !== activity.dataset.src) {
-            activityUrl = activity.dataset.src;
-            activity.src = activityUrl;
+          if (!activity.hasAttribute('srcdoc') && !activity.hasAttribute('src')) {
+            activity.src = activity.dataset.src;
           }
         } else {
           const source = button.querySelector('img');
@@ -139,7 +139,7 @@
       trigger?.focus();
     });
     window.addEventListener('message', event => {
-      if (dialog.open && !activity.hidden && event.source === activity.contentWindow
+      if (dialog.open && activity && event.source === activity.contentWindow
           && event.data === 'close-deck-activity') dialog.close();
     });
     deck.on('slidechanged', () => { if (dialog.open) dialog.close(); });
