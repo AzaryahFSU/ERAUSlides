@@ -31,6 +31,7 @@
               <a href="#/sigma-notation">5.2: Sigma Notation and Finite Sums</a>
               <a href="#/definite-integral">5.3: The Definite Integral</a>
               <a href="#/fundamental-theorem-of-calculus">5.4: The <span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span></a>
+              <a href="#/area-between-curves">5.6: Definite Integral Substitutions, Symmetry and the Area Between Curves</a>
             </nav>
           </div>
         </section>
@@ -1876,6 +1877,415 @@
             <article class="group-card">
               <span class="tile-number">4)</span>
               <p>Evaluate the integral.</p><p>a. \(\displaystyle \int 3y\sqrt{7-3y^2}\,dy\)</p><p>b. \(\displaystyle \int\frac{\sec z\tan z}{\sqrt{\sec z}}\,dz\)</p><p>c. \(\displaystyle \int\frac{x}{(x^2-4)^3}\,dx\)</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="area-between-curves" class="divider-slide area-between-curves-divider" data-transition="fade">
+        <div class="divider-content"><h1>5.6: Definite Integral Substitutions, Symmetry and the Area Between Curves</h1></div>
+      </section>
+
+      <section id="definite-integral-substitutions" class="standard-slide">
+        <header class="theme-header"><h2>Return to U-Sub</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson sigma-examples">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>U-Substitution works fantastically with definite integrals, we just include a new step in our routine:
+            <ul class="nested">
+              <li>Determine \(u = g(x)\)</li>
+              <li>Determine differential \(du = g^{\prime}(x) dx\)</li>
+              <li>Rearrange above expression, if necessary, to match original problem</li>
+              <li>Determine new bounds, in terms of \(u\)
+              <ul class="nested">
+                <li>\(x = a \to u = g(a)\)</li>
+                <li>\(x = b \to u = g(b)\)</li>
+              </ul>
+            </li>
+              <li>Use FTOC, get antiderivative with respect to \(u\)
+              <ul class="nested">
+                <li>Plug in \(u\) bounds</li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+            <li>You must use \(u\) bounds with \(u\), \(x\) bounds with \(x\)!</li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_0^2 3x^2\sqrt{x^3+1}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{\pi/4}^{\pi/2}\cot\theta\,\csc^2(\theta)\,d\theta\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{-\pi/4}^{\pi/4}\tan\theta\,d\theta\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="integral-symmetry" class="standard-slide">
+        <header class="theme-header"><h2>Symmetry</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson integral-symmetry">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>For integrals, we consider the two types of symmetry common in functions (See image):
+            <ul class="nested">
+              <li>Even Symmetry: So called because \(x\) raised to an even number has this symmetry
+              <ul class="nested">
+                <li>Symmetry about the \(y\)-axis</li>
+                <li>\(f(-x) = f(x)\)</li>
+                <li>\(x^{2n} \, \cos(x) \, |x| \)</li>
+              </ul>
+            </li>
+              <li>Odd Symmetry: So called because \(x\) raised to an odd power has this symmetry
+              <ul class="nested">
+                <li>Symmetry through the origin</li>
+                <li>\(f(-x) = - f(x)\)</li>
+                <li>\(x^{2n+1} \, \sin(x) \, \tan(x)\)</li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+            <li>Products: Let \(f\) be even, \(g\) be odd
+            <ul class="nested">
+              <li>The product of an even and an odd function is odd: Let \(H(x) = f(x)g(x)\)
+              <ul class="nested">
+                <li>\(H(-x) = f(-x)g(-x) = -f(x)g(x) = - H(x)\)</li>
+              </ul>
+            </li>
+              <li>Similarly, the product of an odd function with another odd function is even</li>
+            </ul>
+          </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1">
+            <button class="zoom-trigger" type="button" data-zoom-image="even symmetry about the y-axis and odd symmetry about the origin" aria-label="Enlarge even symmetry about the y-axis and odd symmetry about the origin" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <img src="assets/area-between-curves/symmetry.webp" alt="even symmetry about the y-axis and odd symmetry about the origin">
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <section id="symmetry-and-integrals" class="standard-slide">
+        <header class="theme-header"><h2>Symmetry and Integrals</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson finite-sums-animation area-symmetry-examples">
+          <div class="area-lesson-copy">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>See the animation for proof of the following</li>
+              <li>Let \(f\) be even, \(g\) be odd, then
+            <div class="equation">\(\displaystyle \begin{gathered}\int_{-a}^a f(x)\,dx=2\int_0^a f(x)\,dx\\\int_{-a}^a g(x)\,dx=0\end{gathered}\)</div>
+              <ul class="nested">
+                <li>Always be wary of symmetry when you are given a <strong>symmetric interval </strong></li>
+              </ul>
+            </li>
+              <li>Ex: Exploit symmetry wherever possible:</li>
+            </ul>
+            <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+              <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+              <div class="gallery-stage">
+                <div class="gallery-copy rule-gallery-copy">
+                  <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                  <article data-gallery-item><div class="equation">\(\displaystyle \int_{-2}^{2}(x^4-4x^2+6)\,dx\)</div></article>
+                  <article data-gallery-item><div class="equation">\(\displaystyle \int_{-2}^{2}(x^5+7x^3-4x)\,dx\)</div></article>
+                  <article data-gallery-item><div class="equation">\(\displaystyle \int_{-\pi/4}^{\pi/4}\tan x\,dx\)</div></article>
+                  <article data-gallery-item><div class="equation">\(\displaystyle \int_{-\pi/4}^{\pi/4}\cos(x)\,dx\)</div></article>
+                  <article data-gallery-item><div class="equation">\(\displaystyle \int_{-\pi/4}^{\pi/4}\sin(x)\,dx\)</div></article>
+                </div>
+              </div>
+              <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+            </div>
+          </div>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Comparing definite integrals of even and odd functions over a symmetric interval">
+              <source src="assets/area-between-curves/symmetry-integrals.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="area-vertical-slices" class="standard-slide">
+        <header class="theme-header"><h2>Finding the Area Between Two Curves</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson finite-sums-animation area-slice-media">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider finding the area between two curves</li>
+            <li>We can use an Integral to calculate this using a modified Riemann Sum (see the animation)
+            <ul class="nested">
+              <li>Takeaway: Shade in your area, the function that bounds from above is the top function, the function that bounds from below is the bottom. Integrate top - bottom.</li>
+            </ul>
+          </li>
+            <li>Ex: Find the pictured area</li>
+          </ul>
+          <div class="rate-example-media">
+            <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+              <video controls muted playsinline preload="none" aria-label="Approximating area between curves with vertical rectangles">
+                <source src="assets/area-between-curves/area-between-curves.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure class="media-frame" data-reveal-with="last">
+              <button class="zoom-trigger" type="button" data-zoom-image="shaded area between two curves from x equals zero to x equals three" aria-label="Enlarge shaded area between two curves from x equals zero to x equals three" aria-haspopup="dialog" aria-controls="deck-dialog">
+                <img src="assets/area-between-curves/vertical-slices.webp" alt="shaded area between two curves from x equals zero to x equals three">
+              </button>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="area-crossing-curves" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson finite-sums-animation">
+          <div class="area-lesson-copy">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>Sometimes the top and bottom functions will change or even swap! In this case, break into sub-intervals. See the animation:</li>
+              <li>Ex: Find the pictured areas</li>
+            </ul>
+            <div class="area-crossing-graphs" data-reveal-with="last">
+              <figure class="media-frame">
+                <button class="zoom-trigger" type="button" data-zoom-image="shaded region with a lower boundary that changes from the x-axis to a square-root curve" aria-label="Enlarge shaded region with a lower boundary that changes from the x-axis to a square-root curve" aria-haspopup="dialog" aria-controls="deck-dialog">
+                  <img src="assets/area-between-curves/changing-boundary.webp" alt="shaded region with a lower boundary that changes from the x-axis to a square-root curve">
+                </button>
+              </figure>
+              <figure class="media-frame">
+                <button class="zoom-trigger" type="button" data-zoom-image="shaded regions between sine and cosine" aria-label="Enlarge shaded regions between sine and cosine" aria-haspopup="dialog" aria-controls="deck-dialog">
+                  <img src="assets/area-between-curves/crossing-curves.webp" alt="shaded regions between sine and cosine">
+                </button>
+              </figure>
+            </div>
+          </div>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="How the upper and lower curves switch at intersections">
+              <source src="assets/area-between-curves/area-between-crossing-curves.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="area-sketch-practice" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Sometimes you won’t be given a picture, and you must draw it</li>
+            <li>Ex: Sketch the area bounded by the curves \(y = 2x+3\) and \(y = x^2\), then find that area.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="area-horizontal-slices" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson finite-sums-animation area-slice-media">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Sometimes, we need to instead consider a different Riemann Sum. See the animation:
+            <ul class="nested">
+              <li>Takeaway: Shade in your area, the function that bounds from right is the right function, the function that bounds from left is the left. Integrate right - left.</li>
+            </ul>
+          </li>
+            <li>Your integration is with respect to \(y\), <strong>so your bounds must be too!</strong></li>
+            <li>Ex:
+            <ul class="nested">
+              <li>Find the area in the image using \(y\):</li>
+              <li>Find the area enclosed by the curves \(x= 2y^2\), \(x=0\) and \(y=3\)</li>
+            </ul>
+          </li>
+          </ul>
+          <div class="rate-example-media">
+            <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+              <video controls muted playsinline preload="none" aria-label="Approximating area between curves with horizontal rectangles">
+                <source src="assets/area-between-curves/area-between-curves-horizontal.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure class="media-frame" data-reveal-with="last">
+              <button class="zoom-trigger" type="button" data-zoom-image="shaded area between a semicircle and a line" aria-label="Enlarge shaded area between a semicircle and a line" aria-haspopup="dialog" aria-controls="deck-dialog">
+                <img src="assets/area-between-curves/horizontal-slices.webp" alt="shaded area between a semicircle and a line">
+              </button>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="area-homework-integrals" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content linearization-homework-dense antiderivative-homework area-homework-integrals">
+          <h3 class="practice-heading">5.6 Practice Problems</h3>
+          <div class="tile-grid" style="--columns: 3">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-1">
+              <span class="tile-number">1.</span>
+              <span class="tile-problem">Use u-substitution to rewrite the integral with respect to u and then evaluate the integral.<br>\(\displaystyle \int_0^3 (2x+5)^3\,dx\)</span>
+              <span class="tile-answer" id="area-answer-1" aria-hidden="true">\(\displaystyle \frac12\int_5^{11} u^3\,du=1752\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-2">
+              <span class="tile-number">2.</span>
+              <span class="tile-problem">Use u-substitution to rewrite the integral with respect to u and then evaluate the integral.<br>\(\displaystyle \int_2^5\frac{3x}{x^2+4}\,dx\)</span>
+              <span class="tile-answer" id="area-answer-2" aria-hidden="true">\(\displaystyle \frac32\int_8^{29}\frac1u\,du=\frac32\ln\left(\frac{29}{8}\right)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-3">
+              <span class="tile-number">3.</span>
+              <span class="tile-problem">Use u-substitution to rewrite the integral with respect to u and then evaluate the integral.<br>\(\displaystyle \int_0^{\pi/3}\cos(x)\sin(x)\,dx\)</span>
+              <span class="tile-answer" id="area-answer-3" aria-hidden="true">\(\displaystyle \int_0^{\sqrt{3}/2} u\,du=\frac38\)</span>
+            </button>
+          </div>
+          <div class="tile-grid" style="--columns: 4">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-4">
+              <span class="tile-number">4.</span>
+              <span class="tile-problem">\(\displaystyle \int_{-3}^3(2x^4+7x^3-5x^2+1)\,dx\)</span>
+              <span class="tile-answer" id="area-answer-4" aria-hidden="true">\(\displaystyle \frac{552}{5}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-5">
+              <span class="tile-number">5.</span>
+              <span class="tile-problem">\(\displaystyle \int_{-2}^2(x^5-3x^3+x)\,dx\)</span>
+              <span class="tile-answer" id="area-answer-5" aria-hidden="true">\(\displaystyle 0\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-6">
+              <span class="tile-number">6.</span>
+              <span class="tile-problem">\(\displaystyle \int_{-4}^4\frac{x}{x^2+1}\,dx\)</span>
+              <span class="tile-answer" id="area-answer-6" aria-hidden="true">\(\displaystyle 0\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-7">
+              <span class="tile-number">7.</span>
+              <span class="tile-problem">\(\displaystyle \int_{-\pi}^{\pi} x^3+\cos x\,dx\)</span>
+              <span class="tile-answer" id="area-answer-7" aria-hidden="true">\(\displaystyle 0\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-8">
+              <span class="tile-number">8.</span>
+              <span class="tile-problem">\(\displaystyle \int_0^2 x(x^2+4)^5\,dx\)</span>
+              <span class="tile-answer" id="area-answer-8" aria-hidden="true">\(\displaystyle 21504\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-9">
+              <span class="tile-number">9.</span>
+              <span class="tile-problem">\(\displaystyle \int_1^3\frac{2x+1}{x^2+x+7}\,dx\)</span>
+              <span class="tile-answer" id="area-answer-9" aria-hidden="true">\(\displaystyle \ln\left(\frac{19}{9}\right)\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-10">
+              <span class="tile-number">10.</span>
+              <span class="tile-problem">\(\displaystyle \int_0^{\pi/4}\tan x\,\sec^2x\,dx\)</span>
+              <span class="tile-answer" id="area-answer-10" aria-hidden="true">\(\displaystyle \frac12\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-11">
+              <span class="tile-number">11.</span>
+              <span class="tile-problem">\(\displaystyle \int_0^4\frac{\sqrt{x+1}}{2}\,dx\)</span>
+              <span class="tile-answer" id="area-answer-11" aria-hidden="true">\(\displaystyle \frac{5\sqrt5-1}{3}\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="area-homework-applications" class="standard-slide">
+        <header class="theme-header"><h2>Optional Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content linearization-homework-dense antiderivative-homework">
+          <div class="tile-grid ftc-homework-columns" style="--columns: 2; --rows: 3">
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-12">
+              <span class="tile-number">12.</span>
+              <span class="tile-problem">Find the area of the region enclosed by \(y=x+2\) and \(y=x^2\).</span>
+              <span class="tile-answer" id="area-answer-12" aria-hidden="true">\(\displaystyle \frac92\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-13">
+              <span class="tile-number">13.</span>
+              <span class="tile-problem">Find the area of the region enclosed by \(y=4-x^2\) and \(y=x\).</span>
+              <span class="tile-answer" id="area-answer-13" aria-hidden="true">\(\displaystyle \frac{17\sqrt{17}}6\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-14">
+              <span class="tile-number">14.</span>
+              <span class="tile-problem">Find the area of the region enclosed by \(y=\sin x\) and \(y=\cos x\) on the interval \([0,\frac{\pi}{2}]\).</span>
+              <span class="tile-answer" id="area-answer-14" aria-hidden="true">\(\displaystyle 2\sqrt2-2\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-15">
+              <span class="tile-number">15.</span>
+              <span class="tile-problem">Find the area of the region enclosed by \(y=x^3\) and \(y=x\).</span>
+              <span class="tile-answer" id="area-answer-15" aria-hidden="true">\(\displaystyle \frac12\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-16">
+              <span class="tile-number">16.</span>
+              <span class="tile-problem">Find the area of the region enclosed by \(x=y^2\) and \(y=-x+2\). Why should you use <strong>integration with respect to y?</strong></span>
+              <span class="tile-answer" id="area-answer-16" aria-hidden="true">\(\displaystyle \frac92\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-expanded="false" aria-controls="area-answer-17">
+              <span class="tile-number">17.</span>
+              <span class="tile-problem">Find the area of the region enclosed by \(y=\sqrt{x}\), \(x=4-y^2\) and the x-axis. Why should you use <strong>integration with respect to y?</strong></span>
+              <span class="tile-answer" id="area-answer-17" aria-hidden="true">\(\displaystyle \frac{8\sqrt2}3\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="area-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content">
+          <div class="gallery" data-gallery="Pearson Preview" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview fdt-pearson-preview">
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/area-between-curves/pearson-01.webp" alt="Total area between a trigonometric curve and the x-axis">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:470.3px">
+                  <img src="assets/area-between-curves/pearson-02.webp" alt="Setting up a horizontal integral between two parabolas">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:391.0px">
+                  <img src="assets/area-between-curves/pearson-03.webp" alt="Total area of a region with a piecewise upper boundary">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/area-between-curves/pearson-04.webp" alt="Area between a horizontal line and a cosine curve">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:544.6px">
+                  <img src="assets/area-between-curves/pearson-05.webp" alt="Setting up two area integrals for intersecting parabolas">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/area-between-curves/pearson-06.webp" alt="Area between a parabola and a line">
+                </article>
+                <article class="fdt-pearson-item" data-gallery-item style="width:738.0px">
+                  <img src="assets/area-between-curves/pearson-07.webp" alt="Area bounded by a parabola, the y-axis, and a horizontal line">
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="area-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content area-group-work">
+          <div class="tile-grid fdt-group-grid area-substitution-group" style="--columns: 2">
+            <article class="group-card">
+              <span class="tile-number">1.</span>
+              <p>Evaluate:</p>
+              <div class="equation">\(\displaystyle \int_0^2(3x+1)^4\)</div>
+              <p>\(\displaystyle u=\underline{\hspace{2.6em}}\qquad du=\underline{\hspace{3.2em}}\)</p>
+              <p>Change limits:</p>
+              <p>Write the new integral and solve:</p>
+              <div class="equation">\(\displaystyle \int_{\underline{\hspace{.85em}}}^{\underline{\hspace{.85em}}}\underline{\hspace{3.6em}}\,du\)</div>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">2.</span>
+              <p>Evaluate:</p>
+              <div class="equation">\(\displaystyle \int_1^4\frac{2x}{x^2+1}\,dx\)</div>
+              <p>\(\displaystyle u=\underline{\hspace{2.6em}}\qquad du=\underline{\hspace{3.2em}}\)</p>
+              <p>Change limits:</p>
+              <p>Write the new integral and solve:</p>
+              <div class="equation">\(\displaystyle \int_{\underline{\hspace{.85em}}}^{\underline{\hspace{.85em}}}\underline{\hspace{3.6em}}\,du\)</div>
+            </article>
+          </div>
+          <h3 class="practice-heading">Evaluate the following integrals using symmetry arguments.</h3>
+          <div class="tile-grid fdt-group-grid area-symmetry-group" style="--columns: 2">
+            <article class="group-card">
+              <span class="tile-number">3.</span>
+              <div class="equation">\(\displaystyle \int_{-2}^2 x^4-3x^3\,dx\)</div>
+              <p><strong><em>(Hint: You have even and odd....Can you break up the integral, then use symmetry?)</em></strong></p>
+            </article>
+            <article class="group-card">
+              <span class="tile-number">4.</span>
+              <div class="equation">\(\displaystyle \int_{-2}^2 \cos x-4\sin^3 x\,dx\)</div>
             </article>
           </div>
         </div>

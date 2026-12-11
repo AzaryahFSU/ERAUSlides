@@ -1041,3 +1041,28 @@ a:focus-visible, button:focus-visible {
 .ftc-area { --media-width: 315px; }
 .ftc-area .bullet-list > li { font-size: 20px; margin-bottom: 8px; }
 .ftc-homework-columns { grid-auto-flow: column; grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); }
+
+/* Definite Integral Substitutions, Symmetry and the Area Between Curves */
+.unit-four-contents a { min-height: 64px; }
+.area-between-curves-divider .divider-content h1 { font-size: 56px; }
+.integral-symmetry { --media-width: 300px; }
+.area-lesson-copy { display: grid; min-width: 0; gap: 10px; }
+.area-symmetry-examples .gallery.log-rule-gallery {
+  grid-template-columns: 45px minmax(0, 1fr) 45px;
+  gap: 10px;
+  min-height: 124px;
+  --gallery-card-height: 124px;
+}
+.area-symmetry-examples .gallery-button { width: 45px; }
+.area-slice-media .rate-example-media { justify-items: center; }
+.area-slice-media .media-frame:has(video) { width: 100%; }
+.area-slice-media .media-frame img { max-height: 220px; }
+.area-crossing-graphs { display: grid; justify-items: center; gap: 10px; }
+.area-crossing-graphs img { max-height: 183px; }
+.area-homework-integrals .tile-grid:first-of-type { flex: 0 0 160px; }
+.area-homework-integrals .tile-problem mjx-container { margin-top: 4px; }
+.area-group-work { gap: 12px; }
+.area-group-work .group-card { align-content: center; gap: 7px; font-size: 20px; }
+.area-group-work .area-substitution-group { flex: 3; }
+.area-group-work .area-symmetry-group { flex: 2; }
+.area-group-work .equation { margin-block: 4px; }
