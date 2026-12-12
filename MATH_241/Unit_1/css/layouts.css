@@ -1591,6 +1591,8 @@
   object-fit: contain;
 }
 
+#derivative-application-image { height: 440px; }
+
 .squeeze-image-placeholder,
 .squeeze-video-frame {
   min-width: 0;
