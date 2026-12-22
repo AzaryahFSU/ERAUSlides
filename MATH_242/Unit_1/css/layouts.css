@@ -854,3 +854,34 @@
 }
 .policies .policy-content { padding-top: 32px; font-size: 20px; }
 .policies .policy-content .nested { font-size: 18px; }
+
+/* Application slides with an illustration */
+.split-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--media-width, 430px));
+  align-items: center;
+  gap: 34px;
+}
+
+.split-content .bullet-list { font-size: 22px; }
+.split-content .equation { font-size: 1.12em; }
+
+.rate-activity-layout {
+  --media-width: 290px;
+  gap: 30px;
+}
+
+.rate-activity-layout .bullet-list > li { margin-bottom: 16px; }
+.rate-activity-layout .bullet-list > li:last-child { margin-bottom: 0; }
+.rate-activity-layout .equation { margin: 12px 0; }
+
+.rate-image-placeholder {
+  display: grid;
+  min-height: 194px;
+  place-items: center;
+  border: 2px dashed #b9c8da;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 19px;
+}
