@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATH-242 Unit 1 | Calculus II</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section id="cover" class="cover-space" data-transition="fade">
+        <canvas data-starfield width="1000" height="750" aria-hidden="true"></canvas>
+        <div class="cover-copy"><h1>MATH-242</h1></div>
+      </section>
+
+      <section id="contents" class="standard-slide toc-slide">
+        <header class="theme-header"><h2>Table of Contents</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content toc-content">
+          <p class="toc-intro">Choose a starting point:</p>
+          <nav class="toc-links" aria-label="Presentation sections">
+            <a href="#/introduction"><span>Introduction</span></a>
+            <a href="#/review-u-sub"><span>Review Skill: U-Sub</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section id="introduction" class="standard-slide digital-one" data-transition="slide">
+        <div class="theme-header"><h2>Essential Digital Resources</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1">Canvas (Digital Hub for Courses)
+              <ul class="nested">
+                <li>Find on ERNIE</li>
+                <li>MATH-242 Course
+                  <ul class="nested square">
+                    <li>Access <span class="bold">everything</span> from here</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="2">To access your textbook (it’s harder than it should be)
+              <ul class="nested"><li>MATH-242 Canvas Course -&gt; Access Pearson -&gt; Open MyLab and Mastering -&gt; eText Contents</li></ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="3">To access your online homework
+              <ul class="nested"><li>MATH-242 Canvas Course -&gt; Access Pearson -&gt; Open MyLab and Mastering -&gt; Assignments</li></ul>
+            </li>
+          </ul>
+        </div>
+        <div class="placed-image digital-assets fragment grow-in" style="--x:735px; --y:38px; --w:210px;" data-fragment-index="2">
+          <img src="assets/digital-resources.png" width="500" height="546" alt="ERNIE, Canvas, MyLab Math, and calculus resource links">
+          <span class="digital-course-label"><strong>MATH 242 Calculus II</strong><span>MATH 242</span></span>
+        </div>
+      </section>
+
+      <section class="standard-slide digital-two" data-transition="slide">
+        <div class="theme-header"><h2>Essential Digital Resources</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1"><span class="bold">You have already purchased access to Pearson</span>
+              <ul class="nested">
+                <li>Search your email for a way to get your access code</li>
+                <li>With access code, go MATH-242 Canvas Course -&gt; Access Pearson</li>
+              </ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="2">To access these Lecture Slides: MATH-242 Canvas Course -&gt; Modules</li>
+            <li class="fragment fade-in" data-fragment-index="2">To access Practice Exams: MATH-242 Canvas Course -&gt; Home -&gt; Practice for Exams</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="standard-slide optional" data-transition="slide">
+        <div class="theme-header"><h2>Optional Digital Resources</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1">ChatGPT for Students: Ernie -&gt; Tools -&gt; ChatGPT
+              <ul class="nested"><li>Use for explanations and practice, <span class="bold">never for submitted work</span></li></ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="2">Module 0: Canvas course to help you learn and practice prerequisite skills for the course</li>
+            <li class="fragment fade-in" data-fragment-index="3">Free (part of your tuition) Online Tutoring: MATH-242 Canvas Course -&gt; <span class="bold" style="color:#008da4">Tutor.com</span></li>
+            <li class="fragment fade-in" data-fragment-index="4">Youtube
+              <ul class="nested">
+                <li>Organic Chemistry Tutor (also does math)</li>
+                <li>Use when missing lecture is unavoidable</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="optional-logos" aria-hidden="true">
+          <img class="placed-image optional-logo chatgpt fragment grow-in" style="--w:94px; --h:74px;" data-fragment-index="1" src="assets/chatgpt.png" alt="">
+          <img class="placed-image optional-logo prep fragment grow-in" style="--w:220px; --h:48px;" data-fragment-index="2" src="assets/math-prep-center.avif" alt="">
+          <img class="placed-image optional-logo tutor fragment grow-in" style="--w:150px; --h:51px;" data-fragment-index="3" src="assets/tutor-com.png" alt="">
+          <img class="placed-image optional-logo jg fragment grow-in" style="--w:68px; --h:68px;" data-fragment-index="4" src="assets/jg.avif" alt="">
+        </div>
+      </section>
+
+      <section class="standard-slide in-person" data-transition="slide">
+        <div class="theme-header"><h2>In-Person Resources</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1">Free (included with tuition) tutoring:
+              <ul class="nested">
+                <li>MAP Lab (COAS 301.28, a few short steps from my office)
+                  <ul class="nested">
+                    <li>Math department Grad Students on call to answer questions</li>
+                    <li>See attached schedule</li>
+                  </ul>
+                </li>
+                <li>A² (Res Hall 3 Room 112) tutoring:
+                  <ul class="nested">
+                    <li>Monday - Thursday, 9:00am - 9:00pm</li>
+                    <li>Friday 9:00am - 5:00pm</li>
+                    <li>Sundays 4:00pm - 8:00pm</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="fragment fade-in" data-fragment-index="2">My Drop-In Hours:
+              <ul class="nested">
+                <li>MoWeFr 9-10 AM</li>
+                <li>Mo 11 AM-12 PM</li>
+                <li>Th 9:30-11:15 AM, Th 12:30-2 PM</li>
+                <li>Location on the next slide!</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <img class="placed-image schedule schedule-trigger fragment grow-in" style="--right:27px; --bottom:43px; --w:372px;" data-fragment-index="1" src="assets/map-schedule.avif" alt="Fall 2026 MAP Lab schedule. Click to enlarge." role="button" tabindex="0" aria-label="Open the MAP Lab schedule in a larger view">
+      </section>
+
+      <section class="header-only-slide office-location" data-transition="fade">
+        <div class="theme-header"><h2>Office Location</h2></div>
+        <div class="office-gallery" aria-label="Office location photos">
+          <div class="office-image-stack" aria-label="Office location image sequence">
+            <img class="office-image fragment" data-fragment-index="1" data-slot="1" src="assets/office-third-floor.avif" alt="Third floor Math Department entrance">
+            <img class="office-image fragment" data-fragment-index="2" data-slot="2" src="assets/office-lobby.avif" alt="Lobby with directions to the office and calculators">
+            <img class="office-image fragment" data-fragment-index="3" data-slot="3" src="assets/office-hall.avif" alt="Hallway leading to COAS 301.31">
+          </div>
+
+          <div class="office-caption-stack" aria-label="Office location captions">
+            <p class="office-caption fragment" data-fragment-index="1" data-slot="1">My Office is in the <span class="bold">Math Department</span> on the <span class="bold">3rd</span> floor of COAS, <span class="bold">by the elevators</span></p>
+            <p class="office-caption fragment" data-fragment-index="2" data-slot="2">You can borrow calculators from the front desk in case of emergency, or <span class="bold">keep going right</span> to my office</p>
+            <p class="office-caption fragment" data-fragment-index="3" data-slot="3">Office No. <span class="bold">301.31!</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="standard-slide syllabus" data-transition="slide">
+        <div class="theme-header"><h2>Syllabus</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1">The Syllabus (Latin for list) is the list of class specific rules that <span class="bold">both</span> students and instructors must hold to:
+              <ul class="nested">
+                <li>If it’s not in the syllabus or the school’s rules, there’s carte blanche for both students and instructors</li>
+                <li>To access: MATH-242 Canvas Course -&gt; Modules -&gt; General Information - Welcome! -&gt; Abbreviated Syllabus</li>
+                <li>Here is the abbreviation of the abbreviated syllabus…</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="standard-slide" data-transition="fade">
+        <div class="theme-header"><h2>Course Grade Weights</h2></div>
+        <div class="theme-footer"></div>
+        <div class="grade-chart">
+          <div class="chart-subtitle">Each slice shows the proportion of the final course grade.</div>
+          <svg id="grade-pie" viewBox="0 0 360 360" aria-label="Course grade weights pie chart"></svg>
+          <div class="grade-tooltip" id="grade-pie-tooltip" role="status" aria-live="polite"></div>
+          <div class="chart-legend">
+            <div class="legend-row" data-weight="24" data-color="#8654e9"><span class="legend-swatch" style="background:#8654e9"></span><span class="legend-label">Two In-Class Quizzes</span><span class="legend-value" style="color:#8654e9">24%</span></div>
+            <div class="legend-row" data-weight="36" data-color="#e83c93"><span class="legend-swatch" style="background:#e83c93"></span><span class="legend-label">Two In-Class Tests</span><span class="legend-value" style="color:#e83c93">36%</span></div>
+            <div class="legend-row" data-weight="20" data-color="#20bd59"><span class="legend-swatch" style="background:#20bd59"></span><span class="legend-label">Final Exam</span><span class="legend-value" style="color:#20bd59">20%</span></div>
+            <div class="legend-row" data-weight="15" data-color="#3c82ee"><span class="legend-swatch" style="background:#3c82ee"></span><span class="legend-label">Online Homework</span><span class="legend-value" style="color:#3c82ee">15%</span></div>
+            <div class="legend-row" data-weight="5" data-color="#13b3a9"><span class="legend-swatch" style="background:#13b3a9"></span><span class="legend-label">Professor’s Discretion</span><span class="legend-value" style="color:#13b3a9">5%</span></div>
+          </div>
+          <p class="chart-extra-credit">Supplemental Instruction: +0.2% per completed worksheet, up to +2% extra credit.</p>
+          <div class="chart-rule"></div>
+          <div class="chart-total-label">Total course grade</div>
+          <div class="chart-total-value">100%</div>
+        </div>
+      </section>
+
+      <section class="standard-slide policies" data-transition="slide">
+        <header class="theme-header"><h2>Policies</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content policy-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li><strong>Online Homework</strong>
+              <ul class="nested">
+                <li>Only the final average is taken</li>
+                <li>Will <strong>NOT</strong> be re-opened after final due date of that assignment</li>
+              </ul>
+            </li>
+            <li><strong>Two In-Class Quizzes</strong>
+              <ul class="nested"><li>Open-ended problems with partial credit and a 30-minute time limit</li></ul>
+            </li>
+            <li><strong>Two In-Class Tests</strong>
+              <ul class="nested">
+                <li>Open-ended problems with partial credit and a 50-minute time limit</li>
+                <li>All tests are mandatory and in class (paper-based).</li>
+                <li>Make-ups require the instructor’s permission and appropriate documentation.</li>
+                <li>There are no “re-takes” or test corrections in this course.</li>
+              </ul>
+            </li>
+            <li>The final exam is comprehensive.</li>
+            <li><strong>Calculators</strong>
+              <ul class="nested"><li>TI-30X IIS or TI-30XA. No graphing or programmable calculators.</li></ul>
+            </li>
+            <li>Any student cheating receives an automatic F on the assignment/exam and then reported to the Dean of Students.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="standard-slide skills" data-transition="slide">
+        <div class="theme-header"><h2>Skills Check Quiz</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content">
+          <ul class="bullet-list">
+            <li class="fragment fade-in" data-fragment-index="1">On the first day of class, we will have a multiple choice quiz worth 3% of your <span class="bold">course grade.</span></li>
+            <li class="fragment fade-in" data-fragment-index="2">The intention is:
+              <ul class="nested">
+                <li>If you do somewhat poorly, you can go to Module 0, practice up, and do better on the second and final attempt</li>
+                <li>If you do very poorly, you realize you will fail this course and should sign up for a prerequisite course</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="transition-slide" data-transition="fade">
+        <div class="transition-line fragment fade-in" data-fragment-index="1">And now we push you to your limit in Calculus, with hopes that you will demonstrate an inner strength you’ll take with you for the rest of your life:</div>
+        <div class="calculus-word fragment fade-in" data-fragment-index="2">Calculus II</div>
+      </section>
+
+      <section id="review-u-sub" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>Review Skill: U-Sub</h1></div>
+      </section>
+
+      <section class="standard-slide">
+        <header class="theme-header"><h2>Why begin with Review?</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We begin with a review of U-Sub for a few reasons:
+              <ul class="nested">
+                <li>Give students a day to drop/add classes without missing content</li>
+                <li>Get students used to the lecture -&gt; activity routine</li>
+                <li>U-Substitution forms the backbone of most advanced integration techniques we’ll learn</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="substitution-indefinite-integrals" class="standard-slide">
+        <header class="theme-header"><h2>A Bit Confusing</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>An antiderivative is also called an <strong>Indefinite Integral</strong>
+            <ul class="nested">
+              <li>An indefinite integral represents a family of antiderivatives.</li>
+              <li>It is <em>connected </em>with integrals through the 
+            <strong><span class="ftc-neon__text" data-text="Fundamental Theorem of Calculus">Fundamental Theorem of Calculus</span></strong></li>
+            </ul>
+          </li>
+            <li>In any case, an antiderivative is also called an indefinite integral</li>
+            <li>In this section, we learn how to reverse the chain rule. This is further confusing, as that was the <strong>last </strong>core technique learned for differentiation
+            <ul class="nested">
+              <li>The reason for this is that the chain rule is the one derivative rule that kept the number of terms the same
+              <ul class="nested">
+                <li>\(d/dx f(g(x)) = f^{\prime}(g(x))g^{\prime}(x)\): one term -&gt; one term</li>
+                <li>\( (uv)^{\prime} = uv^{\prime} + vu^{\prime} \): one term -&gt; two terms</li>
+                <li>\( (u/v)^{\prime} = (vu^{\prime} - uv^{\prime})/v^2 \): one term -&gt; two terms</li>
+              </ul>
+            </li>
+              <li>It is for this reason the simplest technique for antidifferentiation</li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="substitution-derivation" class="standard-slide">
+        <header class="theme-header"><h2>U-Substitution</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Suppose we were finding the antiderivative of the result of a chain rule:
+          <div class="equation">\(\displaystyle \int f({\color{blue}g(x)}){\color{red}g^{\prime}(x)\,dx}\)</div></li>
+            <li>Suppose we chose a variable to be the <strong>inside of the outer function </strong>
+            <ul class="nested">
+              <li>I choose \(u\) because my professors always chose \(u\). You are now part of a continuing legacy.</li>
+              <li>\( \textcolor{blue}{u = g(x)} \)</li>
+            </ul>
+          </li>
+            <li>What then is the differential of \(u\)?</li>
+            <li>\(\textcolor{red}{du = g^{\prime}(x)dx}\)</li>
+            <li>If we then substitute the left-sides into the original expression:
+          <div class="equation">\(\displaystyle \int f({\color{blue}u}){\color{red}\,du}\)</div></li>
+            <li>Et Voila, no chain rule! It’s just an elementary antiderivative.
+            <ul class="nested">
+              <li>\(\int f(u) \, du = F(u) + C\)</li>
+              <li>Then we conclude by returning to \(x\): \(F(g(x))+C\)</li>
+            </ul>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="substitution-in-action" class="standard-slide">
+        <header class="theme-header"><h2>U-Sub in Action</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson substitution-action">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Pick \(u = g(x)\)
+            <ul class="nested">
+              <li>Typically the inside of the outer function</li>
+              <li>May require trial and error</li>
+            </ul>
+          </li>
+            <li>Calculate differential \(du = g^{\prime}(x)dx\)
+            <ul class="nested">
+              <li>If right expression is in the problem, directly substitute</li>
+              <li>Otherwise, multiply or divide differential equation until right expression is in the problem</li>
+            </ul>
+          </li>
+            <li>Substitute
+            <ul class="nested">
+              <li>All \(x\) terms <strong>must disappear</strong></li>
+              <li>If they don’t consider whether they can be cancelled, or if you can solve \(u = g(x)\) <strong>for x</strong></li>
+            </ul>
+          </li>
+            <li>Take the antiderivative \(\int f(u) du = F(u) + C\)</li>
+            <li>Replace \(u\) <strong>AFTER </strong>taking the antiderivative: \(F(g(x))+C\)</li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int (x^2+3x)^5(2x+3)\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \sqrt{3x-5}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int 8x\sec(4x^2)\tan(4x^2)\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \frac{1}{x\ln x}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int x\sqrt{3x-1}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \tan(x)\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \sec x\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="definite-integral-substitutions" class="standard-slide">
+        <header class="theme-header"><h2>Return to U-Sub</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson sigma-examples">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>U-Substitution works fantastically with definite integrals, we just include a new step in our routine:
+            <ul class="nested">
+              <li>Determine \(u = g(x)\)</li>
+              <li>Determine differential \(du = g^{\prime}(x) dx\)</li>
+              <li>Rearrange above expression, if necessary, to match original problem</li>
+              <li>Determine new bounds, in terms of \(u\)
+              <ul class="nested">
+                <li>\(x = a \to u = g(a)\)</li>
+                <li>\(x = b \to u = g(b)\)</li>
+              </ul>
+            </li>
+              <li>Use FTOC, get antiderivative with respect to \(u\)
+              <ul class="nested">
+                <li>Plug in \(u\) bounds</li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+            <li>You must use \(u\) bounds with \(u\), \(x\) bounds with \(x\)!</li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy rule-gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_0^2 3x^2\sqrt{x^3+1}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{\pi/4}^{\pi/2}\cot\theta\,\csc^2(\theta)\,d\theta\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{-\pi/4}^{\pi/4}\tan\theta\,d\theta\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="standard-slide" id="pearson-preview">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section class="standard-slide" id="group-work">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card">
+              <div class="equation">\(\displaystyle \int_0^3 \frac{x}{x^2+1}\,dx\)</div>
+            </article>
+            <article class="group-card">
+              <div class="equation">\(\displaystyle \int_{-1}^1 3x(x^2+1)^{1/3}\,dx\)</div>
+            </article>
+            <article class="group-card">
+              <div class="equation">\(\displaystyle \int_0^{\pi}\sin(2x)\cos(2x)\,dx\)</div>
+            </article>
+            <article class="group-card">
+              <div class="equation">\(\displaystyle \int_0^1 x\sqrt{x+1}\,dx\)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="schedule-modal" class="schedule-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" aria-hidden="true">
+    <div class="schedule-modal__panel">
+      <h2 id="schedule-modal-title" class="sr-only">Expanded MAP Lab schedule</h2>
+      <button class="schedule-modal__close" type="button" aria-label="Close enlarged schedule">×</button>
+      <img class="schedule-modal__image" src="assets/map-schedule.avif" alt="Expanded Fall 2026 MAP Lab schedule">
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>
