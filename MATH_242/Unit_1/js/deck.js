@@ -378,6 +378,63 @@
         if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
       });
     })();
+  function bindAnswerTiles() {
+    document.querySelectorAll('.answer-tile').forEach(tile => {
+      tile.addEventListener('click', () => {
+        const visible = tile.getAttribute('aria-expanded') !== 'true';
+        tile.setAttribute('aria-expanded', String(visible));
+        tile.querySelector('.tile-answer').setAttribute('aria-hidden', String(!visible));
+      });
+    });
+  }
+
+  function bindGraphDialog() {
+    const dialog = document.getElementById('deck-dialog');
+    const title = dialog.querySelector('h2');
+    const image = dialog.querySelector('img');
+    let trigger;
+    let previousKeyboard;
+
+    for (const link of document.querySelectorAll('a[data-zoom-image]')) {
+      link.addEventListener('click', event => {
+        if (dialog.open || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        trigger = link;
+        previousKeyboard = deck.getConfig().keyboard;
+        title.textContent = link.dataset.zoomImage;
+        image.alt = link.dataset.zoomImage;
+        image.src = link.href;
+        dialog.showModal();
+        deck.configure({ keyboard: false });
+      });
+    }
+
+    function restoreKeyboard() {
+      if (dialog.open || !trigger) return;
+      deck.configure({ keyboard: previousKeyboard });
+      trigger.focus();
+      trigger = undefined;
+    }
+
+    function closeGraph() {
+      if (!dialog.open) return;
+      dialog.close();
+      restoreKeyboard();
+    }
+
+    dialog.querySelector('.dialog-close').addEventListener('click', closeGraph);
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      closeGraph();
+    });
+    dialog.addEventListener('close', restoreKeyboard);
+    deck.on('slidechanged', closeGraph);
+  }
+
+  bindAnswerTiles();
+  bindGraphDialog();
+
+
   deck.initialize({
     width: 1000,
     height: 750,

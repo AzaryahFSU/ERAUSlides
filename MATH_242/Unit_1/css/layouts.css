@@ -885,3 +885,338 @@
   color: var(--muted);
   font-size: 19px;
 }
+
+/* Inverse trig and trigonometry review */
+.trig-intro {
+  padding: 42px 70px 20px;
+}
+
+.trig-intro .bullet-list {
+  font-size: 24px;
+}
+
+.trig-intro .bullet-list > li {
+  margin-bottom: 14px;
+}
+
+.trig-reference-table {
+  position: absolute;
+  right: 165px;
+  bottom: 20px;
+  width: 530px;
+  height: 300px;
+  object-fit: contain;
+}
+
+.extensions-content {
+  padding: 40px 65px 24px;
+}
+
+.extensions-content .lesson-point {
+  margin-bottom: 24px;
+}
+
+.extensions-content .equation-block {
+  margin: 6px 0 14px;
+}
+
+.reference-angle-content {
+  padding: 36px 54px 22px;
+  color: #565d67;
+  font-size: 22px;
+}
+
+.reference-angle-content > .lead {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.14;
+}
+
+.reference-angle-content > .subpoint {
+  margin: 8px 0 7px 28px;
+}
+
+.reference-angle-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 34px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.reference-formulas {
+  display: grid;
+  gap: 18px;
+  padding-left: 25px;
+  font-size: 25px;
+}
+
+.reference-angle-layout img {
+  width: 330px;
+  height: 345px;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.reference-content {
+  padding: 40px 62px 28px;
+  font-size: 23px;
+}
+
+.reference-content .bullet-list > li {
+  margin-bottom: 17px;
+}
+
+.reference-content .nested > li {
+  margin: 7px 0;
+}
+
+.astc-grid {
+  position: absolute;
+  left: 140px;
+  right: 70px;
+  bottom: 34px;
+  height: 252px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.astc-grid::before,
+.astc-grid::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  background: #aebdce;
+  pointer-events: none;
+}
+
+.astc-grid::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+}
+
+.astc-grid::after {
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 2px;
+}
+
+.astc-grid > div {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 2px solid #c5d0df;
+  border-top: 5px solid var(--gold);
+  border-radius: 10px;
+  background: var(--soft);
+  color: #565d67;
+  font-size: 18px;
+}
+
+.astc-grid > div:nth-child(1) { grid-row: 1; grid-column: 2; }
+.astc-grid > div:nth-child(2) { grid-row: 1; grid-column: 1; }
+.astc-grid > div:nth-child(3) { grid-row: 2; grid-column: 1; }
+.astc-grid > div:nth-child(4) { grid-row: 2; grid-column: 2; }
+
+.astc-grid strong { color: var(--navy); }
+
+.pythagorean-content {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 20px;
+  align-items: center;
+  padding: 35px 58px 24px;
+  color: #565d67;
+  font-size: 24px;
+}
+
+.pythagorean-copy p { margin: 0 0 12px; }
+.pythagorean-copy .equation-block { margin: 12px 0; text-align: left; }
+
+.pythagorean-image {
+  width: 370px;
+  height: 360px;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.answer-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 28px 14px 16px;
+  border: 2px solid #b9c8da;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff, #f3f7fc);
+  color: var(--ink);
+  text-align: center;
+  font: inherit;
+  font-size: 23px;
+}
+
+.answer-tile { overflow: hidden; cursor: pointer; }
+.tile-number { position: absolute; top: 9px; left: 13px; color: var(--navy); font-size: 15px; font-weight: 700; }
+.tile-problem, .tile-answer { min-width: 0; }
+.tile-answer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 24px 14px 12px;
+  background: var(--navy);
+  color: #fff;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .2s ease, visibility .2s ease;
+}
+
+.tile-answer::before { content: "Answer"; position: absolute; inset: 8px 0 auto; color: var(--gold); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.answer-tile[aria-expanded="true"] .tile-answer { visibility: visible; opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .answer-tile:hover .tile-answer { visibility: visible; opacity: 1; }
+}
+
+.deck-dialog {
+  box-sizing: border-box;
+  width: min(96vw, 1100px);
+  height: min(90dvh, 760px);
+  max-width: 96vw;
+  max-height: 90dvh;
+  padding: 0;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper);
+  font-family: Arial, sans-serif;
+}
+
+.deck-dialog::backdrop { background: rgba(10, 20, 35, .82); }
+.dialog-panel { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+.dialog-panel header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 14px; background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+.dialog-panel h2 { margin: 0; font-size: 20px; }
+.dialog-close { width: 40px; height: 40px; border: 0; border-radius: 6px; background: #fff; color: var(--navy); font: 26px/1 Arial, sans-serif; cursor: pointer; }
+.dialog-close:focus-visible { outline-color: var(--gold); }
+.dialog-panel img { width: 100%; height: 100%; object-fit: contain; }
+.dialog-panel iframe { width: 100%; height: 100%; border: 0; }
+
+.inverse-trig-divider .divider-content h1 { font-size: 58px; }
+
+.equation-block {
+  color: #555d69;
+  font-size: 31px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.equation-block.large { font-size: 42px; }
+
+.lesson-point {
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr);
+  gap: 9px;
+  align-items: start;
+}
+
+.lesson-point p { margin: 0 0 12px; }
+.point-mark { color: var(--navy); font-size: 22px; }
+.subpoint { color: var(--muted); font-size: 18px; }
+
+.inverse-review-examples .gallery,
+.inverse-practice-gallery .gallery { flex: 0 0 390px; }
+.inverse-review-examples .gallery { --gallery-card-height: 290px; }
+.inverse-practice-gallery .gallery { --gallery-card-height: 300px; }
+.inverse-review-examples .answer-tile {
+  width: min(100%, 440px);
+  min-height: 155px;
+  margin-inline: auto;
+  font-size: 35px;
+}
+.inverse-review-tiles .answer-tile { font-size: 25px; }
+.inverse-review-tiles .tile-answer { padding-top: 25px; }
+.answer-tile:focus-visible,
+.inverse-graph-link:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.inverse-graph-link { color: var(--navy); text-underline-offset: 4px; }
+
+.inverse-reference-picture { margin: 0; text-align: center; }
+.inverse-reference-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.inverse-function-graphs .inverse-reference-picture img { max-height: 285px; }
+
+.inverse-evaluation { --media-width: 354px; }
+.inverse-evaluation-copy { display: grid; gap: 12px; min-width: 0; }
+.inverse-evaluation .gallery {
+  grid-template-columns: 39px minmax(0, 1fr) 39px;
+  gap: 9px;
+  height: 228px;
+  --gallery-card-height: 216px;
+}
+.inverse-evaluation .gallery-button { width: 39px; }
+.inverse-evaluation .gallery .equation { font-size: 29px; }
+.inverse-evaluation .gallery:not([data-sources]) .gallery-stage { padding-inline: 12px; }
+.inverse-practice-gallery .gallery-copy p { margin: 9px 0; font-size: 18px; }
+.practice-label { color: var(--navy); font-weight: 700; }
+
+.bullet-list > .inverse-table-step { padding-left: 0; }
+.bullet-list > .inverse-table-step::before { display: none; }
+.inverse-domain-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink);
+  font-size: 20px;
+}
+.inverse-domain-table :is(th, td) {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.inverse-domain-table th { background: var(--navy); color: var(--paper); }
+.inverse-domain-table tbody tr:nth-child(even) { background: var(--soft); }
+.inverse-domains .bullet-list > li { margin-bottom: 12px; }
+
+.triangle-ratios {
+  width: min(100%, 550px);
+  margin-inline: auto;
+  display: grid;
+  gap: 13px;
+  padding: 18px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+}
+.triangle-ratios div { text-align: center; }
+.triangle-ratios strong { color: var(--navy); }
+
+.inverse-derivative-cards .group-card { padding: 11px 7px; }
+.inverse-derivative-cards .equation { font-size: 22px; }
+.inverse-rules .bullet-list > li { margin-bottom: 10px; }
+.inverse-group-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  height: 100%;
+}
+.inverse-group-column {
+  display: grid;
+  grid-template-rows: 36px repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  min-width: 0;
+}
+.inverse-group-column h3 { margin: 0; font-size: 23px; color: var(--navy); }
+.inverse-group-column .group-card { padding: 16px 12px 10px; }
+.inverse-group-column .practice-label { position: absolute; top: 8px; left: 11px; font-size: 15px; }
+.inverse-group-column .equation { font-size: 22px; }

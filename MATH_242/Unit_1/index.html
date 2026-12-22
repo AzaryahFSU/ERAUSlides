@@ -35,6 +35,7 @@
           <nav class="toc-links" aria-label="Presentation sections">
             <a href="#/introduction"><span>Introduction</span></a>
             <a href="#/review-u-sub"><span>Review Skill: U-Sub</span></a>
+            <a href="#/inverse-trigonometric-functions"><span>3.9: Inverse Trigonometric Functions</span></a>
           </nav>
         </div>
       </section>
@@ -460,6 +461,582 @@
           </div>
         </div>
       </section>
+
+      <section id="inverse-trigonometric-functions" class="divider-slide inverse-trig-divider" data-transition="fade">
+        <div class="divider-content"><h1>3.9: Inverse Trigonometric Functions</h1></div>
+      </section>
+
+      <section id="inverse-trig-review" class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Trigonometry</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content trig-intro">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>“The measures of triangles”</li>
+            <li>Core pillar of Calculus, studying waves and oscillations, as well as changing angles</li>
+            <li>We begin with a reference table:</li>
+          </ul>
+          <img class="trig-reference-table" data-reveal-with="last" src="assets/inverse-trig/trig-reference-table.webp" alt="Reference table for sine and cosine at common angles">
+        </div>
+      </section>
+
+      <section id="inverse-basic-trig-examples" class="standard-slide">
+        <header class="theme-header"><h2>Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson inverse-review-examples">
+          <p>Hover or click an example to reveal its answer.</p>
+          <div class="gallery log-rule-gallery" data-gallery="Example">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Sine of zero" aria-expanded="false" aria-controls="inverse-basic-trig-examples-answer-1">
+                  <span class="tile-number">1</span>
+                  <span class="tile-problem">\( \sin(0) \)</span>
+                  <span class="tile-answer" id="inverse-basic-trig-examples-answer-1" aria-hidden="true">\(0\)</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Sine of pi over six" aria-expanded="false" aria-controls="inverse-basic-trig-examples-answer-2">
+                  <span class="tile-number">2</span>
+                  <span class="tile-problem">\( \sin\left(\frac{\pi}{6}\right) \)</span>
+                  <span class="tile-answer" id="inverse-basic-trig-examples-answer-2" aria-hidden="true">\(\frac{1}{2}\)</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Sine of pi over two" aria-expanded="false" aria-controls="inverse-basic-trig-examples-answer-3">
+                  <span class="tile-number">3</span>
+                  <span class="tile-problem">\( \sin\left(\frac{\pi}{2}\right) \)</span>
+                  <span class="tile-answer" id="inverse-basic-trig-examples-answer-3" aria-hidden="true">\(1\)</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Cosine of zero" aria-expanded="false" aria-controls="inverse-basic-trig-examples-answer-4">
+                  <span class="tile-number">4</span>
+                  <span class="tile-problem">\( \cos(0) \)</span>
+                  <span class="tile-answer" id="inverse-basic-trig-examples-answer-4" aria-hidden="true">\(1\)</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Cosine of pi over four" aria-expanded="false" aria-controls="inverse-basic-trig-examples-answer-5">
+                  <span class="tile-number">5</span>
+                  <span class="tile-problem">\( \cos\left(\frac{\pi}{4}\right) \)</span>
+                  <span class="tile-answer" id="inverse-basic-trig-examples-answer-5" aria-hidden="true">\(\frac{\sqrt{2}}{2}\)</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Cosine of pi over two" aria-expanded="false" aria-controls="inverse-basic-trig-examples-answer-6">
+                  <span class="tile-number">6</span>
+                  <span class="tile-problem">\( \cos\left(\frac{\pi}{2}\right) \)</span>
+                  <span class="tile-answer" id="inverse-basic-trig-examples-answer-6" aria-hidden="true">\(0\)</span>
+                </button></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Extensions</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content extensions-content">
+          <div class="lesson-point">
+            <span class="point-mark">●</span>
+            <div>
+              <p>To calculate tangent, rely on the identity:</p>
+              <div class="equation-block large">\(\tan(\theta)=\frac{\sin(\theta)}{\cos(\theta)}\)</div>
+              <p class="subpoint">You can then use the reference table just as easily.</p>
+            </div>
+          </div>
+          <div class="lesson-point">
+            <span class="point-mark">●</span>
+            <div>
+              <p>The reciprocal trig functions <span class="bold">never start with the same letter as the original</span>:</p>
+              <div class="equation-block">\(\sec\theta=\frac{1}{\cos\theta},\quad \csc\theta=\frac{1}{\sin\theta},\quad \cot\theta=\frac{1}{\tan\theta}\)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="inverse-reciprocal-examples" class="standard-slide">
+        <header class="theme-header"><h2>Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson inverse-review-examples">
+          <p>Hover or click an example to reveal its answer.</p>
+          <div class="gallery log-rule-gallery" data-gallery="Example">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Secant of pi over four" aria-expanded="false" aria-controls="inverse-reciprocal-examples-answer-1">
+                  <span class="tile-number">1</span>
+                  <span class="tile-problem">\( \sec\left(\frac{\pi}{4}\right) \)</span>
+                  <span class="tile-answer" id="inverse-reciprocal-examples-answer-1" aria-hidden="true">\( \sqrt{2} \)</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Tangent of pi over three" aria-expanded="false" aria-controls="inverse-reciprocal-examples-answer-2">
+                  <span class="tile-number">2</span>
+                  <span class="tile-problem">\( \tan\left(\frac{\pi}{3}\right) \)</span>
+                  <span class="tile-answer" id="inverse-reciprocal-examples-answer-2" aria-hidden="true">\( \sqrt{3} \)</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Cotangent of pi over four" aria-expanded="false" aria-controls="inverse-reciprocal-examples-answer-3">
+                  <span class="tile-number">3</span>
+                  <span class="tile-problem">\( \cot\left(\frac{\pi}{4}\right) \)</span>
+                  <span class="tile-answer" id="inverse-reciprocal-examples-answer-3" aria-hidden="true">\(1\)</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Cosecant of pi over six" aria-expanded="false" aria-controls="inverse-reciprocal-examples-answer-4">
+                  <span class="tile-number">4</span>
+                  <span class="tile-problem">\( \csc\left(\frac{\pi}{6}\right) \)</span>
+                  <span class="tile-answer" id="inverse-reciprocal-examples-answer-4" aria-hidden="true">\(2\)</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Tangent of pi over two" aria-expanded="false" aria-controls="inverse-reciprocal-examples-answer-5">
+                  <span class="tile-number">5</span>
+                  <span class="tile-problem">\( \tan\left(\frac{\pi}{2}\right) \)</span>
+                  <span class="tile-answer" id="inverse-reciprocal-examples-answer-5" aria-hidden="true">undefined</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Cotangent of pi over two" aria-expanded="false" aria-controls="inverse-reciprocal-examples-answer-6">
+                  <span class="tile-number">6</span>
+                  <span class="tile-problem">\( \cot\left(\frac{\pi}{2}\right) \)</span>
+                  <span class="tile-answer" id="inverse-reciprocal-examples-answer-6" aria-hidden="true">\(0\)</span>
+                </button></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Reference Angles</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content reference-angle-content">
+          <p class="lead">Every angle, no matter what quadrant, has a <span class="bold">reference angle</span>: the smallest possible rotation to reach the x-axis.</p>
+          <p class="subpoint">Always smaller than \(\frac{\pi}{2}\) or \(90^\circ\).</p>
+          <div class="reference-angle-layout">
+            <div class="reference-formulas">
+              <div>Quadrant 1: \(\theta_{\mathrm{ref}}=\theta\)</div>
+              <div>Quadrant 2: \(\theta_{\mathrm{ref}}=\pi-\theta\)</div>
+              <div>Quadrant 3: \(\theta_{\mathrm{ref}}=\theta-\pi\)</div>
+              <div>Quadrant 4: \(\theta_{\mathrm{ref}}=2\pi-\theta\)</div>
+            </div>
+            <img src="assets/inverse-trig/reference-quadrants.avif" alt="Reference angle diagrams for all four quadrants">
+          </div>
+        </div>
+      </section>
+
+      <section class="standard-slide" data-transition="slide">
+        <div class="theme-header"><h2>Reference Angles and Signs</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content reference-content">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A trig function evaluated at any angle will be the same as its reference angle, up to the sign.
+              <ul class="nested"><li>This allows us to use the reference table.</li></ul>
+            </li>
+            <li>To determine the sign, use ASTC:
+              <ul class="nested">
+                <li>“All Students Take Calculus”</li>
+                <li>“All Sine Tangent Cosine”</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="astc-grid fragment fade-in" data-fragment-index="2">
+            <div><strong>Q1</strong><span>All positive</span></div>
+            <div><strong>Q2</strong><span>Only Sine and Cosecant positive</span></div>
+            <div><strong>Q3</strong><span>Only Tangent and Cotangent positive</span></div>
+            <div><strong>Q4</strong><span>Only Cosine and Secant positive</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="inverse-reference-angle-examples" class="standard-slide">
+        <header class="theme-header"><h2>Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson inverse-review-examples">
+          <p>Hover or click an example to reveal its answer.</p>
+          <div class="gallery log-rule-gallery" data-gallery="Example">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Sine of seven pi over six" aria-expanded="false" aria-controls="inverse-reference-angle-examples-answer-1">
+                  <span class="tile-number">1</span>
+                  <span class="tile-problem">\( \sin\left(\frac{7\pi}{6}\right) \)</span>
+                  <span class="tile-answer" id="inverse-reference-angle-examples-answer-1" aria-hidden="true">\( -\frac{1}{2} \)</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Tangent of five pi over four" aria-expanded="false" aria-controls="inverse-reference-angle-examples-answer-2">
+                  <span class="tile-number">2</span>
+                  <span class="tile-problem">\( \tan\left(\frac{5\pi}{4}\right) \)</span>
+                  <span class="tile-answer" id="inverse-reference-angle-examples-answer-2" aria-hidden="true">\(1\)</span>
+                </button></article>
+                <article data-gallery-item><button class="answer-tile" type="button" aria-label="Secant of seven pi over four" aria-expanded="false" aria-controls="inverse-reference-angle-examples-answer-3">
+                  <span class="tile-number">3</span>
+                  <span class="tile-problem">\( \sec\left(\frac{7\pi}{4}\right) \)</span>
+                  <span class="tile-answer" id="inverse-reference-angle-examples-answer-3" aria-hidden="true">\( \sqrt{2} \)</span>
+                </button></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="standard-slide" data-transition="fade">
+        <div class="theme-header"><h2>Pythagorean Identities</h2></div>
+        <div class="theme-footer"></div>
+        <div class="content pythagorean-content">
+          <div class="pythagorean-copy">
+            <p>The Pythagorean identity appears a few times in Calculus I, and then many times in Calculus II.</p>
+            <p>By dividing the equation by sine squared, we reach an equivalent expression:</p>
+            <div class="equation-block large">\(\sin^2\theta+\cos^2\theta=1\)</div>
+            <div class="equation-block large">\(\tan^2\theta+1=\sec^2\theta\)</div>
+          </div>
+          <img class="pythagorean-image" src="assets/inverse-trig/pythagorean-unit-circle.avif" alt="Unit-circle diagram illustrating the Pythagorean identity">
+        </div>
+      </section>
+
+      <section id="inverse-exact-value-review" class="standard-slide">
+        <header class="theme-header"><h2>Exact-Value Trigonometry Problems</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Evaluate without a calculator. Hover over a problem to reveal the answer.</p>
+          <div class="tile-grid inverse-review-tiles" style="--columns: 4">
+            <button class="answer-tile" type="button" aria-label="Problem 7" aria-expanded="false" aria-controls="exact-trig-1">
+              <span class="tile-number">7a</span>
+              <span class="tile-problem">\(\tan\left(\frac{4\pi}{3}\right)\)</span>
+              <span class="tile-answer" id="exact-trig-1" aria-hidden="true">\(\sqrt{3}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-label="Problem 8" aria-expanded="false" aria-controls="exact-trig-2">
+              <span class="tile-number">7b</span>
+              <span class="tile-problem">\(\sin\left(\frac{3\pi}{4}\right)\)</span>
+              <span class="tile-answer" id="exact-trig-2" aria-hidden="true">\(\frac{\sqrt{2}}{2}\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-label="Problem 9" aria-expanded="false" aria-controls="exact-trig-3">
+              <span class="tile-number">7c</span>
+              <span class="tile-problem">\(\sin(0)\)</span>
+              <span class="tile-answer" id="exact-trig-3" aria-hidden="true">\(0\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-label="Problem 10" aria-expanded="false" aria-controls="exact-trig-4">
+              <span class="tile-number">7d</span>
+              <span class="tile-problem">\(\cos(0)\)</span>
+              <span class="tile-answer" id="exact-trig-4" aria-hidden="true">\(1\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-label="Problem 11" aria-expanded="false" aria-controls="exact-trig-5">
+              <span class="tile-number">7e</span>
+              <span class="tile-problem">\(\tan(0)\)</span>
+              <span class="tile-answer" id="exact-trig-5" aria-hidden="true">\(0\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-label="Problem 12" aria-expanded="false" aria-controls="exact-trig-6">
+              <span class="tile-number">7f</span>
+              <span class="tile-problem">\(\sin\left(\frac{3\pi}{2}\right)\)</span>
+              <span class="tile-answer" id="exact-trig-6" aria-hidden="true">\(-1\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-label="Problem 13" aria-expanded="false" aria-controls="exact-trig-7">
+              <span class="tile-number">7g</span>
+              <span class="tile-problem">\(\cos\left(\frac{\pi}{2}\right)\)</span>
+              <span class="tile-answer" id="exact-trig-7" aria-hidden="true">\(0\)</span>
+            </button>
+            <button class="answer-tile" type="button" aria-label="Problem 14" aria-expanded="false" aria-controls="exact-trig-8">
+              <span class="tile-number">7h</span>
+              <span class="tile-problem">\(\tan\left(\frac{\pi}{4}\right)\)</span>
+              <span class="tile-answer" id="exact-trig-8" aria-hidden="true">\(1\)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="inverse-functions" class="standard-slide">
+        <header class="theme-header"><h2>Inverse Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A function \(f^{-1}\) inverts another function \(f\) if it undoes the operation: example:
+            <div class="equation">\(\displaystyle f(a)=b\implies f^{-1}(b)=a\)</div></li>
+            <li>More compactly,
+            <div class="equation">\(\displaystyle f(f^{-1}(x))=f^{-1}(f(x))=x\)</div></li>
+            <li>A function only has an inverse if it <strong>one-to-one</strong>
+              <ul class="nested">
+                <li>each unique \(x\) value is tied to a unique \(y\) value</li>
+                <li>Graph passes the horizontal line test</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="inverses" class="standard-slide">
+        <header class="theme-header"><h2>Inverses</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li><a class="inverse-graph-link" href="assets/inverse-trig/linear-inverse.webp" data-zoom-image="Graph of x plus one and its inverse, x minus one" aria-haspopup="dialog" aria-controls="deck-dialog">\(f(x) = x + 1 \implies f^{-1}(x) = x - 1\)</a></li>
+            <li><a class="inverse-graph-link" href="assets/inverse-trig/square-inverse.webp" data-zoom-image="Graph of x squared restricted to nonnegative x and its inverse, square root of x" aria-haspopup="dialog" aria-controls="deck-dialog">\(f(x) = x^2, \, x \geq 0 \implies f^{-1}(x) = \sqrt{x}\)</a></li>
+            <li><a class="inverse-graph-link" href="assets/inverse-trig/exponential-inverse.webp" data-zoom-image="Graph of e to the x and its inverse, natural logarithm of x" aria-haspopup="dialog" aria-controls="deck-dialog">\(f(x) = e^x \implies f^{-1}(x) = \ln x\)</a></li>
+            <li>The function’s domain (possible \(x\) values) is the inverse’s range (possible \(y\) values), and the function’s range is the inverse’s domain (click in above to see)</li>
+            <li>The graph of an inverse is the graph of the original reflected about the line \(y = x\)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="principal-trig-restrictions" class="standard-slide">
+        <header class="theme-header"><h2>Inverse Trigonometric Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson inverse-function-graphs">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Trigonometric functions are periodic, infinitely repeating, so are not one-to-one</li>
+            <li>To have an inverse, they must be restricted</li>
+            <li>Choose restrictions so that:
+              <ul class="nested">
+                <li>Origin is included</li>
+                <li>All output values are included</li>
+                <li>Restriction is continuous</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="inverse-reference-picture" data-reveal-with="1"><img src="assets/inverse-trig/trig-functions.webp" alt="Graphs of sine, cosine, and tangent centered at the origin"></figure>
+        </div>
+      </section>
+
+      <section id="inverse-trig-domains" class="standard-slide">
+        <header class="theme-header"><h2>Inverse Trig Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson inverse-domains">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We therefore define inverse trig functions, which inherit their domain and range from the restrictions we made</li>
+            <li class="inverse-table-step"><table class="inverse-domain-table" aria-label="Domains and ranges of the inverse trigonometric functions">
+              <thead><tr><th scope="col">Function</th><th scope="col">Domain</th><th scope="col">Range</th></tr></thead>
+              <tbody>
+                <tr><td>\(\displaystyle \sin^{-1}x\)</td><td>\(\displaystyle [-1,1]\)</td><td>\(\displaystyle [-\pi/2,\pi/2]\)</td></tr>
+                <tr><td>\(\displaystyle \cos^{-1}x\)</td><td>\(\displaystyle [-1,1]\)</td><td>\(\displaystyle [0,\pi]\)</td></tr>
+                <tr><td>\(\displaystyle \tan^{-1}x\)</td><td>\(\displaystyle (-\infty,\infty)\)</td><td>\(\displaystyle (-\pi/2,\pi/2)\)</td></tr>
+                <tr><td>\(\displaystyle \cot^{-1}x\)</td><td>\(\displaystyle (-\infty,\infty)\)</td><td>\(\displaystyle (0,\pi)\)</td></tr>
+                <tr><td>\(\displaystyle \sec^{-1}x\)</td><td>\(\displaystyle (-\infty,-1]\cup[1,\infty)\)</td><td>\(\displaystyle [0,\pi/2)\cup(\pi/2,\pi]\)</td></tr>
+                <tr><td>\(\displaystyle \csc^{-1}x\)</td><td>\(\displaystyle (-\infty,-1]\cup[1,\infty)\)</td><td>\(\displaystyle [-\pi/2,0)\cup(0,\pi/2]\)</td></tr>
+              </tbody>
+            </table></li>
+            <li>When you evaluate an Inverse Trig function, <strong>you must return a value in the range!</strong></li>
+            <li>\(\sin(5\pi/6) = 1/2\), but \(\sin^{-1}(1/2)\neq 5\pi/6\), as \(5\pi/6\) is <strong>not in the range</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="inverse-trig-evaluation" class="standard-slide">
+        <header class="theme-header"><h2>Inverse Trig</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson inverse-evaluation">
+          <div class="inverse-evaluation-copy">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>Ex: Evaluate the following</li>
+            </ul>
+            <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+              <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+              <div class="gallery-stage">
+                <div class="gallery-copy">
+                  <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                  <article data-gallery-item><div class="equation"><span class="practice-label">1.</span> \(\displaystyle \sin^{-1}\left(\frac12\right)=\underline{\hspace{1.25em}}\)</div></article>
+                  <article data-gallery-item><div class="equation"><span class="practice-label">2.</span> \(\displaystyle \cos^{-1}\left(-\frac12\right)=\underline{\hspace{1.25em}}\)</div></article>
+                  <article data-gallery-item><div class="equation"><span class="practice-label">3.</span> \(\displaystyle \tan^{-1}(\sqrt3)=\underline{\hspace{1.25em}}\)</div></article>
+                  <article data-gallery-item><div class="equation"><span class="practice-label">4.</span> \(\displaystyle \sec^{-1}(2)=\underline{\hspace{1.25em}}\)</div></article>
+                </div>
+              </div>
+              <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+            </div>
+          </div>
+          <figure class="inverse-reference-picture" data-reveal-with="1"><img src="assets/inverse-trig/trig-reference-table.webp" alt="Reference table for sine and cosine at common angles"></figure>
+        </div>
+      </section>
+
+      <section id="sohcahtoa" class="standard-slide">
+        <header class="theme-header"><h2>SohCahToa</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Recall a particular definition of the trigonometric functions, based on a right triangle with an angle \(\theta\)</li>
+            <li class="inverse-table-step"><div class="triangle-ratios">
+              <div><strong>SOH:</strong> \(\displaystyle \sin(\theta)=\frac{\mathrm{Opposite}}{\mathrm{Hypotenuse}}\)</div>
+              <div><strong>CAH:</strong> \(\displaystyle \cos(\theta)=\frac{\mathrm{Adjacent}}{\mathrm{Hypotenuse}}\)</div>
+              <div><strong>TOA:</strong> \(\displaystyle \tan(\theta)=\frac{\mathrm{Opposite}}{\mathrm{Adjacent}}\)</div>
+            </div></li>
+            <li>Suppose \(\theta\) was in Quadrant I. If \(\sin(\theta) = x\), identify \(\tan(\theta)\) using SohCahToa and Pythagoras</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="trig-foreshadowing" class="standard-slide">
+        <header class="theme-header"><h2>Foreshadowing</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Let \(\theta\) be in Quadrant 1. Find \(\sin(\theta)\), \(\cos(\theta)\), \(\tan(\theta)\), and \(\theta\) as a function of \(x\):
+              <ul class="nested">
+                <li>\(x = 3 \sin(\theta)\)</li>
+                <li>\(x = 4 \tan(\theta)\)</li>
+                <li>\(x = 5 \sec(\theta)\)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="inverse-derivative-derivation" class="standard-slide">
+        <header class="theme-header"><h2>Derivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To find the derivative of an inverse function, begin with \(f(f^{-1}(x)) = x\)</li>
+            <li>Take derivatives of both sides, which introduces a chain rule:
+            <div class="equation">\(\displaystyle f^\prime(f^{-1}(x))\frac{d}{dx}f^{-1}(x)=1\)</div></li>
+            <li>Solve for the desired quantity using basic algebra:
+            <div class="equation">\(\displaystyle \frac{d}{dx}f^{-1}(x)=\frac{1}{f^\prime(f^{-1}(x))}\)</div></li>
+            <li>Use this to derive the derivative of inverse sine, secant, and tangent</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="inverse-derivatives" class="standard-slide">
+        <header class="theme-header"><h2>Derivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson inverse-rules">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li class="inverse-table-step"><div class="tile-grid inverse-derivative-cards" style="--columns: 3">
+              <div class="group-card"><div class="equation">\(\displaystyle \frac{d}{dx}\sin^{-1}x=\frac{1}{\sqrt{1-x^2}}\)</div></div>
+              <div class="group-card"><div class="equation">\(\displaystyle \frac{d}{dx}\sec^{-1}x=\frac{1}{|x|\sqrt{x^2-1}}\)</div></div>
+              <div class="group-card"><div class="equation">\(\displaystyle \frac{d}{dx}\tan^{-1}x=\frac{1}{1+x^2}\)</div></div>
+            </div></li>
+            <li>Why does \(\sec^{-1}\) have \(|x|\)? It has to do with the graph of \(sec^{-1}\), <a class="inverse-graph-link" href="assets/inverse-trig/inverse-secant.webp" data-zoom-image="Graph of inverse secant" aria-haspopup="dialog" aria-controls="deck-dialog">click here</a> to see it.</li>
+            <li>The slope is always positive. Therefore, we must have \(|x|\)</li>
+            <li>For the co- functions, recall that co- is short for complementary
+              <ul class="nested">
+                <li>The complement of an angle \(\theta\) is \(\pi/2 - \theta\)</li>
+                <li>\(\cos^{-1}(x) = \pi/2 - \sin^{-1}(x)\)</li>
+              </ul>
+            </li>
+            <li>So take their derivative that way</li>
+            <li><strong>As always, </strong>the derivative of the co- functions is negative of the non-co functions</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="inverse-chain-rule-examples" class="standard-slide">
+        <header class="theme-header"><h2>Example</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson inverse-practice-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Do yfw chain rule? Take the derivatives</li>
+          </ul>
+          <p>Find \(\dfrac{dy}{dx}\) for each of the following:</p>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation"><span class="practice-label">a.</span> \(\displaystyle y=\cos^{-1}(\sqrt{x})\)</div></article>
+                <article data-gallery-item><div class="equation"><span class="practice-label">b.</span> \(\displaystyle y=\sin^{-1}\left(\frac1x\right)\)</div></article>
+                <article data-gallery-item><div class="equation"><span class="practice-label">c.</span> \(\displaystyle y=\ln\left(\tan^{-1}(5x^5)\right)\)</div></article>
+                <article data-gallery-item><div class="equation"><span class="practice-label">d.</span> \(\displaystyle y=5x^2\sin^{-1}(5x^2)+\sqrt{1-25x^4}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="inverse-trig-antiderivatives" class="standard-slide">
+        <header class="theme-header"><h2>Antiderivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson inverse-practice-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Find the antiderivatives, based on what we just did:</li>
+          </ul>
+          <p>Evaluate each integral:</p>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation"><span class="practice-label">1.</span> \(\displaystyle \int\frac{1}{\sqrt{1-x^2}}\,dx=\underline{\hspace{1.25em}}\)</div></article>
+                <article data-gallery-item><div class="equation"><span class="practice-label">2.</span> \(\displaystyle \int\frac{-1}{\sqrt{1-x^2}}\,dx=\underline{\hspace{1.25em}}\)</div></article>
+                <article data-gallery-item><div class="equation"><span class="practice-label">3.</span> \(\displaystyle \int\frac{1}{1+x^2}\,dx=\underline{\hspace{1.25em}}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="inverse-tangent-extension" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider
+            <div class="equation">\(\displaystyle \int\frac{1}{a+bx^2}\,dx\)</div></li>
+            <li>It’s obviously related to inverse tangent. First factor out an \(a\) from the bottom: \(\frac{1}{a} \int \frac{1}{1 + (b/a)x^2}\)
+              <ul class="nested">
+                <li>Notice the \(b/a\)!</li>
+              </ul>
+            </li>
+            <li>Notice that if \(u^2 = (b/a)x^2\), then it would be standard inverse tangent</li>
+            <li>To make this happen, make \(u = \sqrt{b/a}x\) and proceed</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="inverse-trig-practice" class="standard-slide">
+        <header class="theme-header"><h2>Practice</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson inverse-practice-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Continue</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><p><strong>Ex 3: Find the antiderivative for each function when \(C=0\).</strong></p><p>Do as many as you can mentally. Check by differentiating.</p><div class="equation"><span class="practice-label">a.</span> \(\displaystyle \int\frac{16}{\sqrt{1-x^2}}\,dx=\underline{\hspace{1.25em}}\)</div></article>
+                <article data-gallery-item><p><strong>Ex 3: Find the antiderivative for each function when \(C=0\).</strong></p><p>Do as many as you can mentally. Check by differentiating.</p><div class="equation"><span class="practice-label">b.</span> \(\displaystyle \int\frac{2}{5(x^2+1)}\,dx=\underline{\hspace{1.25em}}\)</div></article>
+                <article data-gallery-item><p><strong>Ex 3: Find the antiderivative for each function when \(C=0\).</strong></p><p>Do as many as you can mentally. Check by differentiating.</p><div class="equation"><span class="practice-label">c.</span> \(\displaystyle \int\frac{1}{1+4x^2}\,dx=\underline{\hspace{1.25em}}\)</div></article>
+                <article data-gallery-item><p><strong>Ex 4: Find the most general antiderivative (indefinite integral).</strong></p><div class="equation"><span class="practice-label">a.</span> \(\displaystyle \int\left(\frac{1}{x}-\frac{3}{9x^2+1}\right)\,dx=\underline{\hspace{1.25em}}\)</div></article>
+                <article data-gallery-item><p><strong>Ex 4: Find the most general antiderivative (indefinite integral).</strong></p><div class="equation"><span class="practice-label">b.</span> \(\displaystyle \int\frac{3\,dr}{\sqrt{1-4(r-1)^2}}=\underline{\hspace{1.25em}}\)</div></article>
+                <article data-gallery-item><p><strong>Ex 4: Find the most general antiderivative (indefinite integral).</strong></p><div class="equation"><span class="practice-label">c.</span> \(\displaystyle \int\frac{dy}{\sqrt{\tan^{-1}(y)}(1+y^2)}=\underline{\hspace{1.25em}}\)</div></article>
+                <article data-gallery-item><p><em>(similar to Inverse Trig HW #7)</em></p><div class="equation"><span class="practice-label">a.</span> \(\displaystyle \int_{0}^{5\sqrt3}\frac{9}{\sqrt{100-s^2}}\,ds=\underline{\hspace{1.25em}}\)</div></article>
+                <article data-gallery-item><p><em>(similar to Inverse Trig HW #7)</em></p><div class="equation"><span class="practice-label">b.</span> \(\displaystyle \int_{-2}^{2}\frac{3}{4+3t^2}\,dt=\underline{\hspace{1.25em}}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="shoot-for-the-stars" class="standard-slide">
+        <header class="theme-header"><h2>Shoot for the Stars</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Aliph, Kai and Fie go to the Kennedy Space Center, and borrow an unmanned rocket</li>
+            <li>As they fire it off, they stand at a distance of 3000 meters from the launch. As it ascends vertically, they have a camera follow its journey. When it is 4000 meters in the sky, it’s velocity reads 500 m/s. How fast is the camera turning at this moment?</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="inverse-trig-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="inverse-group-grid">
+            <div class="inverse-group-column"><h3>Find \(\dfrac{dy}{dx}\)</h3>
+              <article class="group-card"><span class="practice-label">1.</span><div class="equation">\(\displaystyle y=\cos^{-1}(\sqrt{2x})\)</div></article>
+              <article class="group-card"><span class="practice-label">2.</span><div class="equation">\(\displaystyle y=\sec^{-1}(2x-1)\)</div></article>
+              <article class="group-card"><span class="practice-label">3.</span><div class="equation">\(\displaystyle y=\ln\left(\tan^{-1}(3x^4)\right)\)</div></article>
+              <article class="group-card"><span class="practice-label">4.</span><div class="equation">\(\displaystyle y=3x^2\sin^{-1}(3x^2)+\sqrt{1-9x^4}\)</div></article>
+            </div>
+            <div class="inverse-group-column"><h3>Evaluate each integral</h3>
+              <article class="group-card"><span class="practice-label">5.</span><div class="equation">\(\displaystyle \int\frac{7}{\sqrt{1-x^2}}\,dx\)</div></article>
+              <article class="group-card"><span class="practice-label">6.</span><div class="equation">\(\displaystyle \int\left(\frac1x-\frac{2}{4x^2+1}\right)\,dx\)</div></article>
+              <article class="group-card"><span class="practice-label">7.</span><div class="equation">\(\displaystyle \int\frac{4\,dr}{\sqrt{1-9(r+1)^2}}\)</div></article>
+              <article class="group-card"><span class="practice-label">8.</span><div class="equation">\(\displaystyle \int_{-1}^{1}\frac{2}{9+4x^2}\,dx\)</div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="inverse-trig-pearson" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Homework</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added.</p>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -470,6 +1047,16 @@
       <img class="schedule-modal__image" src="assets/map-schedule.avif" alt="Expanded Fall 2026 MAP Lab schedule">
     </div>
   </div>
+
+  <dialog id="deck-dialog" class="deck-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <header>
+        <h2 id="dialog-title">Expanded graph</h2>
+        <button class="dialog-close" type="button" aria-label="Close graph" autofocus>×</button>
+      </header>
+      <img alt="">
+    </div>
+  </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
   <script src="js/deck.js"></script>
