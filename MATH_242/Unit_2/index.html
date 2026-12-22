@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATH-242 Unit 2 | Calculus II</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section id="cover" class="cover-space" data-transition="fade">
+        <canvas data-starfield width="1000" height="750" aria-hidden="true"></canvas>
+        <div class="cover-copy"><h1>MATH-242 Unit 2</h1></div>
+      </section>
+
+      <section id="contents" class="standard-slide toc-slide">
+        <header class="theme-header"><h2>Table of Contents</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content toc-content">
+          <p class="toc-intro">Choose a starting point:</p>
+          <nav class="toc-links" aria-label="Presentation sections">
+            <a href="#/disk-washer"><span>6.1: Volumes of Revolution using DiskWashers</span></a>
+            <a href="#/shell-method"><span>6.2: Volumes using Cylindrical Shells</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section id="disk-washer" class="divider-slide volume-divider" data-transition="fade">
+        <div class="divider-content"><h1>6.1: Volumes of Revolution using DiskWashers</h1></div>
+      </section>
+
+      <section id="volumes-of-revolution" class="standard-slide">
+        <header class="theme-header"><h2>Volumes of Revolution</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider objects with <strong>circular symmetry</strong>
+              <ul class="nested">
+                <li>Object looks unchanged when rotated by any angle around a central point or axis</li>
+                <li>Can be completely defined by two things:
+                  <ul class="nested">
+                    <li>Cross section</li>
+                    <li>Axis of rotation</li>
+                  </ul>
+                </li>
+                <li>Ex: Draw the cross section and axis of rotation of the pictured rocket</li>
+              </ul>
+            </li>
+            <li>Goal: Find the volume of this class of objects, given the cross section and axis of rotation</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1">
+            <button class="zoom-trigger" type="button" data-zoom-image="Rocket with circular symmetry around its central axis" aria-label="Enlarge: Rocket with circular symmetry around its central axis" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <img src="assets/volumes/rocket.webp" alt="Rocket with circular symmetry around its central axis">
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <section id="two-to-three-dimensions" class="standard-slide">
+        <header class="theme-header"><h2>2D -&gt; 3D</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Making the mental jump from the 2D slice and axis of rotation to the full 3D image can be difficult</li>
+            <li>Let’s examine an animation:</li>
+          </ul>
+          <figure class="media-frame volume-video" data-reveal-with="2" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="A rectangle rotating about an axis to form a cylinder">
+              <source src="assets/volumes/v1.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="revolution-visualization" class="standard-slide">
+        <header class="theme-header"><h2>Visualization</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-profile-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Identify the shapes being represented:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Shape" data-reveal-with="last" data-gallery-figures>
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <figure class="gallery-preview">
+                <article class="profile-item" data-gallery-item>
+                  <img src="assets/volumes/profile-rectangle.webp" alt="Rectangular profile and its axis of rotation">
+                </article>
+                <article class="profile-item" data-gallery-item>
+                  <img src="assets/volumes/profile-trapezoid.webp" alt="Trapezoidal profile and its axis of rotation">
+                </article>
+                <article class="profile-item" data-gallery-item>
+                  <img src="assets/volumes/profile-triangle.webp" alt="Triangular profile and its axis of rotation">
+                </article>
+                <figcaption class="gallery-counter" data-gallery-counter aria-live="polite"></figcaption>
+              </figure>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="other-axes-of-rotation" class="standard-slide">
+        <header class="theme-header"><h2>Other Axes of Rotation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Different axes of rotation completely change what shape is being modelled</li>
+            <li>They all have circular symmetry, however!</li>
+          </ul>
+          <figure class="media-frame volume-video volume-video-portrait" data-reveal-with="1" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Four solids made by revolving the same region around different axes">
+              <source src="assets/volumes/v2.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="circular-symmetry" class="standard-slide">
+        <header class="theme-header"><h2>Circular Symmetry</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson volume-dense">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Each slice of the object is approximately disk shaped, and is <strong>exactly </strong>a disk if we take <strong>infinitesimally small slices</strong>
+              <ul class="nested">
+                <li>Infinitesimal: A very small amount/change in a quantity</li>
+                <li>The \(dx\) in the integral is an infinitesimal change in \(x\)</li>
+              </ul>
+            </li>
+            <li>Volume of a disk: Area of the base \( \times \) height
+              <ul class="nested">
+                <li>Base: \(\pi R^2\)</li>
+                <li>Height: \( dx \) or \( dy \)</li>
+                <li>However, the radius depends on <em>where </em>we take the slice, so the radius is <strong>a function of </strong>\(x\)</li>
+                <li>Infinitesimal Volume as a function of \(x\):
+                <div class="equation">\(\displaystyle dV(x)=\pi[R(x)]^2\,dx\)</div></li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame volume-video" data-reveal-with="1" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="A thin disk cross section inside a solid of revolution">
+              <source src="assets/volumes/v3.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="disk-method-integral" class="standard-slide">
+        <header class="theme-header"><h2>Mathematical Tool</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The tool by which we add up infinitely small amounts of change (in this case the volume of each individual disk) is called…</li>
+            <li>The <strong>integral</strong></li>
+            <li>If the cross section is defined from \(x = a\) to \(x = b\),
+            <div class="equation">\(\displaystyle V=\int_{x=a}^{x=b}dV(x)=\int_{x=a}^{x=b}\pi[R(x)]^2\,dx\)</div></li>
+            <li>If \(dV\) is instead a function of \(y\), and the cross section is defined from \(y = c\) to \(y = d\):
+            <div class="equation">\(\displaystyle V=\int_{y=c}^{y=d}dV(y)=\int_{y=c}^{y=d}\pi[R(y)]^2\,dy\)</div></li>
+          </ul>
+          <figure class="media-frame volume-video" data-reveal-with="2" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Adding thinner disks to approximate a solid and obtain an integral">
+              <source src="assets/volumes/v4.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="axis-of-rotation" class="standard-slide">
+        <header class="theme-header"><h2>Axis of Rotation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Whether your problem had \(dx\) or \(dy\) depends on the axis of rotation, <strong>not on the cross section</strong></li>
+            <li>Draw your axis of rotation, and draw a disk rotating around it
+              <ul class="nested">
+                <li>Horizontal thickness: \(dx\)</li>
+                <li>Vertical thickness: \(dy\)</li>
+              </ul>
+            </li>
+            <li>Ex: Should \(dx\) or \(dy\) be used:
+              <ul class="nested">
+                <li>Rotation around y = 2</li>
+                <li>Rotation around x = 3</li>
+                <li>Rotation around x-axis</li>
+                <li>Rotation around y-axis</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2">
+            <button class="zoom-trigger" type="button" data-zoom-image="Horizontal disk with thickness dy and vertical disk with thickness dx" aria-label="Enlarge: Horizontal disk with thickness dy and vertical disk with thickness dx" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <img src="assets/volumes/disk-orientations.webp" alt="Horizontal disk with thickness dy and vertical disk with thickness dx">
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <section id="disk-practice" class="standard-slide">
+        <header class="theme-header"><h2>Practice</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-practice">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Find the volumes of the following solid objects</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><p>Region bounded by \(y = x^2\), \(y = 0\), and \(x=2\), revolved around the \(x\)-axis. <a href="assets/volumes/v5.mp4" data-open-video aria-label="Play animation V5" aria-haspopup="dialog" aria-controls="deck-dialog">(V5)</a></p></article>
+                <article data-gallery-item><p>Region bounded by \(y =\sqrt{9-x^2}\) and \(y = 0\), revolved around the \(x\)-axis. <a href="assets/volumes/v6.mp4" data-open-video aria-label="Play animation V6" aria-haspopup="dialog" aria-controls="deck-dialog">(V6)</a></p></article>
+                <article data-gallery-item><p>Region bounded by \(y = x^2\), \(x = 0\), and \(y = 4\), revolved around the \(y\)-axis. <a href="assets/volumes/v7.mp4" data-open-video aria-label="Play animation V7" aria-haspopup="dialog" aria-controls="deck-dialog">(V7)</a></p></article>
+                <article data-gallery-item><p>Region bounded by \(y =x - x^2\) and \(y = 0\), revolved around the \(x\)-axis. <a href="assets/volumes/v8.mp4" data-open-video aria-label="Play animation V8" aria-haspopup="dialog" aria-controls="deck-dialog">(V8)</a></p></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="washer-extension" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson volume-dense">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The prior discussion of the method only handled solid objects, without hollow spaces inside.</li>
+            <li>With a hollow space, a slice is not a disk, but instead a washer</li>
+            <li>To find the area of a washer, subtract the hollow area from the total area, as seen in the image:</li>
+            <li>Therefore, the volume of a disk:
+            <div class="equation">\(\displaystyle \begin{aligned}dV(x)&amp;=(\pi R(x)^2-\pi r(x)^2)\,dx\\&amp;=\pi[R(x)^2-r(x)^2]\,dx\end{aligned}\)</div></li>
+          </ul>
+          <div class="rate-example-media washer-media">
+            <figure class="media-frame" data-reveal-with="3">
+              <button class="zoom-trigger" type="button" data-zoom-image="A washer with outer radius R and inner radius r" aria-label="Enlarge: A washer with outer radius R and inner radius r" aria-haspopup="dialog" aria-controls="deck-dialog">
+                <img src="assets/volumes/washer-area.webp" alt="A washer with outer radius R and inner radius r">
+              </button>
+            </figure>
+            <figure class="media-frame volume-video" data-reveal-with="4" data-reveal-video>
+              <video controls muted playsinline preload="none" aria-label="A hollow solid with a highlighted washer cross section">
+                <source src="assets/volumes/v9.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="disk-washer-formula" class="standard-slide">
+        <header class="theme-header"><h2>DiskWasher Formula</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The formula for washers covers disks as well, as the inner radius would be 0
+            <div class="equation">\(\displaystyle V=\int_{x=a}^{x=b}\pi[R(x)^2-r(x)^2]\,dx\)</div>
+            <div class="equation">\(\displaystyle V=\int_{y=a}^{y=b}\pi[R(y)^2-r(y)^2]\,dy\)</div></li>
+            <li>How do you determine which function is \(R\) and which is \(r\)?
+              <ul class="nested">
+                <li>Draw the picture as best you can, find all intersection points</li>
+                <li>Remember <strong>the result is positive! It’s volume!</strong></li>
+                <li>If you get a negative result, you flipped the radii
+                  <ul class="nested">
+                    <li>Just flip the sign of your answer, not a big issue</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="trash-can-scenario" class="standard-slide">
+        <header class="theme-header"><h2>Scenario 1</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson volume-scenario">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Aliph, Fie and Kai borrow an industrial 3D printer. Kai wants to build a trash can using a volume of revolution:
+              <ul class="nested">
+                <li>Region bounded by \(y = \sqrt{x+3}\), \(y = \sqrt{x+3} - 0.1\), \(x = 0\), and \(x = 9\)</li>
+                <li>Rotated about the \(x\)-axis</li>
+              </ul>
+            </li>
+            <li>Then Kai will need to build a base as well</li>
+            <li>How much total plastic will he need?</li>
+          </ul>
+          <div class="rate-example-media scenario-media">
+            <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+            <figure class="media-frame" data-reveal-with="1">
+              <button class="zoom-trigger" type="button" data-zoom-image="The region between two square-root curves and its revolution about the x-axis" aria-label="Enlarge: The region between two square-root curves and its revolution about the x-axis" aria-haspopup="dialog" aria-controls="deck-dialog">
+                <img src="assets/volumes/trash-can.webp" alt="The region between two square-root curves and its revolution about the x-axis">
+              </button>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="pool-scenario" class="standard-slide">
+        <header class="theme-header"><h2>Scenario 2</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson volume-scenario">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Aliph prints an above ground pool, created by the volume of revolution:
+              <ul class="nested">
+                <li>Region bounded by \(y = (x/2)^4 + 0.1\) and \(y = (x/2)^9\), \(x = 0\), and \(x = 2\)</li>
+                <li>Rotated around the \(y\)-axis</li>
+              </ul>
+            </li>
+            <li>How much plastic does she need?</li>
+          </ul>
+          <div class="rate-example-media scenario-media">
+            <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+            <figure class="media-frame" data-reveal-with="1">
+              <button class="zoom-trigger" type="button" data-zoom-image="The region between two power curves and its revolution about the y-axis" aria-label="Enlarge: The region between two power curves and its revolution about the y-axis" aria-haspopup="dialog" aria-controls="deck-dialog">
+                <img src="assets/volumes/pool.webp" alt="The region between two power curves and its revolution about the y-axis">
+              </button>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="volcano-scenario" class="standard-slide">
+        <header class="theme-header"><h2>Scenario 3</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson volume-scenario">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Fie prints a volcano, created by the volume of revolution:
+              <ul class="nested">
+                <li>Region bounded by \(y = 3e^{-x}\), \(y = e^{-x/2}\), \( x = 0\), and \(x = \ln 9\)</li>
+                <li>Rotated about the \(x\)-axis</li>
+              </ul>
+            </li>
+            <li>How much plastic does she need?</li>
+          </ul>
+          <div class="rate-example-media scenario-media">
+            <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+            <figure class="media-frame" data-reveal-with="1">
+              <button class="zoom-trigger" type="button" data-zoom-image="The region between two exponential curves and its revolution about the x-axis" aria-label="Enlarge: The region between two exponential curves and its revolution about the x-axis" aria-haspopup="dialog" aria-controls="deck-dialog">
+                <img src="assets/volumes/volcano.webp" alt="The region between two exponential curves and its revolution about the x-axis">
+              </button>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="disk-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Find the volumes of the following objects</p>
+          <div class="tile-grid volume-group-grid" style="--columns: 2">
+            <article class="group-card"><p>Region bounded by \(y = x^3\), \(y = 0\), and \(x=2\), revolved around the \(x\)-axis.</p></article>
+            <article class="group-card"><p>Region bounded by \(x =2/y\), \(y = 1\), and \(y=4\), revolved around the \(y\)-axis.</p></article>
+            <article class="group-card"><p>Region bounded by \(y = x^2 + 1\) and \(y = -x + 3\), revolved around the \(x\)-axis</p></article>
+            <article class="group-card"><p>Region bounded by \(2x =y^2\), \(x=0\), and \(y=4\), revolved around the \(y\)-axis.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="offset-axis" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-dense">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Revolution around lines that are not the \(x\) or \(y\) axis is an extension</li>
+            <li>The radius is the distance from the axis of rotation to the edge
+              <ul class="nested">
+                <li>Let the edge be \(y = f(x)\)</li>
+                <li>Let the axis of rotation be \(y = c\)</li>
+              </ul>
+            </li>
+            <li>Radius is \(R(x) = |f(x) - c|\)
+              <ul class="nested">
+                <li>The absolute values give distance</li>
+              </ul>
+            </li>
+            <li>However, since we square the radius:
+            <div class="equation">\(\displaystyle R(x)^2=|f(x)-c|^2=[f(x)-c]^2=[c-f(x)]^2\)</div>
+              <ul class="nested">
+                <li>Takeaway: Subtract away the axis of rotation</li>
+              </ul>
+            </li>
+            <li>Ex: Setup, but do not solve the integral for the following volume of revolution:
+              <ul class="nested">
+                <li>Region bounded by \(y = 2x\), \(y = 0\), and \(x = 1\)</li>
+                <li>a) Rotated about the line \(x = 1\)</li>
+                <li>b) Rotated about the line \(x = -5\)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="offset-axis-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Setup, but do not solve, the integral for the volume of revolution:</li>
+            <li>Region bounded by \(y = x^2\) and \(y = 1\)
+              <ul class="nested">
+                <li>a) Rotated about \(y = 2\)</li>
+                <li>b) Rotated about \(y = -2\)</li>
+              </ul>
+            </li>
+            <li>Region bounded by \( x= 2- y^2\) and \(x = y^4\)
+              <ul class="nested">
+                <li>Rotated about the \(y\)-axis</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="disk-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be Added</p>
+        </div>
+      </section>
+
+      <section id="shell-method" class="divider-slide volume-divider" data-transition="fade">
+        <div class="divider-content"><h1>6.2: Volumes using Cylindrical Shells</h1></div>
+      </section>
+
+      <section id="why-shells" class="standard-slide">
+        <header class="theme-header"><h2>Why more?</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Isn’t DiskWasher enough?</li>
+            <li>Not when we can’t integrate!</li>
+            <li>Consider the region bounded by \(y = x + x^4\), \(x = 0\), and \(x = 2\), rotated about the \(y\) axis. (See image) Try to set up the integral!</li>
+            <li>Didn’t go so well, huh?</li>
+            <li>We introduce a method that allows us to integrate with respect to \(x\) when rotating about the \(y\)-axis, short circuiting the issue</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3">
+            <button class="zoom-trigger" type="button" data-zoom-image="The region under the quartic-plus-linear curve and its solid rotated around the y-axis" aria-label="Enlarge: The region under the quartic-plus-linear curve and its solid rotated around the y-axis" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <img src="assets/volumes/quartic-region.webp" alt="The region under the quartic-plus-linear curve and its solid rotated around the y-axis">
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <section id="cylindrical-shells" class="standard-slide">
+        <header class="theme-header"><h2>Shells</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson volume-dense">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Think of the object as cylinders, stacked inside of each other like Matryoshka (Russian nesting) dolls (See animation)</li>
+            <li>The shells are infinitesimally thin</li>
+            <li>Formula is less obvious, let’s watch a <a href="https://youtube.com/shorts/-Hob9PKgzmw?si=pMlg44A1jVkxoOQv" target="_blank" rel="noopener">Youtube Short</a></li>
+            <li>Importantly, the thickness is the opposite of the DiskWasher!</li>
+            <li>For a region bounded by \(y = f(x)\) from \( x = a\) to \(x = b\), rotated about \(x = L\), the volume is
+            <div class="equation">\(\displaystyle V=\int_{x=a}^{x=b}2\pi|L-x|f(x)\,dx\)</div></li>
+          </ul>
+          <div class="rate-example-media shell-media">
+            <figure class="media-frame volume-video" data-reveal-with="1" data-reveal-video>
+              <video controls muted playsinline preload="none" aria-label="Cylindrical shells fitting inside one another">
+                <source src="assets/volumes/v11.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure class="media-frame volume-video" data-reveal-with="2" data-reveal-video>
+              <video controls muted playsinline preload="none" aria-label="A thin cylindrical shell inside a solid of revolution">
+                <source src="assets/volumes/v10.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="careful-with-shells" class="standard-slide">
+        <header class="theme-header"><h2>Careful!</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Again, you’ll have to choose between \(|L - x| = (L-x)\) or \(|L-x| = (x-L)\)</li>
+            <li>Draw as good of a picture as possible</li>
+            <li>If you get a negative volume, <strong>switch signs! </strong>Its a 1 second fix!</li>
+            <li>Choosing between DiskWasher and Cylindrical:
+              <ul class="nested">
+                <li>Examine axis of rotation</li>
+                <li>Choose which will be easier to integrate, \(dx\) or \(dy\)</li>
+                <li>Pick between DiskWasher and Cylindrical</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="shell-practice" class="standard-slide">
+        <header class="theme-header"><h2>Practice</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Use Cylindrical Shells to find the volume of these volumes of revolution:
+              <ul class="nested">
+                <li>Region bounded by \(y = x^3\), \(y = 0\), \(x = 1\), and \(x=2\)
+                  <ul class="nested">
+                    <li>Rotated about the \(y\)-axis</li>
+                  </ul>
+                </li>
+                <li>Region bounded by \(x = -3y^2 + 12y - 9\), \(x = 0\)
+                  <ul class="nested">
+                    <li>Rotated about the \(x\)-axis</li>
+                  </ul>
+                </li>
+                <li>Region bounded by \(x = 2y^2\) and \(x = y^2 + 1\)
+                  <ul class="nested">
+                    <li>Rotated about \(y = -2\)</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="choose-method-practice" class="standard-slide">
+        <header class="theme-header"><h2>Practice</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Find these volumes of revolution:
+              <ul class="nested">
+                <li>Region bounded by \( y = -x^2 + 6x - 8\) and \(y = 0\)
+                  <ul class="nested">
+                    <li>Rotated about the \(x\)-axis</li>
+                  </ul>
+                </li>
+                <li>Region bounded by \(y^2 - x^2 = 1\), \(y = 2\)
+                  <ul class="nested">
+                    <li>Rotated about the \(y\)-axis</li>
+                  </ul>
+                </li>
+                <li>Region bounded by \(x = (y-3)^2\), \(x=4\)
+                  <ul class="nested">
+                    <li>Rotated about \(y = 1\)</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="shell-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Groupwork</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Use Cylindrical Shells to find the volume of these volumes of revolution:</p>
+          <div class="tile-grid volume-group-grid" style="--columns: 3">
+            <article class="group-card"><p>Region bounded by \(y = 4x - x^2\) and \(y = x\)</p><p>Rotated about the \(y\)-axis</p></article>
+            <article class="group-card"><p>Region bounded by \(x + y = 4\), \(x = y^2 - 4y + 4\)</p><p>Rotated about the \(x\)-axis</p></article>
+            <article class="group-card"><p>Region bounded by \(y = \sqrt{x}\), and \(x = 2y\)</p><p>Rotated about \(x=5\)</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="shell-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="deck-dialog" class="deck-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <header>
+        <h2 id="dialog-title">Expanded view</h2>
+        <button class="dialog-close" type="button" aria-label="Close expanded view" autofocus>×</button>
+      </header>
+      <img alt="" hidden>
+      <video controls muted playsinline preload="none" hidden></video>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>
