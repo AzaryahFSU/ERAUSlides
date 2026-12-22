@@ -239,7 +239,7 @@
             <li>The prior discussion of the method only handled solid objects, without hollow spaces inside.</li>
             <li>With a hollow space, a slice is not a disk, but instead a washer</li>
             <li>To find the area of a washer, subtract the hollow area from the total area, as seen in the image:</li>
-            <li>Therefore, the volume of a disk:
+            <li>Therefore, the volume of a thin washer:
             <div class="equation">\(\displaystyle \begin{aligned}dV(x)&amp;=(\pi R(x)^2-\pi r(x)^2)\,dx\\&amp;=\pi[R(x)^2-r(x)^2]\,dx\end{aligned}\)</div></li>
           </ul>
           <div class="rate-example-media washer-media">
@@ -269,9 +269,9 @@
               <ul class="nested">
                 <li>Draw the picture as best you can, find all intersection points</li>
                 <li>Remember <strong>the result is positive! It’s volume!</strong></li>
-                <li>If you get a negative result, you flipped the radii
+                <li>If you get a negative result, check the bounds and make sure \(R\) is the outer radius and \(r\) is the inner radius.
                   <ul class="nested">
-                    <li>Just flip the sign of your answer, not a big issue</li>
+                    <li>Split the integral where the boundaries that determine the radii change.</li>
                   </ul>
                 </li>
               </ul>
@@ -291,7 +291,7 @@
                 <li>Rotated about the \(x\)-axis</li>
               </ul>
             </li>
-            <li>Then Kai will need to build a base as well</li>
+            <li>Then Kai will need to build a base as well. Use a solid disk 0.1 units thick attached just outside the smaller end at \(x=0\), with the same outer radius as the rim.</li>
             <li>How much total plastic will he need?</li>
           </ul>
           <div class="rate-example-media scenario-media">
@@ -360,7 +360,7 @@
           <p>Find the volumes of the following objects</p>
           <div class="tile-grid volume-group-grid" style="--columns: 2">
             <article class="group-card"><p>Region bounded by \(y = x^3\), \(y = 0\), and \(x=2\), revolved around the \(x\)-axis.</p></article>
-            <article class="group-card"><p>Region bounded by \(x =2/y\), \(y = 1\), and \(y=4\), revolved around the \(y\)-axis.</p></article>
+            <article class="group-card"><p>Region bounded by \(x =2/y\), \(x = 0\), \(y = 1\), and \(y=4\), revolved around the \(y\)-axis.</p></article>
             <article class="group-card"><p>Region bounded by \(y = x^2 + 1\) and \(y = -x + 3\), revolved around the \(x\)-axis</p></article>
             <article class="group-card"><p>Region bounded by \(2x =y^2\), \(x=0\), and \(y=4\), revolved around the \(y\)-axis.</p></article>
           </div>
@@ -441,7 +441,7 @@
           <ul class="bullet-list" data-reveal-bullets>
             <li>Isn’t DiskWasher enough?</li>
             <li>Not when we can’t integrate!</li>
-            <li>Consider the region bounded by \(y = x + x^4\), \(x = 0\), and \(x = 2\), rotated about the \(y\) axis. (See image) Try to set up the integral!</li>
+            <li>Consider the region bounded by \(y = x + x^4\), \(y = 0\), \(x = 0\), and \(x = 2\), rotated about the \(y\) axis. (See image) Try to set up the integral!</li>
             <li>Didn’t go so well, huh?</li>
             <li>We introduce a method that allows us to integrate with respect to \(x\) when rotating about the \(y\)-axis, short circuiting the issue</li>
           </ul>
@@ -487,7 +487,11 @@
           <ul class="bullet-list" data-reveal-bullets>
             <li>Again, you’ll have to choose between \(|L - x| = (L-x)\) or \(|L-x| = (x-L)\)</li>
             <li>Draw as good of a picture as possible</li>
-            <li>If you get a negative volume, <strong>switch signs! </strong>Its a 1 second fix!</li>
+            <li>If you get a negative volume, check the bounds, shell height, and radius.
+              <ul class="nested">
+                <li>Split the integral where the formula for the shell height changes, and count each shell radius only once.</li>
+              </ul>
+            </li>
             <li>Choosing between DiskWasher and Cylindrical:
               <ul class="nested">
                 <li>Examine axis of rotation</li>
