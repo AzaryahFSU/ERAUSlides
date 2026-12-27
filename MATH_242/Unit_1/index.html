@@ -36,6 +36,7 @@
             <a href="#/introduction"><span>Introduction</span></a>
             <a href="#/review-u-sub"><span>Review Skill: U-Sub</span></a>
             <a href="#/inverse-trigonometric-functions"><span>3.9: Inverse Trigonometric Functions</span></a>
+            <a href="#/integration-by-parts"><span>8.2: Integration by Parts</span></a>
           </nav>
         </div>
       </section>
@@ -1035,6 +1036,193 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <p>To be added.</p>
+        </div>
+      </section>
+
+      <section id="integration-by-parts" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>8.2: Integration by Parts</h1></div>
+      </section>
+
+      <section id="ibp-product-rule" class="standard-slide">
+        <header class="theme-header"><h2>Reversing the Product Rule</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Recall that the the derivative of a product multiplies (goes from 1 to 2):
+            <div class="equation">\(\displaystyle d(uv)=u\,dv+v\,du\)</div>
+            where \(u\) and \(v\) are functions.</li>
+            <li>Since the above is equality, using algebra, we can rewrite:
+            <div class="equation">\(\displaystyle u\,dv=d(uv)-v\,du\)</div></li>
+            <li>And then take the antiderivative of both sides, giving us <strong>Integration by Parts:</strong>
+            <div class="equation">\(\displaystyle \int u\,dv=uv-\int v\,du\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="ibp-diagram" class="standard-slide">
+        <header class="theme-header"><h2>Why?</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Given the left hand side, we might find the right side easier to compute, as we will soon see!
+            <div class="equation">\(\displaystyle \int u\,dv=uv-\int v\,du\)</div></li>
+            <li>S u dv is uv minus s v du</li>
+            <li>Drawing a diagram the same each time builds muscle memory that makes this method easy:</li>
+          </ul>
+          <figure class="ibp-diagram" data-reveal-with="3">
+            <a class="inverse-graph-link" href="assets/integration-by-parts/ibp.webp" data-zoom-image="Integration by parts diagram" aria-label="Enlarge the integration by parts diagram" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <img src="assets/integration-by-parts/ibp.webp" width="863" height="495" alt="Integration by parts diagram with u and dv on the left, du and v on the right, and numbered arrows from u to v and v to du">
+            </a>
+          </figure>
+        </div>
+      </section>
+
+      <section id="vanilla-ibp" class="standard-slide">
+        <header class="theme-header"><h2>Vanilla IBP</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson ibp-example-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We’ll consider three flavors of IBP:
+              <ul class="nested">
+                <li>Vanilla</li>
+                <li>Choco Swirl</li>
+                <li>Neapolitan</li>
+              </ul>
+            </li>
+            <li>Vanilla: After a single application of IBP, the right hand side is easily found</li>
+            <li>Examples:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int x\cos x\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \ln x\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \sin^{-1}(2x)\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="picking-u" class="standard-slide">
+        <header class="theme-header"><h2>Picking \(u\)</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>In using the formula, we take the derivative of \(u\) and the antiderivative of \(dv\)</li>
+            <li>Pick \(u\) according to the following rule: iLate (please don’t be for exams)
+              <ul class="nested">
+                <li>i(nverse trig)</li>
+                <li>L(ogarithms)</li>
+                <li>a(lgebraic)
+                  <ul class="nested">
+                    <li>like \(x^2\) or \(x\)</li>
+                  </ul>
+                </li>
+                <li>t(rig)</li>
+                <li>e(xponentials)
+                  <ul class="nested">
+                    <li>like \(e^x\)</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>This gives <strong>the choice of \(u\), from best to worst!</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="choco-swirl-ibp" class="standard-slide">
+        <header class="theme-header"><h2>Choco Swirl IBP</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson ibp-example-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Choco Swirl IBP is when IBP must be repeated one or more times on the right hand side
+              <ul class="nested">
+                <li>The choices of \(u\) and \(dv\) for one use of IBP is <strong>irrelevant </strong>for any other IBP, even in the same problem!</li>
+              </ul>
+            </li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int x^2e^x\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int 4x^2e^{4x}\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pistachio-ibp" class="standard-slide">
+        <header class="theme-header"><h2>Pistachio IBP</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson ibp-example-gallery ibp-cycle-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider integrals of the form \(\int e^x \sin x \, dx\)</li>
+            <li>By approaching it like a Choco Swirl problem, we find ourselves in an infinite loop:
+            <div class="equation">\(\displaystyle {\color{blue}{\int e^x\sin x\,dx}}=e^x\sin(x)-e^x\cos(x)-{\color{blue}{\int e^x\sin x\,dx}}\)</div></li>
+            <li>The loop is broken, not by Calculus, but by…</li>
+            <li>Algebra!</li>
+            <li>Solve for the desired integral algebraically!
+              <ul class="nested">
+                <li>Don’t forget the \(+C\)!</li>
+              </ul>
+            </li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int e^x\cos x\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int 9e^{3x}\sin(3x)\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="nuke-hot-moves" class="standard-slide">
+        <header class="theme-header"><h2>Nuke Hot Moves</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Fie uses a stockpile of Uranium (see Calculus I) to make the power source for her electric skateboard. It survives for half a cycle, \(\pi\) seconds, where its velocity is given as \(v(t) = 15t \sin t\), where \(v\) is in meters per second.</li>
+            <li>How far does she travel as he hangs desperately on?</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="ibp-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Evaluate the following integrals.</p>
+          <div class="tile-grid ibp-group-grid" style="--columns: 2">
+            <article class="group-card"><span class="practice-label">1.</span><div class="equation">\(\displaystyle \int x\sin x\,dx\)</div></article>
+            <article class="group-card"><span class="practice-label">2.</span><div class="equation">\(\displaystyle \int \tan^{-1}(x)\,dx\)</div></article>
+            <article class="group-card"><span class="practice-label">3.</span><div class="equation">\(\displaystyle \int x^2\sin x\,dx\)</div></article>
+            <article class="group-card"><span class="practice-label">4.</span><div class="equation">\(\displaystyle \int e^{2x}\cos x\,dx\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="ibp-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
         </div>
       </section>
     </div>

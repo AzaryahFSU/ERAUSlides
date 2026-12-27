@@ -1220,3 +1220,11 @@
 .inverse-group-column .group-card { padding: 16px 12px 10px; }
 .inverse-group-column .practice-label { position: absolute; top: 8px; left: 11px; font-size: 15px; }
 .inverse-group-column .equation { font-size: 22px; }
+
+/* Integration by parts */
+.ibp-diagram { margin: 0; }
+.ibp-diagram img { display: block; width: 100%; height: auto; }
+.ibp-example-gallery .gallery { flex: 0 0 326px; --gallery-card-height: 265px; }
+.ibp-cycle-gallery .gallery { flex-basis: 190px; --gallery-card-height: 175px; }
+.ibp-cycle-gallery .bullet-list > li { margin-bottom: 9px; }
+.ibp-group-grid .practice-label { position: absolute; top: 10px; left: 13px; font-size: 16px; }
