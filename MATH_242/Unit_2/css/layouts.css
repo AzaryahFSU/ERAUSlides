@@ -366,3 +366,7 @@
 .volume-group-grid .group-card { gap: 12px; }
 .deck-dialog video { width: 100%; height: 100%; object-fit: contain; }
 .zoom-trigger:focus-visible, .volume-practice a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+/* Parameterization */
+.parameterization-extension .split-content { --media-width: 360px; }
+.parameterization-extension .gallery { flex: 0 0 200px; --gallery-card-height: 180px; }

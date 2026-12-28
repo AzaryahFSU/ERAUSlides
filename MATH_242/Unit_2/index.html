@@ -35,6 +35,7 @@
           <nav class="toc-links" aria-label="Presentation sections">
             <a href="#/disk-washer"><span>6.1: Volumes of Revolution using DiskWashers</span></a>
             <a href="#/shell-method"><span>6.2: Volumes using Cylindrical Shells</span></a>
+            <a href="#/parameterization"><span>11.1: Parameterization of Plane Curves</span></a>
           </nav>
         </div>
       </section>
@@ -577,6 +578,216 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="parameterization" class="divider-slide volume-divider" data-transition="fade">
+        <div class="divider-content"><h1>11.1: Parameterization of Plane Curves</h1></div>
+      </section>
+
+      <section id="parameterization-describing-curves" class="standard-slide">
+        <header class="theme-header"><h2>Describing Curves</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Describing curves as \(y = f(x)\) is far too restricting
+              <ul class="nested">
+                <li>Can never overlap, can never fail the vertical line test</li>
+              </ul>
+            </li>
+            <li>Instead, to describe a general curve, we consider a particle moving along the curve, and give its position as a function of \(t\):
+            <div class="equation">\(\displaystyle \begin{cases}x=f(t)\\y=g(t)\end{cases}\)</div></li>
+            <li>For example, the Lemniscate of Gerono:
+            <div class="equation">\(\displaystyle \begin{cases}x=\cos t,\\y=\sin t\cos t\end{cases}\)</div></li>
+            <li>We often give bounds on \(t\) to restrict the curve.</li>
+          </ul>
+          <figure class="media-frame volume-video" data-reveal-with="3" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="A particle traces the Lemniscate of Gerono">
+              <source src="assets/parameterization/gerono-lemniscate.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="parameterization-sketching" class="standard-slide">
+        <header class="theme-header"><h2>Sketching Curve</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-practice">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To sketch a curve, rely on \(t\)-tables (in more meaning than one)</li>
+            <li>Ex: Sketch these curves</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle x=\sin\left(\frac{\pi t}{2}\right),\quad y=t,\quad 0\le t\le 6\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle x=t^2,\quad y=t+1,\quad -\infty\le t\le\infty\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="parameterization-without-tables" class="standard-slide">
+        <header class="theme-header"><h2>Without tables</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>If we instead find a direct relationship between \(x\) and \(y\), and we know how to sketch that relationship, we can also sketch that way:
+            <div class="equation">\(\displaystyle x=\sin\left(\frac{\pi t}{2}\right),\quad y=t,\quad 0\le t\le 6\)</div>
+            <div class="equation">\(\displaystyle x=t^2,\quad y=t+1,\quad -\infty\le t\le\infty\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="parameterization-circular-travel" class="standard-slide">
+        <header class="theme-header"><h2>Circular Travel</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson volume-dense">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider travelling around a circle, and how that would be parameterized</li>
+            <li>View the animation. How should \(x\) and \(y\) be parameterized as functions of \(t\)?</li>
+            <li>They are sinusoids!</li>
+            <li>What is the equation of a circle?</li>
+            <li>How can \(x\) and \(y\) be sinusoids, and also fit into the equation of a circle? <a href="assets/parameterization/unit-circle-hangman.html" target="_blank" rel="noopener">Click to play hangman.</a></li>
+            <li>We have \(\sin^2 t + \cos^2 t = 1\)!</li>
+            <li>If \(x\) is sine, \(y\) must be cosine, or vice versa</li>
+            <li>We have some decisions to make, still…</li>
+          </ul>
+          <figure class="media-frame volume-video" data-reveal-with="2" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Circular motion with separate graphs of x and y against time">
+              <source src="assets/parameterization/circular-motion.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="parameterization-revolution" class="standard-slide">
+        <header class="theme-header"><h2>Revolution</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>These form a circular parameterization:
+            <div class="equation">\(\displaystyle x(t)=\pm a\cos(\omega t),\quad y(t)=\pm b\sin(\omega t)\)</div>
+            <div class="equation">\(\displaystyle x(t)=\pm a\sin(\omega t),\quad y(t)=\pm b\cos(\omega t)\)</div>
+            <div>with radius \(a\) and completing a revolution every interval of \(2\pi/\omega\)</div></li>
+            <li>To narrow it down:
+              <ul class="nested">
+                <li>1: Where does it start? If it starts at \((0,a)\), \(y\) must be cosine, at \(a\cos(0) = a\); vice versa holds</li>
+                <li>2: What direction does it travel? Evaluate the sine function at a quarter rotation in, and then attach the negative sign if required</li>
+              </ul>
+            </li>
+            <li>Ex: Make a parameterization of circular travel, starting at \((3,0)\), travelling counter clockwise</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="parameterization-extension" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson parameterization-extension">
+          <div class="split-content">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>Moving parameterizations is simply a matter of adding/subtracting from the \(x\) or \(y\) definitions (See animation)</li>
+              <li>Stretching parameterizations is simply a matter of multiplying/dividing \(x\) or \(y\) definitions</li>
+              <li>Ex: Find parameterizations of the following</li>
+            </ul>
+            <figure class="media-frame volume-video" data-reveal-with="1" data-reveal-video>
+              <video controls muted playsinline preload="none" aria-label="A circular parameterization shifts four units left and two units up">
+                <source src="assets/parameterization/parametric-translation.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><p>Find a parameterization around a circular track of radius 10 centered at (2,3), starting at the southern point, travelling clockwise</p></article>
+                <article data-gallery-item><p>Find a parameterization around a circular track of radius 5 centered at (3,2), starting at the eastern point, travelling anti/counter clockwise</p></article>
+                <article data-gallery-item><p>Find a parameterization round an oval track with <em>x </em>radius 4, <em>y</em> radius 6, centered at (7,8), starting at the northern point, travelling clockwise.</p></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="parameterization-of-a-line" class="standard-slide">
+        <header class="theme-header"><h2>Parameterization of a Line</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-practice">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>As before, to define a line we need a point \((x_0,y_0)\) and a slope \(m\). The definition:
+              <ul class="nested">
+                <li>\(x(t) = x_0 + t, \quad y(t) = y_0 + mt\)</li>
+                <li>Show that this is the point-slope equation</li>
+              </ul>
+            </li>
+            <li>Sketch the following by any means:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle x=\sqrt t,\quad y=t,\quad t\ge 0\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle x=t,\quad y=t^2,\quad -\infty&lt;t&lt;\infty\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle x=\cos(\pi-\theta),\quad y=3\sin(\pi-\theta),\quad -\frac{\pi}{2}\le\theta\le\pi\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle x=\sin t,\quad y=\cos(2t),\quad -\frac{\pi}{2}\le t\le\frac{\pi}{2}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle x=-t^2,\quad y=t+5,\quad -2\le t\le 2\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="parameterization-further-examples" class="standard-slide">
+        <header class="theme-header"><h2>Further Parameterizations</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-practice">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Parameterizations <strong>are not unique</strong></li>
+            <li>To create a parameterization given a curve, choose whatever parameterization for \(x\) makes sense, then determine \(y\) based on that</li>
+            <li>Ex: Find parameterizations for the following.</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><p>Line segment from (-1,3) to (3,-2)</p></article>
+                <article data-gallery-item><p>Lower half of parabola \(x - 1 = y^2\)</p></article>
+                <article data-gallery-item><p>Travelling from (1,0) clockwise along \((x-2)^2 + y^2 = 1\)</p></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="parameterization-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="tile-grid volume-group-grid" style="--columns: 2">
+            <article class="group-card"><p>Parameterize the line segment from \((-2,1)\) to \((4,5)\).</p></article>
+            <article class="group-card"><p>Parameterize a circle of radius \(4\) centered at \((1,-2)\), starting at the eastern point and travelling counter clockwise.</p></article>
+            <article class="group-card"><p>Parameterize an oval centered at \((-3,2)\) with \(x\) radius \(5\) and \(y\) radius \(2\), starting at the northern point and travelling clockwise.</p></article>
+            <article class="group-card"><p>Parameterize the graph of \(y=x^2-1\) for \(-2\le x\le 2\), travelling from left to right.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="parameterization-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added.</p>
         </div>
       </section>
     </div>
