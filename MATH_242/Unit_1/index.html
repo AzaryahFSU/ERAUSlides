@@ -38,6 +38,7 @@
             <a href="#/inverse-trigonometric-functions"><span>3.9: Inverse Trigonometric Functions</span></a>
             <a href="#/integration-by-parts"><span>8.2: Integration by Parts</span></a>
             <a href="#/partial-fractions"><span>8.5: Partial Fractions</span></a>
+            <a href="#/trigonometric-integrals"><span>8.3: Trigonometric Integrals</span></a>
           </nav>
         </div>
       </section>
@@ -1546,6 +1547,194 @@
       </section>
 
       <section id="partial-fractions-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="trigonometric-integrals" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>8.3: Trigonometric Integrals</h1></div>
+      </section>
+
+      <section id="trig-integrals-basic-antiderivatives" class="standard-slide">
+        <header class="theme-header"><h2>Basic Trig Antiderivatives</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Reminder of what we have so far (see image):
+              <ul class="nested">
+                <li>Sine and cosine derivative chart (go CCW to see antiderivative)</li>
+                <li>Tangent and secant chart (to find antiderivative cover up the integrand)</li>
+                <li>The derivative of any co- function introduces a negative</li>
+              </ul>
+            </li>
+            <li>Also, the Pythagorean Theorem for trigonometric functions:
+              <ul class="nested">
+                <li>\(\sin^2\theta + \cos^2\theta = 1\) for any \(\theta\)</li>
+              </ul>
+            </li>
+            <li>Divide above equation by \(\cos^2\theta\):
+              <ul class="nested">
+                <li>\(\tan^2\theta + 1 = \sec^2\theta\)</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="trig-integrals-odd-one-out" class="standard-slide">
+        <header class="theme-header"><h2>Odd One Out</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson ibp-example-gallery ibp-cycle-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider integrals of the following form:
+            <div class="equation">\(\displaystyle \int\sin^m x\cos^n x\,dx\)</div></li>
+            <li>With the Pythagorean Theorem, we can exchange an even number of sines for cosines, or vice versa</li>
+            <li>If \(m\) is odd, pull the <strong>odd one out, </strong>and put it at the end. \(m-1\) is now even, allowing you to apply the PT, and perform \(u\) substitution on the <strong>odd one out</strong></li>
+            <li>Else, if \(n\) is odd, pull the <strong>odd one out, </strong>and put it at the end. \(n-1\) is now even, allowing you to apply the PT, and perform \(u\) substitution on the <strong>odd one out</strong></li>
+            <li>Else, if \(m\) and \(n\) are both even numbers, we use a different strategy</li>
+            <li>Ex</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \cos(2x)\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \sin^3 x\cos x\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \cos^3 x\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="trig-integrals-double-even" class="standard-slide">
+        <header class="theme-header"><h2>Double Even</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>If \(m\) and \(n\) are even,
+            <div class="equation">\(\displaystyle \int\sin^m x\cos^n x\,dx\)</div>
+            <div>we use the <strong>half-angle identities.</strong></div></li>
+            <li>Starting point is the double-angle identities, easier to memorize:
+              <ul class="nested">
+                <li>\(\cos(2x) = \cos^2 x - \sin^2 x\)</li>
+                <li>\(\sin(2x) = 2\sin(x)\cos(x)\)</li>
+              </ul>
+            </li>
+            <li>Both will be useful going forward. We derive the half-angle identities from the first:
+              <ul class="nested">
+                <li>Solving for \(\sin^2 x\):
+                  <ul class="nested">
+                    <li>\(\cos(2x) = \textcolor{blue}{\cos^2 x} - \sin^2 x\)</li>
+                    <li>\(\cos(2x) = \textcolor{blue}{(1 - \sin^2 x)} - \sin^2 x\)</li>
+                    <li>\(\cos(2x) = 1 - 2 \sin^2 x\)</li>
+                    <li>\(2\sin^2 x = 1 - \cos(2x)\)</li>
+                    <li>\(\sin^2 x = \frac{1 - \cos(2x)}{2}\)</li>
+                  </ul>
+                </li>
+                <li>Note how the <strong>angle </strong>on the left is <strong>half </strong>the angle on the right</li>
+                <li>Now solve for \(\cos^2 x\) instead</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="trig-integrals-sine-cosine-powers" class="standard-slide">
+        <header class="theme-header"><h2>Powers of Sine and Cosine</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson ibp-example-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int 10\sin^2 x\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \sin^2 x\cos^4 x\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{\pi/2}^{\pi}9\sin^3 x\cos^8 x\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{0}^{\pi/4}\sqrt{1+\cos(4x)}\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="trig-integrals-sine-cosine-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Integrate each of the following:</p>
+          <div class="tile-grid ibp-group-grid" style="--columns: 3">
+            <article class="group-card"><span class="practice-label">1.</span><div class="equation">\(\displaystyle \int \sin^3 x\cos^2 x\,dx\)</div></article>
+            <article class="group-card"><span class="practice-label">2.</span><div class="equation">\(\displaystyle \int \sin^4 x\cos^3 x\,dx\)</div></article>
+            <article class="group-card"><span class="practice-label">3.</span><div class="equation">\(\displaystyle \int \sin^2 x\cos^2 x\,dx\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="trig-integrals-tangent-secant" class="standard-slide">
+        <header class="theme-header"><h2>Tangent and Secant</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson ibp-example-gallery ibp-cycle-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider integrals of the form
+            <div class="equation">\(\displaystyle \int \tan^m x\sec^n x\,dx\)</div></li>
+            <li>No flowchart, just ideas: \(u\)-sub, IBP, Pythagorean Theorem</li>
+            <li>Special antiderivatives (derived using \(u\)-sub):
+            <div class="equation">\(\displaystyle \int \tan x\,dx=-\ln|\cos x|+C,\qquad\int \sec x\,dx=\ln|\sec x+\tan x|+C\)</div></li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \tan^4 x\sec^4 x\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int \sec^7(3x)\tan(3x)\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="trig-integrals-tangent-secant-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Integrate the following:</p>
+          <div class="tile-grid ibp-group-grid" style="--columns: 1">
+            <article class="group-card"><span class="practice-label">1.</span><div class="equation">\(\displaystyle \int \tan^3 x\sec^4 x\,dx\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="trig-integrals-products" class="standard-slide">
+        <header class="theme-header"><h2>Products of Sines and Cosines</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider integrals of the form
+            <div class="equation">\(\displaystyle \int \sin(mx)\sin(nx)\,dx,\qquad\int \sin(mx)\cos(nx)\,dx,\qquad\int \cos(mx)\cos(nx)\,dx\)</div></li>
+            <li>In this case, have a computer do the operation, understanding that the computer will use these formulae:
+            <div class="equation">\(\displaystyle \sin(mx)\sin(nx)=\frac{1}{2}\bigl[\cos((m-n)x)-\cos((m+n)x)\bigr]\)</div>
+            <div class="equation">\(\displaystyle \sin(mx)\cos(nx)=\frac{1}{2}\bigl[\sin((m-n)x)+\sin((m+n)x)\bigr]\)</div>
+            <div class="equation">\(\displaystyle \cos(mx)\cos(nx)=\frac{1}{2}\bigl[\cos((m-n)x)+\cos((m+n)x)\bigr]\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="trig-integrals-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
