@@ -1273,11 +1273,11 @@
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
             <li>Linear equations only have addition and multiplication by scalars</li>
-            <li>In order for a system of linear equations to be guaranteed a <strong>unique solution, </strong>there must be as many unique equations as there are variables</li>
+            <li>In order for a system of linear equations to be guaranteed a <strong>unique solution, </strong>there must be as many linearly independent equations as there are variables</li>
             <li>Example:
             <div class="equation">\(\displaystyle \left\{\begin{alignedat}{2}A+B\phantom{{}-2C}&amp;\ &amp;&amp;=5\\2A-B\phantom{{}-2C}&amp;\ &amp;&amp;=2\\3A+4B-2C&amp;\ &amp;&amp;=10\end{alignedat}\right.\)</div>
               <ul class="nested">
-                <li>Three equations, three unknowns (\(A,B,C\)) means there is a unique solution</li>
+                <li>Three linearly independent equations for three unknowns (\(A,B,C\)) guarantee a unique solution</li>
               </ul>
             </li>
             <li>Partial fractions create a system of linear equations
@@ -1379,7 +1379,7 @@
           <ul class="bullet-list" data-reveal-bullets>
             <li>To use Partial Fractions, you must follow a separate set of rules, which I introduce now:
               <ul class="nested">
-                <li>To do partial fractions, the highest power of \(x\) must <strong>exclusively </strong>be in the denominator</li>
+                <li>To do partial fractions, the numerator’s degree must be <strong>less than</strong> the denominator’s. If the numerator’s degree is at least the denominator’s, do polynomial long division first.</li>
                 <li>We do not consider imaginary solutions</li>
                 <li>The denominator must be completely factored. Allowable factors:
                   <ul class="nested">
@@ -1411,8 +1411,8 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Recall that we only can perform Partial Fractions if the highest power of \(x\) is exclusively in the denominator</li>
-            <li>The reason then, for the special rules, is to ensure that there are as many unique variables as unique equations
+            <li>Recall that we can only perform Partial Fractions if the numerator’s degree is less than the denominator’s</li>
+            <li>The reason then, for the special rules, is to ensure that there are as many linearly independent equations as there are variables
               <ul class="nested">
                 <li>We therefore guarantee a unique solution</li>
               </ul>
@@ -1455,7 +1455,7 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>We can only perform Partial Fractions if the highest power of \(x\) is exclusively in the denominator</li>
+            <li>We can only perform Partial Fractions if the numerator’s degree is less than the denominator’s</li>
             <li>However, when this does not hold true, we can force the issue, for example:
             <div class="equation">\(\displaystyle \frac{x^3+2x+1}{(x-1)(x+2)}=x-1+\frac{5x-1}{(x-1)(x+2)}\)</div>
               <ul class="nested">
@@ -1501,7 +1501,7 @@
         <div class="content split-content rate-lesson rate-activity-layout">
           <ul class="bullet-list" data-reveal-bullets>
             <li>Aliph drops from a Cessna, trusting Kai to catch up to her with a parachute</li>
-            <li>She weighs 40 kg</li>
+            <li>Her mass is 40 kg. Assume her initial vertical velocity is \(v(0)=0\).</li>
             <li>Gravity pulls down at 10 m/s\(^2\)</li>
             <li>Air resistance pushes up with drag force \(F_{\text{drag}} = 0.2v^2\)</li>
             <li>Newton’s Second Law: \(m\frac{dv}{dt} = F_{\text{grav}} - F_{\text{drag}}\)</li>
