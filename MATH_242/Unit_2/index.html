@@ -37,6 +37,7 @@
             <a href="#/shell-method"><span>6.2: Volumes using Cylindrical Shells</span></a>
             <a href="#/parameterization"><span>11.1: Parameterization of Plane Curves</span></a>
             <a href="#/parametric-arclength"><span>11.2: Arclength of Parametric Curves</span></a>
+            <a href="#/polar-coordinates"><span>11.3: Polar Coordinates</span></a>
           </nav>
         </div>
       </section>
@@ -875,6 +876,194 @@
             <li>Find the length of the parameterization:
             <div class="equation">\(\displaystyle x=\frac{(4t+8)^{3/2}}{6},\quad y=t+\frac{t^2}{2},\quad 0\le t\le 3\)</div></li>
           </ul>
+        </div>
+      </section>
+
+      <section id="polar-coordinates" class="divider-slide volume-divider" data-transition="fade">
+        <div class="divider-content"><h1>11.3: Polar Coordinates</h1></div>
+      </section>
+
+      <section id="polar-equations" class="standard-slide">
+        <header class="theme-header"><h2>Polar Equations</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson volume-dense">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The positions of aircraft and celestial bodies are not given in \((x,y)\) coordinates</li>
+            <li>The are given by bearing (angle(s) from a specified reference) and distance</li>
+            <li>“Aircraft is 37 miles out, bearing 47 degrees north of east”
+              <ul class="nested">
+                <li>“Bogie is on our 6, 10 clicks out”</li>
+              </ul>
+            </li>
+            <li>In mathematics, we define the system of Polar Coordinates
+              <ul class="nested">
+                <li>The titular pole is the origin</li>
+              </ul>
+            </li>
+            <li>Coordinates are given as a pair \((r,\theta)\)
+              <ul class="nested">
+                <li>\(r\): distance from the pole</li>
+                <li>\(\theta\): angle <strong>CCW </strong>from <strong>the positive \(x\)-axis</strong>
+                  <ul class="nested">
+                    <li>Standard mathematical angle</li>
+                    <li>Strange from a pilot’s perspective, where due north is \(0^\circ\)</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>To plot coordinates, Rotate the prescribed amount, then go out the distance (see animation)</li>
+          </ul>
+          <figure class="media-frame volume-video" data-reveal-with="last" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Plotting polar points by rotating first and then moving along the radial direction">
+              <source src="assets/polar-coordinates/plot-polar-points.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="polar-plotting-points" class="standard-slide">
+        <header class="theme-header"><h2>Plotting Points</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-practice">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Negative \(r\): Go backwards from prescribed direction</li>
+            <li>Negative \(\theta\): Rotate clockwise</li>
+            <li>Ex: Plot the following</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle (1,\pi/6)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle (3,\pi/2)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle (-2,-\pi/3)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle (2,-\pi/4)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle (2,-11\pi/6)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle (2,\pi/6)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle (-2,7\pi/6)\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="polar-compare-cartesian" class="standard-slide">
+        <header class="theme-header"><h2>Compare with Cartesian</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Both Polar and Cartesian \((x,y)\) describe positions in 2D space, with reference to the pole/origin</li>
+            <li>We can therefore translate (see image)
+            <div class="equation">\(\displaystyle x=r\cos\theta,\quad y=r\sin\theta\)</div></li>
+            <li>Then, by the Pythagorean Identity…
+            <div class="equation">\(\displaystyle x^2+y^2=r^2\)</div></li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2">
+            <button class="zoom-trigger" type="button" data-zoom-image="Polar and Cartesian coordinates" aria-label="Enlarge the polar and Cartesian coordinate diagram" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <img src="assets/polar-coordinates/polar-cartesian-diagram.png" alt="Point A with Cartesian components x and y, polar radius r, and angle theta measured from the positive x-axis">
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <section id="polar-graphing" class="standard-slide">
+        <header class="theme-header"><h2>Graphing in Polar</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-practice">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>When in doubt, use t-tables</li>
+            <li>If necessary, translate into Cartesian</li>
+            <li>Ex: Graph the following</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle r=3\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle r=\theta\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle r\cos\theta=-4\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle r=\frac{4}{2\cos\theta-\sin\theta}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="polar-graphing-regions" class="standard-slide">
+        <header class="theme-header"><h2>Graphing Regions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson parameterization-extension">
+          <div class="split-content">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>We could easily define rectangular regions using inequalities:
+              <div class="equation">\(\displaystyle -1\le x\le 2,\quad -3&lt;y\le 3\)</div></li>
+              <li>In polar, we can easily define pie slices and wedges (See animation)</li>
+              <li>Ex: Graph these regions</li>
+            </ul>
+            <figure class="media-frame volume-video" data-reveal-with="2" data-reveal-video>
+              <video controls muted playsinline preload="none" aria-label="Cartesian rectangles and polar slices and wedges defined with inequalities">
+                <source src="assets/polar-coordinates/coordinate-regions.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle 1\le r\le 2,\quad 0\le\theta\le\pi/2\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle 2\pi/3\le\theta\le 5\pi/6\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="polar-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="tile-grid volume-group-grid" style="--columns: 2">
+            <article class="group-card">
+              <p>Graph these expressions:</p>
+              <div class="equation">\(\displaystyle \theta=\frac{\pi}{4}\)</div>
+              <div class="equation">\(\displaystyle r^2=4r\cos\theta\)</div>
+            </article>
+            <article class="group-card">
+              <p>Graph this region</p>
+              <div class="equation">\(\displaystyle 0\le r\le 3,\quad \frac{\pi}{6}\le\theta\le\frac{2\pi}{3}\)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="polar-future" class="standard-slide">
+        <header class="theme-header"><h2>Future</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>In Calculus III, polar coordinates will form the backbone of two new 3D systems:
+              <ul class="nested">
+                <li>Cylindrical</li>
+                <li>Spherical</li>
+              </ul>
+            </li>
+            <li>You’ll need to be able to identify regions in polar easily</li>
+            <li>Good luck 🤭</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="polar-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be Added</p>
         </div>
       </section>
     </div>
