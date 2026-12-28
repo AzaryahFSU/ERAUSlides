@@ -36,6 +36,7 @@
             <a href="#/disk-washer"><span>6.1: Volumes of Revolution using DiskWashers</span></a>
             <a href="#/shell-method"><span>6.2: Volumes using Cylindrical Shells</span></a>
             <a href="#/parameterization"><span>11.1: Parameterization of Plane Curves</span></a>
+            <a href="#/parametric-arclength"><span>11.2: Arclength of Parametric Curves</span></a>
           </nav>
         </div>
       </section>
@@ -794,6 +795,86 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <p>To be added.</p>
+        </div>
+      </section>
+
+      <section id="parametric-arclength" class="divider-slide volume-divider" data-transition="fade">
+        <div class="divider-content"><h1>11.2: Arclength of Parametric Curves</h1></div>
+      </section>
+
+      <section id="parametric-arclength-calculus" class="standard-slide">
+        <header class="theme-header"><h2>Calculus and Parameterizations</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>There’s simple Calculus to be done with Parameterizations: \(dy/dx = \frac{dy/dt}{dx/dt}\)</li>
+            <li>Speed of a parameterization: \(\sqrt{(dx/dt)^2 + (dy/dt)^2}\) (Pythagorean Identity)
+              <ul class="nested">
+                <li>If you were travelling 3 mph north at the same as you travelled 4 mph east, your speed is 5 mph</li>
+              </ul>
+            </li>
+            <li>To find the length of a parameterization/curve, integrate the speed function!
+              <ul class="nested">
+                <li>Speed \(\times\) time = Distance travelled</li>
+                <li>Length of the parameterization from \(t = t_1\) to \(t = t_2\):
+                <div class="equation">\(\displaystyle L(t_1,t_2)=\int_{t_1}^{t_2}\sqrt{(dx/dt)^2+(dy/dt)^2}\,dt\)</div></li>
+                <li>This formula is
+                  <ul class="nested">
+                    <li>Hard</li>
+                    <li>Impractical</li>
+                    <li>Unforgiving</li>
+                    <li>On the Exam</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="parametric-arclength-examples" class="standard-slide">
+        <header class="theme-header"><h2>Arclength</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-practice">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Find the arclength/length of the parameterization</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle x=r\cos t,\quad y=r\sin t,\quad 0\le t\le 2\pi\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle x=\cos^3 t,\quad y=\sin^3 t,\quad 0\le t\le 2\pi\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="parametric-arclength-rc-track" class="standard-slide">
+        <header class="theme-header"><h2>RC Track</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Kai is 3D printing a race track inspired by the Lemniscate of Gerono
+            <div class="equation">\(\displaystyle \begin{cases}x=\cos t,\\y=\sin t\cos t\end{cases}\)</div></li>
+            <li>He can size it up or down easily, but what is the length of the track?</li>
+            <li><a href="assets/parameterization/integral-calculator.html" target="_blank" rel="noopener">Use this calculator when you’ve simplified the integral</a></li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="parametric-arclength-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Find the length of the parameterization:
+            <div class="equation">\(\displaystyle x=\frac{(4t+8)^{3/2}}{6},\quad y=t+\frac{t^2}{2},\quad 0\le t\le 3\)</div></li>
+          </ul>
         </div>
       </section>
     </div>

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Numerical Integral Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192b3d;
+      --muted: #465d73;
+      --accent: #174d78;
+      --border: #c7d6e2;
+      --surface: #fff;
+      font: 100%/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #edf3f7; }
+    main {
+      width: min(46rem, calc(100% - 1.5rem));
+      margin: clamp(1rem, 6vw, 3rem) auto;
+      padding: clamp(1rem, 4vw, 2rem);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: var(--surface);
+      box-shadow: 0 1rem 2.5rem #26496610;
+    }
+    h1 { margin: 0; font-size: clamp(1.5rem, 4.5vw, 2.2rem); line-height: 1.15; letter-spacing: -.035em; }
+    .definition { color: var(--accent); font: 1.5rem/1.6 Cambria, Georgia, serif; margin: .3rem 0 1.1rem; }
+    label { display: block; font-weight: 650; }
+    .fields { display: grid; gap: .7rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: .85rem; }
+    input {
+      display: block;
+      width: 100%;
+      margin: .25rem 0 0;
+      padding: .55rem .65rem;
+      color: var(--ink);
+      background: #fafcfe;
+      border: 1px solid #91a7ba;
+      border-radius: .45rem;
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+    #integrand { font-family: "Cascadia Mono", Consolas, monospace; }
+    button {
+      margin-top: 1rem;
+      padding: .55rem 1.1rem;
+      border: 0;
+      border-radius: .45rem;
+      color: #fff;
+      background: var(--accent);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover:enabled { background: #246592; }
+    button:disabled { opacity: .52; cursor: default; }
+    :focus-visible { outline: 2px solid #3078b2; outline-offset: 3px; }
+    .output {
+      margin-top: 1.2rem;
+      padding: .8rem 1rem;
+      border: 1px solid #c9dfec;
+      border-radius: .6rem;
+      background: #eef6fb;
+    }
+    .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin: 0; gap: .75rem; }
+    dt { color: var(--muted); font-size: .91rem; }
+    dd {
+      color: #133f62;
+      margin: .15rem 0 0;
+      font-size: clamp(1.12rem, 3.5vw, 1.45rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    .output p { margin: 0; overflow-wrap: anywhere; }
+    .output .warning, .output .note { margin-top: .6rem; }
+    .warning { color: #803b1f; }
+    .note, .fallback, details { color: var(--muted); font-size: .91rem; }
+    details { margin-top: 1rem; }
+    summary { cursor: pointer; font-weight: 650; }
+    details p { margin: .45rem 0 0; overflow-wrap: anywhere; }
+    @media (max-width: 33rem) {
+      .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Numerical Integral Calculator</h1>
+    <p class="definition" aria-label="Integral of f of t from a to b"><span aria-hidden="true">∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>f</i>(<i>t</i>) d<i>t</i></span></p>
+
+    <div id="controls">
+      <label for="integrand">Integrand <i>f</i>(<i>t</i>)</label>
+      <input id="integrand" type="text" spellcheck="false" maxlength="512" autocomplete="off">
+      <div class="fields">
+        <label for="lower">Lower bound <i>a</i><input id="lower" type="text" maxlength="128" spellcheck="false"></label>
+        <label for="upper">Upper bound <i>b</i><input id="upper" type="text" maxlength="128" spellcheck="false"></label>
+        <label for="tolerance">Absolute tolerance<input id="tolerance" type="text" maxlength="128" spellcheck="false" value="1e-10"></label>
+      </div>
+      <button type="button" id="compute" disabled>Compute integral</button>
+    </div>
+
+    <p class="fallback" id="fallback">Open the downloaded HTML in your browser to use the calculator.</p>
+    <div class="output" id="output" role="status" aria-atomic="true" hidden>
+      <p id="problem" class="warning" hidden></p>
+      <div id="calculation" hidden>
+        <dl class="values">
+          <div><dt>Integral</dt><dd id="integral"></dd></div>
+          <div><dt>Estimated absolute error</dt><dd id="error"></dd></div>
+        </dl>
+        <p class="note" id="evaluation-count"></p>
+        <p class="warning" id="accuracy" hidden></p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Input syntax and error estimate</summary>
+      <p>Use <code>t</code> for the variable and radians for trigonometric functions. Powers and implicit multiplication work in expressions such as <code>cos^2(2t)</code> and bounds such as <code>2pi</code>.</p>
+      <p>Functions include <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>sqrt</code>, <code>cbrt</code>, <code>abs</code>, <code>exp</code>, <code>ln</code>, and <code>log10</code>. Constants include <code>pi</code> and <code>e</code>.</p>
+      <p>Adaptive Gauss–Kronrod quadrature compares two rules on each subinterval to estimate the absolute error. This is a numerical estimate of the margin of error.</p>
+    </details>
+  </main>
+
+  <script>
+    "use strict";
+
+    const functions = new Map(Object.entries({
+      sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos,
+      atan: Math.atan, sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, exp: Math.exp,
+      ln: Math.log, log: Math.log, log10: Math.log10
+    }));
+    const constants = new Map([["pi", Math.PI], ["e", Math.E]]);
+    const numericToken = /^(?:\d|\.\d)/;
+    const nameToken = /^[a-z]/;
+
+    function compile(source, allowVariable) {
+      const normalized = source.toLowerCase().replace(/−/g, "-").replace(/[×·]/g, "*")
+        .replace(/÷/g, "/").replace(/π/g, " pi ").replace(/²/g, "^2").replace(/³/g, "^3");
+      const tokens = normalized.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-z][a-z0-9]*|[^\s]/g) || [];
+      let position = 0;
+      const peek = () => tokens[position];
+      const read = () => tokens[position++];
+
+      function expect(token, message) {
+        if (read() !== token) throw new Error(message);
+      }
+
+      function binary(operator, left, right) {
+        switch (operator) {
+          case "+": return (t) => left(t) + right(t);
+          case "-": return (t) => left(t) - right(t);
+          case "*": return (t) => left(t) * right(t);
+          case "/": return (t) => {
+            const denominator = right(t);
+            return denominator === 0 ? NaN : left(t) / denominator;
+          };
+          case "^": return (t) => left(t) ** right(t);
+        }
+      }
+
+      function sum() {
+        let left = product();
+        while (peek() === "+" || peek() === "-") {
+          left = binary(read(), left, product());
+        }
+        return left;
+      }
+
+      function product() {
+        let left = signed();
+        while (position < tokens.length) {
+          const next = peek();
+          if (next === "*" || next === "/") {
+            left = binary(read(), left, signed());
+          } else if (next === "(" || numericToken.test(next) || nameToken.test(next)) {
+            left = binary("*", left, signed());
+          } else {
+            break;
+          }
+        }
+        return left;
+      }
+
+      function signed() {
+        if (peek() === "+") { read(); return signed(); }
+        if (peek() === "-") {
+          read();
+          const operand = signed();
+          return (t) => -operand(t);
+        }
+        const base = atom();
+        if (peek() !== "^") return base;
+        read();
+        return binary("^", base, signed());
+      }
+
+      function group() {
+        const inside = sum();
+        expect(")", "Close the open parenthesis with ).");
+        return inside;
+      }
+
+      function powerBeforeArgument() {
+        if (peek() === "(") { read(); return group(); }
+        let sign = 1;
+        if (peek() === "-" || peek() === "+") sign = read() === "-" ? -1 : 1;
+        const token = read();
+        if (!token || !numericToken.test(token)) {
+          throw new Error("Use a number or a parenthesized expression for the function’s power.");
+        }
+        const exponent = sign * Number(token);
+        if (!Number.isFinite(exponent)) throw new Error("The power is outside the numeric range.");
+        return () => exponent;
+      }
+
+      function atom() {
+        const token = read();
+        if (token === "(") return group();
+        if (token === "t") {
+          if (!allowVariable) throw new Error("Enter a number or a constant expression.");
+          return (t) => t;
+        }
+        if (constants.has(token)) return () => constants.get(token);
+        const fn = functions.get(token);
+        if (fn) {
+          let exponent;
+          if (peek() === "^") {
+            read();
+            exponent = powerBeforeArgument();
+          }
+          expect("(", "Put the argument of " + token + " in parentheses.");
+          const argument = group();
+          const value = (t) => fn(argument(t));
+          return exponent ? binary("^", value, exponent) : value;
+        }
+        if (token && numericToken.test(token)) {
+          const value = Number(token);
+          if (!Number.isFinite(value)) throw new Error("A number is outside the calculator’s numeric range.");
+          return () => value;
+        }
+        throw new Error(token ? "Unexpected input “" + token + "”." : "Enter or complete the expression.");
+      }
+
+      const result = sum();
+      if (position < tokens.length) throw new Error("Unexpected input “" + peek() + "”.");
+      return result;
+    }
+
+    const nodes = [
+      0.9914553711208126, 0.9491079123427585, 0.8648644233597691, 0.7415311855993944,
+      0.5860872354676911, 0.4058451513773972, 0.2077849550078985, 0
+    ];
+    const kronrodWeights = [
+      0.02293532201052922, 0.06309209262997855, 0.1047900103222502, 0.1406532597155259,
+      0.1690047266392679, 0.1903505780647854, 0.2044329400752989, 0.2094821410847278
+    ];
+    const gaussWeights = [
+      0, 0.1294849661688697, 0, 0.2797053914892767,
+      0, 0.3818300505051189, 0, 0.4179591836734694
+    ];
+
+    function estimatePanel(sample, left, right) {
+      const half = (right - left) / 2;
+      const mid = left + half;
+      const center = sample(mid);
+      const pairs = [];
+      let scale = Math.abs(center);
+      for (let i = 0; i < 7; i++) {
+        const offset = half * nodes[i];
+        const below = sample(mid - offset);
+        const above = sample(mid + offset);
+        pairs.push([below, above]);
+        scale = Math.max(scale, Math.abs(below), Math.abs(above));
+      }
+
+      if (scale === 0) return { left, right, mid, value: 0, error: 0, roundoff: 0 };
+      const scaledCenter = center / scale;
+      let kronrod = kronrodWeights[7] * scaledCenter;
+      let gauss = gaussWeights[7] * scaledCenter;
+      let absolute = kronrodWeights[7] * Math.abs(scaledCenter);
+      for (const [i, pair] of pairs.entries()) {
+        const below = pair[0] / scale;
+        const above = pair[1] / scale;
+        kronrod += kronrodWeights[i] * (below + above);
+        gauss += gaussWeights[i] * (below + above);
+        absolute += kronrodWeights[i] * (Math.abs(below) + Math.abs(above));
+      }
+
+      const mean = kronrod / 2;
+      let deviation = kronrodWeights[7] * Math.abs(scaledCenter - mean);
+      for (const [i, pair] of pairs.entries()) {
+        deviation += kronrodWeights[i] * (Math.abs(pair[0] / scale - mean) + Math.abs(pair[1] / scale - mean));
+      }
+
+      // Compare the embedded rules and rescale their difference by the sampled variation.
+      const difference = Math.abs(kronrod - gauss);
+      const adjusted = difference && deviation
+        ? deviation * Math.min(1, (200 * difference / deviation) ** 1.5)
+        : difference;
+      const roundoff = (50 * Number.EPSILON * absolute * scale) * half;
+      const value = (kronrod * half) * scale;
+      const error = Math.max((adjusted * scale) * half, roundoff);
+      if (!Number.isFinite(value) || !Number.isFinite(error)) {
+        throw new Error("The integral or its error estimate exceeds the calculator’s numeric range.");
+      }
+      return { left, right, mid, value, error, roundoff };
+    }
+
+    function sumPanels(panels, property) {
+      let sum = 0;
+      let correction = 0;
+      for (const panel of panels) {
+        const addend = panel[property] - correction;
+        const next = sum + addend;
+        correction = (next - sum) - addend;
+        sum = next;
+      }
+      return sum;
+    }
+
+    function integrate(integrand, lower, upper, tolerance) {
+      if (lower === upper) return { value: 0, error: 0, evaluations: 0, converged: true };
+      const start = Math.min(lower, upper);
+      const end = Math.max(lower, upper);
+      const width = end - start;
+      if (!Number.isFinite(width)) throw new Error("The interval is too wide for this calculator.");
+
+      let evaluations = 0;
+      function sample(t) {
+        evaluations++;
+        const value = integrand(t);
+        if (!Number.isFinite(value)) {
+          throw new Error("The integrand has no finite real value at t = " + format(t) + ".");
+        }
+        return value;
+      }
+
+      const panels = [];
+      const initialPanels = 16;
+      let left = start;
+      for (let i = 1; i <= initialPanels; i++) {
+        const right = i === initialPanels ? end : start + width * (i / initialPanels);
+        if (right > left) panels.push(estimatePanel(sample, left, right));
+        left = right;
+      }
+
+      const maximumPanels = 3500;
+      let totalError = sumPanels(panels, "error");
+      let roundoff = sumPanels(panels, "roundoff");
+
+      while (panels.length < maximumPanels) {
+        const target = roundoff > tolerance ? 2 * roundoff : tolerance;
+        if (totalError <= target) break;
+        let worstIndex = -1;
+        let highestError = 0;
+        for (const [i, panel] of panels.entries()) {
+          if (panel.error > highestError && panel.mid > panel.left && panel.mid < panel.right) {
+            worstIndex = i;
+            highestError = panel.error;
+          }
+        }
+        if (worstIndex === -1) break;
+        const worst = panels[worstIndex];
+        const lowerHalf = estimatePanel(sample, worst.left, worst.mid);
+        const upperHalf = estimatePanel(sample, worst.mid, worst.right);
+        panels[worstIndex] = lowerHalf;
+        panels.push(upperHalf);
+        totalError += lowerHalf.error + upperHalf.error - worst.error;
+        roundoff += lowerHalf.roundoff + upperHalf.roundoff - worst.roundoff;
+      }
+
+      const value = sumPanels(panels, "value") * Math.sign(upper - lower);
+      const error = sumPanels(panels, "error");
+      if (!Number.isFinite(value) || !Number.isFinite(error)) {
+        throw new Error("The integral or its error estimate exceeds the calculator’s numeric range.");
+      }
+      return { value, error, evaluations, converged: error <= tolerance };
+    }
+
+    function format(value, digits = 15) {
+      return String(Number(value.toPrecision(digits))).replace(/-/g, "−");
+    }
+
+    function readField(id, label, allowVariable = false) {
+      const field = document.getElementById(id);
+      try {
+        const evaluate = compile(field.value, allowVariable);
+        if (allowVariable) return evaluate;
+        const value = evaluate();
+        if (!Number.isFinite(value)) throw new Error("Enter a finite real number.");
+        if (id === "tolerance" && value <= 0) throw new Error("Enter a positive value.");
+        return value;
+      } catch (failure) {
+        field.focus();
+        throw new Error(label + ". " + failure.message);
+      }
+    }
+
+    const controls = document.getElementById("controls");
+    const compute = document.getElementById("compute");
+    const output = document.getElementById("output");
+    const problem = document.getElementById("problem");
+    const calculation = document.getElementById("calculation");
+    const accuracy = document.getElementById("accuracy");
+
+    function calculate() {
+      try {
+        const integrand = readField("integrand", "Integrand", true);
+        const lower = readField("lower", "Lower bound");
+        const upper = readField("upper", "Upper bound");
+        const tolerance = readField("tolerance", "Absolute tolerance");
+        const result = integrate(integrand, lower, upper, tolerance);
+        document.getElementById("integral").textContent = format(result.value);
+        document.getElementById("error").textContent = "±" + format(result.error, 5);
+        document.getElementById("evaluation-count").textContent = result.evaluations.toLocaleString("en-US") + " function evaluations";
+        accuracy.textContent = "The estimated error exceeds the requested tolerance. Treat the result as provisional.";
+        accuracy.hidden = result.converged;
+        problem.hidden = true;
+        calculation.hidden = false;
+      } catch (failure) {
+        problem.textContent = failure.message;
+        problem.hidden = false;
+        calculation.hidden = true;
+      }
+      output.hidden = false;
+    }
+
+    compute.addEventListener("click", calculate);
+    controls.addEventListener("input", () => { output.hidden = true; });
+    controls.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && event.target.tagName === "INPUT" && !event.isComposing && !event.repeat) {
+        event.preventDefault();
+        calculate();
+      }
+    });
+    compute.disabled = false;
+    document.getElementById("fallback").hidden = true;
+  </script>
+</body>
+</html>
