@@ -431,7 +431,36 @@
     deck.on('slidechanged', closeGraph);
   }
 
+  function bindInlineVideos() {
+    const videos = [...document.querySelectorAll('[data-reveal-video] video')];
+    let active;
+    const pauseOtherVideos = current => {
+      for (const video of videos) {
+        if (video !== current && !video.paused) video.pause();
+      }
+    };
+
+    for (const video of videos) {
+      video.addEventListener('play', () => pauseOtherVideos(video));
+    }
+
+    function sync() {
+      const revealed = deck.getCurrentSlide()?.querySelectorAll('[data-reveal-video].visible video');
+      const next = revealed?.[revealed.length - 1];
+      if (next === active) return;
+      pauseOtherVideos(next);
+      if (active?.readyState) active.currentTime = 0;
+      active = next;
+      if (active && !reduceMotion) active.play().catch(() => {});
+    }
+
+    for (const event of ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden']) {
+      deck.on(event, sync);
+    }
+  }
+
   bindAnswerTiles();
+  bindInlineVideos();
   bindGraphDialog();
 
 

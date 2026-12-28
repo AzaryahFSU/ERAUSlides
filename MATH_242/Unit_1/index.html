@@ -37,6 +37,7 @@
             <a href="#/review-u-sub"><span>Review Skill: U-Sub</span></a>
             <a href="#/inverse-trigonometric-functions"><span>3.9: Inverse Trigonometric Functions</span></a>
             <a href="#/integration-by-parts"><span>8.2: Integration by Parts</span></a>
+            <a href="#/partial-fractions"><span>8.5: Partial Fractions</span></a>
           </nav>
         </div>
       </section>
@@ -1219,6 +1220,332 @@
       </section>
 
       <section id="ibp-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="partial-fractions" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>8.5: Partial Fractions</h1></div>
+      </section>
+
+      <section id="partial-fractions-intro" class="standard-slide">
+        <header class="theme-header"><h2>Partial Fractions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>If you were asked to integrate the following:
+            <div class="equation">\(\displaystyle \int\frac{x^2+x+1}{x^3+x}\,dx\)</div></li>
+            <li>You might rightfully break into tears</li>
+            <li>However, if we could determine that
+            <div class="equation">\(\displaystyle \frac{x^2+x+1}{x^3+x}=\frac{1}{x}+\frac{1}{x^2+1}\)</div>
+            <div>Suddenly the integral is simple!</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="partial-fractions-rational-functions" class="standard-slide">
+        <header class="theme-header"><h2>Rational Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The introductory example was <strong>rational:</strong>
+              <ul class="nested">
+                <li>One polynomial divided by another</li>
+              </ul>
+            </li>
+            <li>The method of <strong>partial fractions </strong>is breaking a rational into its most elementary parts:
+            <div class="equation">\(\displaystyle \frac{x^2+x+1}{x^3+x}=\frac{1}{x}+\frac{1}{x^2+1}\)</div></li>
+            <li>We will do this by solving a linear system of equations
+              <ul class="nested">
+                <li>Don’t worry, we’ll cheat</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="partial-fractions-linear-system" class="standard-slide">
+        <header class="theme-header"><h2>System of Linear Equations</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Linear equations only have addition and multiplication by scalars</li>
+            <li>In order for a system of linear equations to be guaranteed a <strong>unique solution, </strong>there must be as many unique equations as there are variables</li>
+            <li>Example:
+            <div class="equation">\(\displaystyle \left\{\begin{alignedat}{2}A+B\phantom{{}-2C}&amp;\ &amp;&amp;=5\\2A-B\phantom{{}-2C}&amp;\ &amp;&amp;=2\\3A+4B-2C&amp;\ &amp;&amp;=10\end{alignedat}\right.\)</div>
+              <ul class="nested">
+                <li>Three equations, three unknowns (\(A,B,C\)) means there is a unique solution</li>
+              </ul>
+            </li>
+            <li>Partial fractions create a system of linear equations
+              <ul class="nested">
+                <li>But we will cheat to solve them</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="partial-fractions-coefficients" class="standard-slide">
+        <header class="theme-header"><h2>Partial Fractions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider that
+            <div class="equation">\(\displaystyle \frac{1}{(x-2)(x+3)}=\frac{A}{x-2}+\frac{B}{x+3}\)</div></li>
+            <li>The goal is to solve for unknowns \(A,B\)</li>
+            <li>First multiply by the denominator on the left <strong>to both sides</strong>
+              <ul class="nested">
+                <li>No more fractions</li>
+                <li><strong>Follow the underlying pattern! Don’t stress on the mathematics too much!</strong>
+                <div class="equation">\(\displaystyle 1=A(x+3)+B(x-2)\)</div></li>
+              </ul>
+            </li>
+            <li>Each power of \(x\) creates its own unique equation:
+              <ul class="nested">
+                <li>0th Power: \(1 = 3A - 2B\)</li>
+                <li>1st Power \(0 = A + B\)</li>
+              </ul>
+            </li>
+            <li>By solving this system, we succeed</li>
+            <li>But let’s cheat</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="partial-fractions-sharpshootin" class="standard-slide">
+        <header class="theme-header"><h2>Sharpshootin’ Method</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>This equation must hold for any value of \(x\), including the ones that are most beneficial to us
+            <div class="equation">\(\displaystyle 1=A(x+3)+B(x-2)\)</div>
+              <ul class="nested">
+                <li>Try \(x = -3\)</li>
+                <li>Now try \(x = 2\)</li>
+              </ul>
+            </li>
+            <li>Why would we try these?</li>
+            <li>Now integrate:
+            <div class="equation">\(\displaystyle \int\frac{1}{(x-2)(x+3)}\,dx\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="partial-fractions-repeated-factors" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider that
+            <div class="equation">\(\displaystyle \frac{x^2+x+1}{(x-2)^3}=\frac{A}{x-2}+\frac{B}{(x-2)^2}+\frac{C}{(x-2)^3}\)</div></li>
+            <li>Multiply by the denominator on the left, removing the fractions</li>
+            <li>Use the sharpshootin’ method, what is a good choice for \(x\)?
+            <div class="equation">\(\displaystyle x^2+x+1=A(x-2)^2+B(x-2)+C\)</div></li>
+            <li>After \(x = 2\), you might be shootin’ blanks</li>
+            <li>What now? Fire wherever you’d like
+              <ul class="nested">
+                <li>Try \(x=0\)</li>
+                <li>Try \(x = 1\)</li>
+                <li>Then solve that system the old fashioned way, no cheating this time 🥲</li>
+              </ul>
+            </li>
+            <li>Now integrate:
+            <div class="equation">\(\displaystyle \int\frac{x^2+x+1}{(x-2)^3}\,dx\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="partial-fractions-quadratic-example" class="standard-slide">
+        <header class="theme-header"><h2>Example</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Now use what we’ve been doing to solve the Partial Fractions:
+            <div class="equation">\(\displaystyle \frac{x^2+x+1}{(x-2)(x^2+9)}=\frac{A}{x-2}+\frac{Bx+C}{x^2+9}\)</div></li>
+            <li>Then, find the antiderivative:
+            <div class="equation">\(\displaystyle \int\frac{x^2+x+1}{(x-2)(x^2+9)}\,dx\)</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="partial-fractions-rules" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson pf-factor-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To use Partial Fractions, you must follow a separate set of rules, which I introduce now:
+              <ul class="nested">
+                <li>To do partial fractions, the highest power of \(x\) must <strong>exclusively </strong>be in the denominator</li>
+                <li>We do not consider imaginary solutions</li>
+                <li>The denominator must be completely factored. Allowable factors:
+                  <ul class="nested">
+                    <li>Linear factors, \(x - c\)</li>
+                    <li>Irreducible quadratics: \(x^2 + a^2\), and \(ax^2 + bx + c\), where the solutions are imaginary</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>For rational fractions with a denominator made of the above, there must be a unique choice of \(A,B,C,\dots\) such that</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Factor type" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><p>Unique linear factors:</p><div class="equation">\(\displaystyle \frac{1}{(x-2)(x+3)}=\frac{A}{x-2}+\frac{B}{x+3}\)</div></article>
+                <article data-gallery-item><p>Repeated linear factors:</p><div class="equation">\(\displaystyle \frac{x^2+x+1}{(x-2)^3}=\frac{A}{x-2}+\frac{B}{(x-2)^2}+\frac{C}{(x-2)^3}\)</div></article>
+                <article data-gallery-item><p>Irreducible quadratic factors:</p><div class="equation">\(\displaystyle \frac{x^2+x+1}{(x-2)(x^2+3)}=\frac{A}{x-2}+\frac{Bx+C}{x^2+3}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="partial-fractions-equation-count" class="standard-slide">
+        <header class="theme-header"><h2>Raison d’Etre</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Recall that we only can perform Partial Fractions if the highest power of \(x\) is exclusively in the denominator</li>
+            <li>The reason then, for the special rules, is to ensure that there are as many unique variables as unique equations
+              <ul class="nested">
+                <li>We therefore guarantee a unique solution</li>
+              </ul>
+            </li>
+            <li>Example:
+            <div class="equation">\(\displaystyle \frac{A}{x-2}+\frac{B}{(x-2)^2}+\frac{C}{(x-2)^3}=\frac{Ax^2-4Ax+Bx+4A-2B+C}{(x-2)^3}\)</div>
+              <ul class="nested">
+                <li>3 Powers of \(x\) (0, 1, and 2), three unknowns \(A,B,C\)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="partial-fractions-examples" class="standard-slide">
+        <header class="theme-header"><h2>Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson ibp-example-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Integrate each of the following:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int\frac{5x-7}{x^2-3x+2}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int\frac{x+4}{x^2+2x+1}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int\frac{1}{x^2+2x}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int\frac{2x+1}{x^2-7x+12}\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="partial-fractions-long-division" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We can only perform Partial Fractions if the highest power of \(x\) is exclusively in the denominator</li>
+            <li>However, when this does not hold true, we can force the issue, for example:
+            <div class="equation">\(\displaystyle \frac{x^3+2x+1}{(x-1)(x+2)}=x-1+\frac{5x-1}{(x-1)(x+2)}\)</div>
+              <ul class="nested">
+                <li>Notice how part of the right hand side is now Partial Fraction ready?</li>
+              </ul>
+            </li>
+            <li>How do we force the issue?</li>
+            <li>Polynomial Long Division
+              <ul class="nested">
+                <li><a href="https://youtube.com/shorts/OEm4UskAXHs?si=RNDx6WBlw6DlnRXG" target="_blank" rel="noopener noreferrer">Youtube Short Introduction</a></li>
+                <li>Now perform the above, which this time will have a remainder (that’s why there’s a fraction)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="partial-fractions-general" class="standard-slide">
+        <header class="theme-header"><h2>General Partial Fractions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson ibp-example-gallery">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Integrate</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int\frac{x^3+2x^2-x+3}{x-1}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int\frac{x^2}{x^4-1}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int\frac{9x^3-3x+1}{x^3-x^2}\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="partial-fractions-terminal" class="standard-slide">
+        <header class="theme-header"><h2>Terminal</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson rate-activity-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Aliph drops from a Cessna, trusting Kai to catch up to her with a parachute</li>
+            <li>She weighs 40 kg</li>
+            <li>Gravity pulls down at 10 m/s\(^2\)</li>
+            <li>Air resistance pushes up with drag force \(F_{\text{drag}} = 0.2v^2\)</li>
+            <li>Newton’s Second Law: \(m\frac{dv}{dt} = F_{\text{grav}} - F_{\text{drag}}\)</li>
+            <li>Separate variables and find her velocity function!</li>
+            <li>What is her terminal velocity?</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="partial-fractions-uses" class="standard-slide">
+        <header class="theme-header"><h2>Partial Fractions Uses</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Partial fractions are used here, to integrate rational functions</li>
+            <li>They will be used in DiffEq along with the Laplace Transform
+              <ul class="nested">
+                <li>A magical tool which turns DiffEq’s into algebra equations 😺</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="pf-animation" data-reveal-video data-reveal-with="last">
+            <video width="1440" height="1080" controls muted playsinline preload="metadata" aria-label="Solving a differential equation with Laplace transforms and partial fractions">
+              <source src="assets/partial-fractions/laplace-partial-fractions.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="partial-fractions-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Integrate each of the following:</p>
+          <div class="tile-grid ibp-group-grid pf-group-grid" style="--columns: 2">
+            <article class="group-card"><span class="practice-label">1.</span><div class="equation">\(\displaystyle \int\frac{3x+1}{(x-1)(x+2)}\,dx\)</div></article>
+            <article class="group-card"><span class="practice-label">2.</span><div class="equation">\(\displaystyle \int\frac{2x+3}{(x+1)^2(x-2)}\,dx\)</div></article>
+            <article class="group-card"><span class="practice-label">3.</span><div class="equation">\(\displaystyle \int\frac{x^3+3x^2+2x+5}{(x-1)(x^2+4)}\,dx\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="partial-fractions-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">

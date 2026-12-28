@@ -1228,3 +1228,10 @@
 .ibp-cycle-gallery .gallery { flex-basis: 190px; --gallery-card-height: 175px; }
 .ibp-cycle-gallery .bullet-list > li { margin-bottom: 9px; }
 .ibp-group-grid .practice-label { position: absolute; top: 10px; left: 13px; font-size: 16px; }
+
+/* Partial fractions */
+.pf-factor-gallery .gallery { flex: 0 0 250px; --gallery-card-height: 195px; }
+.pf-factor-gallery .gallery-stage p { margin: 0 0 8px; }
+.pf-animation { margin: 0; text-align: center; }
+.pf-animation video { display: block; width: 540px; height: auto; margin: 0 auto; border-radius: 12px; }
+.pf-group-grid .group-card:last-child { grid-column: 1 / -1; }
