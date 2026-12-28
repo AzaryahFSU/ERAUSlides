@@ -38,6 +38,7 @@
             <a href="#/parameterization"><span>11.1: Parameterization of Plane Curves</span></a>
             <a href="#/parametric-arclength"><span>11.2: Arclength of Parametric Curves</span></a>
             <a href="#/polar-coordinates"><span>11.3: Polar Coordinates</span></a>
+            <a href="#/improper-integrals"><span>8.8: Improper Integrals</span></a>
           </nav>
         </div>
       </section>
@@ -1060,6 +1061,378 @@
       </section>
 
       <section id="polar-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be Added</p>
+        </div>
+      </section>
+
+      <section id="improper-integrals" class="divider-slide volume-divider" data-transition="fade">
+        <div class="divider-content"><h1>8.8: Improper Integrals</h1></div>
+      </section>
+
+      <section id="improper-smaller-than-infinity" class="standard-slide">
+        <header class="theme-header"><h2>Smaller than Infinity</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>You can add up with an infinite number of things and end up with something finite
+              <ul class="nested">
+                <li>Ex: The finite integral is found by adding up the area of an infinite number of rectangles</li>
+                <li>Ex: The volume of revolution is found by adding up the area of an infinite number of disk/washers</li>
+              </ul>
+            </li>
+            <li>When is the sum of an infinite number of things finite? When those things go to 0 fast enough!</li>
+            <li>How fast is fast enough? I’m glad you asked 😈</li>
+          </ul>
+          <figure class="media-frame volume-video" data-reveal-with="1" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Left-endpoint Riemann sums for sine on zero to pi with up to 2048 rectangles">
+              <source src="assets/improper-integrals/sine-riemann-sums.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="improper-integral-definition" class="standard-slide">
+        <header class="theme-header"><h2>Improper Integral</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>An integral is called <strong>improper </strong>if it involves infinity in any way
+              <ul class="nested">
+                <li>The limit that defines the integral fails to exist, hence the improperness</li>
+              </ul>
+            </li>
+            <li>The infinity will either appear in the bounds or in the integrand</li>
+            <li>When it does, we have to rely on limit skills, such as L’Hopital’s Rule</li>
+            <li>We’ll review L’Hopital’s Rule in short</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="improper-lhopital-indeterminate" class="standard-slide">
+        <header class="theme-header"><h2>Indeterminate Forms</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>When we plug in values into a limit, we will often reach ones of these forms:
+          <div class="equation">\(\displaystyle 0/0,\quad\infty/\infty,\quad 0\cdot\infty,\quad\infty-\infty,\quad 0^0,\quad\infty^0,\quad1^\infty\)</div></li>
+            <li>Your intuition will tell you \(0/0\) and \(\infty/\infty\) are 1. They are not (necessarily).
+            <ul class="nested">
+              <li>They are called <strong>indeterminate, </strong>as in you <strong>must determine it</strong></li>
+            </ul>
+          </li>
+            <li>Ex: Here are three examples of the form \(0/0\). Determine their limit:
+          <div class="tile-grid" style="--columns: 3">
+            <div class="equation">\(\displaystyle \lim_{x\to 0}\frac{x}{x}\)</div>
+            <div class="equation">\(\displaystyle \lim_{x\to 0}\frac{x}{x^2}\)</div>
+            <div class="equation">\(\displaystyle \lim_{x\to 0}\frac{x^2}{x}\)</div>
+          </div></li>
+            <li>So what is \(0/0\)?</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="improper-lhopital-rule" class="standard-slide">
+        <header class="theme-header"><h2>L’Hôpital’s Rule</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>For a limit of the form \(0/0\) or \(\infty/\infty\), check the following conditions.
+              <ul class="nested">
+                <li>On each interval of approach, \(f\) and \(g\) are differentiable and \(g^\prime(x)\ne0\).</li>
+                <li>The limit of \(f^\prime(x)/g^\prime(x)\) exists, either finite or infinite.</li>
+              </ul>
+              <div class="equation">\(\displaystyle \lim_{x\to c}\frac{f(x)}{g(x)}=\lim_{x\to c}\frac{f^\prime(x)}{g^\prime(x)}\)</div>
+              <ul class="nested">
+                <li>No quotient rule required</li>
+                <li>Before applying the rule again, recheck the indeterminate form and both conditions.</li>
+              </ul>
+            </li>
+            <li>Ex: These limits from Unit 1 now become very simple:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to 0}\frac{3x-\sin x}{x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to 0}\frac{\sqrt{1+x}-1}{x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to 0^+}\frac{\sin x}{x^2}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="improper-lhopital-extension" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson parameterization-extension">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>L’Hôpital’s Rule applies to quotients, so first rewrite a product or difference.</li>
+            <li>Check whether the resulting quotient has the form \(0/0\) or \(\infty/\infty\).
+            <ul class="nested">
+              <li>For \(0\cdot\infty\), move a negative exponent across the fraction bar or use Keep, Change, Flip.
+              <ul class="nested">
+                <li>Keep one term</li>
+                <li>Change from multiplication to division</li>
+                <li>Flip the other term</li>
+                <li>If \(A(x)\to0\) and \(\lvert B(x)\rvert\to\infty\), then \(A(x)B(x)=\frac{A(x)}{1/B(x)}\) has the form \(0/0\).</li>
+              </ul>
+            </li>
+              <li>For \(\infty-\infty\), combine the terms over a common denominator or rationalize.
+                <ul class="nested">
+                  <li>For example, \(\frac1x-\frac1{\sin x}=\frac{\sin x-x}{x\sin x}\) has the form \(0/0\) as \(x\to0^+\).</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+            <li>Ex: Find these limits:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to\infty}x\sin\left(\frac{1}{x}\right)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to 0^+}\frac{1}{x}-\frac{1}{\sin(x)}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="improper-asymptotics" class="standard-slide">
+        <header class="theme-header"><h2>Asymptotics</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Let’s cheat as much as possible, by learning about <strong>asymptotics!</strong></li>
+            <li>Asymptotics is the branch of math that describes how a function behaves when its input gets really really big or really really small</li>
+            <li>This is the result we need:
+              <div class="equation">\(\displaystyle x\to\infty:\quad \log x\ll x^n\ll a^x\)</div>
+              <ul class="nested">
+                <li>\(\ll/\gg\): magnitudes less than/magnitudes greater than</li>
+              </ul>
+            </li>
+            <li>Outcome: If \(x\to\infty:\quad f(x)\gg g(x)\), then
+              <ul class="nested">
+                <li>\(\lim_{x\to\infty} f(x)/g(x)=\infty\)</li>
+                <li>\(\lim_{x\to\infty} g(x)/f(x)=0\)</li>
+              </ul>
+            </li>
+            <li>Further, a function is asymptotically the same (\(\sim\)) as its biggest piece:
+              <ul class="nested">
+                <li>\(f(x)+g(x)\sim f(x)\)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="improper-easy-limits" class="standard-slide">
+        <header class="theme-header"><h2>Easy Limits</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-practice">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>With asymptotics and L’Hopital’s rule, limits to infinity are very easy</li>
+            <li>Ex: Compute the following:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to\infty}\frac{x^2+3x}{e^x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to\infty}\frac{x}{e^x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to0^+}\frac{e^x-1}{x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to0}\frac{\sin x}{x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \lim_{x\to\infty}\frac{e^x+x^3}{e^x+x}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="improper-first-type" class="standard-slide">
+        <header class="theme-header"><h2>Improper Integrals of the First Type</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>An improper integral <strong>(Type 1) </strong>has infinity in its bounds
+              <ul class="nested">
+                <li>Formally or informally, replace infinity with a variable and take its limit to \(\infty\)
+                  <div class="equation">\(\displaystyle \int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^b f(x)\,dx\)</div>
+                  <div class="equation">\(\displaystyle \int_{-\infty}^b f(x)\,dx=\lim_{a\to-\infty}\int_a^b f(x)\,dx\)</div>
+                  <div class="equation">\(\displaystyle \int_{-\infty}^\infty f(x)\,dx=\int_{-\infty}^c f(x)\,dx+\int_c^\infty f(x)\,dx\)</div>
+                </li>
+              </ul>
+            </li>
+            <li>An integral with a finite result is said to <strong>converge </strong>on that result</li>
+            <li>Otherwise it <strong>diverges </strong>from any result</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="improper-informality" class="standard-slide">
+        <header class="theme-header"><h2>Informality</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-practice">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>You will always be taking limits in improper integrals</li>
+            <li>You do not always have to <em>write </em>that you are taking said limits</li>
+            <li>Ex: Take the following integrals:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_1^\infty\frac{\ln x}{x^2}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{-\infty}^2\frac{2}{x^2+4}\,dx\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \int_{-\infty}^\infty\frac{2x}{(x^2+1)^2}\,dx\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="improper-p-integral" class="standard-slide">
+        <header class="theme-header"><h2><em>p</em>-Integral</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider the simple integral:
+              <div class="equation">\(\displaystyle \int_1^\infty\frac{1}{x^p}\,dx\)</div>
+            </li>
+            <li>For what values of \(p\), not \(x\), does the integral converge?</li>
+            <li>Converges if \(p&gt;1\), Diverges if \(p\leq1\)</li>
+            <li>This result will be a backbone in the next unit</li>
+          </ul>
+          <figure class="media-frame volume-video" data-reveal-with="3" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Comparing the accumulated areas under one over x to the power p for p equal to two, one, and one half">
+              <source src="assets/improper-integrals/improper-p-test.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="improper-second-type" class="standard-slide">
+        <header class="theme-header"><h2>Improper Integrals of the Second Type</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>An Improper Integral (Type 2) has an infinite discontinuity in the integrand, somewhere on the bounds of integration
+              <ul class="nested">
+                <li>Not obvious!</li>
+              </ul>
+            </li>
+            <li>If integrating over \([a,b]\):
+              <ul class="nested">
+                <li>Discontinuity at \(x=a\):
+                  <div class="equation">\(\displaystyle \int_a^b f(x)\,dx=\lim_{c\to a^+}\int_c^b f(x)\,dx\)</div>
+                </li>
+                <li>Discontinuity at \(x=b\):
+                  <div class="equation">\(\displaystyle \int_a^b f(x)\,dx=\lim_{c\to b^-}\int_a^c f(x)\,dx\)</div>
+                </li>
+                <li>Discontinuity in between:
+                  <div class="equation">\(\displaystyle \int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx\)</div>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="improper-type-ii-examples" class="standard-slide">
+        <header class="theme-header"><h2>Type II</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson volume-practice">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Integrate each of the following.</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item>
+                  <button class="zoom-trigger improper-graph-trigger" type="button" data-zoom-image="Graph from −8 to 27" aria-label="View the graph of one over x to the power two thirds from minus eight to twenty-seven" aria-haspopup="dialog" aria-controls="deck-dialog">
+                    <span class="equation">\(\displaystyle \int_{-8}^{27}\frac{dx}{x^{2/3}}\)</span>
+                    <span class="improper-graph-label">View graph</span>
+                    <img src="assets/improper-integrals/type-ii-power.webp" alt="Shaded area above the x-axis on both sides of the vertical asymptote at x = 0, from x = −8 to x = 27" hidden>
+                  </button>
+                </article>
+                <article data-gallery-item>
+                  <button class="zoom-trigger improper-graph-trigger" type="button" data-zoom-image="Graph from 0 to 5" aria-label="View the graph of one over square root of twenty-five minus x squared from zero to five" aria-haspopup="dialog" aria-controls="deck-dialog">
+                    <span class="equation">\(\displaystyle \int_0^5\frac{dx}{\sqrt{25-x^2}}\)</span>
+                    <span class="improper-graph-label">View graph</span>
+                    <img src="assets/improper-integrals/type-ii-square-root.webp" alt="Shaded area above the x-axis from x = 0 up to the vertical asymptote at x = 5" hidden>
+                  </button>
+                </article>
+                <article data-gallery-item>
+                  <button class="zoom-trigger improper-graph-trigger" type="button" data-zoom-image="Graph from 0 to 1" aria-label="View the graph of one over one minus x from zero to one" aria-haspopup="dialog" aria-controls="deck-dialog">
+                    <span class="equation">\(\displaystyle \int_0^1\frac{dx}{1-x}\)</span>
+                    <span class="improper-graph-label">View graph</span>
+                    <img src="assets/improper-integrals/type-ii-reciprocal.webp" alt="Shaded area above the x-axis from x = 0 up to the vertical asymptote at x = 1" hidden>
+                  </button>
+                </article>
+                <article data-gallery-item>
+                  <button class="zoom-trigger improper-graph-trigger" type="button" data-zoom-image="Graph from 0 to ½" aria-label="View the graph of x times the natural log of two x from zero to one half" aria-haspopup="dialog" aria-controls="deck-dialog">
+                    <span class="equation">\(\displaystyle \int_0^{1/2}x\ln(2x)\,dx\)</span>
+                    <span class="improper-graph-label">View graph</span>
+                    <img src="assets/improper-integrals/type-ii-log-product.webp" alt="Shaded region below the x-axis from x = 0 to x = one half, with an open circle at the origin" hidden>
+                  </button>
+                </article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="improper-suddenly" class="standard-slide">
+        <header class="theme-header"><h2>Suddenly</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson volume-dense" style="--media-width: 290px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>One day, a black hole opened on ERAU campus, and demonic voices came out of it, saying something about <strong>Series</strong></li>
+            <li>Kai, Fie, and Aliph are pulled into the black hole</li>
+            <li>Aliph starts her stopwatch 4 feet away from the black hole, and reaches the horizon 1 foot away</li>
+            <li>Because of general relativity, the time that passes on her stopwatch is \(T_A=\int_1^4\sqrt{x}\,dx\), while the time that passes on Embry-Riddle in general is \(T_D=\int_1^4\frac{x^{3/2}}{x-1}\,dx\)
+              <ul class="nested">
+                <li>It’s \(\int (dt/dx)\,dx\) for each</li>
+              </ul>
+            </li>
+            <li>How much time passes on her stopwatch?</li>
+            <li>How much real time passes?</li>
+            <li>All three find themselves in the Series dimension, with no hope of escape</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="improper-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Integrate each of the following.</p>
+          <div class="tile-grid volume-group-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle \int_1^\infty\frac{dx}{x^{3/2}}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \int_{-\infty}^0\frac{dx}{1-x}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \int_{-\infty}^\infty\frac{3}{x^2+9}\,dx\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \int_0^1\frac{dx}{\sqrt[3]{x}}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="improper-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">

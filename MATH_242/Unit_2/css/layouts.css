@@ -370,3 +370,16 @@
 /* Parameterization */
 .parameterization-extension .split-content { --media-width: 360px; }
 .parameterization-extension .gallery { flex: 0 0 200px; --gallery-card-height: 180px; }
+
+/* Clickable examples on the Type II practice slide. */
+.improper-graph-trigger {
+  display: inline-block;
+  padding: 15px 24px;
+  border-color: #b9c8da;
+  color: var(--navy);
+  font: inherit;
+}
+
+.improper-graph-trigger .equation { display: block; margin: 0 0 8px; }
+.improper-graph-label { display: block; font-size: 16px; font-weight: 700; }
+.improper-graph-trigger:is(:hover, :focus-visible) { background: #eaf1fa; }
