@@ -227,7 +227,7 @@
     keyboardCondition: event => {
       if (event.target?.closest?.('video')) return false;
       const activationKey = event.key === ' ' || event.key === 'Enter';
-      return !(activationKey && event.target?.closest?.('button, a[href]'));
+      return !(activationKey && event.target?.closest?.('button, a[href], summary'));
     },
     transition: reduceMotion ? 'none' : 'slide',
     backgroundTransition: reduceMotion ? 'none' : 'fade',
