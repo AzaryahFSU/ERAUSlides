@@ -327,18 +327,18 @@
                 <li>Not necessarily infinite! See animation</li>
               </ul>
             </li>
-            <li>To determine whether a series converges or not, we define <strong>a new sequence, </strong>called the partial sum
+            <li>To determine whether a series converges or not, we define <strong>a new sequence, </strong>the sequence of partial sums
               <ul class="nested">
-                <li>This sequence, defined based on a series, defined based on another sequence, gives the sum of the first \(n\) terms of the series</li>
+                <li>This sequence, defined based on a series, defined based on another sequence, has \(n\)th term \(S_n\), the sum of the first \(n\) terms of the series</li>
               </ul>
             </li>
-            <li>If the partial sum converges, we say <strong>the series converges</strong>
+            <li>If the sequence of partial sums converges, we say <strong>the series converges</strong>
               <ul class="nested">
                 <li>Otherwise, the series diverges</li>
               </ul>
             </li>
-            <li>Show the partial sum of the animation converges to 1</li>
-            <li>However, we rarely can ever find that partial sum, and instead have to rely on diagnostic tests to see whether the partial sum, and therefore the series, will converge</li>
+            <li>Show that the sequence of partial sums in the animation converges to 1</li>
+            <li>However, we rarely can ever find a formula for the partial sums, and instead have to rely on diagnostic tests to see whether the sequence of partial sums, and therefore the series, will converge</li>
           </ul>
           <figure class="media-frame" data-reveal-with="2" data-reveal-video>
             <video controls muted playsinline preload="none" aria-label="Labeled areas fill a triangle as the partial sums of three fourths plus three sixteenths plus three sixty-fourths approach one">
@@ -354,11 +354,11 @@
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
             <li>Series are denoted using <strong>Sigma Notation</strong>
-              <div class="equation">\(\displaystyle \sum_{k=1}^\infty a_n=a_1+a_2+\dots\)</div>
+              <div class="equation">\(\displaystyle \sum_{k=1}^\infty a_k=a_1+a_2+\dots\)</div>
               <ul class="nested">
                 <li>\(k = 1\) is the input we start with</li>
                 <li>\(\infty\) shows that this is an infinite series</li>
-                <li>\(a_n\) is the sequence that defines the series</li>
+                <li>\(a_k\) is the \(k\)th term of the sequence that defines the series</li>
               </ul>
             </li>
             <li>With all that in mind, let us now learn basic tests to see whether a series converges or not</li>
@@ -382,7 +382,7 @@
             <li>A <strong>Geometric Series</strong> is one where each term is the previous term multiplied by a common ratio \(r\):
               <div class="equation">\(\displaystyle a+ar+ar^2+ar^3+\cdots=\sum_{n=0}^\infty ar^n=\sum_{n=1}^\infty ar^{n-1}\)</div>
             </li>
-            <li>It is called geometric due to each term being the geometric mean of its neighbors:
+            <li>It is called geometric due to each term being the geometric mean of its neighbors when the terms are positive:
               <div class="equation">\(\displaystyle \operatorname{gmean}(ar,ar^3)=\sqrt{(ar)(ar^3)}=ar^2\)</div>
               <ul class="nested">
                 <li>The geometric mean gives the logarithmic midpoint of two numbers</li>
@@ -401,7 +401,7 @@
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
             <li><a href="https://youtube.com/shorts/BUBAHmERkOw?si=PsQz2V3TehfytMiu" target="_blank" rel="noopener noreferrer">Watch this Youtube short to understand the sum of a geometric series</a></li>
-            <li>\(\sum_{k=0}^\infty ar^k = \frac{a}{1-r}\); note the restriction that \(0 &lt; r &lt; 1\)</li>
+            <li>\(\sum_{k=0}^\infty ar^k = \frac{a}{1-r}\); note the restriction that \(|r| &lt; 1\)</li>
             <li>Consider examples where \(r \geq 1\):
               <ul class="nested">
                 <li>\(\sum_{k}^\infty a(1)^k\)</li>
@@ -457,7 +457,7 @@
         <div class="content split-content rate-lesson" style="--media-width: 330px">
           <ul class="bullet-list" data-reveal-bullets>
             <li>Aliph sees the exit door from Series World</li>
-            <li>A Series Demon tells her each step she takes will be a little less than the first</li>
+            <li>A Series Demon tells her each stride is the same fraction of the preceding stride</li>
             <li>She covers half the distance in one stride</li>
             <li>9/38 of the distance in the second stride</li>
             <li>81/722 of the distance in the third stride</li>
@@ -506,19 +506,23 @@
               <ul class="nested">
                 <li>Suppose it was some value, like 3:
                   <ul class="nested square">
-                    <li>\(\sum_k^\infty a_n = a_1 + a_2 + \dots + 3 + 3 + 3 + 3 + 3 + \dots = \infty\)</li>
+                    <li>\(\sum_{k=1}^\infty a_k = a_1 + a_2 + \dots + 3 + 3 + 3 + 3 + 3 + \dots = \infty\)</li>
                   </ul>
                 </li>
               </ul>
             </li>
             <li>The <strong>contrapositive</strong> statement is more valuable
               <ul class="nested">
-                <li>A contrapositive statement is an equally true reverse statement in logic</li>
+                <li>Form the contrapositive by switching the hypothesis and conclusion and negating both.</li>
                 <li>Original: “If the school is closed, there is no class”</li>
                 <li>Contrapositive: “If there <strong>is </strong>class, the school <strong>is not </strong>closed”</li>
               </ul>
             </li>
-            <li>Contrapositive: Divergence Test: If the limit of the sequence in a series is not 0, the series diverges.</li>
+            <li>Contrapositive: Divergence Test: If the terms of a series fail to approach 0, the series diverges.
+              <ul class="nested">
+                <li>If the terms approach 0, the test is inconclusive.</li>
+              </ul>
+            </li>
             <li>Ex: Determine the convergence of each of the following</li>
           </ul>
           <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
