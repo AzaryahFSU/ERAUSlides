@@ -1077,10 +1077,10 @@
         <div class="theme-footer"></div>
         <div class="content split-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>You can add up with an infinite number of things and end up with something finite
+            <li>You can add up an infinite number of things and end up with something finite
               <ul class="nested">
                 <li>Ex: The finite integral is found by adding up the area of an infinite number of rectangles</li>
-                <li>Ex: The volume of revolution is found by adding up the area of an infinite number of disk/washers</li>
+                <li>Ex: The volume of revolution is found by adding up the volumes of an infinite number of thin disks or washers</li>
               </ul>
             </li>
             <li>When is the sum of an infinite number of things finite? When those things go to 0 fast enough!</li>
@@ -1101,7 +1101,7 @@
           <ul class="bullet-list" data-reveal-bullets>
             <li>An integral is called <strong>improper </strong>if it involves infinity in any way
               <ul class="nested">
-                <li>The limit that defines the integral fails to exist, hence the improperness</li>
+                <li>An improper integral is defined using limits. It converges when every required limit exists and is finite.</li>
               </ul>
             </li>
             <li>The infinity will either appear in the bounds or in the integrand</li>
@@ -1214,7 +1214,7 @@
             <li>Let’s cheat as much as possible, by learning about <strong>asymptotics!</strong></li>
             <li>Asymptotics is the branch of math that describes how a function behaves when its input gets really really big or really really small</li>
             <li>This is the result we need:
-              <div class="equation">\(\displaystyle x\to\infty:\quad \log x\ll x^n\ll a^x\)</div>
+              <div class="equation">\(\displaystyle x\to\infty:\quad \log x\ll x^n\ll a^x,\qquad n&gt;0,\quad a&gt;1\)</div>
               <ul class="nested">
                 <li>\(\ll/\gg\): magnitudes less than/magnitudes greater than</li>
               </ul>
@@ -1270,6 +1270,7 @@
                   <div class="equation">\(\displaystyle \int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^b f(x)\,dx\)</div>
                   <div class="equation">\(\displaystyle \int_{-\infty}^b f(x)\,dx=\lim_{a\to-\infty}\int_a^b f(x)\,dx\)</div>
                   <div class="equation">\(\displaystyle \int_{-\infty}^\infty f(x)\,dx=\int_{-\infty}^c f(x)\,dx+\int_c^\infty f(x)\,dx\)</div>
+                  Both integrals on the right must converge.
                 </li>
               </ul>
             </li>
@@ -1343,6 +1344,7 @@
                 </li>
                 <li>Discontinuity in between:
                   <div class="equation">\(\displaystyle \int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx\)</div>
+                  Both integrals on the right must converge.
                 </li>
               </ul>
             </li>
@@ -1405,13 +1407,13 @@
             <li>One day, a black hole opened on ERAU campus, and demonic voices came out of it, saying something about <strong>Series</strong></li>
             <li>Kai, Fie, and Aliph are pulled into the black hole</li>
             <li>Aliph starts her stopwatch 4 feet away from the black hole, and reaches the horizon 1 foot away</li>
-            <li>Because of general relativity, the time that passes on her stopwatch is \(T_A=\int_1^4\sqrt{x}\,dx\), while the time that passes on Embry-Riddle in general is \(T_D=\int_1^4\frac{x^{3/2}}{x-1}\,dx\)
+            <li>Because of general relativity, the time that passes on her stopwatch is \(T_A=\int_1^4\sqrt{x}\,dx\), while the time that passes for a distant observer is \(T_D=\int_1^4\frac{x^{3/2}}{x-1}\,dx\)
               <ul class="nested">
-                <li>It’s \(\int (dt/dx)\,dx\) for each</li>
+                <li>It’s \(\int_1^4\lvert dt/dx\rvert\,dx\) for each since \(x\) decreases during the fall.</li>
               </ul>
             </li>
             <li>How much time passes on her stopwatch?</li>
-            <li>How much real time passes?</li>
+            <li>How much time passes for a distant observer?</li>
             <li>All three find themselves in the Series dimension, with no hope of escape</li>
           </ul>
           <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
