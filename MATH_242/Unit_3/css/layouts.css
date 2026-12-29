@@ -352,3 +352,50 @@
 .content a:focus-visible,
 .zoom-trigger:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .deck-dialog video { width: 100%; height: 100%; object-fit: contain; }
+
+/* Infinite series media */
+.series-animation-layout { --media-width: 370px; }
+.series-animation-layout video { aspect-ratio: 4 / 3; }
+
+.series-telescope .zoom-trigger {
+  --photo-size: 390px;
+  display: flex;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 26px;
+  padding: 14px 0;
+}
+
+.telescope-crop {
+  display: block;
+  position: relative;
+  width: calc(var(--photo-size) * var(--crop-width));
+  height: calc(var(--photo-size) * var(--crop-height));
+  overflow: hidden;
+}
+
+.telescope-crop img {
+  position: absolute;
+  left: calc(var(--photo-size) * var(--crop-x));
+  top: calc(var(--photo-size) * var(--crop-y));
+  width: var(--photo-size);
+  height: var(--photo-size);
+  max-width: none;
+  max-height: none;
+}
+
+/* Retain the two picture crops from the source slide. */
+.telescope-extended {
+  --crop-x: -.63706;
+  --crop-y: 0;
+  --crop-width: .1153;
+  --crop-height: 1;
+}
+
+.telescope-collapsed {
+  --crop-x: -.1483;
+  --crop-y: -.53059;
+  --crop-width: .18256;
+  --crop-height: .42515;
+}

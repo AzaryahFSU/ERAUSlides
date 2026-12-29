@@ -34,6 +34,7 @@
           <p class="toc-intro">Choose a starting point:</p>
           <nav class="toc-links" aria-label="Presentation sections">
             <a href="#/sequences-and-factorials"><span>10.1: Sequences and Factorials</span></a>
+            <a href="#/infinite-series"><span>10.2: Infinite Series and Introductory Tests</span></a>
           </nav>
         </div>
       </section>
@@ -304,6 +305,254 @@
       </section>
 
       <section id="sequences-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="infinite-series" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>10.2: Infinite Series and Introductory Tests</h1></div>
+      </section>
+
+      <section id="infinite-series-definition" class="standard-slide">
+        <header class="theme-header"><h2>Series</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson series-animation-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A series is a sum of terms in a sequence</li>
+            <li>An <strong>infinite series </strong>adds an infinite number of terms
+              <ul class="nested">
+                <li>Not necessarily infinite! See animation</li>
+              </ul>
+            </li>
+            <li>To determine whether a series converges or not, we define <strong>a new sequence, </strong>called the partial sum
+              <ul class="nested">
+                <li>This sequence, defined based on a series, defined based on another sequence, gives the sum of the first \(n\) terms of the series</li>
+              </ul>
+            </li>
+            <li>If the partial sum converges, we say <strong>the series converges</strong>
+              <ul class="nested">
+                <li>Otherwise, the series diverges</li>
+              </ul>
+            </li>
+            <li>Show the partial sum of the animation converges to 1</li>
+            <li>However, we rarely can ever find that partial sum, and instead have to rely on diagnostic tests to see whether the partial sum, and therefore the series, will converge</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Labeled areas fill a triangle as the partial sums of three fourths plus three sixteenths plus three sixty-fourths approach one">
+              <source src="assets/infinite-series/triangle-series.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="series-notation" class="standard-slide">
+        <header class="theme-header"><h2>Series Notation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Series are denoted using <strong>Sigma Notation</strong>
+              <div class="equation">\(\displaystyle \sum_{k=1}^\infty a_n=a_1+a_2+\dots\)</div>
+              <ul class="nested">
+                <li>\(k = 1\) is the input we start with</li>
+                <li>\(\infty\) shows that this is an infinite series</li>
+                <li>\(a_n\) is the sequence that defines the series</li>
+              </ul>
+            </li>
+            <li>With all that in mind, let us now learn basic tests to see whether a series converges or not</li>
+            <li>Q: Why do mathematicians/engineers care?</li>
+            <li>A: Most numerical algorithms a computer uses to solve complex mathematical equations are defined as sequences and/or series
+              <ul class="nested">
+                <li>If they converge, you get an approximately correct result</li>
+                <li>If they diverge, you get a meaningless string of numbers</li>
+                <li>How can you tell which is which?</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="geometric-series" class="standard-slide">
+        <header class="theme-header"><h2>Geometric Series</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A <strong>Geometric Series</strong> is one where each term is the previous term multiplied by a common ratio \(r\):
+              <div class="equation">\(\displaystyle a+ar+ar^2+ar^3+\cdots=\sum_{n=0}^\infty ar^n=\sum_{n=1}^\infty ar^{n-1}\)</div>
+            </li>
+            <li>It is called geometric due to each term being the geometric mean of its neighbors:
+              <div class="equation">\(\displaystyle \operatorname{gmean}(ar,ar^3)=\sqrt{(ar)(ar^3)}=ar^2\)</div>
+              <ul class="nested">
+                <li>The geometric mean gives the logarithmic midpoint of two numbers</li>
+              </ul>
+            </li>
+            <li>Ex:
+              <div class="equation">\(\displaystyle a=1,\,r=-\frac{1}{3}\implies\sum_{n=0}^\infty\left(-\frac{1}{3}\right)^n=1-\frac{1}{3}+\frac{1}{9}-\cdots\)</div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="geometric-series-test" class="standard-slide">
+        <header class="theme-header"><h2>Series Test 1: Sum of a Geometric Series</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li><a href="https://youtube.com/shorts/BUBAHmERkOw?si=PsQz2V3TehfytMiu" target="_blank" rel="noopener noreferrer">Watch this Youtube short to understand the sum of a geometric series</a></li>
+            <li>\(\sum_{k=0}^\infty ar^k = \frac{a}{1-r}\); note the restriction that \(0 &lt; r &lt; 1\)</li>
+            <li>Consider examples where \(r \geq 1\):
+              <ul class="nested">
+                <li>\(\sum_{k}^\infty a(1)^k\)</li>
+                <li>\(\sum_{k}^\infty a(2)^k\)</li>
+              </ul>
+            </li>
+            <li>They diverge!</li>
+            <li>Series Test 1: Geometric Series Test (GST)
+              <ul class="nested">
+                <li>Assuming your series is geometric, if
+                  <ul class="nested square">
+                    <li>\(|r| &lt; 1\): Series converges</li>
+                    <li>Else series diverges</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Takeaway: All that matters is if the ratio causes shrinking or not</li>
+            <li>Ex: Determine the convergence of these series</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle 2+\frac{2}{3}+\frac{2}{9}+\frac{2}{27}+\cdots\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=0}^\infty 5\left(\frac{1}{4}\right)^n\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=0}^\infty (-2)^n\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle 0.77777777\ldots\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="geometric-series-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle 1-\frac{1}{2}+\frac{1}{4}-\frac{1}{8}+\cdots\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{k=1}^\infty 3\left(\frac{2}{3}\right)^k\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{m=2}^\infty 7\left(-\frac{1}{5}\right)^m\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle 0.12121212\ldots\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="series-world-escape" class="standard-slide">
+        <header class="theme-header"><h2>Escape</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 330px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Aliph sees the exit door from Series World</li>
+            <li>A Series Demon tells her each step she takes will be a little less than the first</li>
+            <li>She covers half the distance in one stride</li>
+            <li>9/38 of the distance in the second stride</li>
+            <li>81/722 of the distance in the third stride</li>
+            <li>If she keeps going, how far will she make it?</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="telescoping-series" class="standard-slide">
+        <header class="theme-header"><h2>Telescoping Series</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 305px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A mariner’s telescope can collapse for easy storage (see image)</li>
+            <li>So too can this series:
+              <div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{n(n+1)}\)</div>
+              <ul class="nested">
+                <li>Use partial fractions</li>
+                <li>Write out the terms</li>
+                <li>Mass cancellation!</li>
+              </ul>
+            </li>
+            <li>Because of its collapse, it is called a <strong>Telescoping Series</strong></li>
+            <li>Like geometric series, we can write out the result directly if it converges</li>
+          </ul>
+          <figure class="media-frame series-telescope" data-reveal-with="1">
+            <button class="zoom-trigger" type="button" data-zoom-image="Mariner’s telescope" aria-label="Enlarge the collapsed and extended views of a mariner’s telescope" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <span class="telescope-crop telescope-extended">
+                <img src="assets/infinite-series/mariners-telescope.png" alt="Collapsed and extended views of a mariner’s telescope">
+              </span>
+              <span class="telescope-crop telescope-collapsed">
+                <img src="assets/infinite-series/mariners-telescope.png" alt="">
+              </span>
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <section id="series-divergence-test" class="standard-slide">
+        <header class="theme-header"><h2>Series Test 2: Divergence Test</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>If a series converges, the limit of its sequence must be 0
+              <ul class="nested">
+                <li>Suppose it was some value, like 3:
+                  <ul class="nested square">
+                    <li>\(\sum_k^\infty a_n = a_1 + a_2 + \dots + 3 + 3 + 3 + 3 + 3 + \dots = \infty\)</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>The <strong>contrapositive</strong> statement is more valuable
+              <ul class="nested">
+                <li>A contrapositive statement is an equally true reverse statement in logic</li>
+                <li>Original: “If the school is closed, there is no class”</li>
+                <li>Contrapositive: “If there <strong>is </strong>class, the school <strong>is not </strong>closed”</li>
+              </ul>
+            </li>
+            <li>Contrapositive: Divergence Test: If the limit of the sequence in a series is not 0, the series diverges.</li>
+            <li>Ex: Determine the convergence of each of the following</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=0}^\infty\frac{(-1)^n}{4^n}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=0}^\infty\left(1-\frac{5}{3^n}\right)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=0}^\infty 4\left(\frac{x-1}{3}\right)^n\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=0}^\infty\left(\frac{4}{5^n}+\frac{(-1)^n}{2^n}\right)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=0}^\infty 7^n x^n\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="divergence-test-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Determine the convergence of each series. For the last series, find the values of \(x\) that give convergence.</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=0}^\infty\left(2-\frac{3}{5^n}\right)\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=0}^\infty\left(-\frac{5}{3}\right)^n\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=0}^\infty\left(\frac{3}{4^n}+\frac{(-1)^n}{3^n}\right)\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=0}^\infty 2\left(\frac{x+2}{4}\right)^n\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="infinite-series-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
