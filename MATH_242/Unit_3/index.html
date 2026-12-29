@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATH-242 Unit 3 | Calculus II</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section id="cover" class="cover-space" data-transition="fade">
+        <canvas data-starfield width="1000" height="750" aria-hidden="true"></canvas>
+        <div class="cover-copy"><h1>MATH-242 Unit 3</h1></div>
+      </section>
+
+      <section id="contents" class="standard-slide toc-slide">
+        <header class="theme-header"><h2>Table of Contents</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content toc-content">
+          <p class="toc-intro">Choose a starting point:</p>
+          <nav class="toc-links" aria-label="Presentation sections">
+            <a href="#/sequences-and-factorials"><span>10.1: Sequences and Factorials</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section id="sequences-and-factorials" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>10.1: Sequences and Factorials</h1></div>
+      </section>
+
+      <section id="sequences-definition" class="standard-slide">
+        <header class="theme-header"><h2>Sequence</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A sequence is a function that takes in only integer arguments</li>
+            <li>Ex: \(a_n = 2n \implies a_2 = 2(2), \quad a_{10} = 2(10)\)</li>
+            <li>Ex: \(a_n = n/3 \implies a_1 = 1/3 , \quad a_9 = 3\)</li>
+            <li>Ex: Find each of the following</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle a_n=3n+2.\ \text{Find }a_5\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle c_n=\sqrt{n+3}.\ \text{Find }c_2\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle d_n=\frac{1}{2^n}.\ \text{Find }d_1+d_2+d_3\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sequences-convergence" class="standard-slide">
+        <header class="theme-header"><h2>Convergence</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A sequence <strong>converges </strong>on a single value if the limit of its terms is a specific number:
+              <div class="equation">\(\displaystyle \lim_{n\to\infty}a_n=M&lt;\infty\)</div>
+            </li>
+            <li>If the sequence does not converge, then it <strong>diverges</strong></li>
+            <li>Ex: Determine the convergence of the following:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle a_n=\frac{1}{n}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle b_n=\frac{2n^2+3}{n^2+1}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle c_n=(-1)^n\frac{1}{n}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="factorials-definition" class="standard-slide">
+        <header class="theme-header"><h2>Factorials</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A <strong>Factorial </strong>\(n!\) is the number of ways that \(n\) distinct objects can be arranged</li>
+            <li><a href="https://youtube.com/shorts/FZTHtzDGYpg?si=IcOqB8jcCUAeEvn3" target="_blank" rel="noopener noreferrer">See this youtube short for an introduction</a></li>
+            <li>\(n! = n \times (n-1) \times \dots \times 3 \times 2 \times 1\)</li>
+            <li>An interesting case is \(0!\)
+              <ul class="nested">
+                <li>Notice that \(n! = n(n-1)!\) is true based on the formula</li>
+                <li>Rearranging, \((n-1)! = \frac{n!}{n}\)</li>
+              </ul>
+            </li>
+            <li>According to the formula, \(0!\) is what?</li>
+            <li>The number of ways that 0 objects can be arranged is 1, to just leave it alone</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="factorials-size" class="standard-slide">
+        <header class="theme-header"><h2>Factorials</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Factorials are huge, the largest functions we’ll consider this semester
+              <ul class="nested">
+                <li>\(20! = 2,432,902,008,176,640,000\)</li>
+                <li>The number of possible ways a deck can be shuffled is \(52!\)
+                  <ul class="nested square">
+                    <li>\(8.07 \times 10^{67}\) different possibilities</li>
+                    <li>“Take one step every 1 billion years. After completing a lap of the whole planet at this pace, place 1 grain of sand in the Grand Canyon. Continue this until the whole canyon is filled with sand, and it will still have taken less than 52! seconds to complete.”</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Factorials pop up naturally in mathematics</li>
+            <li>What is the fifth derivative of \(x^5\)?</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="factorial-algebra" class="standard-slide">
+        <header class="theme-header"><h2>Factorial Algebra</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Based on the formula of a factorial, we can introduce factorial algebra</li>
+            <li>Reduction Formula: \(n! = n \times (n-1)!\)
+              <ul class="nested">
+                <li>Repeating as many times a desired: \(n! = n \times (n-1) \times (n-2) \times (n-3)!\)</li>
+              </ul>
+            </li>
+            <li>We then case use this reduction formula to determine ratios of factorials</li>
+            <li>This is used often in <strong>combinatorics</strong>, the branch of mathematics focused on counting, selecting, arranging
+              <ul class="nested">
+                <li>They have a formula called \(n\) Choose \(r\), which counts how many ways you can pick \(r\) items from a set of \(n\) distinct items without caring about the order or repeating items. The formula is
+                  <div class="equation">\(\displaystyle \binom{n}{r}=\frac{n!}{r!(n-r)!}\)</div>
+                </li>
+              </ul>
+            </li>
+            <li>Ex: Calculate the following without a calculator:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \binom{5}{5}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \binom{5}{3}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \binom{5}{2}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \binom{5}{1}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sequence-ratios" class="standard-slide">
+        <header class="theme-header"><h2>Ratios</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Knowing the ratio of successive terms in a sequence is vital, determine them ratio \(a_{n+1}/a_n\) for each of the following.</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle a_n=\frac{n!}{e^n}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle a_n=\frac{5^n}{n!}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle a_n=\frac{n^2(n-1)!}{3^n}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle a_n=\frac{(2n)!}{2^n}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="factorials-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Calculate each combination or find \(a_{n+1}/a_n\) for the given sequence.</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle \binom{7}{2}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \binom{9}{6}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle a_n=\frac{4^n}{(n+1)!}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle a_n=\frac{(n!)^2}{(2n)!}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="sequence-asymptotics" class="standard-slide">
+        <header class="theme-header"><h2>Asymptotics</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The asymptotics we used in improper integrals holds for sequences as well:
+              <div class="equation">\(\displaystyle \log n\ll n^a\ll a^n\ll n!\ll n^n\)</div>
+            </li>
+            <li>If \(a_n \ll b_n\), then
+              <ul class="nested">
+                <li>\(\lim_{n \to \infty} a_n/b_n = 0\)</li>
+                <li>\(\lim_{n \to \infty} b_n/a_n = \infty\)</li>
+                <li>\(\lim_{n \to \infty} a_nb_n \sim \lim_{n\to \infty} b_n\)</li>
+              </ul>
+            </li>
+            <li>Ex: Determine the convergence of the following:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle a_n=\frac{\log n}{n}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle b_n=\frac{n^5}{2^n}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle c_n=\frac{n!}{3^n}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle a_n=\frac{n^2+\log n}{3^n+n}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle d_n=\frac{n^n+n!}{n^n+10^n}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sequence-special-limits" class="standard-slide">
+        <header class="theme-header"><h2>Special Limits</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Limits found in Calculus I using logarithmic methods:
+              <div class="equation">\(\displaystyle \lim_{n\to\infty}\sqrt[n]{n}=\lim_{n\to\infty}n^{1/n}=1\)</div>
+              <div class="equation">\(\displaystyle \lim_{n\to\infty}\sqrt[n]{a}=\lim_{n\to\infty}a^{1/n}=1\)</div>
+              <div class="equation">\(\displaystyle \lim_{n\to\infty}\left(1+\frac{a}{n}\right)^n=e^a\)</div>
+            </li>
+            <li>Vital to the upcoming Root Test</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sequences-convergence-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Determine the convergence of each sequence. Use L’Hôpital’s Rule on the last problem.</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle a_n=\frac{n!+n^3}{4^n+n^2}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle a_n=\left(1+\frac{2}{n}\right)^n\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle a_n=\left(2+\frac{n^4}{3^n}\right)\sqrt[n]{n}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle a_n=\frac{e^{1/n}-1-1/n}{1/n^2}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="sequences-series-world" class="standard-slide">
+        <header class="theme-header"><h2>Welcome to Series World</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 330px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Kai finds himself transported to the Series Dimension</li>
+            <li>At first he only has half of his body
+              <ul class="nested">
+                <li>Then half of what he is missing is restored
+                  <ul class="nested square">
+                    <li>Then half of what he is missing is restored
+                      <ul class="nested">
+                        <li>Then half of what he is missing is restored
+                          <ul class="nested square">
+                            <li>…</li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Determine the sequence that gives how much of his body he has after \(n\) iterations</li>
+            <li>Does this sequence converge?</li>
+            <li>After how many iterations does he have 99% of his body back?</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="sequences-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="deck-dialog" class="deck-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <header>
+        <h2 id="dialog-title">Expanded view</h2>
+        <button class="dialog-close" type="button" aria-label="Close expanded view" autofocus>×</button>
+      </header>
+      <img alt="" hidden>
+      <video controls muted playsinline preload="none" hidden></video>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>
