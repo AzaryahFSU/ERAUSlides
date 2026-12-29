@@ -577,7 +577,11 @@
             <li>Recall the work we did with improper integrals, and their convergence</li>
             <li>We want to use that work for series</li>
             <li><a href="https://youtube.com/shorts/xYvQ4TVvR_E?si=ZU0w5t-R6fcwg_sd" target="_blank" rel="noopener">Get an idea of integral test from a Youtube short</a></li>
-            <li>Takeaway: If \(f(x)\) is continuous, positive, and decreasing, and \(\int^\infty f(x) \, dx\) converges/diverges, then \(\sum^\infty f(n)\) also converges/diverges</li>
+            <li>Takeaway: Suppose \(a_n=f(n)\) and \(f\) is continuous, positive, and decreasing on \([N,\infty)\) for some integer \(N\). Then \(\int_N^\infty f(x)\,dx\) and \(\sum_{n=N}^\infty a_n\) either both converge or both diverge.
+              <ul class="nested">
+                <li>The original series and its tail from \(N\) have the same convergence behavior.</li>
+              </ul>
+            </li>
             <li>This is <strong>the Integral Test</strong></li>
             <li>Show \(\sum^\infty \frac{1}{1+n^2}\) converges</li>
           </ul>
@@ -590,7 +594,7 @@
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
             <li>Recall that \(\int^\infty 1/x^p \, dx\) converges if \(p &gt; 1\), else diverges</li>
-            <li>Using the Integral Test on this entire class of integrals gives us the <strong>\(p\)-Series Test</strong></li>
+            <li>Using the Integral Test for \(p &gt; 0\) and the Divergence Test for \(p \leq 0\) gives us the <strong>\(p\)-Series Test</strong></li>
             <li>\(\sum^\infty 1/n^p\) converges if \(p &gt; 1\), else diverges</li>
             <li>The interesting border is the <strong>Harmonic Series</strong>
               <div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{n}=1+\frac{1}{2}+\frac{1}{3}+\cdots\)</div>
@@ -620,7 +624,7 @@
                 <li>\(\sum^\infty 1/n^p\) converges only if \(p &gt; 1\)</li>
               </ul>
             </li>
-            <li>For GST, we need the base of an exponential to be small, while for \(p\)-Series we need the exponent of an exponential to be large</li>
+            <li>For GST, we need the base of an exponential to be small, while for \(p\)-Series we need the exponent on \(n\) in the denominator to be large</li>
             <li>Get used to their forms</li>
             <li>Ex: Decide which test to use and whether each series converges.</li>
           </ul>
@@ -654,7 +658,10 @@
                 <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
                 <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=2}^\infty\frac{1}{n(\ln n)^2}\)</div></article>
                 <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{n^{3/2}}\)</div></article>
-                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=2}^\infty\frac{1}{n(\ln n)(\ln\ln n)}\)</div></article>
+                <article data-gallery-item>
+                  <div class="equation">\(\displaystyle \sum_{n=2}^\infty\frac{1}{n(\ln n)(\ln\ln n)}\)</div>
+                  <p>Apply the Integral Test to the tail starting at \(n=3\).</p>
+                </article>
                 <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{4}{n^2+4}\)</div></article>
               </div>
             </div>
@@ -669,7 +676,7 @@
         <div class="content stack-content rate-lesson">
           <p>Determine convergence of the following</p>
           <div class="tile-grid" style="--columns: 2">
-            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{n\ln n}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=2}^\infty\frac{1}{n\ln n}\)</div></article>
             <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=5}^\infty\frac{1}{n^{0.8}}\)</div></article>
             <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=2}^\infty\frac{\ln n}{n}\)</div></article>
             <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{n}{n^2+4}\)</div></article>
@@ -702,13 +709,13 @@
             <li>A computer/calculator does not evaluate \(e^x, \, \sin(x), \, \ln(x) \)
               <ul class="nested">
                 <li>It instead uses an infinite polynomial, series representation of the function, and evaluates a finite number of terms</li>
-                <li>It is mathematically guaranteed some level of accuracy doing this, so long as the series converges</li>
+                <li>To guarantee a given accuracy, we need an error bound for the finite approximation</li>
               </ul>
             </li>
             <li>The algorithms are built around the series tests to ensure the convergence of the series</li>
             <li>You will learn about <em>an </em>infinite polynomial, series representation of functions, called the Taylor Series
               <ul class="nested">
-                <li>Modern algorithms instead adapt the Taylor Series using the Remez algorithm for better results</li>
+                <li>The Remez algorithm seeks a polynomial that minimizes the worst-case approximation error over an interval</li>
               </ul>
             </li>
             <li>Nearly all of computational power is built off of the understanding of series</li>
@@ -725,9 +732,13 @@
             <li>There is an escape hatch 3 meters above her</li>
             <li>There are two water valves in the room, one of which will pump water in at a variable rate, raising the water level \(1/n\) meters during minute \(n\)</li>
             <li>The other will raise the water level \(1/n^2\) meters during minute \(n\)</li>
-            <li>One will lock when the other is used. Which valve should she open?</li>
-            <li><a href="assets/integral-p-series/harmonic_series_calculator.html" target="_blank" rel="noopener">How long will she wait?</a></li>
-            <li>How long would she wait if it was 10 meters above her?</li>
+            <li>One will lock when the other is used. Which valve should she open?
+              <ul class="nested">
+                <li>For the \(1/n^2\) valve, the total rise is at most \(1+\int_1^\infty x^{-2}\,dx=2\) meters.</li>
+              </ul>
+            </li>
+            <li><a href="assets/integral-p-series/harmonic_series_calculator.html" target="_blank" rel="noopener">What is the first whole minute by which the water has reached the hatch?</a></li>
+            <li>How many whole minutes would she wait if the hatch were 10 meters above her?</li>
           </ul>
           <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
         </div>
