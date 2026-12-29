@@ -118,12 +118,12 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Factorials are huge, the largest functions we’ll consider this semester
+            <li>Factorials grow faster than fixed-base exponentials
               <ul class="nested">
                 <li>\(20! = 2,432,902,008,176,640,000\)</li>
                 <li>The number of possible ways a deck can be shuffled is \(52!\)
                   <ul class="nested square">
-                    <li>\(8.07 \times 10^{67}\) different possibilities</li>
+                    <li>About \(8.07 \times 10^{67}\) different possibilities</li>
                     <li>“Take one step every 1 billion years. After completing a lap of the whole planet at this pace, place 1 grain of sand in the Grand Canyon. Continue this until the whole canyon is filled with sand, and it will still have taken less than 52! seconds to complete.”</li>
                   </ul>
                 </li>
@@ -143,10 +143,10 @@
             <li>Based on the formula of a factorial, we can introduce factorial algebra</li>
             <li>Reduction Formula: \(n! = n \times (n-1)!\)
               <ul class="nested">
-                <li>Repeating as many times a desired: \(n! = n \times (n-1) \times (n-2) \times (n-3)!\)</li>
+                <li>Repeating as many times as desired: \(n! = n \times (n-1) \times (n-2) \times (n-3)!\)</li>
               </ul>
             </li>
-            <li>We then case use this reduction formula to determine ratios of factorials</li>
+            <li>We then can use this reduction formula to determine ratios of factorials</li>
             <li>This is used often in <strong>combinatorics</strong>, the branch of mathematics focused on counting, selecting, arranging
               <ul class="nested">
                 <li>They have a formula called \(n\) Choose \(r\), which counts how many ways you can pick \(r\) items from a set of \(n\) distinct items without caring about the order or repeating items. The formula is
@@ -177,7 +177,7 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Knowing the ratio of successive terms in a sequence is vital, determine them ratio \(a_{n+1}/a_n\) for each of the following.</li>
+            <li>Knowing the ratio of successive terms in a sequence is vital, determine the ratio \(a_{n+1}/a_n\) for each of the following.</li>
           </ul>
           <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
             <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
@@ -215,13 +215,13 @@
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
             <li>The asymptotics we used in improper integrals holds for sequences as well:
-              <div class="equation">\(\displaystyle \log n\ll n^a\ll a^n\ll n!\ll n^n\)</div>
+              <div class="equation">\(\displaystyle \log n\ll n^a\ll a^n\ll n!\ll n^n,\qquad a&gt;1\)</div>
             </li>
             <li>If \(a_n \ll b_n\), then
               <ul class="nested">
                 <li>\(\lim_{n \to \infty} a_n/b_n = 0\)</li>
                 <li>\(\lim_{n \to \infty} b_n/a_n = \infty\)</li>
-                <li>\(\lim_{n \to \infty} a_nb_n \sim \lim_{n\to \infty} b_n\)</li>
+                <li>\(a_n+b_n\sim b_n\) as \(n\to\infty\)</li>
               </ul>
             </li>
             <li>Ex: Determine the convergence of the following:</li>
@@ -250,7 +250,7 @@
           <ul class="bullet-list" data-reveal-bullets>
             <li>Limits found in Calculus I using logarithmic methods:
               <div class="equation">\(\displaystyle \lim_{n\to\infty}\sqrt[n]{n}=\lim_{n\to\infty}n^{1/n}=1\)</div>
-              <div class="equation">\(\displaystyle \lim_{n\to\infty}\sqrt[n]{a}=\lim_{n\to\infty}a^{1/n}=1\)</div>
+              <div class="equation">\(\displaystyle \lim_{n\to\infty}\sqrt[n]{a}=\lim_{n\to\infty}a^{1/n}=1,\qquad a&gt;0\)</div>
               <div class="equation">\(\displaystyle \lim_{n\to\infty}\left(1+\frac{a}{n}\right)^n=e^a\)</div>
             </li>
             <li>Vital to the upcoming Root Test</li>
@@ -278,7 +278,7 @@
         <div class="content split-content rate-lesson" style="--media-width: 330px">
           <ul class="bullet-list" data-reveal-bullets>
             <li>Kai finds himself transported to the Series Dimension</li>
-            <li>At first he only has half of his body
+            <li>At first he only has half of his body (iteration \(n=1\))
               <ul class="nested">
                 <li>Then half of what he is missing is restored
                   <ul class="nested square">
@@ -297,7 +297,7 @@
             </li>
             <li>Determine the sequence that gives how much of his body he has after \(n\) iterations</li>
             <li>Does this sequence converge?</li>
-            <li>After how many iterations does he have 99% of his body back?</li>
+            <li>After how many iterations does he have at least 99% of his body back?</li>
           </ul>
           <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
         </div>
