@@ -35,6 +35,7 @@
           <nav class="toc-links" aria-label="Presentation sections">
             <a href="#/sequences-and-factorials"><span>10.1: Sequences and Factorials</span></a>
             <a href="#/infinite-series"><span>10.2: Infinite Series and Introductory Tests</span></a>
+            <a href="#/integral-p-series-tests"><span>10.3: Integral and p-Series Tests</span></a>
           </nav>
         </div>
       </section>
@@ -557,6 +558,182 @@
       </section>
 
       <section id="infinite-series-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="integral-p-series-tests" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>10.3: Integral and p-Series Tests</h1></div>
+      </section>
+
+      <section id="series-integral-test" class="standard-slide">
+        <header class="theme-header"><h2>Series Test 3: Integral Test</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Recall the work we did with improper integrals, and their convergence</li>
+            <li>We want to use that work for series</li>
+            <li><a href="https://youtube.com/shorts/xYvQ4TVvR_E?si=ZU0w5t-R6fcwg_sd" target="_blank" rel="noopener">Get an idea of integral test from a Youtube short</a></li>
+            <li>Takeaway: If \(f(x)\) is continuous, positive, and decreasing, and \(\int^\infty f(x) \, dx\) converges/diverges, then \(\sum^\infty f(n)\) also converges/diverges</li>
+            <li>This is <strong>the Integral Test</strong></li>
+            <li>Show \(\sum^\infty \frac{1}{1+n^2}\) converges</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="p-series-test" class="standard-slide">
+        <header class="theme-header"><h2>Series Test 4: \(p\)-Series Test</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Recall that \(\int^\infty 1/x^p \, dx\) converges if \(p &gt; 1\), else diverges</li>
+            <li>Using the Integral Test on this entire class of integrals gives us the <strong>\(p\)-Series Test</strong></li>
+            <li>\(\sum^\infty 1/n^p\) converges if \(p &gt; 1\), else diverges</li>
+            <li>The interesting border is the <strong>Harmonic Series</strong>
+              <div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{n}=1+\frac{1}{2}+\frac{1}{3}+\cdots\)</div>
+              <ul class="nested">
+                <li>It diverges, but barely so</li>
+                <li><a href="https://youtube.com/shorts/IIaP88jIvng?si=FXQwVMPLupbmj6Iv" target="_blank" rel="noopener">See this Youtube short for reasoning</a></li>
+              </ul>
+            </li>
+            <li><a href="https://youtube.com/shorts/Wf0mZ42Kf7w?si=QU9EApyKTOfviiXA" target="_blank" rel="noopener">Called harmonic due to the harmonics in music</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="series-test-conflict" class="standard-slide">
+        <header class="theme-header"><h2>Conflict</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Note the mental conflict in two rules we’ve learned</li>
+            <li>Series Test 1: GST
+              <ul class="nested">
+                <li>\(\sum^\infty ar^n\) converges only if \(|r| &lt; 1\)</li>
+              </ul>
+            </li>
+            <li>Series Test 4: \(p\)-Series
+              <ul class="nested">
+                <li>\(\sum^\infty 1/n^p\) converges only if \(p &gt; 1\)</li>
+              </ul>
+            </li>
+            <li>For GST, we need the base of an exponential to be small, while for \(p\)-Series we need the exponent of an exponential to be large</li>
+            <li>Get used to their forms</li>
+            <li>Ex: Decide which test to use and whether each series converges.</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=0}^\infty 3\left(-\frac{2}{3}\right)^n\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{5}{\sqrt[3]{n^2}}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{n^{5/3}}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=0}^\infty\left(-\frac{5}{4}\right)^n\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="integral-p-series-practice" class="standard-slide">
+        <header class="theme-header"><h2>Integral/\(p\)-Series</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Determine convergence of the following</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=2}^\infty\frac{1}{n(\ln n)^2}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{n^{3/2}}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=2}^\infty\frac{1}{n(\ln n)(\ln\ln n)}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{4}{n^2+4}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="integral-p-series-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Determine convergence of the following</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{n\ln n}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=5}^\infty\frac{1}{n^{0.8}}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=2}^\infty\frac{\ln n}{n}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{n}{n^2+4}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="mixed-series-tests-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Determine convergence/divergence</p>
+          <div class="tile-grid" style="--columns: 3">
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{-2}{n\sqrt{n}}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{k=1}^\infty\frac{7}{\sqrt{k+4}}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty-\frac{1}{8^n}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=2}^\infty\frac{\ln n}{\sqrt{n}}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\left(\frac{3}{2}\right)^n\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=7}^\infty\frac{1}{(n-6)^3}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="series-approximation-why" class="standard-slide">
+        <header class="theme-header"><h2>Why?</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Why do you need to know if a series converges or diverges?</li>
+            <li>A computer/calculator does not evaluate \(e^x, \, \sin(x), \, \ln(x) \)
+              <ul class="nested">
+                <li>It instead uses an infinite polynomial, series representation of the function, and evaluates a finite number of terms</li>
+                <li>It is mathematically guaranteed some level of accuracy doing this, so long as the series converges</li>
+              </ul>
+            </li>
+            <li>The algorithms are built around the series tests to ensure the convergence of the series</li>
+            <li>You will learn about <em>an </em>infinite polynomial, series representation of functions, called the Taylor Series
+              <ul class="nested">
+                <li>Modern algorithms instead adapt the Taylor Series using the Remez algorithm for better results</li>
+              </ul>
+            </li>
+            <li>Nearly all of computational power is built off of the understanding of series</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="series-eternal-torment" class="standard-slide">
+        <header class="theme-header"><h2>Eternal Torment?</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 330px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The Series Demons lock Fie in a room that is set at 80\(^\circ\) F, but she prefers 78\(^\circ\) F, so she desperately needs to escape</li>
+            <li>There is an escape hatch 3 meters above her</li>
+            <li>There are two water valves in the room, one of which will pump water in at a variable rate, raising the water level \(1/n\) meters during minute \(n\)</li>
+            <li>The other will raise the water level \(1/n^2\) meters during minute \(n\)</li>
+            <li>One will lock when the other is used. Which valve should she open?</li>
+            <li><a href="assets/integral-p-series/harmonic_series_calculator.html" target="_blank" rel="noopener">How long will she wait?</a></li>
+            <li>How long would she wait if it was 10 meters above her?</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="integral-p-series-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">

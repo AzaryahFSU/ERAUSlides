@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harmonic Series Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192c3e;
+      --muted: #465d73;
+      --accent: #174e79;
+      --border: #cbd8e4;
+      --surface: #fff;
+      font: 100%/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #edf3f7; }
+    main { width: min(62rem, calc(100% - 1.5rem)); margin: clamp(1rem, 5vw, 3rem) auto; }
+    h1, h2, p { margin: 0; }
+    h1 {
+      margin-bottom: 1rem;
+      font-size: clamp(1.55rem, 4.6vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -.04em;
+    }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+    .panel {
+      min-width: 0;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: .8rem;
+      box-shadow: 0 .5rem 1.4rem #2649660d;
+    }
+    .formula { margin-bottom: 1.1rem; color: var(--accent); font: clamp(1.25rem, 4vw, 1.55rem)/1.45 Cambria, Georgia, serif; }
+    .input-row { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
+    label { display: block; flex: 1 1 12rem; font-weight: 650; }
+    input {
+      display: block;
+      width: 100%;
+      margin-top: .25rem;
+      padding: .54rem .65rem;
+      color: var(--ink);
+      background: #fafcfe;
+      border: 1px solid #91a8bc;
+      border-radius: .45rem;
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+    button {
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid transparent;
+      border-radius: .45rem;
+      padding: .54rem .85rem;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 680;
+    }
+    button:hover:enabled { background: #256592; }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 2px solid #367eb2; outline-offset: 3px; }
+    [aria-invalid="true"] { border-color: #9b412f; }
+    .result {
+      margin-top: 1rem;
+      padding: .65rem .8rem;
+      color: #133f62;
+      background: #edf6fc;
+      border: 1px solid #c5dced;
+      border-radius: .5rem;
+      font: clamp(1.15rem, 3vw, 1.45rem)/1.45 Cambria, Georgia, serif;
+      overflow-wrap: anywhere;
+    }
+    .result sub { font-size: .63em; }
+    .result-value { margin-inline-start: .2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .message { margin-top: .65rem; color: #883a29; }
+    .message:empty { margin-top: 0; }
+    .history-heading { display: flex; justify-content: space-between; align-items: center; gap: .65rem; }
+    h2 { font-size: 1.15rem; }
+    .clear {
+      padding: .3rem .5rem;
+      color: var(--accent);
+      background: #f2f7fb;
+      border-color: var(--border);
+      font-size: .86rem;
+    }
+    .clear:hover:enabled { background: #e3eff8; }
+    .empty, .fallback { color: var(--muted); margin-top: .7rem; }
+    .table-wrap { margin-top: .7rem; max-height: 22rem; overflow: auto; }
+    table { width: 100%; border-spacing: 0; text-align: right; font-variant-numeric: tabular-nums; }
+    th, td { padding: .48rem .35rem; border-bottom: 1px solid #e0e8ef; white-space: nowrap; }
+    th { position: sticky; top: 0; color: #264663; background: #edf5fb; font-size: .9rem; }
+    @media (max-width: 44rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Harmonic Series Calculator</h1>
+    <div class="layout">
+      <section class="panel" aria-label="Partial sum calculator">
+        <p class="formula"><i>H</i><sub><i>n</i></sub> = 1 + 1/2 + 1/3 + ⋯ + 1/<i>n</i></p>
+        <div class="input-row">
+          <label for="n">Number of terms <i>n</i>
+            <input id="n" type="text" inputmode="numeric" maxlength="32" autocomplete="off"
+                   spellcheck="false" placeholder="e.g. 1000" aria-describedby="message">
+          </label>
+          <button id="calculate" type="button" disabled>Calculate</button>
+        </div>
+        <p id="message" class="message" role="alert"></p>
+        <div class="result" id="result" role="status" aria-atomic="true" hidden>
+          <i>H</i><sub id="result-index"></sub> ≈ <span class="result-value" id="result-value"></span>
+        </div>
+        <p class="fallback" id="fallback">Open the downloaded HTML in your browser to use the calculator.</p>
+      </section>
+
+      <aside class="panel" aria-labelledby="history-heading">
+        <div class="history-heading">
+          <h2 id="history-heading">History</h2>
+          <button class="clear" id="clear" type="button" disabled>Clear history</button>
+        </div>
+        <p class="empty" id="empty">No calculations yet.</p>
+        <div class="table-wrap" id="history-table" hidden>
+          <table aria-label="Recent partial sums, newest first">
+            <thead>
+              <tr>
+                <th scope="col">Terms <i>n</i></th>
+                <th scope="col">Partial sum <i>H</i><sub><i>n</i></sub></th>
+              </tr>
+            </thead>
+            <tbody id="history-rows"></tbody>
+          </table>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script>
+    "use strict";
+
+    const input = document.getElementById("n");
+    const calculateButton = document.getElementById("calculate");
+    const clearButton = document.getElementById("clear");
+    const result = document.getElementById("result");
+    const message = document.getElementById("message");
+    const rows = document.getElementById("history-rows");
+    const empty = document.getElementById("empty");
+    const historyTable = document.getElementById("history-table");
+
+    const storageKey = "harmonic-series-history-v1";
+    const historyLimit = 50;
+    const integerFormat = new Intl.NumberFormat("en-US");
+    const sumFormat = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 15 });
+    const recent = loadHistory();
+
+    function harmonicSum(n) {
+      if (n >= 256) {
+        // Euler–Maclaurin expansion. At n = 256 the next term is below 3e-22.
+        const inverse = 1 / n;
+        const inverseSquared = inverse * inverse;
+        const gamma = 0.5772156649015329;
+        const correction = inverse / 2 - inverseSquared / 12 + inverseSquared ** 2 / 120 - inverseSquared ** 3 / 252;
+        return Math.log(n) + (gamma + correction);
+      }
+
+      // Compensated summation reduces rounding error in the smaller partial sums.
+      let sum = 0;
+      let compensation = 0;
+      for (let k = 1; k <= n; k++) {
+        const term = 1 / k - compensation;
+        const next = sum + term;
+        compensation = (next - sum) - term;
+        sum = next;
+      }
+      return sum;
+    }
+
+    function validIndex(n) {
+      return Number.isSafeInteger(n) && n > 0;
+    }
+
+    function readIndex(text) {
+      const value = text.trim();
+      const whole = /^\+?\d+(?:e\+?\d+)?$/i;
+      const grouped = /^\+?\d{1,3}(?:,\d{3})+$/;
+      if (!whole.test(value) && !grouped.test(value)) {
+        throw new Error("Enter a positive whole number for n.");
+      }
+      const n = Number(value.replace(/,/g, ""));
+      if (!validIndex(n)) {
+        throw new Error("Enter n from 1 to " + integerFormat.format(Number.MAX_SAFE_INTEGER) + ".");
+      }
+      return n;
+    }
+
+    function loadHistory() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (Array.isArray(saved)) return saved.filter(validIndex).slice(0, historyLimit);
+      } catch {
+        // The current page still keeps the history when browser storage is unavailable.
+      }
+      return [];
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(recent));
+      } catch {
+        // Saving is optional because file URLs may have restricted storage.
+      }
+    }
+
+    function renderHistory() {
+      rows.textContent = "";
+      for (const n of recent) {
+        const row = document.createElement("tr");
+        row.insertCell().textContent = integerFormat.format(n);
+        row.insertCell().textContent = sumFormat.format(harmonicSum(n));
+        rows.append(row);
+      }
+      empty.hidden = recent.length > 0;
+      historyTable.hidden = recent.length === 0;
+      historyTable.scrollTop = 0;
+      clearButton.disabled = recent.length === 0;
+    }
+
+    function calculate() {
+      let n;
+      try {
+        n = readIndex(input.value);
+      } catch (failure) {
+        input.setAttribute("aria-invalid", "true");
+        message.textContent = failure.message;
+        result.hidden = true;
+        input.focus();
+        return;
+      }
+
+      input.removeAttribute("aria-invalid");
+      message.textContent = "";
+      document.getElementById("result-index").textContent = integerFormat.format(n);
+      document.getElementById("result-value").textContent = sumFormat.format(harmonicSum(n));
+      result.hidden = false;
+      recent.unshift(n);
+      if (recent.length > historyLimit) recent.pop();
+      renderHistory();
+      saveHistory();
+    }
+
+    calculateButton.addEventListener("click", calculate);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.repeat && !event.isComposing) {
+        event.preventDefault();
+        calculate();
+      }
+    });
+    input.addEventListener("input", () => {
+      input.removeAttribute("aria-invalid");
+      message.textContent = "";
+      result.hidden = true;
+    });
+    clearButton.addEventListener("click", () => {
+      recent.length = 0;
+      input.focus();
+      renderHistory();
+      saveHistory();
+    });
+
+    renderHistory();
+    calculateButton.disabled = false;
+    document.getElementById("fallback").hidden = true;
+  </script>
+</body>
+</html>
