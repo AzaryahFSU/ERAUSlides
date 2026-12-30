@@ -326,6 +326,8 @@
 .dialog-close:focus-visible { outline-color: var(--gold); }
 .dialog-panel img { width: 100%; height: 100%; object-fit: contain; }
 .dialog-panel iframe { width: 100%; height: 100%; border: 0; }
+.dialog-tool { min-height: 0; }
+.dialog-tool iframe { display: block; }
 
 .rate-example-media {
   display: grid;
@@ -356,6 +358,21 @@
 /* Infinite series media */
 .series-animation-layout { --media-width: 370px; }
 .series-animation-layout video { aspect-ratio: 4 / 3; }
+
+.taylor-plot-trigger {
+  display: inline-flex;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 20px;
+  color: var(--navy);
+  font: inherit;
+}
+
+.taylor-plot-trigger:hover { border-color: var(--navy); }
+.taylor-plot-label { font-size: 16px; font-weight: 700; }
+#taylor-series-group-work .group-card { padding-block: 16px; }
+#taylor-series-group-work .group-card:last-child { grid-column: 1 / -1; }
 
 .series-telescope .zoom-trigger {
   --photo-size: 390px;

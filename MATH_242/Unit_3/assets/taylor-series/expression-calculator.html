@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expression Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #162940;
+      --muted: #48617a;
+      --line: #becde0;
+      --tint: #f1f5fb;
+      --navy: #193453;
+      --gold: #fcca22;
+      font: 100%/1.5 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--tint); }
+    main {
+      width: min(39rem, calc(100% - 1.5rem));
+      margin: clamp(0.75rem, 5vh, 2.5rem) auto;
+      padding: clamp(0.85rem, 4vw, 1.6rem);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+    }
+    h1 { margin: 0; font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.2; }
+    form { margin-top: 1.1rem; }
+    label { display: block; font-weight: 650; margin-bottom: 0.25rem; }
+    .entry { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    input {
+      flex: 1 1 15rem;
+      min-width: 0;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      color: var(--ink);
+      font: 1rem/1.4 ui-monospace, monospace;
+    }
+    button { padding: 0.55rem 0.75rem; border: 1px solid var(--line); border-radius: 0.4rem; font: inherit; cursor: pointer; }
+    .calculate { background: var(--navy); color: white; border-color: var(--navy); border-bottom: 3px solid var(--gold); font-weight: 650; }
+    .examples { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .examples button { background: var(--tint); color: var(--navy); }
+    .hint { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.92rem; }
+    output {
+      display: block;
+      margin-top: 0.9rem;
+      padding: 0.6rem 0.75rem;
+      border-left: 3px solid var(--gold);
+      background: var(--tint);
+      color: var(--navy);
+      font: 1.1rem/1.5 ui-monospace, monospace;
+      overflow-wrap: anywhere;
+    }
+    output:empty, [hidden] { display: none; }
+    output.error { color: #902a19; font: inherit; }
+    :focus-visible { outline: 3px solid #2c659b; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Expression Calculator</h1>
+    <form id="calculator">
+      <label for="expression">Expression</label>
+      <div class="entry">
+        <input id="expression" type="text" maxlength="160" spellcheck="false" autocomplete="off"
+               aria-describedby="syntax" required>
+        <button type="submit" class="calculate">Calculate</button>
+      </div>
+      <p class="hint" id="syntax">Use <code>^</code> for powers and <code>sqrt(…)</code> for square roots.</p>
+      <output id="result" for="expression" aria-live="polite"></output>
+    </form>
+    <div class="examples" role="group" aria-label="Insert a slide expression">
+      <button type="button" data-expression="(1.0001)^4">(1.0001)<sup>4</sup></button>
+      <button type="button" data-expression="(0.99995)^10">(0.99995)<sup>10</sup></button>
+      <button type="button" data-expression="sqrt(1 + 1/10000)">√(1 + 1/10000)</button>
+    </div>
+  </main>
+  <script>
+    "use strict";
+
+    // Use the arithmetic precedence of the integral calculator, with numeric values throughout.
+    function evaluate(source) {
+      const normalized = source.toLowerCase().replace(/−/g, "-").replace(/[×·]/g, "*")
+        .replace(/÷/g, "/").replace(/√/g, "sqrt");
+      const tokens = normalized.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|sqrt|[^\s]/g) || [];
+      let position = 0;
+      const peek = () => tokens[position];
+      const read = () => tokens[position++];
+
+      function expect(token, message) {
+        if (read() !== token) throw new Error(message);
+      }
+
+      function sum() {
+        let value = product();
+        while (peek() === "+" || peek() === "-") {
+          const operator = read();
+          const term = product();
+          value = operator === "+" ? value + term : value - term;
+        }
+        return value;
+      }
+
+      function product() {
+        let value = signed();
+        while (peek() === "*" || peek() === "/") {
+          const operator = read();
+          const factor = signed();
+          if (operator === "/" && factor === 0) throw new Error("Division by zero is undefined.");
+          value = operator === "*" ? value * factor : value / factor;
+        }
+        return value;
+      }
+
+      function signed() {
+        if (peek() === "+") { read(); return signed(); }
+        if (peek() === "-") { read(); return -signed(); }
+        const base = atom();
+        if (peek() !== "^") return base;
+        read();
+        return base ** signed();
+      }
+
+      function group() {
+        const value = sum();
+        expect(")", "Close the open parenthesis with ).");
+        return value;
+      }
+
+      function atom() {
+        const token = read();
+        if (token === "(") return group();
+        if (token === "sqrt") {
+          expect("(", "Use parentheses after sqrt.");
+          const radicand = group();
+          if (radicand < 0) throw new Error("A real square root needs a nonnegative input.");
+          return Math.sqrt(radicand);
+        }
+        if (token && /^(?:\d|\.\d)/.test(token)) return Number(token);
+        throw new Error(token ? "Unexpected input “" + token + "”." : "Enter or complete the expression.");
+      }
+
+      const value = sum();
+      if (position < tokens.length) throw new Error("Unexpected input “" + peek() + "”.");
+      if (!Number.isFinite(value)) throw new Error("The expression did not give a finite real value.");
+      return value;
+    }
+
+    const form = document.getElementById("calculator");
+    const expression = document.getElementById("expression");
+    const result = document.getElementById("result");
+
+    function clearResult() {
+      result.textContent = "";
+      result.classList.remove("error");
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      clearResult();
+      try {
+        result.textContent = String(evaluate(expression.value));
+      } catch (error) {
+        result.classList.add("error");
+        result.textContent = error.message;
+      }
+    });
+
+    expression.addEventListener("input", clearResult);
+
+    for (const button of document.querySelectorAll("[data-expression]")) {
+      button.addEventListener("click", () => {
+        expression.value = button.dataset.expression;
+        clearResult();
+        expression.focus();
+      });
+    }
+  </script>
+</body>
+</html>

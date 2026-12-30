@@ -169,22 +169,31 @@
     const title = dialog.querySelector('h2');
     const picture = dialog.querySelector('img');
     const player = dialog.querySelector('video');
+    const toolPanel = dialog.querySelector('.dialog-tool');
     let trigger;
     let previousKeyboard;
 
-    for (const control of document.querySelectorAll('[data-zoom-image], [data-open-video]')) {
+    for (const control of document.querySelectorAll('[data-zoom-image], [data-open-video], [data-open-tool]')) {
       control.addEventListener('click', event => {
         if (dialog.open) return;
         event.preventDefault();
         trigger = control;
         previousKeyboard = deck.getConfig().keyboard;
         const openVideo = control.hasAttribute('data-open-video');
-        picture.hidden = openVideo;
+        const tool = control.dataset.openTool;
+        picture.hidden = openVideo || Boolean(tool);
         player.hidden = !openVideo;
+        toolPanel.hidden = !tool;
 
         if (openVideo) {
           title.textContent = control.getAttribute('aria-label');
           player.src = control.href;
+        } else if (tool) {
+          const template = document.getElementById(tool);
+          const frame = template.content.querySelector('iframe').cloneNode(true);
+          if (frame.dataset.src) frame.src = frame.dataset.src;
+          title.textContent = frame.getAttribute('title');
+          toolPanel.replaceChildren(frame);
         } else {
           const preview = control.querySelector('img');
           title.textContent = control.dataset.zoomImage;
@@ -202,6 +211,8 @@
     dialog.addEventListener('close', () => {
       player.pause();
       if (player.readyState) player.currentTime = 0;
+      toolPanel.replaceChildren();
+      toolPanel.hidden = true;
       deck.configure({ keyboard: previousKeyboard });
       trigger?.focus();
     });

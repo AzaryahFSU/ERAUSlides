@@ -39,6 +39,7 @@
             <a href="#/ratio-and-root-tests"><span>10.5: RatRoot Tests</span></a>
             <a href="#/alternating-series"><span>10.6: Alternating Series and Conditional Convergence</span></a>
             <a href="#/power-series"><span>10.7: Power Series</span></a>
+            <a href="#/taylor-series"><span>10.8: Taylor and Maclaurin Series</span></a>
           </nav>
         </div>
       </section>
@@ -1252,6 +1253,305 @@
           <p>To be added</p>
         </div>
       </section>
+
+      <section id="taylor-series" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>10.8: Taylor and Maclaurin Series</h1></div>
+      </section>
+
+      <section id="taylor-infinite-polynomial" class="standard-slide">
+        <header class="theme-header"><h2>Infinite Polynomial</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>For an infinite polynomial to represent a function, it must have all the same derivatives of that function</li>
+            <li>Let the function be continuous and differentiable (no sharp corners or other such nastiness)</li>
+            <li>If
+              <div class="equation">\(\displaystyle f(x)=\sum_{n=0}^\infty c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\cdots\)</div>
+              match the right hand side to the left hand side for the function’s value at \(x = a\), as well as the first 4 derivatives
+            </li>
+            <li>Do you see the pattern?</li>
+            <li>Write the \(n\)th term</li>
+            <li>This is the <strong>Taylor Series:</strong>
+              <div class="equation">\(\displaystyle f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n\)</div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="taylor-series-history" class="standard-slide">
+        <header class="theme-header"><h2>Mathematics History</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 205px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Taylor Series were established by Brook Taylor
+              <ul class="nested">
+                <li>British</li>
+                <li>Invented both Taylor Series and Integration by Parts</li>
+                <li>Musician who studied vibration of strings</li>
+                <li>Artist wrote a dense, hard to read book on perspective and shadow
+                  <ul class="nested square">
+                    <li>Someone else took his ideas and wrote a bestseller</li>
+                  </ul>
+                </li>
+                <li>Survived by a daughter</li>
+              </ul>
+            </li>
+            <li>Colin Maclaurin had the stunning and brave idea to choose the center as \(a = 0\), studying <strong>Maclaurin Series</strong>
+              <ul class="nested">
+                <li>Scottish</li>
+                <li>Professor at age 19</li>
+                <li>Led the defense of Edinburgh during one of many English Civil Wars</li>
+                <li>When it fell (whoops) he fell of his horse and died</li>
+                <li>Survived by 2 sons and 3 daughters, 5 times the progeny of Brook Taylor</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="rate-example-media">
+            <figure class="media-frame" data-reveal-with="1">
+              <img src="assets/taylor-series/brook-taylor.png" alt="Portrait of Brook Taylor">
+            </figure>
+            <figure class="media-frame" data-reveal-with="2">
+              <img src="assets/taylor-series/colin-maclaurin.png" alt="Portrait of Colin Maclaurin">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="taylor-series-method" class="standard-slide">
+        <header class="theme-header"><h2>Taylor Series</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To find a Taylor Series in closed form
+              <ul class="nested">
+                <li>Make a table of function and derivative values</li>
+                <li>List out the first few terms of the Taylor Series</li>
+                <li>Try to find an equation for the \(n\)th term of the series</li>
+              </ul>
+            </li>
+            <li>Ex: Find the Taylor Series for \(f(x) = 1/x\) centered at \(a = 2\), and give the interval of convergence</li>
+            <li>If asked to find the <strong>Taylor Polynomial of Order k</strong>, find all terms up to and including the \((x-a)^k\) term
+              <ul class="nested">
+                <li>Not infinite, instead a truncated approximation good for computation</li>
+                <li>If the \(k\)th term is calculated to be 0, we still call it of Order \(k\)</li>
+              </ul>
+            </li>
+            <li>Ex: Find the Taylor Series and the Order-2 Taylor Polynomials</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item>
+                  <button class="zoom-trigger taylor-plot-trigger" type="button" data-zoom-image="Exponential and its Order-2 Taylor Polynomial" aria-haspopup="dialog" aria-controls="deck-dialog">
+                    <span class="equation">\(\displaystyle f(x)=e^x,\qquad a=0\)</span>
+                    <span class="taylor-plot-label">View plot</span>
+                    <img src="assets/taylor-series/exp-order-2.png" alt="The exponential function and the quadratic 1 plus x plus x squared over 2, with their center at x equals 0." hidden>
+                  </button>
+                </article>
+                <article data-gallery-item>
+                  <button class="zoom-trigger taylor-plot-trigger" type="button" data-zoom-image="Cosine and its Order-2 Taylor Polynomial" aria-haspopup="dialog" aria-controls="deck-dialog">
+                    <span class="equation">\(\displaystyle f(x)=\cos x,\qquad a=0\)</span>
+                    <span class="taylor-plot-label">View plot</span>
+                    <img src="assets/taylor-series/cos-order-2.png" alt="The cosine function and the quadratic 1 minus x squared over 2, with their center at x equals 0." hidden>
+                  </button>
+                </article>
+                <article data-gallery-item>
+                  <button class="zoom-trigger taylor-plot-trigger" type="button" data-zoom-image="Cubic and its Order-2 Taylor Polynomial" aria-haspopup="dialog" aria-controls="deck-dialog">
+                    <span class="equation">\(\displaystyle f(x)=x^3-2x+4,\qquad a=2\)</span>
+                    <span class="taylor-plot-label">View plot</span>
+                    <img src="assets/taylor-series/cubic-order-2.png" alt="The cubic x cubed minus 2x plus 4 and the quadratic 8 plus 10 times x minus 2 plus 6 times x minus 2 squared, with their center at x equals 2." hidden>
+                  </button>
+                </article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="taylor-series-example" class="standard-slide">
+        <header class="theme-header"><h2>Ex</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson series-animation-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Find the first three nonzero terms of the Taylor Series and its convergence: \(f(x) = \sin(x)\ln(1+x)\), \(a=0\)</li>
+            <li>See animation:</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Successive Taylor polynomials of sine x times the natural log of one plus x morph into one another near the center at zero.">
+              <source src="assets/taylor-series/sin-log-taylor.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="taylor-series-shortcuts" class="standard-slide">
+        <header class="theme-header"><h2>Shortcuts</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We can use previously known Taylor Series to find other Taylor Series, through
+              <ul class="nested">
+                <li>Substitution</li>
+                <li>Multiplication</li>
+                <li>Differentiation/Antidifferentiation (determine \(+C\) though)</li>
+              </ul>
+            </li>
+            <li>However, the result must be in Power Series form to be a valid Taylor Series: \(\sum^\infty c_n (x-a)^n\)</li>
+            <li><a href="assets/taylor-series/common-maclaurin-series.html" target="_blank" rel="noopener" data-open-tool="maclaurin-series-tool" aria-haspopup="dialog" aria-controls="deck-dialog">Previously known Maclaurin Series</a></li>
+            <li>Ex: Find the Taylor Series and Order-2 Taylor Polynomial, and determine convergence criteria of Taylor Series</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x)=e^{4x^2},\qquad a=0\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x)=\ln(3+9x^5),\qquad a=0\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x)=\sin^2 x,\qquad a=0\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x)=x^2\cos x,\qquad a=0\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x)=e^x\tan^{-1}x,\qquad a=0\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="taylor-series-euler" class="standard-slide">
+        <header class="theme-header"><h2>Classic Result</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Prove Euler’s Formula using the relevant Taylor Series:
+              <div class="equation">\(\displaystyle e^{ix}=\cos(x)+i\sin(x)\)</div>
+              <ul class="nested">
+                <li>Recall the definition of \(i\): \(i^2 = -1\)</li>
+                <li>The definition of \(i\) is <strong>not </strong>as a square root</li>
+              </ul>
+            </li>
+            <li>Huge takeaway (will be especially important in DiffEqs): sine and cosine are, and always have been, exponential functions:
+              <div class="equation">\(\displaystyle \cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2},\qquad \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}\)</div>
+            </li>
+            <li><a href="https://youtube.com/shorts/ZzOR9-dzUtU?si=-3w-u_53m78HoOAV" target="_blank" rel="noopener">Watch this YT short because I like it</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="taylor-series-integrals" class="standard-slide">
+        <header class="theme-header"><h2>Do the Impossible</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: These functions are <strong>impossible</strong> to integrate. Find the Taylor Polynomial of Order 3 and approximate the integral.</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item>
+                  <button class="zoom-trigger taylor-plot-trigger" type="button" data-zoom-image="Area under sin(x)/x from 0 to π" aria-haspopup="dialog" aria-controls="deck-dialog">
+                    <span class="equation">\(\displaystyle \int_0^\pi \frac{\sin x}{x}\,dx\)</span>
+                    <span class="taylor-plot-label">View plot</span>
+                    <img src="assets/taylor-series/sinc-integral.png" alt="The curve sin x over x, continued to 1 at x equals 0, with the area between the curve and the x-axis shaded from 0 to pi." hidden>
+                  </button>
+                </article>
+                <article data-gallery-item>
+                  <button class="zoom-trigger taylor-plot-trigger" type="button" data-zoom-image="Area under 5e raised to −x³ from 0 to 1" aria-haspopup="dialog" aria-controls="deck-dialog">
+                    <span class="equation">\(\displaystyle \int_0^1 5e^{-x^3}\,dx\)</span>
+                    <span class="taylor-plot-label">View plot</span>
+                    <img src="assets/taylor-series/exp-cubic-integral.png" alt="The curve 5 times e to the negative x cubed, with the area between the curve and the x-axis shaded from 0 to 1." hidden>
+                  </button>
+                </article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="taylor-series-recognition" class="standard-slide">
+        <header class="theme-header"><h2>Recognizing Taylor Series</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Use the <a href="assets/taylor-series/common-maclaurin-series.html" target="_blank" rel="noopener" data-open-tool="maclaurin-series-tool" aria-haspopup="dialog" aria-controls="deck-dialog">table of common Maclaurin series</a> to determine the values of these series:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle 4-4+\frac{4}{2!}-\frac{4}{3!}+\frac{4}{4!}+\cdots\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{\pi}{2}-\frac{\pi^3}{2^3\cdot3!}+\frac{\pi^5}{2^5\cdot5!}-\frac{\pi^7}{2^7\cdot7!}+\cdots\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle x^2-2x^3+4x^4-8x^5+16x^6-\cdots\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle 3x-\frac{3x^2}{2}+\frac{3x^3}{3}-\frac{3x^4}{4}+\cdots\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="taylor-series-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card">
+              <p>Find the Taylor Series using derivatives.</p>
+              <div class="equation">\(\displaystyle f(x)=\ln x,\ a=2\)</div>
+            </article>
+            <article class="group-card">
+              <p>Find the Order-2 Taylor Polynomial.</p>
+              <div class="equation">\(\displaystyle f(x)=\sqrt{x},\ a=4\)</div>
+            </article>
+            <article class="group-card">
+              <p>Find the Taylor Series using substitution.</p>
+              <div class="equation">\(\displaystyle f(x)=x^2e^{-3x},\ a=0\)</div>
+            </article>
+            <article class="group-card">
+              <p>Find the Taylor Series at \(a=0\) by differentiating a known series.</p>
+              <div class="equation">\(\displaystyle f(x)=\frac{x}{(1+x^2)^2}\)</div>
+            </article>
+            <article class="group-card">
+              <p>Approximate using the Order-4 Taylor Polynomial at \(a=0\).</p>
+              <div class="equation">\(\displaystyle \int_0^{1/2}\cos(x^2)\,dx\)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="taylor-series-electrifying-tale" class="standard-slide">
+        <header class="theme-header"><h2>Electrifying Tale</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 320px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>In electromagnetism, calculating the term \((1+x)^n\) becomes very important, with \(|x| \ll 1\)</li>
+            <li>Aliph is being forced by Series demons to do one of these problems every minute, and if she fails she gets shocked and has to start a new problem</li>
+            <li>Perhaps with a Taylor polynomial she won’t have to be shocked…</li>
+            <li>Approximate the following, and <a href="assets/taylor-series/expression-calculator.html" target="_blank" rel="noopener" data-open-tool="taylor-expression-tool" aria-haspopup="dialog" aria-controls="deck-dialog">calculate the true result</a>:
+              <ul class="nested">
+                <li>\((1.0001)^4\)</li>
+                <li>\((0.99995)^{10}\)</li>
+                <li>\(\sqrt{1 + 1/10000}\)</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="taylor-series-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -1263,8 +1563,17 @@
       </header>
       <img alt="" hidden>
       <video controls muted playsinline preload="none" hidden></video>
+      <div class="dialog-tool" hidden></div>
     </div>
   </dialog>
+
+  <template id="maclaurin-series-tool">
+    <iframe title="Maclaurin Series Reference" data-src="assets/taylor-series/common-maclaurin-series.html"></iframe>
+  </template>
+
+  <template id="taylor-expression-tool">
+    <iframe title="Electrifying Tale Calculator" data-src="assets/taylor-series/expression-calculator.html"></iframe>
+  </template>
 
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
   <script src="js/deck.js"></script>
