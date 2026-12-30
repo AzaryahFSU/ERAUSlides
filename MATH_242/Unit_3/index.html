@@ -1263,16 +1263,19 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>For an infinite polynomial to represent a function, it must have all the same derivatives of that function</li>
-            <li>Let the function be continuous and differentiable (no sharp corners or other such nastiness)</li>
+            <li>For an infinite polynomial to represent a function near \(x=a\), its value and all its derivatives at \(a\) must match those of the function</li>
+            <li>For this setup, let the function have derivatives through order 4 at \(x=a\)</li>
             <li>If
               <div class="equation">\(\displaystyle f(x)=\sum_{n=0}^\infty c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\cdots\)</div>
               match the right hand side to the left hand side for the function’s value at \(x = a\), as well as the first 4 derivatives
             </li>
             <li>Do you see the pattern?</li>
             <li>Write the \(n\)th term</li>
-            <li>This is the <strong>Taylor Series:</strong>
-              <div class="equation">\(\displaystyle f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n\)</div>
+            <li>With derivatives of every order at \(a\), this is the <strong>Taylor Series:</strong>
+              <div class="equation">\(\displaystyle T_f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n\)</div>
+              <ul class="nested">
+                <li>A function is <strong>analytic at \(a\)</strong> if its Taylor series equals the function throughout some open interval around \(a\).</li>
+              </ul>
             </li>
           </ul>
         </div>
@@ -1445,7 +1448,11 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Ex: These functions are <strong>impossible</strong> to integrate. Find the Taylor Polynomial of Order 3 and approximate the integral.</li>
+            <li>Ex: These integrands have no elementary antiderivatives. Find the Taylor Polynomial of Order 3 centered at \(a=0\) and approximate the integral.
+              <ul class="nested">
+                <li>For \(\sin x/x\), use the continuous value \(1\) at \(x=0\).</li>
+              </ul>
+            </li>
           </ul>
           <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
             <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
@@ -1478,7 +1485,7 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Ex: Use the <a href="assets/taylor-series/common-maclaurin-series.html" target="_blank" rel="noopener" data-open-tool="maclaurin-series-tool" aria-haspopup="dialog" aria-controls="deck-dialog">table of common Maclaurin series</a> to determine the values of these series:</li>
+            <li>Ex: Use the <a href="assets/taylor-series/common-maclaurin-series.html" target="_blank" rel="noopener" data-open-tool="maclaurin-series-tool" aria-haspopup="dialog" aria-controls="deck-dialog">table of common Maclaurin series</a> to determine the values of the first two series. For the last two, find the functions they represent and their intervals of convergence.</li>
           </ul>
           <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
             <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
