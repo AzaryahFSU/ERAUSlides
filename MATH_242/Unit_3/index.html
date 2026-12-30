@@ -36,6 +36,8 @@
             <a href="#/sequences-and-factorials"><span>10.1: Sequences and Factorials</span></a>
             <a href="#/infinite-series"><span>10.2: Infinite Series and Introductory Tests</span></a>
             <a href="#/integral-p-series-tests"><span>10.3: Integral and p-Series Tests</span></a>
+            <a href="#/ratio-and-root-tests"><span>10.5: RatRoot Tests</span></a>
+            <a href="#/alternating-series"><span>10.6: Alternating Series and Conditional Convergence</span></a>
           </nav>
         </div>
       </section>
@@ -745,6 +747,289 @@
       </section>
 
       <section id="integral-p-series-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="ratio-and-root-tests" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>10.5: RatRoot Tests</h1></div>
+      </section>
+
+      <section id="ratio-and-root-motivation" class="standard-slide">
+        <header class="theme-header"><h2>Ratio and Root Tests</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Asymptotically, many series that don’t immediately fail the Divergence Test act like a geometric series, \(\sum^\infty ar^n\)
+              <ul class="nested">
+                <li>The terms, shrinking to 0, start to form a common ratio \(r\)</li>
+              </ul>
+            </li>
+            <li>For a geometric series, we could calculate that ratio asymptotically in two separate ways:
+              <ul class="nested">
+                <li>Ratio of subsequent terms:
+                  <div class="equation">\(\displaystyle \left|\frac{a_{n+1}}{a_n}\right|=\left|\frac{ar^n}{ar^{n-1}}\right|=|r|\)</div>
+                </li>
+                <li>\(n\)th root of \(n\)th term:
+                  <div class="equation">
+                    \(\begin{aligned}
+                      \lim_{n\to\infty}\sqrt[n]{|a_n|} &amp;= \lim_{n\to\infty}\sqrt[n]{|ar^{n-1}|} \\
+                        &amp;= \lim_{n\to\infty}|a|^{1/n}|r|^{(n-1)/n} \\
+                        &amp;= \lim_{n\to\infty}(1)|r|^{1-1/n} \\
+                      \lim_{n\to\infty}\sqrt[n]{|a_n|} &amp;= |r|
+                    \end{aligned}\)
+                  </div>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="series-ratio-and-root-test-rules" class="standard-slide">
+        <header class="theme-header"><h2>Series Tests 5 and 6: Ratio and Root Tests</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>If you can show your series has an asymptotic ratio using either of the prior methods, you can (often) determine convergence</li>
+            <li>Ratio Test: \(\lim_{n \to \infty} |a_{n+1}/a_n| = |r|\)</li>
+            <li>Root Test: \(\lim_{n \to \infty} |a_n|^{1/n} = |r|\)</li>
+            <li>Result: Following from GST:
+              <ul class="nested">
+                <li>If \(|r| &lt; 1\), series converges</li>
+                <li>If \(|r| &gt; 1\), series diverges (terms are getting bigger!)</li>
+              </ul>
+            </li>
+            <li>Edge case: If \(|r| = 1\), the series is borderline, acting like a \(p\)-Series, and the RatRoot tests fail</li>
+            <li>These tests indicate <strong>absolute convergence, </strong>when applicable
+              <ul class="nested">
+                <li>Not only does \(\sum^\infty a_n\) converge, but also \(\sum^\infty |a_n|\) as well</li>
+              </ul>
+            </li>
+            <li>To determine which to use, think of Rat! and Ro<sup>o</sup>t Tests
+              <ul class="nested">
+                <li>Rat! tests for factorials</li>
+                <li>Ro<sup>o</sup>t test for exponentials without factorials</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="ratio-root-special-limits" class="standard-slide">
+        <header class="theme-header"><h2>Special Limits and Practice</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Recall that, from our Calc I studies of logarithms,
+              <div class="equation">\(\displaystyle \lim_{n\to\infty}\sqrt[n]{a}=1,\qquad \lim_{n\to\infty}\sqrt[n]{n}=1\)</div>
+            </li>
+            <li>Ex: Determine the convergence of the following</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{n^n}{2^{1+2n}}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\left(\frac{4n+3}{3n-5}\right)^n\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{n^3}{(-6)^n}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{n!}{(2n+5)!}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="ratio-root-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="tile-grid" style="--columns: 3">
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{(-3)^n}{n!}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{(2n)!}{5^n n^2}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{(-5)^n}{(2n)^n}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="ratroot-mixed" class="standard-slide">
+        <header class="theme-header"><h2>Mixed</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{(-5)^n}{2^n}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{n^2+5}{3n^2+7}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{n^{1.1}}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\sqrt[n]{\frac{n}{n+1}}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="ratroot-mixed-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{e^n}{n^e}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{5^n}{n!}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{n!}{3^n}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\left(\frac{n}{n+1}\right)^n\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{n^{3/2}}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{2^n+3^n}{4^n}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="alternating-series" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>10.6: Alternating Series and Conditional Convergence</h1></div>
+      </section>
+
+      <section id="alternating-series-test" class="standard-slide">
+        <header class="theme-header"><h2>Series Test 7: Alternating Series</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson series-animation-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>An <strong>alternating </strong>series alternates the sign of each subsequent term</li>
+            <li>Often created by including a \((-1)^n\) in the sequence</li>
+            <li>Far easier for an alternating series to converge, as under loose restrictions it confines itself to a funnel (See animation)</li>
+            <li><strong>Alternating Series Test: </strong>Given an alternating series of the form \(\sum^\infty (-1)^n u_n\), where \(u_n\) is the non-alternating portion, so long as \(u_n \searrow 0\), the series <strong>converges conditionally</strong>
+              <ul class="nested">
+                <li>The series converges when alternating</li>
+                <li>To determine absolute convergence, use a different test (GST, RatRoot) that gives absolute convergence</li>
+              </ul>
+            </li>
+            <li>Canonical example: Alternating Harmonic \(\sum^\infty (-1)^n/n\)
+              <ul class="nested">
+                <li>Converges conditionally by the AST</li>
+                <li>\(\sum^\infty |a_n|\) diverges by \(p\)-Series</li>
+                <li>Again see the animation</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="The alternating harmonic partial sums oscillate inside a narrowing funnel around the natural log of two as each term retraces part of the previous step">
+              <source src="assets/alternating-series/alternating-series.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="alternating-series-method" class="standard-slide">
+        <header class="theme-header"><h2>Method</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Given the simplicity of AST, we ask for more rigor than usual</li>
+            <li>If it appears that \(u_n\) passes the Divergence Test:
+              <ul class="nested">
+                <li>Show that \(u_n \searrow\) by taking its derivative, and showing it is negative after a certain value of \(n\)</li>
+                <li>Show that \(u_n \searrow 0\) afterward by taking its limit</li>
+              </ul>
+            </li>
+            <li>Ex: Determine convergence (absolute/conditional):</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty(-1)^{n+1}\frac{n}{n^3+1}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty(-1)^{n+1}\frac{n!}{2^n}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty(-1)^n\frac{1}{n+3}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="series-tests-recap" class="standard-slide">
+        <header class="theme-header"><h2>Series Tests</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We now have the 7 series tests we will consider.</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Test" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item>
+                  <h3>Geometric Series Test (GST)</h3>
+                  <div class="equation">\(\displaystyle \sum_{n=0}^\infty ar^n\)</div>
+                  <p>For \(a\ne 0\), the series converges exactly when \(|r|&lt;1\), with sum \(a/(1-r)\).</p>
+                </article>
+                <article data-gallery-item>
+                  <h3>Divergence Test</h3>
+                  <div class="equation">\(\displaystyle \lim_{n\to\infty} a_n\)</div>
+                  <p>The series diverges if the terms fail to approach \(0\). A limit of \(0\) is inconclusive.</p>
+                </article>
+                <article data-gallery-item>
+                  <h3>Integral Test</h3>
+                  <div class="equation">\(\displaystyle \sum_{n=N}^\infty a_n \qquad \int_N^\infty f(x)\,dx\)</div>
+                  <p>If \(a_n=f(n)\) and \(f\) is continuous, positive, and decreasing on \([N,\infty)\), both converge or both diverge.</p>
+                </article>
+                <article data-gallery-item>
+                  <h3>\(p\)-Series Test</h3>
+                  <div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{n^p}\)</div>
+                  <p>The series converges exactly when \(p&gt;1\).</p>
+                </article>
+                <article data-gallery-item>
+                  <h3>Ratio Test</h3>
+                  <div class="equation">\(\displaystyle L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|\)</div>
+                  <p>For \(a_n\ne0\) eventually, \(L&lt;1\) gives absolute convergence and \(L&gt;1\) gives divergence. \(L=1\) is inconclusive.</p>
+                </article>
+                <article data-gallery-item>
+                  <h3>Root Test</h3>
+                  <div class="equation">\(\displaystyle L=\lim_{n\to\infty}\sqrt[n]{|a_n|}\)</div>
+                  <p>\(L&lt;1\) gives absolute convergence and \(L&gt;1\) gives divergence. \(L=1\) is inconclusive.</p>
+                </article>
+                <article data-gallery-item>
+                  <h3>Alternating Series Test (AST)</h3>
+                  <div class="equation">\(\displaystyle \sum_{n=1}^\infty(-1)^n u_n\)</div>
+                  <p>For \(u_n\geq 0\) decreasing eventually to \(0\), the series converges. Check \(\sum u_n\) to classify the convergence.</p>
+                </article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="all-series-tests-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Determine whether each series converges or diverges and identify the test you used.</p>
+          <div class="tile-grid" style="--columns: 3">
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\left(\frac{2n+1}{3n+4}\right)^n\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\arctan n\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{(-1)^n}{\sqrt{n+2}}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=2}^\infty\frac{1}{n(1+(\ln n)^2)}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=0}^\infty4\left(-\frac{2}{5}\right)^n\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{3^n(n!)^2}{(2n)!}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{1}{\sqrt[4]{n^3}}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="alternating-series-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
