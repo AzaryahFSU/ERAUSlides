@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculus I Test 1 Practice Exam Generator</title>
+  <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root{--ink:#1b1b1b;--blue:#194f7a;--gold:#d59b22}
+    *{box-sizing:border-box} body{margin:0;background:#dfe7eb;color:var(--ink);font-family:system-ui,sans-serif}
+    .toolbar{position:sticky;top:0;z-index:2;padding:14px max(18px,calc((100vw - 1100px)/2));background:#17364d;color:#fff;box-shadow:0 2px 8px #0003}
+    .toolbar-inner{max-width:1100px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap} h1{margin:0 20px 0 0;font-size:1.08rem}
+    button{border:0;border-radius:5px;padding:9px 12px;font:inherit;cursor:pointer;background:var(--gold);color:#17120a;font-weight:700}button.secondary{background:#fff;color:#17364d}
+    main{max-width:1100px;margin:24px auto;padding:0 18px 94px}.exam{background:#fff;padding:58px 70px;box-shadow:0 2px 18px #0002;min-height:1000px;font-family:"Latin Modern Roman","Computer Modern",Georgia,serif;font-size:12pt;line-height:1.35}
+    .exam-header{text-align:center;border-bottom:1px solid #222;padding-bottom:14px;margin-bottom:24px}.exam-header h2{margin:0 0 6px;font-size:1.6rem}.exam-header p{margin:4px 0}.student-line{display:flex;justify-content:space-between;gap:20px;margin:26px 0}.line{display:inline-block;min-width:245px;border-bottom:1px solid #222;height:1.2em;vertical-align:bottom}
+    .instructions{background:#f7f7f7;border:1px solid #bbb;padding:12px 16px;margin-bottom:28px}.instructions p{margin:4px 0}
+    .question{margin:0 0 24px;break-inside:avoid}.question-head{display:flex;gap:8px;align-items:baseline}.number{font-weight:bold;min-width:30px}.points{margin-left:auto;font-size:.9em;color:#555;white-space:nowrap}.prompt{flex:1}.limit-graph{display:block}.work-space{height:var(--space,105px);border-bottom:1px dotted #bbb;margin:8px 0 0 30px}
+    .answer-key{display:none;border:1px solid #b8c9d4;background:#f0f6fa;padding:12px 16px;margin:8px 0}
+    .show-answers .answer-key{display:block}.show-answers .work-space{display:none}
+    .answer-key strong{color:var(--blue)}.footer{margin-top:22px;text-align:center;font-size:.9rem;color:#555}
+    .seed-form{display:flex;gap:7px;align-items:center;margin-left:auto}
+    .seed-form input{width:8.2em;padding:5px 6px;border:1px solid #8ea5b6;border-radius:4px;font:inherit}
+    .difficulty-control{display:flex;gap:7px;align-items:center}
+    .difficulty-control select{padding:5px 6px;border:1px solid #8ea5b6;border-radius:4px;font:inherit;color:#17364d;background:#fff}
+    .seed-form button{padding:6px 10px}
+    .question-head{display:grid;grid-template-columns:30px minmax(0,1fr) auto}
+    .question-body{margin-left:38px}
+    .work-space{margin-left:0}
+    .parts{margin:8px 0;padding-left:1.6em;list-style-type:lower-alpha}
+    .parts li{padding:3px 0}
+    .graph-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:0 24px}
+    .question .limit-graph{width:min(100%,490px);height:auto;margin:8px auto 4px}
+    .points{white-space:nowrap}
+    .exam-timer{
+      position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:3;
+      padding:8px 13px;border-radius:6px;background:#17364d;color:#fff;text-align:right;
+      box-shadow:0 2px 8px #0003;pointer-events:none
+    }
+    .timer-label{display:block;font-size:.78rem}
+    .timer-value{display:block;font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+    @media(max-width:700px){
+      .toolbar{position:static}.exam{padding:30px 16px}
+      .student-line{display:block}.student-line>div{margin:12px 0}
+      .seed-form{margin-left:0}.line{min-width:0;width:min(200px,40vw)}
+    }
+    @media print{
+      @page{size:letter;margin:.65in}
+      body{background:#fff}.toolbar,.exam-timer{display:none}
+      main{margin:0;padding:0;max-width:none}.exam{box-shadow:none;padding:0;min-height:0}
+      .show-answers .answer-key{display:none}.show-answers .work-space{display:block}
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar"><div class="toolbar-inner">
+    <h1>Calculus I Test 1 Practice Generator</h1>
+    <button id="generate" type="button">Generate New Exam</button>
+    <button id="answers" type="button" class="secondary" aria-controls="exam" aria-pressed="false">Show Answer Key</button>
+    <button id="print" type="button" class="secondary">Print / Save PDF</button>
+    <div class="difficulty-control">
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty" aria-describedby="difficulty-description">
+        <option value="easy">Easy</option>
+        <option value="normal" selected>Normal</option>
+        <option value="nightmare">Nightmare</option>
+      </select>
+    </div>
+    <form id="seed-form" class="seed-form">
+      <label for="seed">Seed</label>
+      <input id="seed" type="number" min="0" max="4294967295" step="1" required>
+      <button type="submit" class="secondary">Load Seed</button>
+    </form>
+  </div></header>
+  <main><noscript>Enable JavaScript to generate a practice exam.</noscript><article id="exam" class="exam"></article></main>
+  <div id="exam-timer" class="exam-timer" role="timer" aria-labelledby="timer-label" hidden>
+    <span id="timer-label" class="timer-label">Time remaining</span>
+    <span id="timer-value" class="timer-value">50:00</span>
+  </div>
+  <script>
+    const tex = String.raw;
+
+    // Variants are grouped by one assessed skill per numbered slot.
+    const questionBank=[
+      {id:'lim-a',type:'direct-limit',prompt:'Find the limit: \\(\\displaystyle \\lim_{x\\to-1}(2x^2-3x)\\).',answer:'\\(5\\)',space:85},
+      {id:'lim-b',type:'factoring',prompt:'Find the limit: \\(\\displaystyle \\lim_{x\\to3}\\frac{x^2-2x-3}{x^2-5x+6}\\).',answer:'Factor and cancel: \\(\\displaystyle 4\\).',space:110},
+      {id:'lim-c',type:'direct-limit',prompt:'Find the limit: \\(\\displaystyle \\lim_{\\theta\\to0}\\frac{3\\theta+\\cos\\theta}{5\\sin\\theta+1}\\).',answer:'\\(1\\)',space:85},
+      {id:'lim-g', type:'direct-limit', prompt:tex`Find \(\displaystyle\lim_{x\to\pi/4}(2x+3\sin(2x))\).`, answer:tex`\(\pi/2+3\) by direct substitution.`, space:85},
+      {id:'factor-b', type:'factoring', prompt:tex`Find \(\displaystyle\lim_{x\to-2}\frac{x^2+x-2}{x^2-4}\).`, answer:tex`Cancel \(x+2\) to get \((x-1)/(x-2)\). The limit is \(3/4\).`, space:110},
+      {id:'factor-c', type:'factoring', prompt:tex`Find \(\displaystyle\lim_{x\to4}\frac{x^2-16}{x^2-6x+8}\).`, answer:tex`Cancel \(x-4\) to get \((x+4)/(x-2)\). The limit is \(4\).`, space:110},
+      {id:'trig-a',type:'trig-limit',prompt:'Find the limit. Show how \\(\\displaystyle \\lim_{u\\to0}\\frac{\\sin u}{u}=1\\) is used: \\(\\displaystyle \\lim_{\\theta\\to0}\\frac{\\sin(4\\theta)}{\\sin(7\\theta)}\\).',answer:'\\(\\displaystyle \\frac47\\)',space:120},
+      {id:'trig-b',type:'trig-limit',prompt:'Find the limit using the standard trigonometric limit: \\(\\displaystyle \\lim_{\\theta\\to0}\\frac{\\tan(3\\theta)}{2\\theta}\\).',answer:'\\(\\displaystyle \\frac32\\)',space:110},
+      {id:'trig-c',type:'trig-limit',prompt:'Find the limit using the standard trigonometric limit: \\(\\displaystyle \\lim_{\\theta\\to0}\\frac{5\\theta}{\\sin(2\\theta)}\\).',answer:'\\(\\displaystyle \\frac52\\)',space:110},
+      {id:'laws-a',type:'limit-laws',prompt:'Suppose \\(\\displaystyle \\lim_{x\\to4}f(x)=-3\\) and \\(\\displaystyle \\lim_{x\\to4}g(x)=4\\). Find: (a) \\(\\lim_{x\\to4}[2f(x)-3g(x)]\\); (b) \\(\\lim_{x\\to4}f(x)g(x)\\); (c) \\(\\lim_{x\\to4}\\frac{f(x)}{g(x)}\\).',answer:'(a) \\(-18\\); (b) \\(-12\\); (c) \\(\\displaystyle -\\frac34\\).',space:145},
+      {id:'laws-b',type:'limit-laws',prompt:'Suppose \\(\\displaystyle \\lim_{x\\to-2}f(x)=5\\) and \\(\\displaystyle \\lim_{x\\to-2}g(x)=-2\\). Find: (a) \\(\\lim_{x\\to-2}[4f(x)+g(x)]\\); (b) \\(\\lim_{x\\to-2}f(x)^2\\); (c) \\(\\lim_{x\\to-2}\\frac{g(x)}{f(x)}\\).',answer:'(a) \\(18\\); (b) \\(25\\); (c) \\(\\displaystyle -\\frac25\\).',space:145},
+      oneSidedProblem('one-sided-a', tex`\frac{1}{x-2}`, 2, '-\\infty', '+\\infty'),
+      oneSidedProblem('one-sided-b', tex`\frac{-2}{x+3}`, -3, '+\\infty', '-\\infty'),
+      oneSidedProblem('one-sided-c', tex`\frac{-1}{(x-5)^2}`, 5, '-\\infty', '-\\infty'),
+      {id:'rat-a',type:'rationalization',prompt:'Find the limit. Show the rationalization step: \\(\\displaystyle \\lim_{x\\to0}\\frac{\\sqrt{x^2+16}-4}{x^2}\\).',answer:'Multiply by the conjugate; the limit is \\(\\displaystyle \\frac18\\).',space:135},
+      {id:'rat-b',type:'rationalization',prompt:'Find the limit. Show the rationalization step: \\(\\displaystyle \\lim_{x\\to0}\\frac{\\sqrt{4x+1}-1}{x}\\).',answer:'Multiply by the conjugate; the limit is \\(2\\).',space:125},
+      {id:'cont-a',type:'continuity',prompt:'Find the interval(s) on which each function is continuous: (a) \\(y=\\sqrt{3x-6}\\); (b) \\(y=\\ln(5-x)\\); (c) \\(y=\\displaystyle \\frac{x}{x^2-9}\\).',answer:'(a) \\([2,\\infty)\\); (b) \\((-\\infty,5)\\); (c) \\((-\\infty,-3)\\cup(-3,3)\\cup(3,\\infty)\\).',space:145},
+      {id:'cont-b',type:'continuity',prompt:'Find the interval(s) on which each function is continuous: (a) \\(y=\\sqrt{8x-16}\\); (b) \\(y=\\ln(2-x)\\); (c) \\(y=\\displaystyle \\frac{4x}{x^2-4}\\).',answer:'(a) \\([2,\\infty)\\); (b) \\((-\\infty,2)\\); (c) \\((-\\infty,-2)\\cup(-2,2)\\cup(2,\\infty)\\).',space:145},
+      endBehaviorProblem('inf-a', tex`\frac{7x^2-4x+1}{2x^2+3}`, tex`\frac72`, tex`\frac72`, tex`\(y=7/2\)`),
+      endBehaviorProblem('inf-b', tex`\frac{-4x+1}{3x^2-2}`, '0', '0', tex`\(y=0\)`),
+      endBehaviorProblem('inf-c', tex`\frac{5x^3-2x-3}{x^2-4}`, '-\\infty', '+\\infty', 'No horizontal asymptotes.'),
+      derivativeProblem('deriv-a', tex`\frac1{x+3}`, 1, tex`f'(x)=-\frac1{(x+3)^2}`, tex`y-\frac14=-\frac1{16}(x-1)`),
+      derivativeProblem('deriv-b', 'x^2+2x-1', 1, "f'(x)=2x+2", 'y-2=4(x-1)'),
+      derivativeProblem('deriv-c', tex`\sqrt{x+4}`, 5, tex`f'(x)=\frac1{2\sqrt{x+4}}`, tex`y-3=\frac16(x-5)`)
+    ];
+
+    // Each graph entry supplies its questions, drawing, and answers from the same data.
+    const graphBank = [
+      reciprocalGraph('opposite-sides', -2, 2, 2, -3, -3),
+      reciprocalGraph('both-up', 1, -2, 1, -2, 3),
+      reciprocalGraph('reversed-sides', 2, 1, -2, 3, 2),
+      piecewiseGraph('jump-left', [-2, 1, -2], 'right', [2, 3, 1], [-1, 4]),
+      piecewiseGraph('jump-far-left', [-3, 3, 1], 'left', [1, -2, 2], [0, -3]),
+      piecewiseGraph('hole-right', [-1, -2, 2], 'left', [3, 0, 3], [1, -2])
+    ];
+
+    function math(expression) {
+      return tex`\(${expression}\)`;
+    }
+
+    function limit(approach, expression = 'g(x)') {
+      return math(tex`\displaystyle\lim_{x\to${approach}}${expression}`);
+    }
+
+    function oneSidedProblem(id, formula, at, left, right) {
+      return {
+        id, type: 'one-sided', space: 105,
+        prompt: tex`Let \(f(x)=\displaystyle ${formula}\).`,
+        parts: [
+          `Find ${limit(`${at}^-`, 'f(x)')} and ${limit(`${at}^+`, 'f(x)')}.`,
+          `Find ${limit(at, 'f(x)')} or explain why it does not exist.`,
+          'Give the equation of the vertical asymptote.'
+        ],
+        answers: [
+          `${math(left)} and ${math(right)}, respectively.`,
+          left === right ? math(left) : 'DNE because the one-sided limits differ.',
+          math(`x=${at}`)
+        ]
+      };
+    }
+
+    function derivativeProblem(id, formula, at, derivative, tangent) {
+      return {
+        id, type: 'derivative-definition', space: 140,
+        prompt: tex`Let \(f(x)=\displaystyle ${formula}\).`,
+        parts: [
+          tex`Use the limit definition to find \(f'(x)\). Leave your answer in terms of \(x\).`,
+          tex`Find the equation of the tangent line at \(x=${at}\).`
+        ],
+        answers: [math(derivative), math(tangent)]
+      };
+    }
+
+    function endBehaviorProblem(id, formula, left, right, asymptotes) {
+      return {
+        id, type: 'infinity-limit', space: 100,
+        prompt: tex`Let \(f(x)=\displaystyle ${formula}\). Show how you find the limits.`,
+        parts: [
+          `Find ${limit(tex`-\infty`, 'f(x)')} and ${limit(tex`\infty`, 'f(x)')}.`,
+          'Identify any horizontal asymptotes.'
+        ],
+        answers: [`${math(left)} and ${math(right)}, respectively.`, asymptotes]
+      };
+    }
+
+    function reciprocalGraph(id, at, leftLevel, rightLevel, leftScale, rightScale, hole) {
+      const leftUp = leftScale < 0;
+      const rightUp = rightScale > 0;
+      const infinity = up => math(up ? '+\\infty' : '-\\infty');
+      const leftEdge = leftUp ? 4.6 : -4.6;
+      const rightEdge = rightUp ? 4.6 : -4.6;
+      const leftEnd = at + leftScale / (leftEdge - leftLevel);
+      const rightStart = at + rightScale / (rightEdge - rightLevel);
+      const parts = [limit(tex`-\infty`), limit(tex`\infty`), limit(`${at}^-`), limit(`${at}^+`), limit(at)];
+      const answers = [
+        math(leftLevel), math(rightLevel), infinity(leftUp), infinity(rightUp),
+        leftUp === rightUp ? infinity(leftUp) : 'DNE because the one-sided limits differ.'
+      ];
+      let description = `A dashed vertical line is at x = ${at}. The left branch approaches y = ${leftLevel} to the far left and points ${leftUp ? 'up' : 'down'} near the dashed line. The right branch points ${rightUp ? 'up' : 'down'} near that line and approaches y = ${rightLevel} to the far right.`;
+      const dots = [];
+      if (hole) {
+        const [x, openHeight, closedHeight] = hole;
+        parts.push(`Find ${limit(x)} and ${math(`g(${x})`)}, then classify the discontinuity at ${math(`x=${x}`)}.`);
+        answers.push(`${math(openHeight)} and ${math(closedHeight)}, respectively. The discontinuity is removable.`);
+        dots.push([x, openHeight, false], [x, closedHeight, true]);
+        description += ` At x = ${x}, there is an open point at height ${openHeight} and a filled point at height ${closedHeight}.`;
+      }
+      return {
+        id, type: 'graph-limit', space: 40, compactParts: !hole,
+        prompt: tex`Use the graph of \(g\) to find each limit.`,
+        parts, answers,
+        draw: () => drawGraph({
+          description, dots,
+          vertical: [at],
+          horizontal: [...new Set([leftLevel, rightLevel])],
+          branches: [
+            { points: sampleCurve(-5.8, leftEnd, x => leftLevel + leftScale / (x - at)), start: true, end: true },
+            { points: sampleCurve(rightStart, 5.8, x => rightLevel + rightScale / (x - at)), start: true, end: true }
+          ]
+        })
+      };
+    }
+
+    function piecewiseGraph(id, jump, closedSide, hole, edges) {
+      const [jumpX, jumpLeft, jumpRight] = jump;
+      const [holeX, holeHeight, pointHeight] = hole;
+      const closedLeft = closedSide === 'left';
+      const filledHeight = closedLeft ? jumpLeft : jumpRight;
+      return {
+        id, type: 'graph-limit', space: 40,
+        prompt: tex`Use the graph of \(g\).`,
+        parts: [
+          `Find ${limit(`${jumpX}^-`)} and ${limit(`${jumpX}^+`)}.`,
+          `Find ${limit(jumpX)} or explain why it does not exist.`,
+          `Find ${limit(holeX)} and ${math(`g(${holeX})`)}.`,
+          `Classify the discontinuities at ${math(`x=${jumpX}`)} and ${math(`x=${holeX}`)}.`
+        ],
+        answers: [
+          `${math(jumpLeft)} and ${math(jumpRight)}, respectively.`,
+          'DNE because the one-sided limits differ.',
+          `${math(holeHeight)} and ${math(pointHeight)}, respectively.`,
+          `Jump at ${math(`x=${jumpX}`)} and removable discontinuity at ${math(`x=${holeX}`)}.`
+        ],
+        draw: () => drawGraph({
+          description: `The left branch meets (${jumpX}, ${jumpLeft}) and the right branch meets (${jumpX}, ${jumpRight}). The filled point at x = ${jumpX} has height ${filledHeight}. At x = ${holeX} there is an open point at height ${holeHeight} and a filled point at height ${pointHeight}.`,
+          branches: [
+            { points: [[-5.8, edges[0]], [jumpX, jumpLeft]], start: true },
+            { points: [[jumpX, jumpRight], [holeX, holeHeight], [5.8, edges[1]]], end: true }
+          ],
+          dots: [
+            [jumpX, jumpLeft, closedLeft], [jumpX, jumpRight, !closedLeft],
+            [holeX, holeHeight, false], [holeX, pointHeight, true]
+          ]
+        })
+      };
+    }
+
+    function sampleCurve(start, end, height) {
+      return Array.from({ length: 181 }, (_, index) => {
+        const x = start + (end - start) * index / 180;
+        return [x, height(x)];
+      });
+    }
+
+    function drawGraph({ description, branches, vertical = [], horizontal = [], dots = [] }) {
+      const X = x => 260 + 36 * x;
+      const Y = y => 160 - 25 * y;
+      const line = (x1, y1, x2, y2, attributes = '') =>
+        `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" ${attributes}/>`;
+      const label = (x, y, value, attributes = '') =>
+        `<text x="${X(x)}" y="${Y(y)}" ${attributes}>${value}</text>`;
+      const numberLabel = number => String(number).replace('-', '−');
+      let grid = '';
+      let ticks = '';
+      for (let x = -6; x <= 6; x++) {
+        if (x === 0) continue;
+        grid += line(x, -5, x, 5);
+        ticks += label(x, -0.64, numberLabel(x), 'text-anchor="middle"');
+      }
+      for (let y = -5; y <= 5; y++) {
+        if (y === 0) continue;
+        grid += line(-6, y, 6, y);
+        ticks += label(-0.17, y, numberLabel(y), 'text-anchor="end" dominant-baseline="central"');
+      }
+      const guides = vertical.map(x => line(x, -5, x, 5)).join('') +
+        horizontal.map(y => line(-6, y, 6, y)).join('');
+      const paths = branches.map(({ points, start, end }) => {
+        const coordinates = points.map(([x, y]) => `${X(x).toFixed(2)},${Y(y).toFixed(2)}`).join(' ');
+        return `<polyline points="${coordinates}" ${start ? 'marker-start="url(#curve-arrow)"' : ''} ${end ? 'marker-end="url(#curve-arrow)"' : ''}/>`;
+      }).join('');
+      const points = dots.map(([x, y, closed]) =>
+        `<circle cx="${X(x)}" cy="${Y(y)}" r="5.1" fill="${closed ? '#194f7a' : '#fff'}" stroke="#194f7a" stroke-width="2.3"/>`
+      ).join('');
+      return `<svg class="limit-graph" viewBox="0 0 520 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graph-title graph-description">
+        <title id="graph-title">Graph of g</title>
+        <desc id="graph-description">${description}</desc>
+        <defs>
+          <marker id="axis-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 0 L8 4 L0 8 Z" fill="#28343b"/>
+          </marker>
+          <marker id="curve-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0 0 L8 4 L0 8 Z" fill="#194f7a"/>
+          </marker>
+        </defs>
+        <g stroke="#d8dfe4" stroke-width="1">${grid}</g>
+        <g stroke="#5e6870" stroke-width="1.8" stroke-dasharray="7 5">${guides}</g>
+        <g stroke="#28343b" stroke-width="1.6">
+          ${line(-6.25, 0, 6.45, 0, 'marker-end="url(#axis-arrow)"')}
+          ${line(0, -5.25, 0, 5.45, 'marker-end="url(#axis-arrow)"')}
+        </g>
+        <g fill="#28343b" font-family="system-ui, sans-serif" font-size="14"
+           stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke fill">
+          ${ticks}${label(-0.17, -0.64, '0', 'text-anchor="end"')}
+          ${label(6.65, 0.19, 'x', 'font-style="italic"')}${label(0.16, 5.55, 'y', 'font-style="italic"')}
+        </g>
+        <g fill="none" stroke="#194f7a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${paths}</g>
+        ${points}
+      </svg>`;
+    }
+
+    const difficultyLevels = {
+      easy: { label: 'Easy', description: 'Shorter expressions and fewer steps.' },
+      normal: { label: 'Normal', description: 'At the level of the Test 1 practice exam.' },
+      nightmare: { label: 'Nightmare', description: 'The same Test 1 skills with more steps.' }
+    };
+
+    // The original variants are practice-exam level except for these introductory ones.
+    const introductoryIds = new Set(['lim-a', 'trig-c', 'one-sided-a', 'inf-b']);
+    questionBank.push(...graphBank);
+    for (const question of questionBank) {
+      question.difficulty = introductoryIds.has(question.id) ? 'easy' : 'normal';
+    }
+
+    // Each type gets six easy, eight normal, and six nightmare additions.
+    // Rows contain coefficients and other inputs, and the builders generate the matching keys.
+    function addVariants(type, difficulty, build, rows) {
+      rows.forEach((row, index) => {
+        const id = `${type}-${difficulty}-${index + 1}`;
+        questionBank.push({ ...build(id, ...row), id, type, difficulty });
+      });
+    }
+
+    function fraction(numerator, denominator) {
+      const sign = Math.sign(numerator * denominator) < 0 ? '-' : '';
+      let n = Math.abs(numerator);
+      let d = Math.abs(denominator);
+      while (d !== 0) [n, d] = [d, n % d];
+      const top = Math.abs(numerator) / n;
+      const bottom = Math.abs(denominator) / n;
+      return bottom === 1 ? `${sign}${top}` : tex`${sign}\frac{${top}}{${bottom}}`;
+    }
+
+    // Polynomial coefficients are supplied in descending order of degree.
+    function polynomial(...coefficients) {
+      let expression = '';
+      coefficients.forEach((coefficient, index) => {
+        if (!coefficient) return;
+        const degree = coefficients.length - index - 1;
+        const absolute = Math.abs(coefficient);
+        const sign = coefficient < 0 ? '-' : (expression ? '+' : '');
+        const magnitude = degree === 0 || absolute !== 1 ? absolute : '';
+        const variable = degree > 1 ? `x^{${degree}}` : (degree === 1 ? 'x' : '');
+        expression += `${sign}${magnitude}${variable}`;
+      });
+      return expression || '0';
+    }
+
+    function fromRoots(scale, ...roots) {
+      let coefficients = [scale];
+      for (const root of roots) {
+        coefficients = [...coefficients, 0].map((coefficient, index) =>
+          coefficient - root * (coefficients[index - 1] ?? 0));
+      }
+      return polynomial(...coefficients);
+    }
+
+    function directVariant(id, at, expression, result) {
+      return {
+        prompt: `Evaluate ${limit(at, expression)}.`,
+        answer: `${math(result)} by direct substitution.`,
+        space: 85
+      };
+    }
+
+    addVariants('direct-limit', 'easy', (id, at, a, b, c) =>
+      directVariant(id, at, tex`\left(${polynomial(a, b, c)}\right)`, a * at ** 2 + b * at + c), [
+      [2, 1, -3, 5], [-2, 2, 1, -4], [0, 3, -4, -2],
+      [3, -1, 2, 7], [-3, 1, 2, -4], [1, 4, -5, 3]
+    ]);
+    addVariants('direct-limit', 'normal', directVariant, [
+      [2, tex`\frac{x^2+3x-1}{x+4}`, tex`\frac32`],
+      [-1, tex`\sqrt{5-4x}+2x`, '1'],
+      [0, tex`\frac{2e^x+\cos x}{1+x^2}`, '3'],
+      [tex`\pi/6`, tex`4\sin x+2\cos x`, tex`2+\sqrt{3}`],
+      [4, tex`\frac{\sqrt{x+5}}{x-1}`, '1'],
+      [1, tex`\frac{3x-\ln x}{x^2+2}`, '1'],
+      [-2, tex`\sqrt{x^2+5}-\frac{x+1}{x-1}`, tex`\frac83`],
+      [tex`\pi/4`, tex`\cos(2x)+2\tan x`, '2']
+    ]);
+    addVariants('direct-limit', 'nightmare', directVariant, [
+      [tex`\pi/3`, tex`\frac{2\sin x+\cos(2x)}{1+\tan^2 x}`, tex`\frac{2\sqrt{3}-1}{8}`],
+      [tex`-\pi/4`, tex`\frac{1+\sin(2x)}{2-\cos x}+\tan x`, '-1'],
+      [0, tex`\frac{\ln(2+e^x)+\sqrt{1+\cos x}}{2+\sin^2 x}`, tex`\frac{\ln 3+\sqrt{2}}{2}`],
+      [-2, tex`\frac{\sqrt{2x^2+1}+\ln(x^2-3)}{1+\sqrt{7+x}}`, tex`\frac{3}{1+\sqrt{5}}`],
+      [tex`\pi/6`, tex`\frac{\cos(2x)+\sin(3x)}{1-\sin x}`, '3'],
+      [1, tex`\frac{\ln(1+e^{x-1})}{\sqrt{3+x}}+\frac{1}{1+x^2}`, tex`\frac{1+\ln 2}{2}`]
+    ]);
+
+    function factoringVariant(id, at, topScale, bottomScale, topRoot, bottomRoot, multiplicity = 1) {
+      const commonRoots = Array(multiplicity).fill(at);
+      const extraRoots = root => root === null ? [] : [root];
+      const top = fromRoots(topScale, ...commonRoots, ...extraRoots(topRoot));
+      const bottom = fromRoots(bottomScale, ...commonRoots, ...extraRoots(bottomRoot));
+      const numerator = topScale * (topRoot === null ? 1 : at - topRoot);
+      const denominator = bottomScale * (bottomRoot === null ? 1 : at - bottomRoot);
+      const commonFactor = `(${polynomial(1, -at)})${multiplicity > 1 ? '^{2}' : ''}`;
+      return {
+        prompt: `Evaluate ${limit(at, tex`\frac{${top}}{${bottom}}`)}. Show how you simplify the fraction.`,
+        answer: `Cancel ${math(commonFactor)} before substituting. The limit is ${math(fraction(numerator, denominator))}.`,
+        space: multiplicity === 1 ? 110 : 140
+      };
+    }
+
+    addVariants('factoring', 'easy', factoringVariant, [
+      [2, 1, 1, -2, null], [-1, 1, 1, 1, null], [3, 1, 2, -1, null],
+      [-4, 1, 1, -1, null], [5, 1, 1, 0, null], [0, 1, 1, 6, null]
+    ]);
+    addVariants('factoring', 'normal', factoringVariant, [
+      [2, 1, 1, -2, -3], [-3, 1, 1, 0, 1], [1, 2, 1, 4, -2], [4, 1, 2, 2, -1],
+      [-2, 1, 1, 2, -4], [3, 1, 1, 0, 5], [-1, -1, 1, 4, -2], [5, 1, 1, 3, -5]
+    ]);
+    addVariants('factoring', 'nightmare', factoringVariant, [
+      [1, 1, 1, -2, 3, 2], [-1, 1, 2, 2, -2, 2], [2, 1, 1, 0, -1, 2],
+      [-2, 2, 1, 1, 3, 2], [3, -1, 1, 1, -1, 2], [0, 3, 2, -2, 3, 2]
+    ]);
+
+    function signedInfinity(value) {
+      return value > 0 ? tex`+\infty` : tex`-\infty`;
+    }
+
+    function poleVariant(id, at, a, b, power) {
+      const top = polynomial(a, b);
+      const factor = polynomial(1, -at);
+      const bottom = power === 1 ? factor : `(${factor})^{${power}}`;
+      const numeratorAtPole = a * at + b;
+      const leftSign = power % 2 === 0 ? numeratorAtPole : -numeratorAtPole;
+      return oneSidedProblem(id, tex`\frac{${top}}{${bottom}}`, at,
+        signedInfinity(leftSign), signedInfinity(numeratorAtPole));
+    }
+
+    function twoPoleVariant(id, simple, double, a, b) {
+      const formula = tex`\frac{${polynomial(a, b)}}{(${polynomial(1, -simple)})(${polynomial(1, -double)})^2}`;
+      const simpleSign = a * simple + b;
+      const doubleSign = (a * double + b) / (double - simple);
+      return {
+        prompt: tex`Let \(f(x)=\displaystyle ${formula}\).`,
+        parts: [
+          'Give the equations of both vertical asymptotes.',
+          `Find ${limit(`${simple}^-`, 'f(x)')} and ${limit(`${simple}^+`, 'f(x)')}.`,
+          `Find ${limit(`${double}^-`, 'f(x)')} and ${limit(`${double}^+`, 'f(x)')}.`
+        ],
+        answers: [
+          `${math(`x=${simple}`)} and ${math(`x=${double}`)}.`,
+          `${math(signedInfinity(-simpleSign))} and ${math(signedInfinity(simpleSign))}, respectively.`,
+          `Both are ${math(signedInfinity(doubleSign))}.`
+        ],
+        space: 125
+      };
+    }
+
+    addVariants('one-sided', 'easy', (id, at, b) => poleVariant(id, at, 0, b, 1), [
+      [-1, 1], [4, -1], [-4, -3], [0, 2], [3, -4], [-2, 5]
+    ]);
+    addVariants('one-sided', 'normal', poleVariant, [
+      [1, 2, 1, 2], [-2, 1, -3, 2], [3, 1, -5, 1], [-4, 2, 1, 1],
+      [2, -1, 7, 2], [-1, 3, 2, 3], [0, 1, -2, 2], [4, -2, 3, 3]
+    ]);
+    addVariants('one-sided', 'nightmare', twoPoleVariant, [
+      [-1, 2, 1, 3], [3, -2, 1, -2], [0, 4, 2, -3],
+      [-3, 1, -1, 2], [2, -1, 2, 1], [1, -4, -2, -1]
+    ]);
+
+    function trigVariant(id, expression, result, reasoning) {
+      return {
+        prompt: `Evaluate ${limit(0, expression)}. Show how ${math(tex`\lim_{u\to0}\frac{\sin u}{u}=1`)} is used.`,
+        answer: `${math(result)}. ${reasoning}`,
+        space: 115
+      };
+    }
+
+    addVariants('trig-limit', 'easy', (id, a, b) => trigVariant(id, tex`\frac{\sin(${a}x)}{${b === 1 ? '' : b}x}`,
+      fraction(a, b), tex`Factor out \(${fraction(a, b)}\) and use \(\sin(${a}x)/(${a}x)\to 1\).`), [
+      [2, 1], [3, 4], [5, 2], [4, 3], [7, 5], [6, 5]
+    ]);
+    addVariants('trig-limit', 'normal', (id, a, b, numerator, denominator) => trigVariant(id,
+      tex`\frac{${'\\' + numerator}(${a}x)}{${'\\' + denominator}(${b}x)}`, fraction(a, b),
+      tex`Normalize both trig factors by their arguments. If a tangent appears, write it as sine over cosine.`), [
+      [2, 7, 'sin', 'sin'], [5, 3, 'tan', 'sin'], [7, 4, 'sin', 'tan'], [4, 3, 'tan', 'tan'],
+      [6, 5, 'tan', 'sin'], [3, 8, 'sin', 'sin'], [5, 2, 'sin', 'tan'], [3, 4, 'tan', 'tan']
+    ]);
+    addVariants('trig-limit', 'nightmare', trigVariant, [
+      [tex`\frac{1-\cos(4x)}{x^2}`, '8', tex`Multiply by \(1+\cos(4x)\) over itself, then use \(\sin^2(4x)\).`],
+      [tex`\frac{1-\cos(6x)}{\sin^2(2x)}`, tex`\frac92`, tex`Use \(1-\cos(6x)=2\sin^2(3x)\) and normalize the sine factors.`],
+      [tex`\frac{\sin(3x)\tan(4x)}{x\sin(5x)}`, tex`\frac{12}{5}`, 'Split the fraction into normalized trig factors and their constant multiplier.'],
+      [tex`\frac{1-\cos(2x)}{x\tan(3x)}`, tex`\frac23`, tex`Use \(1-\cos(2x)=2\sin^2 x\), then normalize the sine and tangent factors.`],
+      [tex`\frac{\tan^2(5x)}{1-\cos(4x)}`, tex`\frac{25}{8}`, tex`Use \(1-\cos(4x)=2\sin^2(2x)\) and \(\tan(5x)=\sin(5x)/\cos(5x)\).`],
+      [tex`\frac{\sin(7x)-\sin(3x)}{x\cos(2x)}`, '4', tex`The numerator equals \(2\cos(5x)\sin(2x)\) by the sine addition and subtraction identities.`]
+    ]);
+
+    function lawsVariant(id, at, f, g, expressions, results) {
+      return {
+        prompt: `Suppose ${limit(at, 'f(x)')} ${math(`=${f}`)} and ${limit(at, 'g(x)')} ${math(`=${g}`)}. Find each limit.`,
+        parts: expressions.map(expression => limit(at, expression)),
+        answers: results.map(math),
+        space: 105
+      };
+    }
+
+    addVariants('limit-laws', 'easy', (id, at, f, g) => lawsVariant(id, at, f, g,
+      [tex`[f(x)+g(x)]`, tex`[f(x)g(x)]`, tex`\frac{f(x)}{g(x)}`],
+      [f + g, f * g, fraction(f, g)]), [
+      [1, 2, 3], [-2, 6, 2], [3, -1, 4], [-1, 3, -2], [0, 10, 5], [4, 0, -4]
+    ]);
+    addVariants('limit-laws', 'normal', (id, at, f, g, coefficient) => lawsVariant(id, at, f, g,
+      [`[${coefficient}f(x)-2g(x)]`, tex`[f(x)g(x)^2]`, tex`\frac{g(x)}{f(x)}`],
+      [coefficient * f - 2 * g, f * g ** 2, fraction(g, f)]), [
+      [3, -2, 3, 4], [0, 4, -1, 3], [2, 3, 5, 2], [-3, 2, -3, 5],
+      [4, -4, -2, 3], [-1, 5, 2, 4], [1, 3, -4, 2], [5, -5, 3, 2]
+    ]);
+    addVariants('limit-laws', 'nightmare', (id, at, f, g) => lawsVariant(id, at, f, g,
+      [tex`\frac{f(x)^2-g(x)^2}{f(x)+g(x)}`,
+        tex`\frac{\sqrt{f(x)^2+g(x)^2}}{f(x)-g(x)}`,
+        tex`\left(\frac{1}{f(x)}-\frac{1}{g(x)}\right)^{-1}`],
+      [f - g, fraction(Math.sqrt(f ** 2 + g ** 2), f - g), fraction(f * g, g - f)]), [
+      [-2, 3, 4], [3, -4, 3], [1, 5, 12], [2, -12, -5], [5, 8, -15], [0, -7, 24]
+    ]);
+
+    function radicalLimitVariant(id, at, numerator, denominator, n, d, reasoning) {
+      return {
+        prompt: `Evaluate ${limit(at, tex`\frac{${numerator}}{${denominator}}`)}. Show the rationalization step.`,
+        answer: `${math(fraction(n, d))}. ${reasoning}`,
+        space: 125
+      };
+    }
+
+    function singleRadicalVariant(id, at, root, slope, power) {
+      const shift = polynomial(1, -at);
+      const radicand = power === 1 ? polynomial(slope, root ** 2 - slope * at) : polynomial(slope, 0, root ** 2);
+      const denominator = power === 1 ? shift : 'x^2';
+      return radicalLimitVariant(id, at, tex`\sqrt{${radicand}}-${root}`, denominator, slope, 2 * root,
+        tex`Multiplying by the conjugate and canceling gives \(\frac{${slope}}{\sqrt{${radicand}}+${root}}\).`);
+    }
+
+    addVariants('rationalization', 'easy', (id, root, slope) => singleRadicalVariant(id, 0, root, slope, 1), [
+      [1, 2], [2, 4], [3, 1], [2, -1], [4, 2], [3, -6]
+    ]);
+    addVariants('rationalization', 'normal', singleRadicalVariant, [
+      [4, 3, 2, 1], [1, 2, 3, 1], [-2, 3, -2, 1], [5, 4, 1, 1],
+      [0, 2, 5, 2], [0, 3, 2, 2], [0, 5, -1, 2], [0, 4, 3, 2]
+    ]);
+    addVariants('rationalization', 'nightmare', (id, at, root, a, b) => {
+      const first = polynomial(a, root ** 2 - a * at);
+      const second = polynomial(b, root ** 2 - b * at);
+      return radicalLimitVariant(id, at, tex`\sqrt{${first}}-\sqrt{${second}}`,
+        polynomial(1, 0, -(at ** 2)), a - b, 4 * at * root,
+        tex`After using the conjugate and canceling \(${polynomial(1, -at)}\), the remaining denominator is \((${polynomial(1, at)})(\sqrt{${first}}+\sqrt{${second}})\).`);
+    }, [
+      [1, 2, 3, 1], [2, 3, -1, 2], [-1, 3, 4, 1],
+      [-2, 2, 3, -1], [3, 4, 2, 5], [4, 5, -2, 3]
+    ]);
+
+    function rationalEndVariant(id, top, bottom) {
+      const degreeGap = top.length - bottom.length;
+      const positiveEnd = top[0] / bottom[0];
+      const formula = tex`\frac{${polynomial(...top)}}{${polynomial(...bottom)}}`;
+      if (degreeGap > 0) {
+        const negativeEnd = degreeGap % 2 === 0 ? positiveEnd : -positiveEnd;
+        return endBehaviorProblem(id, formula, signedInfinity(negativeEnd), signedInfinity(positiveEnd),
+          'No horizontal asymptotes.');
+      }
+      const height = degreeGap < 0 ? '0' : fraction(top[0], bottom[0]);
+      return endBehaviorProblem(id, formula, height, height, math(`y=${height}`));
+    }
+
+    addVariants('infinity-limit', 'easy', rationalEndVariant, [
+      [[3, 1], [1, 0, 1]], [[-2, 4], [5, -1]], [[2, 1], [1, -3]],
+      [[5], [1, 2]], [[1, 0, 1], [2, 0, 3]], [[2, 5], [3, 0, -2]]
+    ]);
+    addVariants('infinity-limit', 'normal', rationalEndVariant, [
+      [[6, -1, 2], [4, 1, -3]], [[2, 0, -1, 1], [1, -4, 3]], [[-3, 0, 2, -4], [2, 1, 1]],
+      [[5, 1, -2], [2, 1, 3, 0, 4]], [[2, 3, 0, -1, 1], [3, 0, -2]],
+      [[-4, 1, 0, 2], [2, -1, 1, -1]], [[-3, 2, 1, -2, 1], [1, 0, 2]],
+      [[3, 0, -1, 2], [5, 0, 2, 1]]
+    ]);
+    addVariants('infinity-limit', 'nightmare', (id, a, b, c, d, e) => {
+      const radical = tex`\sqrt{${polynomial(a ** 2, b, c)}}`;
+      if (d === null) {
+        const height = fraction(b, 2 * a);
+        return endBehaviorProblem(id, `${radical}-${polynomial(a, 0)}`, '+\\infty', height,
+          `${math(`y=${height}`)} as ${math(tex`x\to\infty`)}.`);
+      }
+      const left = fraction(-a, d);
+      const right = fraction(a, d);
+      return endBehaviorProblem(id, tex`\frac{${radical}}{${polynomial(d, e)}}`, left, right,
+        `${math(`y=${left}`)} as ${math(tex`x\to-\infty`)} and ${math(`y=${right}`)} as ${math(tex`x\to\infty`)}.`);
+    }, [
+      [2, 3, 7, 3, -1], [3, -2, 4, -2, 3], [5, 1, 2, 4, -5],
+      [2, 5, 7, null], [3, -4, 2, null], [4, 3, 1, null]
+    ]);
+
+    function continuityVariant(id, expressions, results) {
+      return {
+        prompt: 'Find the intervals on which each function is continuous. Include domain endpoints where one-sided continuity holds.',
+        parts: expressions.map(expression => math(tex`y=\displaystyle ${expression}`)),
+        answers: results.map(math),
+        space: 120
+      };
+    }
+
+    function radicalInterval(at, direction) {
+      return direction > 0 ? tex`[${at},\infty)` : tex`(-\infty,${at}]`;
+    }
+
+    function logInterval(at, direction) {
+      return direction > 0 ? tex`(${at},\infty)` : tex`(-\infty,${at})`;
+    }
+
+    function excludedPoints(left, right) {
+      return tex`(-\infty,${left})\cup(${left},${right})\cup(${right},\infty)`;
+    }
+
+    addVariants('continuity', 'easy', (id, a, m, b, k) => continuityVariant(id,
+      [tex`\sqrt{${polynomial(m, -a * m)}}`, tex`\ln(${polynomial(k, -b * k)})`],
+      [radicalInterval(a, m), logInterval(b, k)]), [
+      [1, 1, -2, 1], [-3, -1, 1, -1], [4, 2, 3, 1],
+      [-1, 2, -4, -1], [0, -1, 2, -1], [5, -1, 0, 2]
+    ]);
+    addVariants('continuity', 'normal', (id, a, m, b, k, left, right) => continuityVariant(id,
+      [tex`\sqrt{${polynomial(m, -a * m)}}`, tex`\ln(${polynomial(k, -b * k)})`,
+        tex`\frac{${polynomial(1, -left)}}{${fromRoots(1, left, right)}}`],
+      [radicalInterval(a, m), logInterval(b, k), excludedPoints(left, right)]), [
+      [3, 2, 5, -2, -3, 1], [-2, 3, -1, 2, -4, 2], [4, -3, 1, 4, -2, 5], [1, -2, -3, -2, -1, 3],
+      [-4, -1, 2, 2, -3, 0], [0, 3, 4, -1, 1, 4], [2, -4, -5, 3, -5, -2], [-1, 5, 0, -3, 0, 5]
+    ]);
+    addVariants('continuity', 'nightmare', (id, a, b, c, d, sign) => {
+      const ratio = tex`\frac{${polynomial(1, -a)}}{${polynomial(1, -b)}}`;
+      const product = fromRoots(sign, c, d);
+      const radical = a < b ? tex`(-\infty,${a}]\cup(${b},\infty)` : tex`(-\infty,${b})\cup[${a},\infty)`;
+      const strict = sign > 0 ? tex`(-\infty,${c})\cup(${d},\infty)` : tex`(${c},${d})`;
+      const second = sign > 0 ? tex`\ln(${product})` : tex`\frac{1}{\sqrt{${product}}}`;
+      return continuityVariant(id, [tex`\sqrt{${ratio}}`, second], [radical, strict]);
+    }, [
+      [-2, 3, -4, 1, 1], [2, -1, -3, 4, -1], [-3, -1, 1, 5, 1],
+      [4, 1, -5, -2, -1], [0, 5, -1, 2, -1], [-1, -4, 0, 3, 1]
+    ]);
+
+    function tangentLine(at, y, slope) {
+      const left = y === '0' ? 'y' : (y.startsWith('-') ? `y+${y.slice(1)}` : `y-${y}`);
+      return slope === '0' ? `${left}=0` : `${left}=${slope}(${polynomial(1, -at)})`;
+    }
+
+    addVariants('derivative-definition', 'easy', (id, a, b, c, at) => {
+      const height = a * at ** 2 + b * at + c;
+      return derivativeProblem(id, polynomial(a, b, c), at, `f'(x)=${polynomial(2 * a, b)}`,
+        tangentLine(at, String(height), String(2 * a * at + b)));
+    }, [
+      [1, -3, 2, 2], [1, 0, 4, -1], [2, 1, 0, 1],
+      [-1, 4, 1, 2], [3, -2, -1, 0], [2, 0, -3, -2]
+    ]);
+
+    function reciprocalDerivative(id, k, root, at) {
+      const denominator = polynomial(1, -root);
+      return derivativeProblem(id, tex`\frac{${k}}{${denominator}}`, at,
+        tex`f'(x)=\frac{${-k}}{(${denominator})^2}`,
+        tangentLine(at, fraction(k, at - root), fraction(-k, (at - root) ** 2)));
+    }
+
+    function radicalDerivative(id, m, c, at) {
+      const radicand = polynomial(m, c);
+      const height = Math.sqrt(m * at + c);
+      return derivativeProblem(id, tex`\sqrt{${radicand}}`, at, tex`f'(x)=\frac{${m}}{2\sqrt{${radicand}}}`,
+        tangentLine(at, String(height), fraction(m, 2 * height)));
+    }
+
+    // Keep the difficulty total at eight normal derivative variants across both families.
+    addVariants('derivative-definition', 'normal', (id, family, ...parameters) =>
+      (family === 'reciprocal' ? reciprocalDerivative : radicalDerivative)(id, ...parameters), [
+      ['reciprocal', 2, -1, 3], ['reciprocal', 3, 2, -1],
+      ['reciprocal', -4, -2, 0], ['reciprocal', 5, 3, 1],
+      ['radical', 2, 2, 1], ['radical', 3, 1, 5],
+      ['radical', -2, 11, 1], ['radical', 4, 5, 1]
+    ]);
+    addVariants('derivative-definition', 'nightmare', (id, family, a, b, c, d, at) => {
+      if (family === 'cubic') {
+        const height = a * at ** 3 + b * at ** 2 + c * at + d;
+        const slope = 3 * a * at ** 2 + 2 * b * at + c;
+        return derivativeProblem(id, polynomial(a, b, c, d), at, `f'(x)=${polynomial(3 * a, 2 * b, c)}`,
+          tangentLine(at, String(height), String(slope)));
+      }
+      const denominator = polynomial(c, d);
+      const numerator = polynomial(a, b);
+      const slopeNumerator = a * d - b * c;
+      const denominatorAt = c * at + d;
+      return derivativeProblem(id, tex`\frac{${numerator}}{${denominator}}`, at,
+        tex`f'(x)=\frac{${slopeNumerator}}{(${denominator})^2}`,
+        tangentLine(at, fraction(a * at + b, denominatorAt), fraction(slopeNumerator, denominatorAt ** 2)));
+    }, [
+      ['cubic', 1, -3, 2, 1, -1], ['cubic', -2, 1, 3, -4, 1], ['cubic', 2, 0, -5, 2, 2],
+      ['rational', 2, 1, 1, 3, -1], ['rational', 3, -2, -2, 1, 2], ['rational', -1, 4, 3, 2, 0]
+    ]);
+
+    function localGraph(id, at, left, right, value, leftEdge, rightEdge) {
+      const sameLimit = left === right;
+      const dots = sameLimit
+        ? [[at, left, false], [at, value, true]]
+        : [[at, left, value === left], [at, right, value === right]];
+      return {
+        prompt: tex`Use the graph of \(g\).`,
+        parts: [
+          `Find ${limit(`${at}^-`)} and ${limit(`${at}^+`)}.`,
+          `Find ${limit(at)} if it exists, and give ${math(`g(${at})`)}.`
+        ],
+        answers: [
+          `${math(left)} and ${math(right)}, respectively.`,
+          `${sameLimit ? math(left) : 'DNE because the one-sided limits differ'}. ${math(`g(${at})=${value}`)}.`
+        ],
+        draw: () => drawGraph({
+          description: `The left branch approaches (${at}, ${left}) and the right branch approaches (${at}, ${right}). At x = ${at} the filled point has height ${value}.`,
+          branches: [
+            { points: [[-5.8, leftEdge], [at, left]], start: true },
+            { points: [[at, right], [5.8, rightEdge]], end: true }
+          ],
+          dots
+        }),
+        space: 40
+      };
+    }
+
+    addVariants('graph-limit', 'easy', localGraph, [
+      [-2, 2, 2, -1, -2, 3], [1, -1, 2, 2, 1, 4], [2, 1, 1, 3, 3, -2],
+      [-3, -2, 3, -2, 1, 2], [0, 2, -2, 2, 0, -4], [3, -1, -1, 2, 0, 1]
+    ]);
+    addVariants('graph-limit', 'normal', (id, family, ...parameters) =>
+      (family === 'reciprocal' ? reciprocalGraph : piecewiseGraph)(id, ...parameters), [
+      ['reciprocal', -1, -1, -1, 2, -1.5], ['reciprocal', 2, 2, 1, -1.5, -2],
+      ['reciprocal', -3, 1, -2, -2, 2], ['reciprocal', 1, -1, 2, 2, 1.5],
+      ['piecewise', [-3, 1, 2], 'right', [2, -1, 2], [-2, -3]],
+      ['piecewise', [-1, -1, 2], 'right', [1, 1, -2], [2, 3]],
+      ['piecewise', [-2, 3, -2], 'left', [3, 2, 0], [1, 3]],
+      ['piecewise', [-4, -1, 1], 'left', [2, 0, 3], [-3, 2]]
+    ]);
+    addVariants('graph-limit', 'nightmare', (id, at, leftLevel, rightLevel, leftScale, hole) => {
+      const [x, openHeight] = hole;
+      const rightScale = (openHeight - rightLevel) * (x - at);
+      return reciprocalGraph(id, at, leftLevel, rightLevel, leftScale, rightScale, hole);
+    }, [
+      [-2, 1, -1, -1.5, [0, 0, 3]], [-1, -1, 1, 2, [1, 0, -3]],
+      [-1, -1, 2, -2, [1, 1, -1]], [1, 1, -2, -2, [3, -1, 1]],
+      [-3, -1, 1, 1.2, [-1, 2, 0]], [2, 2, 1, -1.5, [4, 0, 2]]
+    ]);
+
+    // One draw per type. The blueprint is also the order on the printed exam.
+    const blueprint = [
+      'direct-limit', 'factoring', 'one-sided', 'trig-limit', 'limit-laws',
+      'rationalization', 'infinity-limit', 'graph-limit', 'continuity', 'derivative-definition'
+    ];
+    const pools = Object.fromEntries(Object.keys(difficultyLevels).map(difficulty => [
+      difficulty,
+      blueprint.map(type => questionBank.filter(question => question.type === type && question.difficulty === difficulty))
+    ]));
+
+    function seededRandom(seed) {
+      return () => {
+        seed = (seed + 0x6D2B79F5) >>> 0;
+        let value = Math.imul(seed ^ (seed >>> 15), seed | 1);
+        value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+        return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function selectExam(seed, difficulty = 'normal') {
+      const random = seededRandom(seed);
+      return pools[difficulty].map(variants => variants[Math.floor(random() * variants.length)]);
+    }
+
+    function partsList(items, compact = false) {
+      return `<ol class="parts${compact ? ' graph-parts' : ''}">${items.map(item => `<li>${item}</li>`).join('')}</ol>`;
+    }
+
+    const exam = document.getElementById('exam');
+    const seedInput = document.getElementById('seed');
+    const difficultyInput = document.getElementById('difficulty');
+    const answerButton = document.getElementById('answers');
+    const examTimer = document.getElementById('exam-timer');
+    const timerLabel = document.getElementById('timer-label');
+    const timerValue = document.getElementById('timer-value');
+    const examDurationMs = 50 * 60 * 1000;
+    let currentGraphId;
+    let mathQueue = Promise.resolve();
+    let countdownInterval;
+
+    function startCountdown() {
+      window.clearInterval(countdownInterval);
+      const deadline = Date.now() + examDurationMs;
+      examTimer.hidden = false;
+      timerLabel.textContent = 'Time remaining';
+
+      function updateCountdown() {
+        // Use the deadline so a throttled or background tab does not lose time.
+        const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        const minutes = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const seconds = String(remaining % 60).padStart(2, '0');
+        const display = `${minutes}:${seconds}`;
+        if (timerValue.textContent !== display) timerValue.textContent = display;
+        if (remaining === 0) {
+          timerLabel.textContent = 'Time’s up';
+          window.clearInterval(countdownInterval);
+        }
+      }
+
+      countdownInterval = window.setInterval(updateCountdown, 250);
+      updateCountdown();
+    }
+
+    function showAnswers(visible) {
+      exam.classList.toggle('show-answers', visible);
+      answerButton.setAttribute('aria-pressed', String(visible));
+      answerButton.textContent = visible ? 'Hide Answer Key' : 'Show Answer Key';
+    }
+
+    function renderExam(seed, selection) {
+      seedInput.value = seed;
+      const difficulty = difficultyLevels[selection[0].difficulty];
+      const points = 10;
+      const questions = selection.map((question, index) => `
+        <section class="question" data-type="${question.type}" data-question="${question.id}" data-difficulty="${question.difficulty}" aria-labelledby="q-${index + 1}">
+          <div class="question-head">
+            <span id="q-${index + 1}" class="number">${index + 1}.</span>
+            <div>${question.prompt}</div>
+            <span class="points">[${points} pts]</span>
+          </div>
+          <div class="question-body">
+            ${question.draw ? question.draw() : ''}
+            ${question.parts ? partsList(question.parts, question.compactParts) : ''}
+            <div class="answer-key"><strong>Answer</strong>
+              ${question.answers ? partsList(question.answers) : question.answer}
+            </div>
+            <div class="work-space" style="--space:${question.space}px" aria-hidden="true"></div>
+          </div>
+        </section>`).join('');
+      exam.innerHTML = `
+        <header class="exam-header">
+          <h2>MA 241 Calculus I · Test 1 Practice Exam</h2>
+          <p>${difficulty.label} · ${selection.length} problems · ${selection.length * points} points · Seed ${seed}</p>
+          <p id="difficulty-description">${difficulty.description}</p>
+        </header>
+        <div class="student-line">
+          <div>Student Name <span class="line"></span></div>
+          <div>Date <span class="line" style="width:100px;min-width:0"></span></div>
+        </div>
+        <div class="instructions">
+          <p>Show your work and justify each answer using the techniques taught in class. Use <strong>DNE</strong> when a limit does not exist and neither infinite limit applies.</p>
+        </div>
+        ${questions}
+        <div class="footer">End of exam</div>`;
+      showAnswers(false);
+      startCountdown();
+    }
+
+    function loadExam(seed, selection = selectExam(seed, difficultyInput.value)) {
+      currentGraphId = selection.find(question => question.type === 'graph-limit').id;
+      const mathJax = window.MathJax;
+      // MathJax's deferred script typesets the first exam during startup.
+      if (!mathJax.startup?.promise) {
+        renderExam(seed, selection);
+        return;
+      }
+      mathQueue = mathQueue.then(async () => {
+        await mathJax.startup.promise;
+        mathJax.typesetClear([exam]);
+        renderExam(seed, selection);
+        await mathJax.typesetPromise([exam]);
+      }).catch(error => console.error('Equation rendering failed.', error));
+    }
+
+    function generateNewExam() {
+      const difficulty = difficultyInput.value;
+      let seed;
+      let selection;
+      do {
+        seed = Math.floor(Math.random() * 4294967296);
+        selection = selectExam(seed, difficulty);
+      } while (selection.find(question => question.type === 'graph-limit').id === currentGraphId);
+      loadExam(seed, selection);
+    }
+
+    document.getElementById('generate').addEventListener('click', generateNewExam);
+    difficultyInput.addEventListener('change', generateNewExam);
+    document.getElementById('seed-form').addEventListener('submit', event => {
+      event.preventDefault();
+      loadExam(seedInput.valueAsNumber);
+    });
+    answerButton.addEventListener('click', () => showAnswers(!exam.classList.contains('show-answers')));
+    document.getElementById('print').addEventListener('click', async () => {
+      await window.MathJax.startup?.promise;
+      await mathQueue;
+      window.print();
+    });
+    generateNewExam();
+
+  </script>
+</body>
+</html>
