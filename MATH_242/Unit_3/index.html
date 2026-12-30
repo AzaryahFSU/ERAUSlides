@@ -803,7 +803,7 @@
                 <li>If \(|r| &gt; 1\), series diverges (terms are getting bigger!)</li>
               </ul>
             </li>
-            <li>Edge case: If \(|r| = 1\), the series is borderline, acting like a \(p\)-Series, and the RatRoot tests fail</li>
+            <li>Edge case: If \(|r| = 1\), the RatRoot tests are inconclusive</li>
             <li>These tests indicate <strong>absolute convergence, </strong>when applicable
               <ul class="nested">
                 <li>Not only does \(\sum^\infty a_n\) converge, but also \(\sum^\infty |a_n|\) as well</li>
@@ -825,7 +825,7 @@
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
             <li>Recall that, from our Calc I studies of logarithms,
-              <div class="equation">\(\displaystyle \lim_{n\to\infty}\sqrt[n]{a}=1,\qquad \lim_{n\to\infty}\sqrt[n]{n}=1\)</div>
+              <div class="equation">\(\displaystyle \lim_{n\to\infty}\sqrt[n]{a}=1\quad(a&gt;0),\qquad \lim_{n\to\infty}\sqrt[n]{n}=1\)</div>
             </li>
             <li>Ex: Determine the convergence of the following</li>
           </ul>
@@ -907,16 +907,16 @@
             <li>An <strong>alternating </strong>series alternates the sign of each subsequent term</li>
             <li>Often created by including a \((-1)^n\) in the sequence</li>
             <li>Far easier for an alternating series to converge, as under loose restrictions it confines itself to a funnel (See animation)</li>
-            <li><strong>Alternating Series Test: </strong>Given an alternating series of the form \(\sum^\infty (-1)^n u_n\), where \(u_n\) is the non-alternating portion, so long as \(u_n \searrow 0\), the series <strong>converges conditionally</strong>
+            <li><strong>Alternating Series Test: </strong>Given an alternating series of the form \(\sum^\infty (-1)^n u_n\), where \(u_n\) is the non-alternating portion, so long as \(u_n \searrow 0\), the series <strong>converges</strong>
               <ul class="nested">
-                <li>The series converges when alternating</li>
-                <li>To determine absolute convergence, use a different test (GST, RatRoot) that gives absolute convergence</li>
+                <li>The convergence is conditional if \(\sum^\infty u_n\) diverges</li>
+                <li>To determine absolute convergence, use a different test (GST, RatRoot) to show that \(\sum^\infty u_n\) converges</li>
               </ul>
             </li>
-            <li>Canonical example: Alternating Harmonic \(\sum^\infty (-1)^n/n\)
+            <li>Canonical example: Alternating Harmonic \(\sum_{n=1}^\infty (-1)^{n+1}/n\)
               <ul class="nested">
-                <li>Converges conditionally by the AST</li>
-                <li>\(\sum^\infty |a_n|\) diverges by \(p\)-Series</li>
+                <li>Converges by the AST</li>
+                <li>\(\sum^\infty |a_n|\) diverges by \(p\)-Series, so the convergence is conditional</li>
                 <li>Again see the animation</li>
               </ul>
             </li>
@@ -937,11 +937,11 @@
             <li>Given the simplicity of AST, we ask for more rigor than usual</li>
             <li>If it appears that \(u_n\) passes the Divergence Test:
               <ul class="nested">
-                <li>Show that \(u_n \searrow\) by taking its derivative, and showing it is negative after a certain value of \(n\)</li>
+                <li>Show that \(u_n \searrow\) by finding a differentiable extension \(f(x)\) with \(f(n)=u_n\) and showing \(f'(x)&lt;0\) for sufficiently large \(x\)</li>
                 <li>Show that \(u_n \searrow 0\) afterward by taking its limit</li>
               </ul>
             </li>
-            <li>Ex: Determine convergence (absolute/conditional):</li>
+            <li>Ex: Determine whether each series diverges, converges absolutely, or converges conditionally.</li>
           </ul>
           <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
             <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
