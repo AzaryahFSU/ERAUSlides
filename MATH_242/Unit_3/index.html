@@ -1047,8 +1047,8 @@
         <div class="theme-footer"></div>
         <div class="content split-content rate-lesson series-animation-layout">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>A function around a point \(x = a\), let’s call it the <strong>center</strong>, is defined by its function value, and all of its derivatives</li>
-            <li>If we could find an infinite polynomial that shared all those values, that converged around \(x=a\), it would <strong>not </strong>be an approximation, it would be <strong>exact </strong>(within a certain <strong>radius </strong>of \(x=a\))</li>
+            <li>Let’s call \(x=a\) the <strong>center</strong>. The Taylor series at \(a\) is the infinite polynomial built from the function’s value and all its derivatives there.</li>
+            <li>A function is <strong>analytic at \(a\)</strong> if its Taylor series gives the <strong>exact</strong> function value throughout some open interval around \(a\).</li>
             <li>See the animation:</li>
             <li>This infinite polynomial is called a <strong>Power Series</strong></li>
           </ul>
@@ -1125,25 +1125,20 @@
         <div class="theme-footer"></div>
         <div class="content split-content rate-lesson series-animation-layout">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Power Series converge in a <strong>ball </strong>around the center
+            <li>For a finite positive radius \(r\), a Power Series converges absolutely in an <strong>open ball</strong> around its center \(a\)
               <ul class="nested">
-                <li>A ball, for any dimension, is the collection of all points that are less than distance \(r\), called the radius, from a center \(a\)</li>
+                <li>The animation shows a <strong>closed ball</strong>, which includes its boundary. In one dimension, that means \(|x-a|\le r\).</li>
               </ul>
             </li>
-            <li>To find this ball, use the RatRoot test
+            <li>To find the radius, use the RatRoot test
               <ul class="nested">
-                <li>The ratio must be strictly less than 1</li>
+                <li>A ratio or root limit less than 1 gives absolute convergence</li>
               </ul>
             </li>
-            <li>You’ll find, after simplification, \(|x-a| &lt; r\)
+            <li>In one dimension, \(|x-a|&lt;r\) gives the open interval \(a-r&lt;x&lt;a+r\)</li>
+            <li>Test \(x=a-r\) and \(x=a+r\) separately to determine the full <strong>Interval of Convergence</strong>
               <ul class="nested">
-                <li>Ball has center \(a\), radius \(r\)</li>
-                <li><strong>Interval of Convergence </strong>is found by solving the inequality: \( a - r &lt; x &lt; a + r\)</li>
-              </ul>
-            </li>
-            <li>You must test the outer edges of the ball, where the ratio is 1, separately
-              <ul class="nested">
-                <li>RatRoot will always fail here</li>
+                <li>If the ratio or root limit is 1, the RatRoot test is inconclusive</li>
                 <li>Consider AST, \(p\)-Series</li>
               </ul>
             </li>
@@ -1161,7 +1156,7 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>The ball can have finite radius, infinite radius, or 0 radius, a single point</li>
+            <li>The radius of convergence can be finite and positive, infinite, or \(0\). At radius \(0\), the series converges only at the center.</li>
             <li>Determine the interval of convergence:</li>
           </ul>
           <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
@@ -1171,8 +1166,8 @@
                 <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
                 <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{(-1)^{n-1}x^n}{n}=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots\)</div></article>
                 <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{(-1)^{n-1}x^{2n-1}}{2n-1}=x-\frac{x^3}{3}+\frac{x^5}{5}-\cdots\)</div></article>
-                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{x^n}{n!}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\)</div></article>
-                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty n!x^n=1+x+2!x^2+3!x^3+\cdots\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=0}^\infty\frac{x^n}{n!}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=0}^\infty n!x^n=1+x+2!x^2+3!x^3+\cdots\)</div></article>
                 <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{4^n x^{2n}}{n}\)</div></article>
               </div>
             </div>
@@ -1200,11 +1195,13 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Since we have equality, and not an approximation, we can perform Calculus on Power Series: \(f(x) = \sum^\infty c_n (x-a)^n \)</li>
-            <li>Derivatives: \(f'(x) = \sum^\infty c_n (n (x-a)^{n-1})\)</li>
-            <li>Antiderivatives: \(\int f(x) \, dx = \sum^\infty c_n((x-a)^{n+1}/(n+1))\)
+            <li>Inside the radius of convergence, \(|x-a|&lt;r\), we can differentiate and integrate a Power Series term by term
+              <div class="equation">\(\displaystyle f(x)=\sum_{n=0}^\infty c_n(x-a)^n\)</div>
+            </li>
+            <li>Derivatives: \(f'(x)=\sum_{n=1}^\infty n c_n(x-a)^{n-1}\)</li>
+            <li>Antiderivatives: \(\int f(x)\,dx=\sum_{n=0}^\infty\frac{c_n(x-a)^{n+1}}{n+1}+C\)
               <ul class="nested">
-                <li>The \(+C\) is determined by the left hand side to maintain equality</li>
+                <li>Both series have the same radius of convergence as the original. Test the endpoints separately for each series.</li>
               </ul>
             </li>
             <li>Ex: Find the power series representations of both the derivative and antiderivative of
@@ -1219,19 +1216,14 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Polynomials are basically all that a computer can handle
+            <li>Many numerical routines use polynomial or rational approximations on specified intervals
               <ul class="nested">
-                <li>Multiplications and additions in binary</li>
+                <li>Computers can evaluate polynomials using multiplications and additions in binary</li>
               </ul>
             </li>
-            <li>To compute we must reduce all operations in mathematics to polynomials, whether in the background or not</li>
-            <li>Power Series are the simplest way to do this
-              <ul class="nested">
-                <li>Other, more powerful methods are used for speed and efficiency</li>
-                <li>But they boil down to the same idea</li>
-              </ul>
-            </li>
-            <li>Further, by building algorithms around the Power Series representation of functions, the algorithms will work for all functions who have a valid Power Series, no matter how complicated</li>
+            <li>Keeping finitely many terms of a Power Series gives a polynomial approximation</li>
+            <li>Within the radius of convergence, these partial sums approach the function represented by the Power Series</li>
+            <li>Other methods can be faster or more accurate on a particular interval</li>
           </ul>
         </div>
       </section>
