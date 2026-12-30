@@ -38,6 +38,7 @@
             <a href="#/integral-p-series-tests"><span>10.3: Integral and p-Series Tests</span></a>
             <a href="#/ratio-and-root-tests"><span>10.5: RatRoot Tests</span></a>
             <a href="#/alternating-series"><span>10.6: Alternating Series and Conditional Convergence</span></a>
+            <a href="#/power-series"><span>10.7: Power Series</span></a>
           </nav>
         </div>
       </section>
@@ -1030,6 +1031,224 @@
       </section>
 
       <section id="alternating-series-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="power-series" class="divider-slide" data-transition="fade">
+        <div class="divider-content"><h1>10.7: Power Series</h1></div>
+      </section>
+
+      <section id="infinite-polynomial" class="standard-slide">
+        <header class="theme-header"><h2>Infinite Polynomial</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson series-animation-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A function around a point \(x = a\), let’s call it the <strong>center</strong>, is defined by its function value, and all of its derivatives</li>
+            <li>If we could find an infinite polynomial that shared all those values, that converged around \(x=a\), it would <strong>not </strong>be an approximation, it would be <strong>exact </strong>(within a certain <strong>radius </strong>of \(x=a\))</li>
+            <li>See the animation:</li>
+            <li>This infinite polynomial is called a <strong>Power Series</strong></li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Successive Taylor polynomials centered at zero approach one over one plus x squared inside radius one. The series diverges at and beyond the endpoints.">
+              <source src="assets/power-series/taylor-series-radius.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="power-series-definition" class="standard-slide">
+        <header class="theme-header"><h2>Power Series</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To show its dependence on the center, we write the polynomial:
+              <div class="equation">\(\displaystyle \sum_{n=0}^\infty c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\cdots+c_n(x-a)^n+\cdots\)</div>
+              <ul class="nested">
+                <li>\(a\): Center</li>
+                <li>\(c\): Constant chosen to match derivative information</li>
+              </ul>
+            </li>
+            <li>Special case \(a = 0\):
+              <div class="equation">\(\displaystyle \sum_{n=0}^\infty c_nx^n=c_0+c_1x+c_2x^2+\cdots+c_nx^n+\cdots\)</div>
+              <ul class="nested">
+                <li>If all constants were 1, what previously seen series does it match?</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="power-series-representation" class="standard-slide">
+        <header class="theme-header"><h2>Power Series</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We have our first power series representation:
+              <div class="equation">\(\displaystyle \frac{1}{1-x}=\sum_{n=0}^\infty x^n,\qquad |x|&lt;1\)</div>
+              <ul class="nested">
+                <li>Convergence criteria is from GST</li>
+              </ul>
+            </li>
+            <li>A regular function is represented by an infinite polynomial – a Power Series</li>
+            <li>Using the above, we can derive the power series of an entire class of functions:
+              <div class="equation">\(\displaystyle \frac{a}{1-u}=\sum_{n=0}^\infty au^n,\qquad |u|&lt;1\)</div>
+            </li>
+            <li>Ex: Derive a Power Series representation of each of the following, and include convergence criteria</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x)=\frac{3}{1-2x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x)=\frac{1}{1+3x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x)=\frac{2}{3-5x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x)=\frac{x^2}{1-4x}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="power-series-convergence-ball" class="standard-slide">
+        <header class="theme-header"><h2>Convergence Ball</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson series-animation-layout">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Power Series converge in a <strong>ball </strong>around the center
+              <ul class="nested">
+                <li>A ball, for any dimension, is the collection of all points that are less than distance \(r\), called the radius, from a center \(a\)</li>
+              </ul>
+            </li>
+            <li>To find this ball, use the RatRoot test
+              <ul class="nested">
+                <li>The ratio must be strictly less than 1</li>
+              </ul>
+            </li>
+            <li>You’ll find, after simplification, \(|x-a| &lt; r\)
+              <ul class="nested">
+                <li>Ball has center \(a\), radius \(r\)</li>
+                <li><strong>Interval of Convergence </strong>is found by solving the inequality: \( a - r &lt; x &lt; a + r\)</li>
+              </ul>
+            </li>
+            <li>You must test the outer edges of the ball, where the ratio is 1, separately
+              <ul class="nested">
+                <li>RatRoot will always fail here</li>
+                <li>Consider AST, \(p\)-Series</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video controls muted playsinline preload="none" aria-label="Closed balls in three, two, and one dimension include the points whose distance from the center is at most the radius.">
+              <source src="assets/power-series/closed-balls.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="power-series-convergence" class="standard-slide">
+        <header class="theme-header"><h2>Convergence of Power Series</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The ball can have finite radius, infinite radius, or 0 radius, a single point</li>
+            <li>Determine the interval of convergence:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{(-1)^{n-1}x^n}{n}=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{(-1)^{n-1}x^{2n-1}}{2n-1}=x-\frac{x^3}{3}+\frac{x^5}{5}-\cdots\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{x^n}{n!}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty n!x^n=1+x+2!x^2+3!x^3+\cdots\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{4^n x^{2n}}{n}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="power-series-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Determine the interval of convergence:</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=0}^\infty\frac{(x-2)^n}{10^n}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=1}^\infty\frac{(-1)^n(x+2)^n}{n}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=0}^\infty\frac{n x^n}{2+n}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sum_{n=0}^\infty\frac{(-1)^n x^n}{n!}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="power-series-calculus" class="standard-slide">
+        <header class="theme-header"><h2>Calculus</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Since we have equality, and not an approximation, we can perform Calculus on Power Series: \(f(x) = \sum^\infty c_n (x-a)^n \)</li>
+            <li>Derivatives: \(f'(x) = \sum^\infty c_n (n (x-a)^{n-1})\)</li>
+            <li>Antiderivatives: \(\int f(x) \, dx = \sum^\infty c_n((x-a)^{n+1}/(n+1))\)
+              <ul class="nested">
+                <li>The \(+C\) is determined by the left hand side to maintain equality</li>
+              </ul>
+            </li>
+            <li>Ex: Find the power series representations of both the derivative and antiderivative of
+              <div class="equation">\(\displaystyle \sum_{n=0}^\infty x^n=\frac{1}{1-x}\)</div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="power-series-why" class="standard-slide">
+        <header class="theme-header"><h2>Why?</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Polynomials are basically all that a computer can handle
+              <ul class="nested">
+                <li>Multiplications and additions in binary</li>
+              </ul>
+            </li>
+            <li>To compute we must reduce all operations in mathematics to polynomials, whether in the background or not</li>
+            <li>Power Series are the simplest way to do this
+              <ul class="nested">
+                <li>Other, more powerful methods are used for speed and efficiency</li>
+                <li>But they boil down to the same idea</li>
+              </ul>
+            </li>
+            <li>Further, by building algorithms around the Power Series representation of functions, the algorithms will work for all functions who have a valid Power Series, no matter how complicated</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="power-series-looper" class="standard-slide">
+        <header class="theme-header"><h2>Looper</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 330px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Kai has been forced by a series demon to take 50 derivatives of the following Power Series
+              <div class="equation">\(\displaystyle f(x) = \sum_{n=0}^\infty \frac{x^n}{n!}\)</div>
+            </li>
+            <li>Help him out</li>
+            <li>What’s going on?</li>
+            <li>What could \(f(x)\) possibly be?</li>
+            <li>Prove it!</li>
+          </ul>
+          <div class="rate-image-placeholder" data-reveal-with="1">Image Placeholder</div>
+        </div>
+      </section>
+
+      <section id="power-series-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
