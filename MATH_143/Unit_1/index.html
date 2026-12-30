@@ -327,6 +327,7 @@
                 <li>At the top, have the product \(ac\), hence the name</li>
                 <li>At the bottom, have \(b\)</li>
                 <li>Find two numbers that multiply to \(ac\), and add to b. Let’s call them \(m\) and \(n\)</li>
+                <li>If no integer pair works, use the quadratic formula to solve.</li>
                 <li>If \(a = 1\), we’re done: the factors of the quadratic are \((x + m)(x + n)\)</li>
               </ul>
             </li>
@@ -384,7 +385,7 @@
               </ul>
             </li>
             <li>Consider a Sum of Squares, and use the AC method on it: \(x^2 + a^2\)</li>
-            <li>There is no way to factor a Sum of Squares! It is called <strong>prime</strong>
+            <li>For real \(a\ne 0\), \(x^2+a^2\) is irreducible over the reals. It has no real linear factors, so it is called <strong>prime</strong>
               <ul class="nested">
                 <li>A prime number is a number with no factors but itself and 1</li>
                 <li>Same definition for a prime quadratic</li>
@@ -413,7 +414,7 @@
         <div class="content stack-content rate-lesson">
           <div class="split-content" style="--media-width: 340px">
             <ul class="bullet-list" data-reveal-bullets>
-              <li>Freshman’s Dream: \((a+b)^2 \neq a^2 + b^2\)</li>
+              <li>Freshman’s Dream: \((a+b)^2=a^2+b^2\) holds exactly when \(ab=0\). Expanding gives \((a+b)^2=a^2+2ab+b^2\).</li>
               <li><a href="https://youtube.com/shorts/38-nDwLVzhg?si=kjzF44w2nfpR-fbF" target="_blank" rel="noopener">Watch this YT short on how you might be seduced into the Freshman’s Dream</a></li>
               <li>Instead, we can either use a box method or FOIL method when we are multiplying terms together</li>
               <li>I’ll show you the box method (see animation)</li>
@@ -606,6 +607,14 @@
               </ul>
             </li>
             <li>See how points are plotted:</li>
+            <li>We split the Cartesian plane into 4 <strong>quadrants</strong>:
+              <ul class="nested">
+                <li>\((+x,+y)\): Quadrant 1</li>
+                <li>\((-x,+y)\): Quadrant 2</li>
+                <li>\((-x,-y)\): Quadrant 3</li>
+                <li>\((+x,-y)\): Quadrant 4</li>
+              </ul>
+            </li>
           </ul>
           <figure class="media-frame" data-reveal-with="4" data-reveal-video>
             <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Points are plotted by moving horizontally for the x-coordinate and vertically for the y-coordinate.">
@@ -716,7 +725,7 @@
                 <li>Solve for a variable, making it dependent</li>
                 <li>Create a t-table (shaped like a t)</li>
                 <li>Choose various values for the independent variable, giving corresponding dependent variable solutions</li>
-                <li>Connect the dots, form a curve</li>
+                <li>Use the sample points from the t-table to sketch the curve. The equation defines the complete graph.</li>
               </ul>
             </li>
             <li>Ex: Sketch the curve \(y = x^2\)</li>
