@@ -821,7 +821,7 @@
             <li>In 2D mathematics, we designate counter (anti) clockwise rotation as positive, clockwise rotation as negative</li>
             <li>The angle begins at an initial side and rotates to a terminal side (see animation)
               <ul class="nested">
-                <li>By default, the \(x\)-axis is the initial side</li>
+                <li>In standard position, the vertex is at the origin and the initial side is the positive \(x\)-axis</li>
               </ul>
             </li>
           </ul>
@@ -880,7 +880,7 @@
         <header class="theme-header"><h2>Radians</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson precalc-dense-lesson">
-          <div class="split-content" style="--media-width: 345px">
+          <div class="split-content" style="--media-width: 290px">
             <ul class="bullet-list" data-reveal-bullets>
               <li>Mathematicians instead define a full rotation as \(2\pi\) radians</li>
               <li>This has practical meaning, the radian measure is the ratio of arclength to radius (See animation)
@@ -896,7 +896,12 @@
                   <li>\(180^\circ\)</li>
                 </ul>
               </li>
-              <li>Conversion factor: \(\pi \text{rad}/180^\circ\)</li>
+              <li>Choose the conversion factor that cancels the starting unit
+                <ul class="nested">
+                  <li>From degrees to radians, multiply by \(\frac{\pi\,\mathrm{rad}}{180^\circ}\)</li>
+                  <li>From radians to degrees, multiply by \(\frac{180^\circ}{\pi\,\mathrm{rad}}\)</li>
+                </ul>
+              </li>
               <li>Convert the following to the alternate measure:</li>
             </ul>
             <figure class="media-frame" data-reveal-with="2" data-reveal-video>
@@ -927,7 +932,7 @@
         <div class="content split-content rate-lesson" style="--media-width: 350px">
           <ul class="bullet-list" data-reveal-bullets>
             <li>Consider the unit circle, \(x^2 + y^2 = 1\)</li>
-            <li>Letting the initial side be the positive \(x\)-axis, the vertex be the origin, and the terminal side lie on the unit circle, each angle <strong>defines a point on the unit circle</strong></li>
+            <li>Each angle in standard position <strong>defines a point on the unit circle</strong> at the unique intersection of its terminal ray with the circle</li>
             <li>This is the beginning of Trigonometry
               <ul class="nested">
                 <li>“Measure of Triangles”</li>
@@ -959,7 +964,7 @@
               <ul class="nested">
                 <li>the <strong>sine value </strong>as the \(y\)-value</li>
                 <li>the <strong>cosine value </strong>as the \(x\)-value</li>
-                <li>the <strong>tangent value </strong>as the <strong>ratio</strong> of the \(y\)-value to the \(x\)-value</li>
+                <li>the <strong>tangent value </strong>as the <strong>ratio</strong> of the \(y\)-value to the \(x\)-value when \(x\ne 0\)</li>
               </ul>
             </li>
             <li>Naming reasons:
@@ -968,7 +973,8 @@
                 <li>cosine: The sine of the <strong>complementary </strong>angle, co-sine
                   <ul class="nested square">
                     <li>Two angles that are complementary add up to a right angle</li>
-                    <li>\(\cos(\theta) = \sin(90-\theta)\)</li>
+                    <li>In degrees, \(\cos(\theta) = \sin(90^\circ-\theta)\)</li>
+                    <li>In radians, \(\cos(\theta) = \sin(\frac{\pi}{2}-\theta)\)</li>
                   </ul>
                 </li>
                 <li>tangent: Geometrically represented as a side length that is <strong>tangent </strong>to the unit circle
@@ -990,13 +996,18 @@
       <section id="secant-cosecant-cotangent" class="standard-slide">
         <header class="theme-header"><h2>Secant, Cosecant, Cotangent</h2></header>
         <div class="theme-footer"></div>
-        <div class="content split-content rate-lesson" style="--media-width: 350px">
+        <div class="content split-content rate-lesson precalc-dense-lesson" style="--media-width: 350px">
           <ul class="bullet-list" data-reveal-bullets>
             <li>For any angle \(\theta\), constructing as on the preceding slide, we define the <strong>reciprocal functions:</strong>
               <ul class="nested">
                 <li>Secant is reciprocal cosine</li>
                 <li>Cosecant is reciprocal sine</li>
-                <li>Cotangent is reciprocal tangent</li>
+                <li>Cotangent is reciprocal tangent where both are defined. For \(y\ne 0\), \(\cot(\theta)=x/y\)
+                  <ul class="nested square">
+                    <li>\(\cot(90^\circ)=0/1=0\)</li>
+                  </ul>
+                </li>
+                <li>Tangent and secant are undefined at \(x=0\). Cotangent and cosecant are undefined at \(y=0\).</li>
               </ul>
             </li>
             <li>Where reciprocal means to flip the fractions (if the term is not a fraction, assume its denominator is 1)</li>
@@ -1047,19 +1058,20 @@
       </section>
 
       <section id="scaling-down" class="standard-slide">
-        <header class="theme-header"><h2>Scaling Down</h2></header>
+        <header class="theme-header"><h2>Scaling to the Unit Circle</h2></header>
         <div class="theme-footer"></div>
         <div class="content split-content rate-lesson" style="--media-width: 345px">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Given a point that is not on the unit circle, it still creates an angle from standard definition with its terminal side</li>
-            <li>To determine the trigonometric values of that angle, we must scale that point back to the unit circle (see the animation)</li>
+            <li>Any point other than the origin determines a terminal ray and an angle in standard position</li>
+            <li>To determine the trigonometric values of that angle, we must scale that point to the unit circle (see the animation)</li>
             <li>Since we are using the standard definition, we know the point lies on some circle centered at the origin: \(x^2 + y^2 = r^2\)
               <ul class="nested">
-                <li>We need to scale the point down by a factor of the radius, \(1/r\)</li>
+                <li>We need to scale the point by a factor of \(1/r\)</li>
+                <li>When \(r&gt;1\), this moves the point inward. When \(0&lt;r&lt;1\), it moves the point outward.</li>
               </ul>
             </li>
             <li>Make a right triangle with \(x\), \(y\), and \(r\), and solve for \(r\)</li>
-            <li>Scale \(x\) and \(y\) down by a factor of \(1/r\), and then calculate as before</li>
+            <li>Scale \(x\) and \(y\) by a factor of \(1/r\), and then calculate as before</li>
             <li>Ex: \((4,-3)\) is a point on the terminal side of an angle in standard position; find all trigonometric values of the angle</li>
           </ul>
           <figure class="media-frame" data-reveal-with="2" data-reveal-video>
