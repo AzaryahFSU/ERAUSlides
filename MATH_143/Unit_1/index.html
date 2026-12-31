@@ -1912,8 +1912,8 @@
             <li>We can graph inequalities on a 1D number line (see animation)</li>
             <li>We can also express them in <strong>interval notation </strong>shorthand
               <ul class="nested">
-                <li>Hard brackets [ and ] mean that the value it’s touching is included</li>
-                <li>Soft brackets ( and ) mean that the value it’s touching is not included</li>
+                <li>Hard brackets [ and ] (<strong>square brackets</strong>) include endpoints, marked by filled dots.</li>
+                <li>Soft brackets ( and ) (<strong>parentheses</strong>) exclude finite endpoints, marked by open dots.</li>
               </ul>
             </li>
             <li>Ex: \(-2 &lt; x \leq 4 \to (-2,4]\)</li>
@@ -1931,15 +1931,23 @@
       <section id="inequality-catch" class="standard-slide">
         <header class="theme-header"><h2>Inequality Catch</h2></header>
         <div class="theme-footer"></div>
-        <div class="content stack-content rate-lesson">
+        <div class="content stack-content rate-lesson precalc-dense-lesson">
           <ul class="bullet-list" data-reveal-bullets>
             <li>To solve inequalities, we perform standard algebra, as if the inequality was equality</li>
             <li>…But we have to deal with a catch</li>
             <li>\(3 &gt; 2\) is assuredly true, and we can multiply both sides by -1:</li>
             <li>\(-3 &gt; -2\) is not true</li>
-            <li>The catch is that when we <strong>multiply or divide by a negative, flip the direction</strong></li>
+            <li>The catch is that when we <strong>multiply or divide by a negative, flip the direction</strong>
+              <ul class="nested">
+                <li>Divide by a variable expression only where its sign is known and it is nonzero. Check zero cases in the original inequality.</li>
+              </ul>
+            </li>
             <li>\(-3 &lt; -2\)</li>
-            <li>Second catch: if you have 3 sides to your inequality, you must perform the same operations to all three sides</li>
+            <li>Second catch: if you have 3 sides to your inequality, you must perform the same operations to all three sides
+              <ul class="nested">
+                <li>When you multiply or divide all three parts by a negative, reverse both signs and write the bounds in increasing order.</li>
+              </ul>
+            </li>
             <li>Ex: \(-2 &lt; x -2 \leq 5 \to 0 &lt; x \leq 7\)</li>
             <li>Ex: Solve each inequality, and write your answer in interval notation.</li>
           </ul>
@@ -1976,12 +1984,12 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>When we generally say the <strong>domain of a function, </strong>we mean that we want the largest set of input values that does not break mathematics</li>
-            <li>For example, the domain of \(f(x) = \sqrt{x}\) is \(x \geq 0\), because any positive number returns a real value</li>
-            <li>We must avoid:
+            <li>When we generally say the <strong>domain of a function, </strong>we mean its <strong>natural real domain</strong>, the largest set of real input values for which the formula is defined</li>
+            <li>For example, the domain of \(f(x) = \sqrt{x}\) is \(x \geq 0\), because every nonnegative number, including \(0\), has a real square root</li>
+            <li>Check the conditions for the formula to be defined
               <ul class="nested">
-                <li>Division by 0</li>
-                <li>Square roots of negative quantities</li>
+                <li>Denominators must be nonzero</li>
+                <li>Even roots require a nonnegative radicand</li>
                 <li>More to come…</li>
               </ul>
             </li>
@@ -1993,9 +2001,9 @@
                 <li>Sine and Cosine</li>
               </ul>
             </li>
-            <li>The following must be restricted:
+            <li>The following can have restricted domains
               <ul class="nested">
-                <li>Radical functions \(f(x) = \sqrt{x}\)</li>
+                <li>Radical functions such as \(f(x) = \sqrt{x}\)</li>
                 <li>Tangent</li>
                 <li>Rational functions (ratio of two polynomials)</li>
               </ul>
@@ -2009,7 +2017,12 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Ex: Find the domain of each function:</li>
+            <li>Ex: Find the domain of each function:
+              <ul class="nested">
+                <li>Record any values that make the original denominator zero before canceling factors.</li>
+                <li>If a function has an even root and a denominator, keep the inputs that satisfy both restrictions.</li>
+              </ul>
+            </li>
           </ul>
           <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
             <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
