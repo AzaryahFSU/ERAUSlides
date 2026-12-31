@@ -38,6 +38,7 @@
           <nav class="toc-links" aria-label="Presentation sections">
             <a href="#/introduction"><span>Preface</span></a>
             <a href="#/precalculus-prologue"><span>Precalculus Prologue</span></a>
+            <a href="#/angles-and-degree-measure"><span>5.1: Angles and Degree Measure</span></a>
           </nav>
         </div>
       </section>
@@ -798,6 +799,300 @@
       </section>
 
       <section id="prologue-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="angles-and-degree-measure" class="divider-slide" data-transition="fade">
+        <div class="divider-content">
+          <h1>5.1: Angles and Degree Measure</h1>
+        </div>
+      </section>
+
+      <section id="angle" class="standard-slide">
+        <header class="theme-header"><h2>Angle</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 370px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>An angle is a measure of rotation</li>
+            <li>In 2D mathematics, we designate counter (anti) clockwise rotation as positive, clockwise rotation as negative</li>
+            <li>The angle begins at an initial side and rotates to a terminal side (see animation)
+              <ul class="nested">
+                <li>By default, the \(x\)-axis is the initial side</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Positive angles turn counterclockwise and negative angles turn clockwise from the initial side.">
+              <source src="assets/angles/directed-angles.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="angle-quadrants" class="standard-slide">
+        <header class="theme-header"><h2>Quadrants</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 370px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Assuming the standard choice of the \(x\)-axis as the initial side, we say an angle is in a specific quadrant if its terminal side is in that quadrant</li>
+            <li>In the odd situation where an angle ends up on an axis, we call the angle <strong>quadrantal</strong></li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Terminal sides in each quadrant and on each axis illustrate quadrant and quadrantal angles.">
+              <source src="assets/angles/quadrantal-angles.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="defining-angles" class="standard-slide">
+        <header class="theme-header"><h2>Defining Angles</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 360px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We define an angle by defining what makes a full rotation. Let’s say 50 shmoogles makes a rotation.
+              <ul class="nested">
+                <li>25 shmoogles makes half a rotation</li>
+                <li>12.5 shmoogles a quarter rotation, and so on</li>
+                <li>See animation</li>
+              </ul>
+            </li>
+            <li>The takeaway is that the amount that defines a rotation is arbitrary, unless it has some practical advantage in calculation</li>
+            <li>Degrees defines a rotation as \(360^\circ\), because that’s almost the number of days of the year, so one full rotation of the Earth around the Sun is \(360^\circ\)
+              <ul class="nested">
+                <li>We get this measure from the ancient Babylonians</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="A full turn is divided into 50 shmoogles and matched to 360 degrees.">
+              <source src="assets/angles/shmoogle-angles.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="radians" class="standard-slide">
+        <header class="theme-header"><h2>Radians</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson precalc-dense-lesson">
+          <div class="split-content" style="--media-width: 345px">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>Mathematicians instead define a full rotation as \(2\pi\) radians</li>
+              <li>This has practical meaning, the radian measure is the ratio of arclength to radius (See animation)
+                <ul class="nested">
+                  <li>As the ratio of two lengths, it is dimensionless</li>
+                </ul>
+              </li>
+              <li>Calculus is built on radian measure, and any time degrees are used, a calculator will first convert them to radians</li>
+              <li>That said, we now have to memorize fractions instead of the standard \(30^\circ\), \(45^\circ\), etc.</li>
+              <li>To convert, realize that half a rotation is:
+                <ul class="nested">
+                  <li>\(\pi\) radians</li>
+                  <li>\(180^\circ\)</li>
+                </ul>
+              </li>
+              <li>Conversion factor: \(\pi \text{rad}/180^\circ\)</li>
+              <li>Convert the following to the alternate measure:</li>
+            </ul>
+            <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+              <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Wrapping the radius around a circle demonstrates that radian measure is arc length divided by radius.">
+                <source src="assets/angles/radian-measure.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">30 degrees</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{\pi}{4}\) radians</div></article>
+                <article data-gallery-item><div class="equation">270 degrees</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \frac{7\pi}{4}\) radians</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="angles-unit-circle" class="standard-slide">
+        <header class="theme-header"><h2>Unit Circle</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 350px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider the unit circle, \(x^2 + y^2 = 1\)</li>
+            <li>Letting the initial side be the positive \(x\)-axis, the vertex be the origin, and the terminal side lie on the unit circle, each angle <strong>defines a point on the unit circle</strong></li>
+            <li>This is the beginning of Trigonometry
+              <ul class="nested">
+                <li>“Measure of Triangles”</li>
+                <li>The name won’t make sense for a bit, continue on</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="rate-example-media">
+            <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+              <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Selected x-coordinates on the unit circle are paired with their corresponding y-values.">
+                <source src="assets/prologue/unit-circle-values.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+              <video class="precalc-animation" controls muted playsinline preload="none" aria-label="The terminal ray of an angle in standard position intersects the unit circle at a point.">
+                <source src="assets/angles/angle-to-unit-circle-point.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="sine-cosine-tangent" class="standard-slide">
+        <header class="theme-header"><h2>Sine, Cosine, Tangent</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 350px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>For any angle \(\theta\), constructing as on the preceding slide, we define
+              <ul class="nested">
+                <li>the <strong>sine value </strong>as the \(y\)-value</li>
+                <li>the <strong>cosine value </strong>as the \(x\)-value</li>
+                <li>the <strong>tangent value </strong>as the <strong>ratio</strong> of the \(y\)-value to the \(x\)-value</li>
+              </ul>
+            </li>
+            <li>Naming reasons:
+              <ul class="nested">
+                <li>sine: Translation error, going from Indian to Arabic to Latin. Essentially meaningless.</li>
+                <li>cosine: The sine of the <strong>complementary </strong>angle, co-sine
+                  <ul class="nested square">
+                    <li>Two angles that are complementary add up to a right angle</li>
+                    <li>\(\cos(\theta) = \sin(90-\theta)\)</li>
+                  </ul>
+                </li>
+                <li>tangent: Geometrically represented as a side length that is <strong>tangent </strong>to the unit circle
+                  <ul class="nested square">
+                    <li>tangent is Latin for touching, as in barely touching</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Sine, cosine, and tangent values are read from coordinates of points on the unit circle.">
+              <source src="assets/angles/unit-circle-trig-values.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="secant-cosecant-cotangent" class="standard-slide">
+        <header class="theme-header"><h2>Secant, Cosecant, Cotangent</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 350px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>For any angle \(\theta\), constructing as on the preceding slide, we define the <strong>reciprocal functions:</strong>
+              <ul class="nested">
+                <li>Secant is reciprocal cosine</li>
+                <li>Cosecant is reciprocal sine</li>
+                <li>Cotangent is reciprocal tangent</li>
+              </ul>
+            </li>
+            <li>Where reciprocal means to flip the fractions (if the term is not a fraction, assume its denominator is 1)</li>
+            <li>Secant is named as such because geometrically it is represented as a side length that is secant to the unit circle
+              <ul class="nested">
+                <li>secant is Latin for cutting, as in cutting through the surface of the unit circle</li>
+              </ul>
+            </li>
+            <li>Co- functions are named the same way as cosine</li>
+            <li>To remember which reciprocal belongs to which function, remember that <strong>they never start with the same letter</strong></li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Tangent and secant lines on the unit circle give geometric constructions of the six trigonometric functions.">
+              <source src="assets/angles/geometric-trig-functions.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="keep-change-flip" class="standard-slide">
+        <header class="theme-header"><h2>Keep, Change, Flip</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To calculate tangent or cotangent, we must often divide fractions</li>
+            <li>This is done using Keep, Change, Flip:
+              <ul class="nested">
+                <li><strong>Keep </strong>the top</li>
+                <li><strong>Change </strong>division to multiplication</li>
+                <li><strong>Flip </strong>the bottom</li>
+              </ul>
+            </li>
+            <li>\(\frac{a}{b} \div \frac{c}{d} \overset{\text{KCF}}{=} \frac{a}{b} \times \frac{d}{c} = \frac{ad}{bc}\)</li>
+            <li>Ex: Let the following be a point that correspond to angle \(\theta\) on the unit circle. Find all trigonometric values:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle \left(\frac{\sqrt{2}}{2}, -\frac{\sqrt{2}}{2}\right)\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="scaling-down" class="standard-slide">
+        <header class="theme-header"><h2>Scaling Down</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 345px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Given a point that is not on the unit circle, it still creates an angle from standard definition with its terminal side</li>
+            <li>To determine the trigonometric values of that angle, we must scale that point back to the unit circle (see the animation)</li>
+            <li>Since we are using the standard definition, we know the point lies on some circle centered at the origin: \(x^2 + y^2 = r^2\)
+              <ul class="nested">
+                <li>We need to scale the point down by a factor of the radius, \(1/r\)</li>
+              </ul>
+            </li>
+            <li>Make a right triangle with \(x\), \(y\), and \(r\), and solve for \(r\)</li>
+            <li>Scale \(x\) and \(y\) down by a factor of \(1/r\), and then calculate as before</li>
+            <li>Ex: \((4,-3)\) is a point on the terminal side of an angle in standard position; find all trigonometric values of the angle</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Dividing the coordinates of an outside point by its distance to the origin moves it back to the unit circle.">
+              <source src="assets/angles/normalize-to-unit-circle.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="angles-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Find all six trigonometric values for each angle in standard position with the given point on its terminal side.</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card">
+              <div class="equation">\(\displaystyle \left(\frac{\sqrt{3}}{2}, \frac{1}{2}\right)\)</div>
+            </article>
+            <article class="group-card">
+              <div class="equation">\(\displaystyle \left(-\frac{1}{2}, -\frac{\sqrt{3}}{2}\right)\)</div>
+            </article>
+            <article class="group-card">
+              <div class="equation">\(\displaystyle \left(\frac{3}{5}, -\frac{4}{5}\right)\)</div>
+            </article>
+            <article class="group-card">
+              <div class="equation">\(\displaystyle (-5, 12)\)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="angles-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
