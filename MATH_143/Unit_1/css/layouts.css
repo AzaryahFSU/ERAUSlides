@@ -1341,3 +1341,37 @@
   left: calc(54% + 4px);
   transform: translateY(-50%);
 }
+
+.precalc-triangle-angle-mark {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: conic-gradient(from var(--arc-start), var(--navy) var(--arc-sweep), transparent var(--arc-sweep));
+  mask-image: radial-gradient(circle closest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  transform: translate(-50%, -50%);
+}
+
+.precalc-triangle-angle-mark.base {
+  top: 100%;
+  left: 100%;
+  --arc-start: 270deg;
+  --arc-sweep: var(--triangle-angle);
+}
+
+.precalc-triangle-angle-mark.rise {
+  top: 0;
+  left: 0;
+  --arc-start: calc(90deg + var(--triangle-angle));
+  --arc-sweep: calc(90deg - var(--triangle-angle));
+}
+
+.precalc-triangle-label.angle-base {
+  right: 48px;
+  bottom: 4px;
+}
+
+.precalc-triangle-label.angle-rise {
+  top: 39px;
+  left: 10px;
+}

@@ -39,6 +39,8 @@
             <a href="#/introduction"><span>Preface</span></a>
             <a href="#/precalculus-prologue"><span>Precalculus Prologue</span></a>
             <a href="#/angles-and-degree-measure"><span>5.1: Angles and Degree Measure</span></a>
+            <a href="#/trigonometric-values-from-reference"><span>5.2: Trigonometric Values from Reference</span></a>
+            <a href="#/trigonometry-on-triangles"><span>Trigonometry on Triangles (7.1, 5.3)</span></a>
           </nav>
         </div>
       </section>
@@ -1105,6 +1107,371 @@
       </section>
 
       <section id="angles-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="trigonometric-values-from-reference" class="divider-slide" data-transition="fade">
+        <div class="divider-content">
+          <h1>5.2: Trigonometric Values from Reference</h1>
+        </div>
+      </section>
+
+      <section id="trig-reference-table" class="standard-slide">
+        <header class="theme-header"><h2>Reference Table</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="split-content" style="--media-width: 450px">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>To smoothly proceed, memorize the attached reference table:
+                <ul class="nested">
+                  <li>It includes the 5 angles you must memorize</li>
+                  <li>As well as all exact trigonometric values you’ll encounter</li>
+                </ul>
+              </li>
+              <li>Calculate the following:</li>
+            </ul>
+            <figure class="media-frame" data-reveal-with="1">
+              <a class="zoom-trigger precalc-diagram-link" href="assets/reference-triangles/trig-reference-table.webp" style="--diagram-width: 450px" data-zoom-image="Trigonometric reference table" aria-haspopup="dialog" aria-controls="deck-dialog">
+                <img src="assets/reference-triangles/trig-reference-table.webp" alt="At 0, pi over 6, pi over 4, pi over 3, and pi over 2, take the square roots of 0, 1, 2, 3, and 4 and divide by 2 for sine. Reverse the order for cosine.">
+              </a>
+            </figure>
+          </div>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\sin(\pi/4)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\cos(\pi/6)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\tan(\pi/3)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\sin(\pi/2)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\cos(\pi/2)\)</div></article>
+                <article data-gallery-item><div class="equation">\(\tan(\pi/2)\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="quadrantals-and-quadrants" class="standard-slide">
+        <header class="theme-header"><h2>Quadrantals and Quadrants</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 345px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To determine the trigonometric values for quadrantal angles, recall the definitions, and draw the point on the axes and unit circle
+              <ul class="nested">
+                <li>Ex: Find \(\sin(3\pi/2)\), \(\cos(2\pi)\)</li>
+              </ul>
+            </li>
+            <li>For angles that are not in the first quadrant, we use <strong>Reference Angles</strong>
+              <ul class="nested">
+                <li>A reference angle \(\theta_\text{ref}\) is the smallest rotation from an angle \(\theta\) required to reach the \(x\)-axis (See animation)</li>
+              </ul>
+            </li>
+            <li>All reference angles are acute: \(0 \leq \theta_\text{ref} \leq \pi/2\)</li>
+            <li>We compute reference angles differently for each quadrant:
+              <ul class="nested">
+                <li>Quadrant 1: \(\theta_\text{ref} = \theta\)</li>
+                <li>Quadrant 2: \(\theta_\text{ref} = \pi/2 - \theta\)</li>
+                <li>Quadrant 3: \(\theta_\text{ref} = \theta - \pi/2\)</li>
+                <li>Quadrant 1: \(\theta_\text{ref} = 2\pi - \theta\)</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Finding the smallest rotation from the terminal side to the x-axis in each quadrant.">
+              <source src="assets/reference-triangles/reference-angles.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="combining-fractions" class="standard-slide">
+        <header class="theme-header"><h2>Combining Fractions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To add or subtract two fractions, first find a common denominator</li>
+            <li>Ex: \(\frac{1}{3} + \frac{3}{5} = \frac{5}{15} + \frac{9}{15} = \frac{16}{15}\)
+              <ul class="nested">
+                <li>\(\frac{1}{3} \times \frac{5}{5} = \frac{5}{15}\)</li>
+              </ul>
+            </li>
+            <li>When combining two fractions <strong>of \(\pi\), </strong>treat \(\pi\) as a unit, not as a number</li>
+            <li>Ex: \(\frac{\pi}{3} + \frac{3\pi}{5} = \frac{16\pi}{15}\)</li>
+            <li>If this is a weak point for you, your calculator can perform this exact calculation, but <strong>only if \(\pi\) is treated as a unit</strong></li>
+            <li>Ex: Use your calculator to find the following: \(\pi - 3\pi/7\)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="reference-angles-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Determine the reference angle for each radian angle. Remember that \(0 \leq \theta_\text{ref} \leq \pi/2\).</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle \frac{\pi}{5}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \frac{7\pi}{9}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \frac{9\pi}{8}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \frac{11\pi}{6}\)</div></article>
+            <article class="group-card" style="grid-column: 1 / -1"><div class="equation">\(\displaystyle \frac{13\pi}{7}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="astc" class="standard-slide">
+        <header class="theme-header"><h2>ASTC</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Given that the quadrants are defined as such:
+              <ul class="nested">
+                <li>Quadrant 1: \((+x,+y)\)</li>
+                <li>Quadrant 2: \((-x,+y)\)</li>
+                <li>Quadrant 3: \((-x,-y)\)</li>
+                <li>Quadrant 4: \((+x,-y)\)</li>
+              </ul>
+            </li>
+            <li>We can determine the signs of each trigonometric function in each quadrant
+              <ul class="nested">
+                <li>For tangent, \(y/x\) is positive in Quadrants 1 and 3, where \(x\) and \(y\) have the same sign. It is negative in Quadrants 2 and 4.</li>
+              </ul>
+            </li>
+            <li>The acronym ASTC tells us the values that are positive in each quadrant. All others are negative:
+              <ul class="nested">
+                <li>Quadrant 1: <strong>All </strong>values positive</li>
+                <li>Quadrant 2: <strong>S</strong>ine/cosecant values positive</li>
+                <li>Quadrant 3: <strong>T</strong>angent/cotangent values positive</li>
+                <li>Quadrant 4: <strong>C</strong>osine/secant values positive</li>
+              </ul>
+            </li>
+            <li>All Students Take Calculus</li>
+            <li>Add Sugar To Coffee</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="guess-who" class="standard-slide">
+        <header class="theme-header"><h2>Guess Who?</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Determine the unique quadrant such that:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\sin(\theta) &lt; 0\), \(\tan(\theta) &gt; 0\)</div></article>
+                <article data-gallery-item><div class="equation">\(\csc(\theta) &gt; 0\), \(\cos(\theta) &lt; 0\)</div></article>
+                <article data-gallery-item><div class="equation">\(\cot(\theta) &lt; 0\), \(\sec(\theta) &lt; 0\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="exact-trigonometry" class="standard-slide">
+        <header class="theme-header"><h2>Exact Trigonometry</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 345px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We now assemble the pieces given this section</li>
+            <li>To find trigonometric values of an angle in any given quadrant, follow the following steps. Let \(\theta = 13\pi/4\) as an example
+              <ul class="nested">
+                <li>Subtract a full rotation, if necessary: \(\theta = \theta - 2\pi = 5\pi/4\)</li>
+                <li>Determine quadrant: \(\pi &lt; \frac{5\pi}{4} &lt; \frac{3\pi}{2}\), Quadrant 3</li>
+                <li>Determine reference angle: \(\theta_\text{ref} = \theta - \pi = \pi/4\)
+                  <ul class="nested square">
+                    <li>\(0 \leq \theta_\text{ref} \leq \pi/2\), good</li>
+                  </ul>
+                </li>
+                <li>Use reference table: \(\sin(\theta_\text{ref}) = \sin(\pi/4) = \sqrt{2}/2\)</li>
+                <li>Use ASTC: In Quadrant 3, sine is negative</li>
+                <li>Reference Table + ASTC: \(\sin(\theta) = -\sin(\theta_\text{ref}) = -\sqrt{2}/2\)</li>
+              </ul>
+            </li>
+            <li>Another example in animation form:</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Finding the sine of 23 pi over 6 using a coterminal angle, the reference table, and the sign in Quadrant 4.">
+              <source src="assets/reference-triangles/trig-reference-angle-example.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="exact-trig-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Find each exact trigonometric value.</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle \tan\left(\frac{\pi}{6}\right)\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sin\left(\frac{3\pi}{4}\right)\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \cos\left(\frac{7\pi}{6}\right)\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle \sec\left(\frac{5\pi}{3}\right)\)</div></article>
+            <article class="group-card" style="grid-column: 1 / -1"><div class="equation">\(\displaystyle \cot\left(\frac{17\pi}{4}\right)\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="trigonometry-on-triangles" class="divider-slide" data-transition="fade">
+        <div class="divider-content">
+          <h1>Trigonometry on Triangles (7.1, 5.3)</h1>
+        </div>
+      </section>
+
+      <section id="unit-circle-trigonometry" class="standard-slide">
+        <header class="theme-header"><h2>Trigonometry</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 365px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>At last, we use trigonometry, the measure of triangles, on triangles</li>
+            <li>For <strong>any right triangle, </strong>we can scale it down/up to where its hypotenuse is 1 (unit) long</li>
+            <li>We can then place it entirely within the unit circle, in the first quadrant</li>
+            <li>The ratios of side lengths in right triangles are not dependent on scale, from our prior work we now know <strong>all possible right triangle ratios </strong></li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Rescaling a right triangle so its hypotenuse is a unit-circle radius and constructing its legs.">
+              <source src="assets/reference-triangles/unit-circle-right-triangle.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="trigonometric-values-as-ratios" class="standard-slide">
+        <header class="theme-header"><h2>Trigonometric Values as Ratios</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>For all right triangles, with acute angle \(\theta\) in Quadrant 1, we have, based on our construction:
+              <ul class="nested">
+                <li>\(\sin(\theta) = y = y/1\) = Opp/Hyp</li>
+                <li>\(\cos(\theta) = x = x/1\) = Adj/Hyp</li>
+                <li>\(\tan(\theta) = y/x\) = Opp/Hyp</li>
+              </ul>
+            </li>
+            <li>This gives us an acronym: \(\text{S}\frac{\text{O}}{\text{H}}\text{C}\frac{\text{A}}{\text{H}}\text{T}\frac{\text{O}}{\text{A}}\)
+              <ul class="nested">
+                <li>Some Old Hippy Caught Another Hippy Tripping On Acid</li>
+              </ul>
+            </li>
+            <li>From this perspective, the trigonometric values can be defined entirely as the ratio of side lengths in a right triangle
+              <ul class="nested">
+                <li>Both definitions have different applications</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="solve-right-triangles-with-trig" class="standard-slide">
+        <header class="theme-header"><h2>Solving Right Triangles</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Switch your calculators to degrees, and solve these right triangles.</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item>
+                  <figure class="precalc-triangle" role="img" aria-label="Right triangle with horizontal leg 3 and a 34-degree angle at the lower right, adjacent to that leg.">
+                    <div class="precalc-triangle-shape" aria-hidden="true" style="--triangle-base: 200px; --triangle-rise: 134.90px; --triangle-hypotenuse: 241.24px; --triangle-angle: 34deg">
+                      <div class="precalc-triangle-fill"></div>
+                      <div class="precalc-triangle-legs"></div>
+                      <div class="precalc-triangle-hypotenuse"></div>
+                      <div class="precalc-triangle-right-angle"></div>
+                      <div class="precalc-triangle-angle-mark base"></div>
+                      <span class="precalc-triangle-label base">\(3\)</span>
+                      <span class="precalc-triangle-label angle-base">\(34^\circ\)</span>
+                    </div>
+                  </figure>
+                </article>
+                <article data-gallery-item>
+                  <figure class="precalc-triangle" role="img" aria-label="Right triangle with hypotenuse 5 and a 62-degree angle at the upper left.">
+                    <div class="precalc-triangle-shape" aria-hidden="true" style="--triangle-base: 211.91px; --triangle-rise: 112.67px; --triangle-hypotenuse: 240px; --triangle-angle: 28deg">
+                      <div class="precalc-triangle-fill"></div>
+                      <div class="precalc-triangle-legs"></div>
+                      <div class="precalc-triangle-hypotenuse"></div>
+                      <div class="precalc-triangle-right-angle"></div>
+                      <div class="precalc-triangle-angle-mark rise"></div>
+                      <span class="precalc-triangle-label diagonal">\(5\)</span>
+                      <span class="precalc-triangle-label angle-rise">\(62^\circ\)</span>
+                    </div>
+                  </figure>
+                </article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="right-triangle-extension" class="standard-slide">
+        <header class="theme-header"><h2>Extension</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Sometimes you have to create the right triangle, then solve it</li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><p>If \(\sin(\theta) = \frac{1}{3}\), and \(\cos(\theta) &lt; 0\), find the exact value of all other trig functions.</p></article>
+                <article data-gallery-item><p>If \(\tan(\theta) = \frac{1}{2}\), and \(\sin(\theta) &lt; 0\), find the exact value of all other trig functions.</p></article>
+                <article data-gallery-item><p>A cliff face is 20 feet away, and the angular elevation to the top is 70 degrees. How tall is the cliff?</p></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="triangle-trig-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card">
+              <p>Find the missing sides and angle of a right triangle with a \(37^\circ\) angle and an adjacent leg of length \(8\).</p>
+            </article>
+            <article class="group-card">
+              <p>Find the missing sides and angle of a right triangle with a \(58^\circ\) angle and a hypotenuse of length \(13\).</p>
+            </article>
+            <article class="group-card">
+              <p>If \(\cos(\theta)=-\frac{3}{5}\) and \(\sin(\theta)&gt;0\), find the exact values of the other five trigonometric functions.</p>
+            </article>
+            <article class="group-card">
+              <p>From a point on level ground \(45\) feet from the base of a tower, the angle of elevation to the top is \(40^\circ\). How tall is the tower?</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="trig-going-forward" class="standard-slide">
+        <header class="theme-header"><h2>Going Forward</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Trigonometry will be a constant presence going forward in your mathematical career. What we’ve done here will be on <strong>every exam.</strong></p>
+        </div>
+      </section>
+
+      <section id="trig-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
