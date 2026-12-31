@@ -43,6 +43,7 @@
             <a href="#/trigonometry-on-triangles"><span>Trigonometry on Triangles (7.1, 5.3)</span></a>
             <a href="#/functions"><span>1.1: Functions</span></a>
             <a href="#/lines-and-difference-quotients"><span>Lines and Difference Quotients (F.3, 1.1, 1.3)</span></a>
+            <a href="#/inequalities-and-domains-of-functions"><span>Inequalities and Domains of Functions (A.10, 1.1)</span></a>
           </nav>
         </div>
       </section>
@@ -1883,6 +1884,165 @@
       </section>
 
       <section id="functions-lines-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="inequalities-and-domains-of-functions" class="divider-slide" data-transition="fade">
+        <div class="divider-content">
+          <h1>Inequalities and Domains of Functions (A.10, 1.1)</h1>
+        </div>
+      </section>
+
+      <section id="inequalities" class="standard-slide">
+        <header class="theme-header"><h2>Inequalities</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson precalc-dense-lesson" style="--media-width: 330px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>An equation, as one can tell from the name, has an equals sign</li>
+            <li>An inequality instead asks for all solutions that are \(&lt;, \leq, &gt; ,\geq,\) or \(\neq\)
+              <ul class="nested">
+                <li>Often the solution will be an entire range of values</li>
+                <li>Ex: \(x &gt; 3\) is the set of <strong>all </strong>numbers greater than 3</li>
+              </ul>
+            </li>
+            <li>We can graph inequalities on a 1D number line (see animation)</li>
+            <li>We can also express them in <strong>interval notation </strong>shorthand
+              <ul class="nested">
+                <li>Hard brackets [ and ] mean that the value it’s touching is included</li>
+                <li>Soft brackets ( and ) mean that the value it’s touching is not included</li>
+              </ul>
+            </li>
+            <li>Ex: \(-2 &lt; x \leq 4 \to (-2,4]\)</li>
+            <li>We never include \(\infty\) or \(-\infty\) with a hard bracket, as it's not a number but a concept of something unbounded</li>
+            <li>When there are disconnected portions of an inequality, as in the animation, we use the union symbol \(\cup\) to write the interval notation</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Graphing inequalities with open and closed endpoints and writing the corresponding intervals, including a union of two rays.">
+              <source src="assets/inequalities-domains/inequalities-and-interval-notation.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="inequality-catch" class="standard-slide">
+        <header class="theme-header"><h2>Inequality Catch</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To solve inequalities, we perform standard algebra, as if the inequality was equality</li>
+            <li>…But we have to deal with a catch</li>
+            <li>\(3 &gt; 2\) is assuredly true, and we can multiply both sides by -1:</li>
+            <li>\(-3 &gt; -2\) is not true</li>
+            <li>The catch is that when we <strong>multiply or divide by a negative, flip the direction</strong></li>
+            <li>\(-3 &lt; -2\)</li>
+            <li>Second catch: if you have 3 sides to your inequality, you must perform the same operations to all three sides</li>
+            <li>Ex: \(-2 &lt; x -2 \leq 5 \to 0 &lt; x \leq 7\)</li>
+            <li>Ex: Solve each inequality, and write your answer in interval notation.</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(2x-3 \leq 4x+7\)</div></article>
+                <article data-gallery-item><div class="equation">\(4 &lt; 3x+1 &lt; 7\)</div></article>
+                <article data-gallery-item><div class="equation">\(5-x &lt; 0\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="inequalities-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Solve each inequality, and write your answer in interval notation.</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle 3x+4 \leq 2x+9\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle 7-2x &gt; 1\)</div></article>
+            <article class="group-card" style="grid-column: 1 / -1"><div class="equation">\(\displaystyle -9 &lt; 3-2x \leq 7\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="domains-of-functions" class="standard-slide">
+        <header class="theme-header"><h2>Domains of Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>When we generally say the <strong>domain of a function, </strong>we mean that we want the largest set of input values that does not break mathematics</li>
+            <li>For example, the domain of \(f(x) = \sqrt{x}\) is \(x \geq 0\), because any positive number returns a real value</li>
+            <li>We must avoid:
+              <ul class="nested">
+                <li>Division by 0</li>
+                <li>Square roots of negative quantities</li>
+                <li>More to come…</li>
+              </ul>
+            </li>
+            <li>The following have complete domination (their domain is all real numbers):
+              <ul class="nested">
+                <li>Lines \(f(x) = mx +b\)</li>
+                <li>Parabolas \(f(x) = x^2\)</li>
+                <li>Polynomials</li>
+                <li>Sine and Cosine</li>
+              </ul>
+            </li>
+            <li>The following must be restricted:
+              <ul class="nested">
+                <li>Radical functions \(f(x) = \sqrt{x}\)</li>
+                <li>Tangent</li>
+                <li>Rational functions (ratio of two polynomials)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="domain-wall-of-examples" class="standard-slide">
+        <header class="theme-header"><h2>Wall of Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Ex: Find the domain of each function:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x) = \frac{1}{x}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x) = \frac{x-1}{x^2-3x+2}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x) = x^2-4\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x) = \frac{\sqrt{x-1}}{x^2-1}\)</div></article>
+                <article data-gallery-item><div class="equation">\(\displaystyle f(x) = \sqrt{4x-7}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="domains-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Find the domain of each function.</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle f(x)=2x^3-5x+4\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle f(x)=\frac{x+3}{x^2-9}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle f(x)=\sqrt{8-2x}\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle f(x)=\frac{\sqrt{x+2}}{x-3}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="inequalities-domains-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
