@@ -41,6 +41,8 @@
             <a href="#/angles-and-degree-measure"><span>5.1: Angles and Degree Measure</span></a>
             <a href="#/trigonometric-values-from-reference"><span>5.2: Trigonometric Values from Reference</span></a>
             <a href="#/trigonometry-on-triangles"><span>Trigonometry on Triangles (7.1, 5.3)</span></a>
+            <a href="#/functions"><span>1.1: Functions</span></a>
+            <a href="#/lines-and-difference-quotients"><span>Lines and Difference Quotients (F.3, 1.1, 1.3)</span></a>
           </nav>
         </div>
       </section>
@@ -1476,6 +1478,410 @@
       </section>
 
       <section id="trig-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="functions" class="divider-slide" data-transition="fade">
+        <div class="divider-content">
+          <h1>1.1: Functions</h1>
+        </div>
+      </section>
+
+      <section id="relation" class="standard-slide">
+        <header class="theme-header"><h2>Relation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson precalc-dense-lesson" style="--media-width: 345px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A <strong>relation </strong>is a relationship between two sets of things (in this class, sets of numbers)</li>
+            <li>The first set is called the <strong>domain </strong>X</li>
+            <li>The second set is called the <strong>range </strong>Y</li>
+            <li>In a relation, items in the domain can connect with as many items in the range as they desire, and vice versa</li>
+            <li>An example is the unit circle, \(x^2 + y^2 = 1\)
+              <ul class="nested">
+                <li>The points \((0,1)\) and \((0,-1)\) allow \(x = 0\) to connect with two \(y\)-values</li>
+                <li>The points \((-1,0)\) and \((1,0)\) allow \(y=0\) to connect with 2 \(x\)-values</li>
+              </ul>
+            </li>
+            <li>A relation is not very constricting, and constriction allows for more structure</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="4" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="A relation pairs elements of two sets. An element can have several pairings in either direction.">
+              <source src="assets/functions-lines/relation-between-sets.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="function" class="standard-slide">
+        <header class="theme-header"><h2>Function</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 345px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>In a <strong>function, </strong>we require the items in the domain to be exclusive to items in the range
+              <ul class="nested">
+                <li><strong>Not </strong>vice versa</li>
+              </ul>
+            </li>
+            <li>The idea is practical. Each button combination (item in the domain) on a calculator has a <strong>function</strong>, such that each time you enter it, you expect the same operation (item in the range) to occur</li>
+            <li>Each time you press the gas pedal by some amount, you expect the engine to increase in power by the same amount; the pressure to power ratio is a <strong>function</strong></li>
+            <li>Science is built off of the idea of repeating experiments (domain) with the same results (range)</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="A relation becomes a function when each input has exactly one output. Two inputs can share an output.">
+              <source src="assets/functions-lines/relation-to-function.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="function-notation" class="standard-slide">
+        <header class="theme-header"><h2>Notation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>To notate a function \(f\), that connects domain \(X\) and range \(Y\), we write \(y = f(x)\)
+              <ul class="nested">
+                <li>\(x\) is any member of the domain, the independent variable, the <strong>argument</strong>
+                  <ul class="nested square">
+                    <li>So called because astronomers would look up tables derived from angles to back up their arguments</li>
+                  </ul>
+                </li>
+                <li>\(y\) is any member of the range, the dependent variable</li>
+              </ul>
+            </li>
+            <li>Here, the parentheses do not mean multiplication</li>
+            <li>Instead, they are an <strong>impenetrable shield wrapping the input</strong></li>
+            <li>For example, \(2 \times f(1) \neq f(2 \times 1)\), because the parentheses are impenetrable</li>
+            <li>We used this notation for the trigonometric values, because they are functions themselves: \(2\sin(\pi/2) \neq \sin(\pi)\)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="evaluating-functions" class="standard-slide">
+        <header class="theme-header"><h2>Evaluating Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson precalc-dense-lesson">
+          <div class="split-content" style="--media-width: 340px">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>We elaborate on a function definition by giving its rule</li>
+              <li>Example: \(y = f(x) = x^2\) is a function that squares the input</li>
+              <li>Please understand that \(x\) is just a placeholder</li>
+              <li>To evaluate a function at a specific value, replace the placeholder \(x\) and determine the output:
+                <ul class="nested">
+                  <li>\(f(3) = 3^2 = 9\)</li>
+                  <li>\(f(-2) = (-2)^2 = 4\)</li>
+                </ul>
+              </li>
+              <li>This extends even when the value we want to input <strong>includes \(x\)</strong>, a variable and <em>not </em>the placeholder! (See animation)</li>
+              <li>Ex: Simplify the following:</li>
+            </ul>
+            <figure class="media-frame" data-reveal-with="5" data-reveal-video>
+              <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Evaluating the squaring function with a number, a variable, or an expression as its input.">
+                <source src="assets/functions-lines/evaluating-functions.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(f(-x)\)</div></article>
+                <article data-gallery-item><div class="equation">\(-f(x)\)</div></article>
+                <article data-gallery-item><div class="equation">\(f(\sqrt{x+3})\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="function-evaluation-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>If \(g(t) = \sqrt{t+1}\), evaluate the following:</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(g(x)\)</div></article>
+            <article class="group-card"><div class="equation">\(g(z-1)\)</div></article>
+            <article class="group-card"><div class="equation">\(g(3)\)</div></article>
+            <article class="group-card"><div class="equation">\(-g(v^2)\)</div></article>
+            <article class="group-card"><div class="equation">\(g(2t)\)</div></article>
+            <article class="group-card"><div class="equation">\(g(z)-1\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="explicit-and-implicit" class="standard-slide">
+        <header class="theme-header"><h2>Explicit</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A function is given <strong>explicitly </strong>if it is of the form \(y = f(x)\)
+              <ul class="nested">
+                <li>Explicit is Latin for disentangled</li>
+              </ul>
+            </li>
+            <li>A function is given <strong>implicitly</strong> if it is of the form \(f(x,y) = 0\) (Here the comma is used to separate two inputs, not give a coordinate pair)
+              <ul class="nested">
+                <li>Implicit is Latin for entangled</li>
+                <li>Ex: \(x+y = 0\) is implicit</li>
+              </ul>
+            </li>
+            <li>It is unclear whether a relation is also a function, unless you can solve for one of the variables
+              <ul class="nested">
+                <li>Ex: \(x + xy + y = 0\)</li>
+                <li>\(\to xy + y = -x \to y(x+1) = -x \to y = f(x) = \frac{-x}{x+1}\) is a function</li>
+                <li>Ex: \(x^2 + y^2 = 1\)</li>
+                <li>\(\to y^2 = 1 - x^2 \to y = \pm \sqrt{1 - x^2}\) is not a function! There are two different outputs for the \(\pm\)!</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="lines-and-difference-quotients" class="divider-slide" data-transition="fade">
+        <div class="divider-content">
+          <h1>Lines and Difference Quotients (F.3, 1.1, 1.3)</h1>
+        </div>
+      </section>
+
+      <section id="lines" class="standard-slide">
+        <header class="theme-header"><h2>Lines</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 350px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Lines are defined by two things:
+              <ul class="nested">
+                <li>A point on the line</li>
+                <li>A direction the line points</li>
+              </ul>
+            </li>
+            <li>In 2D, the direction the line points can be entirely characterized by the <strong>slope</strong>
+              <ul class="nested">
+                <li>How far the line rises/falls after moving right by 1 unit</li>
+              </ul>
+            </li>
+            <li>The slope defines a ratio that is consistent for any two points on the line (See animation)
+              <ul class="nested">
+                <li>Rise/Run</li>
+              </ul>
+            </li>
+            <li>Calculate the ratio given any two points \((x_1,y_1)\) and \((x_2,y_2)\): \(m = (y_2 - y_1)/(x_2 - x_1)\)
+              <ul class="nested">
+                <li>It is unknown why we use \(m\) for slope</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="As two points move along a nonvertical line, rise and run change while their ratio stays the same.">
+              <source src="assets/functions-lines/slope-any-two-points.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="point-slope-and-slope-intercept" class="standard-slide">
+        <header class="theme-header"><h2>Lines</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Now, since the slope formula must hold between any two points on the line, let \((x_0,y_0)\) be any specific point on the line, let \(m\) be the slope, and let \((x,y)\) be <strong>every other possible point </strong>on the line</li>
+            <li>Then \(m = \frac{y-y_0}{x-x_0}\)</li>
+            <li>Multiply through by the denominator: \(y - y_0 = m(x-x_0\)</li>
+            <li>This is called the <strong>Point-Slope Formula</strong>, for somewhat obvious reasons</li>
+            <li>To write as a function, \(y = f(x)\), solve for \(y\) and simplify; by default this puts it into <strong>Slope-Intercept Form: </strong>\(y = mx + b\)
+              <ul class="nested">
+                <li>Slope \(m\)</li>
+                <li>\(y\)-intercept \(b\)</li>
+              </ul>
+            </li>
+            <li>Ex: Find these lines in slope-intercept form:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><p>Line through \((-1,3)\) and \((3,1)\)</p></article>
+                <article data-gallery-item><p>Line through \((0,0)\) and \((-3,-5)\)</p></article>
+                <article data-gallery-item><p>A glider descends at a linear rate. From an initial height of 100 meters, after 5 seconds the altitude is 97 meters. When will it touch down?</p></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="horizontal-and-vertical-lines" class="standard-slide">
+        <header class="theme-header"><h2>Horizontal and Vertical Lines</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 365px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>A horizontal line does not rise no matter how far you run, so its slope is \(m = 0\)
+              <ul class="nested">
+                <li>All horizontal lines are defined by the \(y\) value: \(y = k\)</li>
+              </ul>
+            </li>
+            <li>A vertical line does not run, so slope does not make sense; it is instead defined by the \(x\) value: \(x = h\)</li>
+            <li>A vertical line is not a function, while a horizontal line is</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Compare zero rise on a horizontal line with zero run on a vertical line.">
+              <source src="assets/functions-lines/horizontal-and-vertical-lines.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="parallel-and-perpendicular-lines" class="standard-slide">
+        <header class="theme-header"><h2>Parallel and Perpendicular Lines</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 365px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>In 2D, two lines are <strong>parallel</strong> if they point in the same direction, but do not coincide
+              <ul class="nested">
+                <li>Given the slope of a line, \(m\), the slope of any parallel line must be the same, \(m_{\|} = m\)</li>
+              </ul>
+            </li>
+            <li>In 2D, two lines are <strong>perpendicular </strong>if their singular intersection forms a right angle
+              <ul class="nested">
+                <li>Given the slope of a line, \(m\), the slope of any perpendicular line must be the <strong>negative reciprocal, </strong>\(m_{\perp} = -1/m\) (See animation)</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Slope triangles show equal slopes on parallel lines and negative reciprocal slopes on perpendicular lines.">
+              <source src="assets/functions-lines/parallel-and-perpendicular-slopes.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="lines-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><p>Find the line through \((2,-1)\) and \((6,7)\).</p></article>
+            <article class="group-card"><p>Find the line through \((-2,1)\) parallel to \(y=3x-4\).</p></article>
+            <article class="group-card"><p>Find the line through \((4,-2)\) perpendicular to \(y=\frac{2}{3}x+1\).</p></article>
+            <article class="group-card"><p>Find the horizontal line through \((3,-4)\).</p></article>
+            <article class="group-card" style="grid-column: 1 / -1"><p>Find the vertical line through \((-2,5)\).</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="secant-lines" class="standard-slide">
+        <header class="theme-header"><h2>Secant Lines</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson precalc-dense-lesson">
+          <div class="split-content" style="--media-width: 345px">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>We can estimate nonlinear functions using lines
+                <ul class="nested">
+                  <li>This is a key skill in Calculus</li>
+                </ul>
+              </li>
+              <li>The core method for doing this is <strong>secant lines</strong>, lines which cuts through a function at two \(x\)-values, \(x = a\) and \(x = b\)</li>
+              <li>Given the function \(y = f(x)\), we can get two points that lie on the function:
+                <ul class="nested">
+                  <li>\((a,f(a))\)</li>
+                  <li>\((b,f(b))\)</li>
+                </ul>
+              </li>
+              <li>The slope of the line is therefore \(m = \frac{f(b)-f(a)}{b-a}\)
+                <ul class="nested">
+                  <li>This slope is called the <strong>average rate of change </strong>of the function \(f\) from \(x=a\) to \(x = b\)</li>
+                </ul>
+              </li>
+              <li>Ex:</li>
+            </ul>
+            <figure class="media-frame" data-reveal-with="4" data-reveal-video>
+              <video class="precalc-animation" controls muted playsinline preload="none" aria-label="A secant line passes through the points at x equals zero and x equals four on the parabola y equals x squared.">
+                <source src="assets/functions-lines/secant-line-x-squared.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><p>Find the secant line of \(f(x) = x^2\) between \(x=0\) and \(x=4\)</p></article>
+                <article data-gallery-item><p>Find the secant line of \(f(x) = \sin(x)\) between \(x= \pi/2\) and \(x = \pi\)</p></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="difference-quotients" class="standard-slide">
+        <header class="theme-header"><h2>Difference Quotients</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson precalc-dense-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We can attempt to find the exact slope of a function at \(x = a\) by considering the secant line through the points \(x = a\) and \(x = a+h\), where \(h\) is a very small positive number</li>
+            <li>The two points on the curve:
+              <ul class="nested">
+                <li>\((a,f(a))\)</li>
+                <li>\((a+h, f(a+h))\)</li>
+              </ul>
+            </li>
+            <li>Slope between them: \(m = \frac{f(a+h)-f(a)}{(a+h) - a} = \frac{f(a+h) -f(a)}{h}\)
+              <ul class="nested">
+                <li>This is why \(h\) must be a small positive number, and not 0</li>
+              </ul>
+            </li>
+            <li>This expression is called the <strong>Difference Quotient </strong>of a function
+              <ul class="nested">
+                <li>Because there’s subtraction, then division</li>
+              </ul>
+            </li>
+            <li>The goal is to simplify the difference quotient of a function until there is no longer division by \(h\)</li>
+            <li>Ex: Simplify the difference quotients of the functions at \(x = a\):</li>
+          </ul>
+          <div class="split-content precalc-practice-media" style="--media-width: 255px">
+            <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+              <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+              <div class="gallery-stage">
+                <div class="gallery-copy">
+                  <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                  <article data-gallery-item><div class="equation">\(f(x) = x+ 1\)</div></article>
+                  <article data-gallery-item><div class="equation">\(f(x) = 1/x\)</div></article>
+                  <article data-gallery-item><div class="equation">\(f(x) = x^2 + 2\)</div></article>
+                </div>
+              </div>
+              <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+            </div>
+            <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+              <video class="precalc-animation" controls muted playsinline preload="none" aria-label="A secant to y equals x squared through a and a plus h approaches the tangent as h shrinks.">
+                <source src="assets/functions-lines/secant-to-tangent-x-squared.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="difference-quotients-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Simplify the difference quotient at \(x=a\) for each function.</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(\displaystyle f(x)=3x-4\)</div></article>
+            <article class="group-card"><div class="equation">\(\displaystyle f(x)=x^2-3x\)</div></article>
+            <article class="group-card" style="grid-column: 1 / -1"><div class="equation">\(\displaystyle f(x)=\frac{1}{x+2}\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="functions-lines-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
