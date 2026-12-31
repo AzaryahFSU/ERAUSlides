@@ -1521,9 +1521,9 @@
         <div class="theme-footer"></div>
         <div class="content split-content rate-lesson" style="--media-width: 345px">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>In a <strong>function, </strong>we require the items in the domain to be exclusive to items in the range
+            <li>In a <strong>function, </strong>each input in the domain has exactly one output
               <ul class="nested">
-                <li><strong>Not </strong>vice versa</li>
+                <li>Different inputs can share an output</li>
               </ul>
             </li>
             <li>The idea is practical. Each button combination (item in the domain) on a calculator has a <strong>function</strong>, such that each time you enter it, you expect the same operation (item in the range) to occur</li>
@@ -1555,7 +1555,7 @@
             </li>
             <li>Here, the parentheses do not mean multiplication</li>
             <li>Instead, they are an <strong>impenetrable shield wrapping the input</strong></li>
-            <li>For example, \(2 \times f(1) \neq f(2 \times 1)\), because the parentheses are impenetrable</li>
+            <li>For example, if \(f(x)=x^2\), then \(2f(1)=2\) and \(f(2)=4\)</li>
             <li>We used this notation for the trigonometric values, because they are functions themselves: \(2\sin(\pi/2) \neq \sin(\pi)\)</li>
           </ul>
         </div>
@@ -1632,10 +1632,10 @@
                 <li>Ex: \(x+y = 0\) is implicit</li>
               </ul>
             </li>
-            <li>It is unclear whether a relation is also a function, unless you can solve for one of the variables
+            <li>An implicit relation defines \(y\) as a function of \(x\) when each allowed \(x\) gives exactly one \(y\)
               <ul class="nested">
                 <li>Ex: \(x + xy + y = 0\)</li>
-                <li>\(\to xy + y = -x \to y(x+1) = -x \to y = f(x) = \frac{-x}{x+1}\) is a function</li>
+                <li>\(\to xy + y = -x \to y(x+1) = -x \to y = f(x) = \frac{-x}{x+1}\) is a function for \(x\ne -1\)</li>
                 <li>Ex: \(x^2 + y^2 = 1\)</li>
                 <li>\(\to y^2 = 1 - x^2 \to y = \pm \sqrt{1 - x^2}\) is not a function! There are two different outputs for the \(\pm\)!</li>
               </ul>
@@ -1661,17 +1661,17 @@
                 <li>A direction the line points</li>
               </ul>
             </li>
-            <li>In 2D, the direction the line points can be entirely characterized by the <strong>slope</strong>
+            <li>In 2D, the direction a nonvertical line points can be entirely characterized by the <strong>slope</strong>
               <ul class="nested">
                 <li>How far the line rises/falls after moving right by 1 unit</li>
               </ul>
             </li>
-            <li>The slope defines a ratio that is consistent for any two points on the line (See animation)
+            <li>The slope defines a ratio that is consistent for any two distinct points on a nonvertical line (See animation)
               <ul class="nested">
                 <li>Rise/Run</li>
               </ul>
             </li>
-            <li>Calculate the ratio given any two points \((x_1,y_1)\) and \((x_2,y_2)\): \(m = (y_2 - y_1)/(x_2 - x_1)\)
+            <li>For two points \((x_1,y_1)\) and \((x_2,y_2)\) with \(x_1\ne x_2\), calculate the ratio \(m = (y_2 - y_1)/(x_2 - x_1)\)
               <ul class="nested">
                 <li>It is unknown why we use \(m\) for slope</li>
               </ul>
@@ -1690,9 +1690,9 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>Now, since the slope formula must hold between any two points on the line, let \((x_0,y_0)\) be any specific point on the line, let \(m\) be the slope, and let \((x,y)\) be <strong>every other possible point </strong>on the line</li>
-            <li>Then \(m = \frac{y-y_0}{x-x_0}\)</li>
-            <li>Multiply through by the denominator: \(y - y_0 = m(x-x_0\)</li>
+            <li>Now, since the slope formula holds between any two distinct points on a nonvertical line, let \((x_0,y_0)\) be any specific point on the line, let \(m\) be the slope, and let \((x,y)\) be <strong>every other possible point </strong>on the line</li>
+            <li>Then \(m = \frac{y-y_0}{x-x_0}\) for \(x\ne x_0\)</li>
+            <li>Multiplying through by the denominator gives \(y - y_0 = m(x-x_0)\)</li>
             <li>This is called the <strong>Point-Slope Formula</strong>, for somewhat obvious reasons</li>
             <li>To write as a function, \(y = f(x)\), solve for \(y\) and simplify; by default this puts it into <strong>Slope-Intercept Form: </strong>\(y = mx + b\)
               <ul class="nested">
@@ -1750,7 +1750,8 @@
             </li>
             <li>In 2D, two lines are <strong>perpendicular </strong>if their singular intersection forms a right angle
               <ul class="nested">
-                <li>Given the slope of a line, \(m\), the slope of any perpendicular line must be the <strong>negative reciprocal, </strong>\(m_{\perp} = -1/m\) (See animation)</li>
+                <li>For a line with finite, nonzero slope \(m\), a perpendicular line has the <strong>negative reciprocal </strong>slope \(m_{\perp} = -1/m\) (See animation)</li>
+                <li>A horizontal line and a vertical line are perpendicular</li>
               </ul>
             </li>
           </ul>
@@ -1787,14 +1788,14 @@
                   <li>This is a key skill in Calculus</li>
                 </ul>
               </li>
-              <li>The core method for doing this is <strong>secant lines</strong>, lines which cuts through a function at two \(x\)-values, \(x = a\) and \(x = b\)</li>
+              <li>The core method for doing this is to use <strong>secant lines</strong>, which pass through two distinct points on the graph at \(x = a\) and \(x = b\)</li>
               <li>Given the function \(y = f(x)\), we can get two points that lie on the function:
                 <ul class="nested">
                   <li>\((a,f(a))\)</li>
                   <li>\((b,f(b))\)</li>
                 </ul>
               </li>
-              <li>The slope of the line is therefore \(m = \frac{f(b)-f(a)}{b-a}\)
+              <li>The slope of the line is therefore \(m = \frac{f(b)-f(a)}{b-a}\) for \(a\ne b\)
                 <ul class="nested">
                   <li>This slope is called the <strong>average rate of change </strong>of the function \(f\) from \(x=a\) to \(x = b\)</li>
                 </ul>
@@ -1826,7 +1827,7 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson precalc-dense-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>We can attempt to find the exact slope of a function at \(x = a\) by considering the secant line through the points \(x = a\) and \(x = a+h\), where \(h\) is a very small positive number</li>
+            <li>We can attempt to find the exact slope of a function at \(x = a\) by considering the secant line through the graph at \(x = a\) and \(x = a+h\), with both inputs in the domain and \(h\ne 0\)</li>
             <li>The two points on the curve:
               <ul class="nested">
                 <li>\((a,f(a))\)</li>
@@ -1835,7 +1836,7 @@
             </li>
             <li>Slope between them: \(m = \frac{f(a+h)-f(a)}{(a+h) - a} = \frac{f(a+h) -f(a)}{h}\)
               <ul class="nested">
-                <li>This is why \(h\) must be a small positive number, and not 0</li>
+                <li>The tangent slope is the two-sided limit of this quotient as \(h\to 0\), if that limit exists</li>
               </ul>
             </li>
             <li>This expression is called the <strong>Difference Quotient </strong>of a function
