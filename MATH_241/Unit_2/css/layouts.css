@@ -372,8 +372,17 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Differentiation Rules Blitz */
-.reveal .slides .unit-two-cover { background: #0b203c; }
-.unit-two-cover .cover-copy h1 { font-size: 88px; letter-spacing: -.045em; }
+.reveal .slides .unit-two-cover { background: #000; }
+
+.unit-two-cover .cover-art {
+  position: absolute;
+  inset: 0;
+  width: 94%;
+  height: 94%;
+  margin: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
 
 .unit-two-contents { grid-template-columns: 1fr; gap: 12px; }
 

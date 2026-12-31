@@ -2,7 +2,8 @@
   'use strict';
 
   const deck = window.Reveal;
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduceMotion = motionPreference.matches;
 
   function revealAfterBullets() {
     document.querySelectorAll('[data-reveal-bullets]').forEach(list => {
@@ -167,54 +168,112 @@
 
   function bindStarfield() {
     const canvas = document.querySelector('[data-starfield]');
-    const ctx = canvas?.getContext('2d');
-    if (!ctx) return;
+    const context = canvas?.getContext('2d', {alpha: false});
+    if (!context) return;
+
     const slide = canvas.closest('section');
     const {width, height} = canvas;
-    const cx = width / 2, cy = height / 2;
-    const makeStar = (z = Math.random()) => ({x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z});
-    const stars = Array.from({length: 230}, () => makeStar());
-    let frame = 0, last = 0;
+    const padding = 32;
+    const spanX = width + 2 * padding;
+    const spanY = height + 2 * padding;
+    const angle = 30 * Math.PI / 180;
+    const horizontal = Math.cos(angle);
+    const downward = Math.sin(angle);
+    const wrap = (value, span) => ((value % span) + span) % span;
+    const layers = [
+      {count: 344, speed: [60, 116], trail: [1.4, 3.8], width: [.65, 1.05], opacity: [.22, .52]},
+      {count: 168, speed: [140, 238], trail: [4.5, 10], width: [.85, 1.5], opacity: [.38, .72]},
+      {count: 60, speed: [260, 372], trail: [12, 24], width: [1.2, 2.1], opacity: [.57, .92]}
+    ];
+    const colors = ['236, 243, 255', '157, 202, 255', '255, 206, 133'];
 
-    function draw(elapsed) {
-      ctx.fillStyle = '#080f25';
-      ctx.fillRect(0, 0, width, height);
-      for (let index = 0; index < stars.length; index++) {
-        const star = stars[index];
-        star.z -= elapsed * .3;
-        if (star.z <= .05) {
-          stars[index] = makeStar(1);
-          continue;
-        }
-        const x = cx + star.x * cx / star.z;
-        const y = cy + star.y * cy / star.z;
-        if (x < 0 || y < 0 || x > width || y > height) continue;
-        ctx.globalAlpha = .24 + .65 * (1 - star.z);
-        ctx.fillStyle = index % 5 === 0 ? '#fcca22' : '#dcecff';
-        const radius = 1.1 + 1.6 * (1 - star.z);
-        ctx.fillRect(x, y, radius, radius);
+    // Use the same initial star positions each time the cover loads.
+    let seed = 24102;
+    function random() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 2 ** 32;
+    }
+    const between = ([low, high]) => low + (high - low) * random();
+    const stars = layers.flatMap(layer => Array.from({length: layer.count}, () => {
+      const tint = random();
+      return {
+        x: random() * spanX,
+        y: random() * spanY,
+        speed: between(layer.speed),
+        trail: between(layer.trail),
+        width: between(layer.width),
+        opacity: between(layer.opacity),
+        color: tint < .07 ? colors[1] : tint < .10 ? colors[2] : colors[0]
+      };
+    }));
+
+    let seconds = 0;
+    let lastFrame = null;
+    let frame = 0;
+
+    function draw() {
+      context.fillStyle = '#000';
+      context.fillRect(0, 0, width, height);
+      context.lineCap = 'round';
+      for (const star of stars) {
+        const distance = star.speed * seconds;
+        const x = wrap(star.x - distance * horizontal, spanX) - padding;
+        const y = wrap(star.y + distance * downward, spanY) - padding;
+        const tailX = x + star.trail * horizontal;
+        const tailY = y - star.trail * downward;
+
+        const trail = context.createLinearGradient(tailX, tailY, x, y);
+        trail.addColorStop(0, `rgba(${star.color}, 0)`);
+        trail.addColorStop(.72, `rgba(${star.color}, ${star.opacity * .52})`);
+        trail.addColorStop(1, `rgba(${star.color}, ${star.opacity})`);
+        context.strokeStyle = trail;
+        context.lineWidth = star.width;
+        context.beginPath();
+        context.moveTo(tailX, tailY);
+        context.lineTo(x, y);
+        context.stroke();
+
+        context.fillStyle = `rgba(${star.color}, ${star.opacity})`;
+        context.beginPath();
+        context.arc(x, y, star.width * .48, 0, Math.PI * 2);
+        context.fill();
       }
-      ctx.globalAlpha = 1;
+    }
+
+    function resize() {
+      if (deck.getCurrentSlide() !== slide) return;
+      const displayWidth = canvas.getBoundingClientRect().width || width;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelWidth = Math.max(4, 4 * Math.round(displayWidth * pixelRatio / 4));
+      if (canvas.width !== pixelWidth) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelWidth * height / width;
+        const scale = pixelWidth / width;
+        context.setTransform(scale, 0, 0, scale, 0, 0);
+      }
+      draw();
     }
 
     function animate(now) {
-      draw(last ? Math.min((now - last) / 1000, .05) : 0);
-      last = now;
+      if (lastFrame !== null) seconds += (now - lastFrame) / 1000;
+      lastFrame = now;
+      draw();
       frame = requestAnimationFrame(animate);
     }
 
     function sync() {
       cancelAnimationFrame(frame);
-      last = 0;
-      draw(0);
-      if (!reduceMotion && !document.hidden && deck.getCurrentSlide() === slide) {
-        frame = requestAnimationFrame(animate);
-      }
+      lastFrame = null;
+      if (document.hidden || deck.getCurrentSlide() !== slide) return;
+      resize();
+      if (!motionPreference.matches) frame = requestAnimationFrame(animate);
     }
 
     deck.on('ready', sync);
     deck.on('slidechanged', sync);
+    deck.on('resize', resize);
     document.addEventListener('visibilitychange', sync);
+    motionPreference.addEventListener('change', sync);
   }
 
   function bindCharts() {
