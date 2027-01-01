@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Precalculus Graph Activity</title>
+  <style>
+    :root { color-scheme: light; color: #172b43; font-family: Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7fb; }
+    main {
+      display: grid;
+      grid-template-rows: minmax(260px, 1fr) auto;
+      gap: 10px;
+      width: min(100%, 1140px);
+      min-height: 330px;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 1px solid #d4dfec;
+      border-radius: 8px;
+      background: #fff;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+    canvas:focus-visible { outline: 3px solid #e3a51e; outline-offset: 2px; }
+    footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; }
+    p { margin: 0; color: #40566f; font-size: 14px; }
+    output { font: 16px ui-monospace, Consolas, monospace; color: #173d69; }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="plot" tabindex="0" aria-describedby="instructions" aria-label="Interactive function graph"></canvas>
+    <footer>
+      <p id="instructions">Click to pin a point or use the arrow keys to read coordinates.</p>
+      <output id="coordinates" aria-live="polite"></output>
+    </footer>
+  </main>
+  <script>
+    'use strict';
+
+    function curve(from, to, value, endpoints = []) {
+      return { from, to, value, endpoints };
+    }
+
+    function connected(points, smooth = false) {
+      return x => {
+        const right = Math.max(1, points.findIndex(([coordinate]) => x <= coordinate));
+        const [x0, y0] = points[right - 1];
+        const [x1, y1] = points[right];
+        const fraction = (x - x0) / (x1 - x0);
+        const weight = smooth ? fraction * fraction * (3 - 2 * fraction) : fraction;
+        return y0 + (y1 - y0) * weight;
+      };
+    }
+
+    const graphs = {
+      height: {
+        label: 'Height versus time on the interval from zero to fifteen seconds',
+        window: [-1, 16, -1, 12], ticks: [3, 2], axes: ['t (s)', 'h (km)'], pair: ['t', 'h'],
+        curves: [curve(0, 15, t => 10 - t ** 2 / 22.5, ['closed', 'closed'])]
+      },
+      quadratic: {
+        label: 'Graph of the quadratic function',
+        window: [-5, 5, -6, 12], ticks: [1, 2],
+        curves: [curve(-5, 5, x => x ** 2 - 4)]
+      },
+      cubic: {
+        label: 'Graph of the cubic function',
+        window: [-1, 4, -5, 8], ticks: [1, 1], axes: ['t', 'h'], pair: ['t', 'h'],
+        curves: [curve(-1, 4, t => t ** 3 - 5 * t ** 2 + 6 * t)]
+      },
+      'domain-1': {
+        label: 'Domain and range graph one, with a filled left endpoint and an open right endpoint',
+        window: [-5, 4, -4, 7], ticks: [1, 1],
+        curves: [curve(-4, 2, x => (x + 2) ** 2 / 2 - 2, ['closed', 'open'])]
+      },
+      'domain-2': {
+        label: 'Domain and range graph two, with two separate pieces',
+        window: [-6, 5, -4, 4], ticks: [1, 1],
+        curves: [
+          curve(-5, -2, x => x + 2, ['closed', 'closed']),
+          curve(0, 4, x => 3 - x / 2, ['open', 'closed'])
+        ]
+      },
+      'domain-3': {
+        label: 'Domain and range graph three, with an open left endpoint and a filled right endpoint',
+        window: [-3, 5, -2, 5], ticks: [1, 1],
+        curves: [curve(-1, 3, x => 4 - (x - 1) ** 2, ['open', 'closed'])]
+      },
+      intervals: {
+        label: 'Piecewise linear graph for identifying increasing, decreasing, and constant intervals',
+        window: [-6, 7, -4, 5], ticks: [1, 1],
+        curves: [curve(-5, 6, connected([[-5, -1], [-2, 3], [0, 3], [2, -2], [4, -2], [6, 1]]), ['closed', 'closed'])]
+      },
+      extrema: {
+        label: 'Smooth curve for identifying local and global extrema',
+        window: [-6, 7, -5, 6], ticks: [1, 1],
+        curves: [curve(-5, 6, connected([[-5, 0], [-3, 3], [-1, -2], [1, 5], [3, -4], [6, 0]], true), ['open', 'open'])]
+      },
+      'group-work': {
+        label: 'Piecewise linear graph for group work',
+        window: [-7, 6, -4, 4], ticks: [1, 1],
+        curves: [curve(-6, 5, connected([[-6, -2], [-4, 2], [-2, 0], [0, 3], [2, -3], [5, 0]]), ['open', 'open'])]
+      }
+    };
+
+    const requested = new URLSearchParams(location.search).get('graph') || window.name;
+    const graph = Object.hasOwn(graphs, requested) ? graphs[requested] : graphs['domain-1'];
+    const canvas = document.getElementById('plot');
+    const readout = document.getElementById('coordinates');
+    const context = canvas.getContext('2d');
+    const [xmin, xmax, ymin, ymax] = graph.window;
+    const [dx, dy] = graph.ticks;
+    const [xLabel, yLabel] = graph.axes || ['x', 'y'];
+    const pair = '(' + (graph.pair || ['x', 'y']).join(', ') + ')';
+    let plot;
+    let activePoint = null;
+    let pinned = false;
+
+    document.title = graph.label;
+    canvas.setAttribute('aria-label', graph.label);
+    readout.textContent = pair + ' = (—, —)';
+
+    function pointAt(x) {
+      const part = graph.curves.find(part => x >= part.from && x <= part.to
+        && (x !== part.from || part.endpoints[0] !== 'open')
+        && (x !== part.to || part.endpoints[1] !== 'open'));
+      if (!part) return null;
+      const y = part.value(x);
+      return y >= ymin && y <= ymax ? { x, y } : null;
+    }
+
+    const step = .05;
+    const keyboardPoints = Array.from({ length: Math.round((xmax - xmin) / step) + 1 },
+      (_, i) => pointAt(Math.round((xmin + i * step) / step) * step)).filter(Boolean);
+
+    const px = x => plot.left + (x - xmin) * plot.width / (xmax - xmin);
+    const py = y => plot.top + (ymax - y) * plot.height / (ymax - ymin);
+
+    function stroke(x0, y0, x1, y1) {
+      context.beginPath();
+      context.moveTo(x0, y0);
+      context.lineTo(x1, y1);
+      context.stroke();
+    }
+
+    function circle(x, y, radius, fill, border) {
+      context.beginPath();
+      context.arc(px(x), py(y), radius, 0, Math.PI * 2);
+      context.fillStyle = fill;
+      context.fill();
+      context.strokeStyle = border;
+      context.lineWidth = 2;
+      context.stroke();
+    }
+
+    function draw() {
+      const right = plot.left + plot.width;
+      const bottom = plot.top + plot.height;
+      context.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      context.font = '14px Arial, sans-serif';
+      context.lineWidth = 1;
+      context.strokeStyle = '#dbe5ef';
+      context.fillStyle = '#40566f';
+      context.textAlign = 'center';
+      for (let x = Math.ceil(xmin / dx) * dx; x <= xmax; x += dx) {
+        stroke(px(x), plot.top, px(x), bottom);
+        context.fillText(String(x), px(x), bottom + 19);
+      }
+      context.textAlign = 'right';
+      for (let y = Math.ceil(ymin / dy) * dy; y <= ymax; y += dy) {
+        stroke(plot.left, py(y), right, py(y));
+        context.fillText(String(y), plot.left - 8, py(y) + 5);
+      }
+      context.strokeStyle = '#243c59';
+      context.lineWidth = 1.6;
+      stroke(plot.left, py(0), right, py(0));
+      stroke(px(0), plot.top, px(0), bottom);
+      context.fillStyle = '#243c59';
+      context.fillText(xLabel, right, bottom + 40);
+      context.textAlign = 'left';
+      context.fillText(yLabel, plot.left, plot.top - 12);
+
+      context.save();
+      context.beginPath();
+      context.rect(plot.left, plot.top, plot.width, plot.height);
+      context.clip();
+      const ink = '#176198';
+      for (const part of graph.curves) {
+        context.beginPath();
+        for (let i = 0; i <= 480; i++) {
+          const x = i === 480 ? part.to : part.from + (part.to - part.from) * i / 480;
+          const method = i === 0 ? 'moveTo' : 'lineTo';
+          context[method](px(x), py(part.value(x)));
+        }
+        context.strokeStyle = ink;
+        context.lineWidth = 3;
+        context.stroke();
+        part.endpoints.forEach((kind, i) => {
+          const x = i === 0 ? part.from : part.to;
+          circle(x, part.value(x), 5, kind === 'open' ? '#fff' : ink, ink);
+        });
+      }
+      if (activePoint) circle(activePoint.x, activePoint.y, 5.5, '#a23b27', '#fff');
+      context.restore();
+    }
+
+    function resize() {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (width < 100 || height < 100) return;
+      const scale = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      plot = { left: 52, top: 30, width: width - 76, height: height - 80 };
+      draw();
+    }
+
+    function select(point) {
+      activePoint = point;
+      const format = value => Math.abs(value) < .005 ? '0.00' : value.toFixed(2);
+      readout.textContent = point
+        ? pair + ' = (' + format(point.x) + ', ' + format(point.y) + ')'
+        : pair + ' = (—, —)';
+      if (plot) draw();
+    }
+
+    function pointFromEvent(event) {
+      if (!plot) return null;
+      const box = canvas.getBoundingClientRect();
+      const position = (event.clientX - box.left - canvas.clientLeft) / (box.width / canvas.offsetWidth);
+      if (position < plot.left || position > plot.left + plot.width) return null;
+      const x = xmin + (position - plot.left) / plot.width * (xmax - xmin);
+      return pointAt(Math.round(x / step) * step);
+    }
+
+    canvas.addEventListener('pointermove', event => {
+      if (!pinned && event.pointerType !== 'touch') select(pointFromEvent(event));
+    });
+    canvas.addEventListener('pointerleave', () => {
+      if (!pinned) select(null);
+    });
+    canvas.addEventListener('click', event => {
+      const point = pointFromEvent(event);
+      pinned = Boolean(point) && (!pinned || point.x !== activePoint?.x);
+      select(point);
+    });
+    canvas.addEventListener('keydown', event => {
+      const direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+      if (!direction) return;
+      event.preventDefault();
+      const current = activePoint ? keyboardPoints.findIndex(p => p.x === activePoint.x)
+        : direction > 0 ? -1 : keyboardPoints.length;
+      const index = Math.min(keyboardPoints.length - 1, Math.max(0, current + direction));
+      pinned = true;
+      select(keyboardPoints[index]);
+    });
+
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+  </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lagrange Interpolation Graph</title>
+  <style>
+    :root { --ink:#162033; --muted:#64748b; --axis:#26364a; --curve:#2f7d4d; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif; color:var(--ink); background:#f6f8fb; }
+    .app { max-width:1180px; margin:auto; padding:22px; }
+    header { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; margin-bottom:14px; }
+    h1 { margin:0; font-size:clamp(1.3rem,2.3vw,2rem); letter-spacing:-.03em; }
+    .subtitle { color:var(--muted); margin-top:5px; font-size:.92rem; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+    button { border:1px solid #cbd5e1; background:white; border-radius:9px; padding:8px 11px; color:var(--ink); cursor:pointer; }
+    button:hover { background:#eef5fb; border-color:#9bbdd9; }
+    .card { background:#fff; border:1px solid #dce4ed; border-radius:14px; box-shadow:0 8px 26px #1d3b5510; overflow:hidden; }
+    .graph-wrap { position:relative; aspect-ratio: 16 / 9; min-height:430px; }
+    svg { display:block; width:100%; height:100%; touch-action:none; }
+    .axis { stroke:var(--axis); stroke-width:1.7; }
+    .curve { fill:none; stroke:var(--curve); stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+    .hover-point { fill:var(--curve); stroke:white; stroke-width:2; pointer-events:none; }
+    .tick { fill:#41546b; font-size:12px; }
+    .axis-label { fill:#1f3044; font-size:14px; font-style:italic; }
+    .tooltip { position:absolute; pointer-events:none; padding:7px 9px; border-radius:7px; background:#152235eF; color:#fff; font-size:12px; white-space:nowrap; }
+    .bottom { display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid #e4eaf1; }
+    .panel { padding:15px 18px; }
+    .panel + .panel { border-left:1px solid #e4eaf1; }
+    .panel h2 { margin:0 0 9px; font-size:.95rem; }
+    .points { display:flex; flex-wrap:wrap; gap:7px; }
+    .point-chip { background:#f3f7fb; border:1px solid #dce8f2; border-radius:7px; padding:5px 8px; font:12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .formula { color:#334155; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.55; overflow-wrap:anywhere; }
+    .hint { color:var(--muted); font-size:12px; margin-top:8px; }
+    @media (max-width:700px) { .app{padding:12px}.graph-wrap{min-height:330px}.bottom{grid-template-columns:1fr}.panel + .panel{border-left:0;border-top:1px solid #e4eaf1} header{align-items:flex-start;flex-direction:column}.toolbar{justify-content:flex-start} }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div><h1>Lagrange Interpolation Graph</h1><div class="subtitle">Seven data points with the interpolating polynomial through them</div></div>
+      <div class="toolbar"><button id="toggleCurve">Hide curve</button></div>
+    </header>
+    <section class="card">
+      <div class="graph-wrap" id="graphWrap"><svg id="plot" viewBox="0 0 1000 600" aria-label="Interactive graph of interpolated data"></svg><div class="tooltip" id="tooltip" hidden></div></div>
+      <div class="bottom">
+        <div class="panel"><h2>Data points</h2><div class="points" id="points"></div><div class="hint">Hover over the graph to see the nearest point on the curve.</div></div>
+        <div class="panel"><h2>Interpolation</h2><div class="formula">h(t) = Σ hᵢ Lᵢ(t), where Lᵢ(t) is the Lagrange basis polynomial for the listed t-values.</div><div class="hint" id="readout">(t, h) = (—, —)</div></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const data = [[0,0],[3.3,3.8],[8.08,2.83],[9.9,4],[15,7],[21.53,0.66],[22,0]];
+    const svg = document.getElementById('plot'), wrap = document.getElementById('graphWrap'), tip = document.getElementById('tooltip'), readout = document.getElementById('readout');
+    const W=1000,H=600, pad={l:64,r:24,t:22,b:54};
+    const view={xmin:0,xmax:22,ymin:-2,ymax:9};
+    let showCurve=true;
+    const ns='http://www.w3.org/2000/svg';
+    const sx=x=>pad.l+(x-view.xmin)/(view.xmax-view.xmin)*(W-pad.l-pad.r), sy=y=>H-pad.b-(y-view.ymin)/(view.ymax-view.ymin)*(H-pad.t-pad.b);
+    function lagrange(x){let s=0;for(let i=0;i<data.length;i++){let term=data[i][1];for(let j=0;j<data.length;j++)if(i!==j)term*= (x-data[j][0])/(data[i][0]-data[j][0]);s+=term;}return s;}
+    function el(tag,attrs={},text=''){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text)n.textContent=text;return n;}
+    function niceStep(span){const raw=span/10, p=10**Math.floor(Math.log10(raw)), q=raw/p;return (q<=1?1:q<=2?2:q<=5?5:10)*p;}
+    const sampleCount = 700;
+    const curveSamples = Array.from({length:sampleCount + 1}, (_, i) => {
+      const t = view.xmin + (view.xmax - view.xmin) * i / sampleCount;
+      return {t, x:sx(t), y:sy(lagrange(t))};
+    });
+    const hoverPoint = el('circle', {class:'hover-point', r:5, visibility:'hidden'});
+
+    function nearestTime(pointer) {
+      const distanceSquared = (x, y) => (x - pointer.x) ** 2 + (y - pointer.y) ** 2;
+      const distanceAt = t => distanceSquared(sx(t), sy(lagrange(t)));
+      const distances = curveSamples.map(({x, y}) => distanceSquared(x, y));
+      let bestIndex = 0;
+      for (let i = 1; i <= sampleCount; i++) {
+        if (distances[i] < distances[bestIndex]) bestIndex = i;
+      }
+      let bestTime = curveSamples[bestIndex].t;
+      let bestDistance = distances[bestIndex];
+
+      // Refine every sampled local minimum, including candidates near either endpoint.
+      for (let i = 0; i <= sampleCount; i++) {
+        if (distances[i] > (distances[i - 1] ?? Infinity) ||
+            distances[i] > (distances[i + 1] ?? Infinity)) continue;
+        let left = curveSamples[Math.max(0, i - 1)].t;
+        let right = curveSamples[Math.min(sampleCount, i + 1)].t;
+        for (let step = 0; step < 24; step++) {
+          const a = left + (right - left) / 3;
+          const b = right - (right - left) / 3;
+          if (distanceAt(a) < distanceAt(b)) right = b;
+          else left = a;
+        }
+        const t = (left + right) / 2;
+        const distance = distanceAt(t);
+        if (distance < bestDistance) {
+          bestTime = t;
+          bestDistance = distance;
+        }
+      }
+      return bestTime;
+    }
+
+    function clearHover() {
+      hoverPoint.setAttribute('visibility', 'hidden');
+      tip.hidden = true;
+      readout.textContent = '(t, h) = (—, —)';
+    }
+    function render(){
+      svg.replaceChildren(); const defs=el('defs'); const clip=el('clipPath',{id:'clip'});clip.append(el('rect',{x:pad.l,y:pad.t,width:W-pad.l-pad.r,height:H-pad.t-pad.b}));defs.append(clip);svg.append(defs);
+      if(view.xmin<=0&&view.xmax>=0)svg.append(el('line',{x1:sx(0),y1:pad.t,x2:sx(0),y2:H-pad.b,class:'axis'}));
+      if(view.ymin<=0&&view.ymax>=0)svg.append(el('line',{x1:pad.l,y1:sy(0),x2:W-pad.r,y2:sy(0),class:'axis'}));
+      const xStep=niceStep(view.xmax-view.xmin), yStep=niceStep(view.ymax-view.ymin);
+      for(let x=Math.ceil(view.xmin/xStep)*xStep;x<=view.xmax+.001;x+=xStep) svg.append(el('text',{x:sx(x),y:H-pad.b+21,'text-anchor':'middle',class:'tick'},String(Number(x.toFixed(6)))));
+      for(let y=Math.ceil(view.ymin/yStep)*yStep;y<=view.ymax+.001;y+=yStep) if(Math.abs(y)>1e-8)svg.append(el('text',{x:pad.l-10,y:sy(y)+4,'text-anchor':'end',class:'tick'},String(Number(y.toFixed(6)))));
+      svg.append(el('text',{x:W-25,y:sy(0)-10,'text-anchor':'end',class:'axis-label'},'t'));svg.append(el('text',{x:sx(0)+10,y:pad.t+13,class:'axis-label'},'h'));
+      if (showCurve) {
+        const d = curveSamples.map(({x, y}, i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join(' ');
+        svg.append(el('path', {d, class:'curve', 'clip-path':'url(#clip)'}), hoverPoint);
+      }
+    }
+    document.getElementById('toggleCurve').onclick = event => {
+      showCurve = !showCurve;
+      event.currentTarget.textContent = showCurve ? 'Hide curve' : 'Show curve';
+      clearHover();
+      render();
+    };
+    wrap.addEventListener('pointermove', event => {
+      if (!showCurve || event.pointerType === 'touch') return;
+      const transform = svg.getScreenCTM();
+      if (!transform) return;
+      // The SVG preserves its aspect ratio, so its coordinates use a uniform screen scale.
+      const pointer = new DOMPoint(event.clientX, event.clientY).matrixTransform(transform.inverse());
+      const t = nearestTime(pointer);
+      const h = lagrange(t);
+      const point = new DOMPoint(sx(t), sy(h));
+      hoverPoint.setAttribute('cx', point.x);
+      hoverPoint.setAttribute('cy', point.y);
+      hoverPoint.setAttribute('visibility', 'visible');
+
+      const pair = `(${t.toFixed(2)}, ${h.toFixed(2)})`;
+      readout.textContent = `(t, h) = ${pair}`;
+      tip.textContent = pair;
+      tip.hidden = false;
+      const screenPoint = point.matrixTransform(transform);
+      const bounds = wrap.getBoundingClientRect();
+      const left = Math.max(4, Math.min(screenPoint.x - bounds.left + 10, bounds.width - tip.offsetWidth - 4));
+      const above = screenPoint.y - bounds.top - tip.offsetHeight - 10;
+      const top = above >= 4 ? above : screenPoint.y - bounds.top + 10;
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    });
+    wrap.addEventListener('pointerleave', clearHover);
+    wrap.addEventListener('pointercancel', clearHover);
+    document.getElementById('points').innerHTML=data.map(([x,y])=>`<span class="point-chip">(${x}, ${y})</span>`).join(''); render();
+  </script>
+</body>
+</html>

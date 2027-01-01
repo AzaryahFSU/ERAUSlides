@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATH-143 Unit 2 | Precalculus</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section id="cover" class="cover-space" data-transition="fade">
+        <canvas data-starfield width="1000" height="750" aria-hidden="true"></canvas>
+        <div class="cover-copy">
+          <h1>MATH-143 Unit 2</h1>
+          <p class="cover-subtitle">Precalculus</p>
+        </div>
+      </section>
+
+      <section id="contents" class="standard-slide toc-slide">
+        <header class="theme-header"><h2>Table of Contents</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content toc-content">
+          <p class="toc-intro">Choose a starting point:</p>
+          <nav class="toc-links" aria-label="Presentation sections">
+            <a href="#/graphs-of-functions-and-applications"><span>Graphs of Functions and Applications (1.2, 1.3)</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section id="graphs-of-functions-and-applications" class="divider-slide" data-transition="fade">
+        <div class="divider-content">
+          <h1>Graphs of Functions and Applications (1.2, 1.3)</h1>
+        </div>
+      </section>
+
+      <section id="graphing-functions" class="standard-slide">
+        <header class="theme-header"><h2>Graphing Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 390px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We graph the set of all points from a function in order to understand its trends and patterns</li>
+            <li>Ex: Consider the average hours of daylight as a function of the days of the year, 365 data points. We consult the graph to determine things:
+              <ul class="nested">
+                <li>What month has the most sunlight?</li>
+                <li>The least sunlight?</li>
+                <li>What months share the same amount of sunlight?</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2">
+            <a class="zoom-trigger precalc-diagram-link" style="--diagram-width: 390px" href="assets/graphs/daylight-time.png" data-zoom-image="Daylight Time" aria-label="Enlarge the daylight graph" aria-haspopup="dialog" aria-controls="deck-dialog">
+              <img src="assets/graphs/daylight-time.png" alt="Daylight hours and daily daylight change by month for Des Moines, Miami, and Anchorage.">
+            </a>
+          </figure>
+        </div>
+      </section>
+
+      <section id="vertical-line-test" class="standard-slide">
+        <header class="theme-header"><h2>Vertical Line Test</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 350px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Recall that for a function, each input can only result in one output (entering something in a calculator should always give the same result)</li>
+            <li>This means that for any input \(x = a\), there can only be one corresponding output: \((a, f(a))\)</li>
+            <li>What this means is that the graph of a function must pass the <strong>Vertical Line Test: </strong>any vertical line drawn through a function can cut through the function at most once (See the animation)
+              <ul class="nested">
+                <li>The graph of the parabola \(y = x^2\) passes</li>
+                <li>The graph of the unit circle \(x^2 + y^2 = 1\) fails</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="A moving vertical line intersects a parabola at most once, but crosses a circle twice at some inputs.">
+              <source src="assets/graphs/vertical-line-test.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="intercepts-of-a-graph" class="standard-slide">
+        <header class="theme-header"><h2>Intercepts of a Graph</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The <strong>intercepts of a graph </strong>are where they intersect one of the axes</li>
+            <li>In practice, gives information on the initial state of a function (input of 0), and final state (output of 0)</li>
+            <li>Ex: The height of an artillery shell is given by <a href="assets/graphs/activity.html?graph=height" data-graph-frame="practice-graph-frame" data-graph-title="Height over Time" aria-label="Open the height graph" aria-haspopup="dialog" aria-controls="deck-dialog">\(h(t) = 10 -t^2/22.5\)</a>, for \(0 \leq t \leq 15\).
+              <ul class="nested">
+                <li>\(h\) in km</li>
+                <li>\(t\) in seconds</li>
+              </ul>
+            </li>
+            <li>What does the <strong>\(y\)-intercept </strong>(where the \(y\)-axis is crossed) tell us about the shell?</li>
+            <li>What does the <strong>\(x\)-intercept </strong>(where the \(x\)-axis is crossed) tell us about the shell?</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="intercepts-algebraically" class="standard-slide">
+        <header class="theme-header"><h2>Intercepts Algebraically</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Without a graph, we can still determine the intercepts from the definition \(y = f(x)\)</li>
+            <li>A \(y\)-intercept occurs on the \(y\)-axis, where the \(x\) value is 0
+              <ul class="nested">
+                <li>To find a \(y\) intercept, set \(x = 0\) in \(y = f(x)\)</li>
+              </ul>
+            </li>
+            <li>An \(x\)-intercept occurs on the \(x\)-axis, where the \(y\) value is 0
+              <ul class="nested">
+                <li>To find an \(x\) intercept, set \(y = 0\) in \(y = f(x)\)</li>
+              </ul>
+            </li>
+            <li>Ex:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><p>Determine all intercepts of <a href="assets/graphs/activity.html?graph=quadratic" data-graph-frame="practice-graph-frame" data-graph-title="Quadratic Intercepts" aria-label="Open the graph of y equals x squared minus four" aria-haspopup="dialog" aria-controls="deck-dialog">\(y = x^2 - 4\)</a></p></article>
+                <article data-gallery-item><p>Determine all intercepts of <a href="assets/graphs/activity.html?graph=cubic" data-graph-frame="practice-graph-frame" data-graph-title="Cubic Intercepts" aria-label="Open the graph of h equals t cubed minus five t squared plus six t" aria-haspopup="dialog" aria-controls="deck-dialog">\(h = t^3 - 5t^2 + 6t\)</a></p></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="domain-and-range-from-the-graph" class="standard-slide">
+        <header class="theme-header"><h2>Domain and Range from the Graph</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="split-content" style="--media-width: 355px">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>To determine the domain and range of a graph, consider the shadow that the graph casts on the axes
+                <ul class="nested">
+                  <li>The shadow on the \(y\)-axis is the range</li>
+                  <li>The shadow on the \(x\)-axis is the domain</li>
+                </ul>
+              </li>
+              <li>See the animation</li>
+              <li>Ex: Find the domain and ranges of these graphs</li>
+            </ul>
+            <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+              <video class="precalc-animation" controls muted playsinline preload="none" aria-label="The horizontal and vertical projections of a graph show its domain and range.">
+                <source src="assets/graphs/domain-and-range-shadows.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+          <div class="graph-links" data-reveal-with="last">
+            <a class="graph-action" href="assets/graphs/activity.html?graph=domain-1" data-graph-frame="practice-graph-frame" data-graph-title="Domain and Range · Graph 1" aria-haspopup="dialog" aria-controls="deck-dialog">Graph 1</a>
+            <a class="graph-action" href="assets/graphs/activity.html?graph=domain-2" data-graph-frame="practice-graph-frame" data-graph-title="Domain and Range · Graph 2" aria-haspopup="dialog" aria-controls="deck-dialog">Graph 2</a>
+            <a class="graph-action" href="assets/graphs/activity.html?graph=domain-3" data-graph-frame="practice-graph-frame" data-graph-title="Domain and Range · Graph 3" aria-haspopup="dialog" aria-controls="deck-dialog">Graph 3</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="symmetry" class="standard-slide">
+        <header class="theme-header"><h2>Symmetry</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson precalc-dense-lesson" style="--media-width: 330px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We consider two types of symmetry in this course, <strong>Even</strong> and <strong>Odd</strong> symmetry (see animation)</li>
+            <li>Even symmetry is symmetry with respect to the \(y\)-axis
+              <ul class="nested">
+                <li>Named after the fact that \(x\) raised to an even power has even symmetry</li>
+                <li>\(f(x) = \cos(x)\) and \(f(x) = |x|\) also have this symmetry</li>
+                <li>Can be determined algebraically, as if \((x,y)\) satisfies the equation, then \((-x,y)\) must also satisfy the equation</li>
+              </ul>
+            </li>
+            <li>Odd symmetry is symmetry with respect to the origin
+              <ul class="nested">
+                <li>Named after the fact that \(x\) raised to an odd power has odd symmetry</li>
+                <li>\(f(x) = \sin(x)\) and \(f(x) = \tan(x)\) also have this symmetry</li>
+                <li>Can be determined algebraically, as if \((x,y)\) satisfies the equation, then \((-x,-y)\) must also satisfy the equation</li>
+              </ul>
+            </li>
+            <li>Ex: Given that \(\sin(x)\) is an odd function, show that \(f(x) = x\sin(x)\) is an even function</li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="An even function reflects across the vertical axis, and an odd function is symmetric about the origin.">
+              <source src="assets/graphs/even-and-odd-symmetry.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="increasing-decreasing-and-constant" class="standard-slide">
+        <header class="theme-header"><h2>Increasing, Decreasing, and Constant</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 345px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We always read graphs from left to right</li>
+            <li>When we say a graph is <strong>increasing, </strong>we mean that as we go from left to right, the \(y\) values are increasing</li>
+            <li>If it’s <strong>decreasing, </strong>as we go from left to right, the \(y\) values are decreasing</li>
+            <li>And if it’s <strong>constant, </strong>the \(y\) values are staying constant</li>
+            <li>A graph will often switch between these behaviors many (or infinitely many) times</li>
+            <li>Ex: <a href="assets/graphs/activity.html?graph=intervals" data-graph-frame="practice-graph-frame" data-graph-title="Increasing, Decreasing, and Constant" aria-haspopup="dialog" aria-controls="deck-dialog">Where is this function increasing, decreasing, and constant?</a></li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="4" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Read a graph from left to right to identify where it rises, falls, or stays at the same height.">
+              <source src="assets/graphs/increasing-decreasing-constant.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="algebra-of-functions" class="standard-slide">
+        <header class="theme-header"><h2>Algebra of Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Functions can be added, subtracted, multiplied, and divided, creating new functions</li>
+            <li>The domain of that new function will be the <strong>intersection</strong> of all the parent’s domains…
+              <ul class="nested">
+                <li>An intersection of two sets contains only members that are in both sets</li>
+              </ul>
+            </li>
+            <li>And in the case of division, the denominator cannot be 0</li>
+            <li>Ex: If \(f(x) = 1/(x+2)\), and \(g(x) = x/(x-1)\), find and determine the domain of:</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\((f+g)(x)\)</div></article>
+                <article data-gallery-item><div class="equation">\((f-g)(x)\)</div></article>
+                <article data-gallery-item><div class="equation">\((f \times g)(x)\)</div></article>
+                <article data-gallery-item><div class="equation">\((f/g)(x)\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+          <ul class="bullet-list">
+            <li data-reveal-with="after">In a bit we’ll talk about a new algebra for functions: compositions</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="extrema" class="standard-slide">
+        <header class="theme-header"><h2>Extrema</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson precalc-dense-lesson" style="--media-width: 320px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li><strong>Extrema </strong>of functions, Latin for outermost, is where a function is farther/furthest out from the \(x\)-axis</li>
+            <li>There are two types, <strong>Local Extrema </strong>and <strong>Global Extrema, </strong>with 2 subtypes
+              <ul class="nested">
+                <li>Local Max/Min: At \(x = c\), the \(y\)-value is greater/smaller than, or equal to, any other \(y\)-value on the graph <strong>nearby</strong>
+                  <ul class="nested square">
+                    <li>Consider standing on top of a hill; you are higher than anyone nearby</li>
+                  </ul>
+                </li>
+                <li>Global Max/Min: At \(x = c\), the \(y\)-value is greater/smaller than, or equal to, any other \(y\)-value on the graph <strong>period</strong>
+                  <ul class="nested square">
+                    <li>Consider standing atop a ladder atop Mt. Everest, you are higher than anyone period
+                      <ul class="nested">
+                        <li>Astronauts don’t count</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Ex: <a href="assets/graphs/activity.html?graph=extrema" data-graph-frame="practice-graph-frame" data-graph-title="Extrema" aria-haspopup="dialog" aria-controls="deck-dialog">Identify all extrema of the graph</a></li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Compare a local high or low point with the highest and lowest values of the whole graph.">
+              <source src="assets/graphs/local-and-global-extrema.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="interpreting-a-graph" class="standard-slide">
+        <header class="theme-header"><h2>Interpreting a Graph</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 425px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Consider the interactive graph attached, representing a VTOL aircraft’s altitude (\(h\) in meters) over the course of a flight (\(t\) in minutes)</li>
+            <li>Determine, and interpret, the following:
+              <ul class="nested">
+                <li>Intercepts</li>
+                <li>Domain and Range</li>
+                <li>Increasing/Decreasing</li>
+                <li>Extrema</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame graph-preview" data-reveal-with="1">
+            <iframe data-src="assets/graphs/lagrange_graph.html" title="Interactive VTOL altitude graph"></iframe>
+            <a class="graph-action" href="assets/graphs/lagrange_graph.html" data-graph-frame="flight-graph-frame" data-graph-title="VTOL Altitude Graph" aria-haspopup="dialog" aria-controls="deck-dialog">Expand interactive graph</a>
+          </figure>
+        </div>
+      </section>
+
+      <section id="graphs-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card">
+              <p>Find the intercepts, domain, range, intervals of increase and decrease, and extrema of the graph.</p>
+              <a class="graph-action" href="assets/graphs/activity.html?graph=group-work" data-graph-frame="practice-graph-frame" data-graph-title="Group Work Graph" aria-haspopup="dialog" aria-controls="deck-dialog">Open graph</a>
+            </article>
+            <article class="group-card">
+              <p>Find the \(x\)- and \(y\)-intercepts.</p>
+              <div class="equation">\(\displaystyle y=x^2-5x+6\)</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="graphs-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="deck-dialog" class="deck-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <header>
+        <h2 id="dialog-title">Graph</h2>
+        <button class="dialog-close" type="button" aria-label="Close graph" autofocus>×</button>
+      </header>
+      <div class="dialog-graph"></div>
+    </div>
+  </dialog>
+
+  <template id="practice-graph-frame">
+    <iframe data-src="assets/graphs/activity.html"></iframe>
+  </template>
+  <template id="flight-graph-frame">
+    <iframe data-src="assets/graphs/lagrange_graph.html"></iframe>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>
