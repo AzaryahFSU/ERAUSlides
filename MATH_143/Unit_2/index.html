@@ -53,7 +53,7 @@
         <div class="content split-content rate-lesson" style="--media-width: 390px">
           <ul class="bullet-list" data-reveal-bullets>
             <li>We graph the set of all points from a function in order to understand its trends and patterns</li>
-            <li>Ex: Consider the average hours of daylight as a function of the days of the year, 365 data points. We consult the graph to determine things:
+            <li>Ex: Consider the average hours of daylight as a function of the days of the year, 365 data points. Use the Anchorage curve in the upper daylight-hours panel.
               <ul class="nested">
                 <li>What month has the most sunlight?</li>
                 <li>The least sunlight?</li>
@@ -75,8 +75,8 @@
         <div class="content split-content rate-lesson" style="--media-width: 350px">
           <ul class="bullet-list" data-reveal-bullets>
             <li>Recall that for a function, each input can only result in one output (entering something in a calculator should always give the same result)</li>
-            <li>This means that for any input \(x = a\), there can only be one corresponding output: \((a, f(a))\)</li>
-            <li>What this means is that the graph of a function must pass the <strong>Vertical Line Test: </strong>any vertical line drawn through a function can cut through the function at most once (See the animation)
+            <li>For any input \(x = a\) in the domain, \(f(a)\) is the output and \((a, f(a))\) is the plotted point</li>
+            <li>A graph passes the <strong>Vertical Line Test</strong> if every vertical line intersects the graph at most once (See the animation)
               <ul class="nested">
                 <li>The graph of the parabola \(y = x^2\) passes</li>
                 <li>The graph of the unit circle \(x^2 + y^2 = 1\) fails</li>
@@ -97,15 +97,15 @@
         <div class="content stack-content rate-lesson">
           <ul class="bullet-list" data-reveal-bullets>
             <li>The <strong>intercepts of a graph </strong>are where they intersect one of the axes</li>
-            <li>In practice, gives information on the initial state of a function (input of 0), and final state (output of 0)</li>
+            <li>The vertical intercept gives the output at input \(0\), when that input is in the domain. Horizontal intercepts occur at inputs where the output is \(0\).</li>
             <li>Ex: The height of an artillery shell is given by <a href="assets/graphs/activity.html?graph=height" data-graph-frame="practice-graph-frame" data-graph-title="Height over Time" aria-label="Open the height graph" aria-haspopup="dialog" aria-controls="deck-dialog">\(h(t) = 10 -t^2/22.5\)</a>, for \(0 \leq t \leq 15\).
               <ul class="nested">
                 <li>\(h\) in km</li>
                 <li>\(t\) in seconds</li>
               </ul>
             </li>
-            <li>What does the <strong>\(y\)-intercept </strong>(where the \(y\)-axis is crossed) tell us about the shell?</li>
-            <li>What does the <strong>\(x\)-intercept </strong>(where the \(x\)-axis is crossed) tell us about the shell?</li>
+            <li>What starting height does the <strong>\(y\)-intercept </strong>give at \(t=0\)?</li>
+            <li>What end time does the <strong>\(x\)-intercept </strong>give when \(h=0\)?</li>
           </ul>
         </div>
       </section>
@@ -118,12 +118,12 @@
             <li>Without a graph, we can still determine the intercepts from the definition \(y = f(x)\)</li>
             <li>A \(y\)-intercept occurs on the \(y\)-axis, where the \(x\) value is 0
               <ul class="nested">
-                <li>To find a \(y\) intercept, set \(x = 0\) in \(y = f(x)\)</li>
+                <li>To find a \(y\) intercept, evaluate \(f(0)\) if \(0\) is in the domain</li>
               </ul>
             </li>
             <li>An \(x\)-intercept occurs on the \(x\)-axis, where the \(y\) value is 0
               <ul class="nested">
-                <li>To find an \(x\) intercept, set \(y = 0\) in \(y = f(x)\)</li>
+                <li>To find an \(x\) intercept, solve \(f(x)=0\) for \(x\) in the domain</li>
               </ul>
             </li>
             <li>Ex:</li>
@@ -232,7 +232,11 @@
                 <li>An intersection of two sets contains only members that are in both sets</li>
               </ul>
             </li>
-            <li>And in the case of division, the denominator cannot be 0</li>
+            <li>And in the case of division, \((f/g)(x)\) also requires \(g(x)\ne 0\)
+              <ul class="nested">
+                <li>Keep both original functions’ domain restrictions and the nonzero denominator condition through simplification</li>
+              </ul>
+            </li>
             <li>Ex: If \(f(x) = 1/(x+2)\), and \(g(x) = x/(x-1)\), find and determine the domain of:</li>
           </ul>
           <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
@@ -259,12 +263,13 @@
         <div class="theme-footer"></div>
         <div class="content split-content rate-lesson precalc-dense-lesson" style="--media-width: 320px">
           <ul class="bullet-list" data-reveal-bullets>
-            <li><strong>Extrema </strong>of functions, Latin for outermost, is where a function is farther/furthest out from the \(x\)-axis</li>
+            <li><strong>Extrema </strong>of functions, Latin for outermost, are maximum and minimum \(y\)-values</li>
             <li>There are two types, <strong>Local Extrema </strong>and <strong>Global Extrema, </strong>with 2 subtypes
               <ul class="nested">
                 <li>Local Max/Min: At \(x = c\), the \(y\)-value is greater/smaller than, or equal to, any other \(y\)-value on the graph <strong>nearby</strong>
                   <ul class="nested square">
                     <li>Consider standing on top of a hill; you are higher than anyone nearby</li>
+                    <li>An included endpoint can be a local maximum or minimum if its value is greatest or least among nearby points in the domain.</li>
                   </ul>
                 </li>
                 <li>Global Max/Min: At \(x = c\), the \(y\)-value is greater/smaller than, or equal to, any other \(y\)-value on the graph <strong>period</strong>
