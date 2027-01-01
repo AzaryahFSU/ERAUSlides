@@ -356,14 +356,14 @@
             <li>\(f(x) = ax^2 + bx + c\)</li>
             <li>So long as \(a \neq 0\), this function has a graph that is shaped like a parabola (see animation)</li>
             <li>The graph opens upward if \(a &gt; 0\), downward if \(a &lt; 0\)</li>
-            <li>A quadratic may also be given in <strong>vertex form, </strong>\(f(x) = a(x-h)^2 + k\), where the <strong>vertex </strong>(point through which the parabola is symmetric) is \((h,k)\)
+            <li>A quadratic may also be given in <strong>vertex form, </strong>\(f(x) = a(x-h)^2 + k\), where the <strong>vertex </strong>is \((h,k)\) and the axis of symmetry is \(x=h\)
               <ul class="nested">
-                <li>Finding the vertex form requires <strong>Completing the Square, </strong>which is not a skill we will use in this course</li>
+                <li><strong>Completing the Square</strong> is one way to find vertex form. In this course, we’ll find the vertex from the coefficients.</li>
               </ul>
             </li>
-            <li>Finding the vertex form tells us the <strong>\(x\)-coordinate of the vertex, </strong>given the initial form, is always \(x = -b/2a\)
+            <li>Given the initial form, the <strong>\(x\)-coordinate of the vertex </strong>is \(h=-\frac{b}{2a}\)
               <ul class="nested">
-                <li>Find the corresponding \(y\) value by plugging in the \(x\) value into the function!</li>
+                <li>Find the corresponding \(y\) value by plugging \(h\) into the function, so \(k=f(h)\)!</li>
               </ul>
             </li>
           </ul>
@@ -431,10 +431,10 @@
         <div class="content split-content rate-lesson" style="--media-width: 350px">
           <ul class="bullet-list" data-reveal-bullets>
             <li>A <strong>Rational Function </strong>is the ratio of two polynomials</li>
-            <li>They have holes in their domains, to avoid division by 0</li>
-            <li>When they approach those holes, odd behavior occurs (See animation)</li>
-            <li>When a function approaches, but does not meet a line, that line is called an <strong>asymptote </strong>(Ancient Greek for ‘not meeting’)</li>
-            <li>A rational function has asymptotes both vertically and horizontally, which must be treated entirely differently</li>
+            <li>Values that make the original denominator zero are excluded from the domain</li>
+            <li>At an excluded input, the graph has a <strong>removable hole</strong> if the denominator is nonzero after canceling all common factors. If the reduced denominator is zero there, the graph has a <strong>vertical asymptote</strong> (See animation).</li>
+            <li>The graph has a <strong>horizontal asymptote</strong> \(y=L\) if \(f(x)\) approaches \(L\) as \(x\to\infty\) or \(x\to-\infty\). The graph can cross a horizontal asymptote.</li>
+            <li>A rational function can have vertical and horizontal asymptotes, which must be treated entirely differently</li>
           </ul>
           <figure class="media-frame" data-reveal-with="3" data-reveal-video>
             <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Different rational functions illustrate branches and vertical and horizontal asymptotes.">
@@ -449,14 +449,18 @@
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson precalc-dense-lesson">
           <ul class="bullet-list" data-reveal-bullets>
-            <li>To find vertical asymptotes: 1) fully factor the top and bottom of your rational function</li>
-            <li>2) Cancel like terms in top and bottom</li>
-            <li>3) Set the bottom to 0 and solve</li>
+            <li>To find vertical asymptotes: 1) fully factor the top and bottom of your rational function
+              <ul class="nested">
+                <li>Record the inputs excluded by the original denominator and keep them excluded.</li>
+              </ul>
+            </li>
+            <li>2) Cancel common factors in top and bottom</li>
+            <li>3) Set the reduced denominator to 0 and solve</li>
             <li>To find horizontal asymptotes: 1) fully expand top and bottom of your rational function</li>
             <li>2) Compare degrees of the top and bottom:
               <ul class="nested">
                 <li>Top degree higher: No horizontal asymptote</li>
-                <li>Top degree = bottom degree: Horizontal asymptote is the ratio of leading terms</li>
+                <li>Top degree = bottom degree: The horizontal asymptote’s \(y\)-value is the ratio of the leading coefficients</li>
                 <li>Bottom degree higher: \(y = 0\) is the horizontal asymptote</li>
               </ul>
             </li>
@@ -499,7 +503,7 @@
             <li>This graph is called a <strong>waveform, </strong>and has a period of \(2\pi\)</li>
             <li>The graphs look similar because co-sine is the sine of the complementary angle
               <ul class="nested">
-                <li>The graphs are identical, but shifted by a right angle \(\pi/2\)</li>
+                <li>\(\cos x=\sin(x+\pi/2)\), so cosine is sine shifted left by \(\pi/2\)</li>
               </ul>
             </li>
             <li>Using trigonometric values, determine the following for sine and cosine:
@@ -560,7 +564,7 @@
         <div class="content split-content rate-lesson" style="--media-width: 365px">
           <ul class="bullet-list" data-reveal-bullets>
             <li>Radical functions are of the form \(y =\sqrt[n]{x}\)</li>
-            <li>When \(n\) is even, such as for the square root, only positive values can be input</li>
+            <li>When \(n\) is even, such as for the square root, the inputs are nonnegative, including \(0\)</li>
           </ul>
           <figure class="media-frame" data-reveal-with="2" data-reveal-video>
             <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Compare the graphs of square roots, cube roots, and a fourth root as the shift and scale change.">
@@ -583,7 +587,7 @@
               </ul>
             </li>
             <li>Its graph makes a V: (see animation)</li>
-            <li>It can be defined as the <strong>composition </strong>(one function inside another): \(f(x) = \sqrt{x^2}\)</li>
+            <li>It can be defined as the <strong>composition </strong>(one function inside another) \(f(x)=|x-a|=\sqrt{(x-a)^2}\)</li>
           </ul>
           <figure class="media-frame" data-reveal-with="2" data-reveal-video>
             <video class="precalc-animation" controls muted playsinline preload="none" aria-label="The height of the absolute value graph is the distance from a fixed point on the number line.">
