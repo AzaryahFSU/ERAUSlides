@@ -38,6 +38,8 @@
           <nav class="toc-links" aria-label="Presentation sections">
             <a href="#/graphs-of-functions-and-applications"><span>Graphs of Functions and Applications (1.2, 1.3)</span></a>
             <a href="#/library-of-functions"><span>Library of Functions, and their Characteristics (1.4, 2.3, 2.4, 3.1, 3.5, 5.4, 5.5)</span></a>
+            <a href="#/compositions"><span>4.1: Compositions</span></a>
+            <a href="#/one-to-one-functions-and-inverses"><span>4.2: 1-1 Functions and Inverses</span></a>
           </nav>
         </div>
       </section>
@@ -647,6 +649,304 @@
       </section>
 
       <section id="library-of-functions-pearson-preview" class="standard-slide">
+        <header class="theme-header"><h2>Pearson Preview</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>To be added</p>
+        </div>
+      </section>
+
+      <section id="compositions" class="divider-slide" data-transition="fade">
+        <div class="divider-content">
+          <h1>4.1: Compositions</h1>
+        </div>
+      </section>
+
+      <section id="composition" class="standard-slide">
+        <header class="theme-header"><h2>Composition</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson precalc-dense-lesson">
+          <div class="split-content" style="--media-width: 290px; gap: 16px">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>Suppose the radius of a circle was growing with time: \(r(t) = 1+2t\)</li>
+              <li>The area of the circle is a function of its radius: \(A(r) = \pi r^2\)</li>
+              <li>What is the area as a function of time?</li>
+              <li>It is the <strong>composition </strong>of the two functions, the radius function inside the Area function: \(A(t) = A(r(t)) = \pi (1+2t)^2\)
+                <ul class="nested">
+                  <li>Composition is Latin for “to put together”</li>
+                </ul>
+              </li>
+              <li>A composition of two functions \(f\) and \(g\), where \(g\) is inside of \(f\), can be denoted in two ways:
+                <ul class="nested">
+                  <li>\(f(g(x))\)</li>
+                  <li>\(f \circ g (x)\)</li>
+                </ul>
+              </li>
+              <li>We must evaluate the inner function before moving to the outer function</li>
+              <li>Ex: Consider \(f(x) = \sqrt{x+1}\), and \(g(x) = 3x-1\)</li>
+            </ul>
+            <figure class="media-frame" data-reveal-with="6" data-reveal-video>
+              <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Follow an input through g and then through f to evaluate their composition.">
+                <source src="assets/compositions-inverses/evaluating-composition.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><p>Find \(f(g(1))\)</p></article>
+                <article data-gallery-item><p>Find \(g(f(1))\)</p></article>
+                <article data-gallery-item><p>Find and simplify \(f(g(x))\)</p></article>
+                <article data-gallery-item><p>Find and simplify \(g(f(x))\)</p></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="composition-examples" class="standard-slide">
+        <header class="theme-header"><h2>Examples</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Let \(f(x) = \sqrt{x}\), \(g(x) = 1/(x^2 + 1)\), and \(h(x) = \sin(2x)\). Find and simplify</li>
+          </ul>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(f(g(x))\)</div></article>
+                <article data-gallery-item><div class="equation">\(g(f(x))\)</div></article>
+                <article data-gallery-item><div class="equation">\(h(f(x))\)</div></article>
+                <article data-gallery-item><div class="equation">\(h(g(f(x)))\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="composition-group-work" class="standard-slide">
+        <header class="theme-header"><h2>Group Work</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <p>Let \(f(x)=\sqrt{x+2}\), \(g(x)=1/(x^2+4)\), and \(h(x)=\cos(3x)\). Find and simplify each composition.</p>
+          <div class="tile-grid" style="--columns: 2">
+            <article class="group-card"><div class="equation">\(f(g(x))\)</div></article>
+            <article class="group-card"><div class="equation">\(g(f(x))\)</div></article>
+            <article class="group-card"><div class="equation">\(h(f(x))\)</div></article>
+            <article class="group-card"><div class="equation">\(f(h(x))\)</div></article>
+            <article class="group-card" style="grid-column: 1 / -1"><div class="equation">\(h(g(f(x)))\)</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="breaking-it-down" class="standard-slide">
+        <header class="theme-header"><h2>Breaking it Down</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="split-content" style="--media-width: 345px">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>Complicated equations can be broken down into simple pieces, composed together</li>
+              <li>This is how AI systems (neural networks) easily compute very complex relationships (See animation)</li>
+              <li>Ex: Find compositions of simple functions that represent these complex functions:</li>
+            </ul>
+            <figure class="media-frame" data-reveal-with="2" data-reveal-video>
+              <video class="precalc-animation" controls muted playsinline preload="none" aria-label="A neural network builds a function by composing shifts, scaling, and simple activation functions.">
+                <source src="assets/compositions-inverses/neural-network-composition.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(f(x) = \sqrt{x^2 + 1}\)</div></article>
+                <article data-gallery-item><div class="equation">\(g(z) = \sin(\frac{1}{z+3}\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="composition-domains" class="standard-slide">
+        <header class="theme-header"><h2>Domains</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="split-content" style="--media-width: 345px">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>The domain of a composition \(f(g(x))\) is any input \(x= a\) such that
+                <ul class="nested">
+                  <li>\(x=a\) is in the domain of \(g\)</li>
+                  <li>The output \(g(a)\) is in the domain of \(f\)</li>
+                </ul>
+              </li>
+              <li>Ex: Consider \(f(x) = 1/(x+2)\), and \(g(x) = 4/(x-1)\)</li>
+            </ul>
+            <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+              <video class="precalc-animation" controls muted playsinline preload="none" aria-label="Check whether the input is in the domain of g and whether its output is in the domain of f.">
+                <source src="assets/compositions-inverses/composition-domain.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><p>What is \(f(g(x))\) and its domain?</p></article>
+                <article data-gallery-item><p>What is \(g(f(x))\) and its domain?</p></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="one-to-one-functions-and-inverses" class="divider-slide" data-transition="fade">
+        <div class="divider-content">
+          <h1>4.2: 1-1 Functions and Inverses</h1>
+        </div>
+      </section>
+
+      <section id="one-to-one-functions" class="standard-slide">
+        <header class="theme-header"><h2>1-1 Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson" style="--media-width: 365px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>Recall, when defining a function, we started with a <strong>relation</strong>, where any number of elements of the domain could connect to any number of elements of the range</li>
+            <li>We then said a <strong>function </strong>required each member of the domain to connect with only one element of the range, but an element of the range could connect to any number of elements of the domain</li>
+            <li>Now we define a <strong>1-1 function</strong>, which requires a 1-1 pairing between each element in the domain with a unique element in the range
+              <ul class="nested">
+                <li>Complete commitment, 1 \(x\) for 1 \(y\)</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="3" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="A mapping diagram compares a relation, a function, and a one-to-one function.">
+              <source src="assets/compositions-inverses/one-to-one-function.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="traceback" class="standard-slide">
+        <header class="theme-header"><h2>Traceback</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content split-content rate-lesson precalc-dense-lesson" style="--media-width: 345px">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The advantage of a 1-1 function is that we can directly trace back an output to the input that created it</li>
+            <li>Ex: If \(y = f(x) = x^3\), and we get an output of \(y = -8\), we can directly trace back to the input, \(x = -2\)
+              <ul class="nested">
+                <li>Compare to if \(y = f(x) = x^2\), and we have an input of \(y = 1\); we cannot trace back to an input</li>
+              </ul>
+            </li>
+            <li>Social security numbers and your school email are examples of 1-1 functions, whereas your birthday is not</li>
+            <li>Because every pairing \((a,b)\) must be unique, \(a\) only with \(b\), \(b\) only with \(a\), a 1-1 function must pass <em>both </em>the Vertical Line Test and the <strong>Horizontal Line Test</strong>
+              <ul class="nested">
+                <li>Any horizontal line drawn through the graph of a 1-1 function can intersect that graph at most once</li>
+              </ul>
+            </li>
+          </ul>
+          <figure class="media-frame" data-reveal-with="4" data-reveal-video>
+            <video class="precalc-animation" controls muted playsinline preload="none" aria-label="A parabola fails the horizontal line test and a cubic passes it.">
+              <source src="assets/compositions-inverses/horizontal-line-test.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section id="traceback-operation" class="standard-slide">
+        <header class="theme-header"><h2>Traceback Operation</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson precalc-dense-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>The operation which traces an output back to its input is called an <strong>inverse </strong>operation
+              <ul class="nested">
+                <li>Ex: If \(f(x) = x^3\), the inverse operation is \(\sqrt[3]{x}\)</li>
+              </ul>
+            </li>
+            <li>If we let the operation be defined as a function, we have an <strong>inverse function</strong></li>
+            <li>The inverse takes in a member of the range, and outputs the corresponding member of the domain</li>
+            <li>It is denoted \(f^{-1}\)
+              <ul class="nested">
+                <li>Ex: \(f(x) = 2x + 1\), \(f^{-1}(x) = (x-1)/2\)</li>
+                <li>Show that these two functions are inverses</li>
+              </ul>
+            </li>
+            <li>Inversion is reciprocal, as in if \(g(x) = f^{-1}(x)\), then \(f(x) = g^{-1}(x)\)</li>
+            <li>Consider \(f(f^{-1}(x))\) for the two above examples</li>
+            <li>\(f(f^{-1}(x)) = f^{-1}(f(x)) = x\)</li>
+            <li>They <strong>cancel each other</strong></li>
+            <li>The notation -1 is there to indicate that the operation \(f\) is being applied -1 times
+              <ul class="nested">
+                <li>So if you apply \(f\) once and then apply \(f^{-1}\) once, you’ve applied \(f\) to \(x\) 0 times</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="inverse-functions" class="standard-slide">
+        <header class="theme-header"><h2>Inverse Functions</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <div class="split-content" style="--media-width: 345px">
+            <ul class="bullet-list" data-reveal-bullets>
+              <li>If \((x,y)\) is on the graph of \(f(x)\), then \((y,x)\) is on the graph of \(f^{-1}(x)\). This has the following results:
+                <ul class="nested">
+                  <li>The domain of \(f\) is the range of \(f^{-1}\), and vice versa</li>
+                  <li>The graphs are symmetric about the line \(y=x\)</li>
+                  <li>To find an inverse algebraically, swap \(x\) and \(y\) in the function definition, and solve for \(y\)</li>
+                </ul>
+              </li>
+              <li>Ex: Find the inverse function, and prove your result using compositions</li>
+            </ul>
+            <figure class="media-frame" data-reveal-with="1" data-reveal-video>
+              <video class="precalc-animation" controls muted playsinline preload="none" aria-label="The graph of the square root function on zero to four reflects across y equals x to give its inverse, swapping domain and range.">
+                <source src="assets/compositions-inverses/inverse-graph-reflection.mp4" type="video/mp4">
+              </video>
+            </figure>
+          </div>
+          <div class="gallery log-rule-gallery" data-gallery="Example" data-reveal-with="last">
+            <button class="gallery-button" type="button" data-previous aria-label="Previous item">‹</button>
+            <div class="gallery-stage">
+              <div class="gallery-copy">
+                <output class="gallery-counter" data-gallery-counter aria-live="polite"></output>
+                <article data-gallery-item><div class="equation">\(f(x) = 5x - 4\)</div></article>
+                <article data-gallery-item><div class="equation">\(f(x) = x^3 + 6\)</div></article>
+              </div>
+            </div>
+            <button class="gallery-button" type="button" data-next aria-label="Next item">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="past-and-future" class="standard-slide">
+        <header class="theme-header"><h2>Past and Future</h2></header>
+        <div class="theme-footer"></div>
+        <div class="content stack-content rate-lesson">
+          <ul class="bullet-list" data-reveal-bullets>
+            <li>We already know some basic inverses:
+              <ul class="nested">
+                <li>\(f(x) = x^2\), \(x \geq 0\), has inverse \(f^{-1}(x) = \sqrt{x}\)</li>
+                <li>\(f(x) = x^3\), has inverse \(f^{-1}(x) = \sqrt[3]{x}\)</li>
+                <li>\(f(x) = ax/b\) has inverse \(f^{-1}(x) = ba/x\)</li>
+              </ul>
+            </li>
+            <li>In this course, we will introduce both exponentials and their inverses, logarithms</li>
+            <li>Then we will introduce the inverse of trigonometric functions</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="compositions-inverses-pearson-preview" class="standard-slide">
         <header class="theme-header"><h2>Pearson Preview</h2></header>
         <div class="theme-footer"></div>
         <div class="content stack-content rate-lesson">
